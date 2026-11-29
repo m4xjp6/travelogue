@@ -3,16 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>讀取中... ｜ 電子旅行手帳</title>
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <!-- 【✏️ 文字修改】瀏覽器分頁標題（載入後由旅程標題覆蓋） -->
+    <title>讀取中… ｜ 電子旅行手帳</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-    <!-- 【⚙️ 功能設定】Travelpayouts 聯盟行銷分潤腳本（依網域自動切換） -->
+    <!-- 【⚙️ 功能設定】Travelpayouts 分潤腳本（依網域自動切換） -->
     <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
     (function () {
         var isCloudflare = location.hostname.indexOf('workers.dev') !== -1 || location.hostname.indexOf('pages.dev') !== -1;
-        var script = document.createElement("script");
+        var script = document.createElement('script');
         script.async = 1;
-        script.setAttribute("data-cmp-ab", "2");
+        script.setAttribute('data-cmp-ab', '2');
         script.src = isCloudflare
             ? 'https://emrld.ltd/NjA1OTc5.js?t=605979'
             : 'https://emrld.ltd/NTk5Njg0.js?t=599684';
@@ -23,15 +24,15 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/journal.css?v=20261125" />
+    <link rel="stylesheet" href="./journal.css?v=20261129">
 </head>
 <body>
 
     <div class="container">
-        <!-- 左側常駐互動地圖 -->
+        <!-- === 1. 左側常駐互動地圖 === -->
         <div id="map-container">
             <div class="map-top-bar">
-                <div class="map-stats-pill" id="map-stats-pill">讀取行跡中...</div>
+                <div class="map-stats-pill" id="map-stats-pill">讀取行跡中…</div>
                 <div class="map-mode-overlay">
                     <button type="button" class="map-mode-btn active" id="btn-map-route" onclick="switchMapDisplayMode('route')">🗺️ 路線</button>
                     <button type="button" class="map-mode-btn" id="btn-map-explore" onclick="switchMapDisplayMode('explore')">🧭 尋訪</button>
@@ -40,14 +41,14 @@
             <div id="map"></div>
         </div>
 
-        <!-- 右側導覽列與四大視角 -->
+        <!-- === 2. 右側導覽列與四大視角 === -->
         <div id="right-panel">
             <div class="top-nav">
                 <div class="nav-header">
-                    <a href="index.html" class="back-link">&lt; 書櫃</a>
+                    <a href="../index.html" class="back-link">&lt; 書櫃</a>
                     <div class="nav-right-group">
-                        <h2 class="trip-main-title" id="trip-title">讀取中...</h2>
-                        <button type="button" class="booklet-trigger-btn" onclick="openBookletModal()" title="匯出專屬旅遊小冊 PDF">📖 匯出小冊</button>
+                        <h2 class="trip-main-title" id="trip-title">讀取中…</h2>
+                        <button type="button" class="booklet-trigger-btn" onclick="openBookletModal()" title="匯出旅遊小冊 PDF">📖 匯出小冊</button>
                     </div>
                 </div>
 
@@ -61,43 +62,43 @@
                 <div class="day-tabs" id="day-tabs"></div>
             </div>
 
-            <!-- 視角 1：📅 行程安排 -->
+            <!-- 視角 1：行程安排 -->
             <div id="view-itinerary" class="view-section active">
                 <div id="itinerary-content"></div>
             </div>
 
-            <!-- 視角 2：📡 資訊情報（出發前 3 天～結束日自動啟用即時抓取） -->
+            <!-- 視角 2：資訊情報（出發前 3 天～結束日啟用即時抓取） -->
             <div id="view-info" class="view-section">
                 <div class="info-station-header">
                     <span class="info-tag-pill" id="info-trip-code">TRIP LIVE ・ 旅の速報</span>
                     <h2 class="info-station-title" id="info-station-title">旅途即時情報手帳</h2>
-                    <p class="info-station-sub">掌握出發前 3 天與旅途中的即時天氣、交通運行快訊、防災預警與重要新聞。</p>
+                    <p class="info-station-sub">出發前 3 天至旅途結束，自動彙整即時天氣、交通運行與防災快訊。</p>
                     <div class="info-status-bar">
-                        <span><span class="info-live-dot" id="info-live-dot"></span><span id="info-conn-label">即時連線</span> ｜ <span id="info-update-time">更新：讀取中...</span></span>
+                        <span><span class="info-live-dot" id="info-live-dot"></span><span id="info-conn-label">即時連線</span> ｜ <span id="info-update-time">更新：讀取中…</span></span>
                         <button type="button" class="info-refresh-btn" id="btn-refresh-info" onclick="refreshInfoStation(true)">↻ 重新整理</button>
                     </div>
                 </div>
 
                 <div class="info-card-panel">
-                    <h3 class="info-panel-title">⚡ 30 秒情報速讀：出發前與旅途中先看這五件事</h3>
+                    <h3 class="info-panel-title">⚡ 30 秒情報速讀</h3>
                     <ul class="quick-read-list" id="info-quick-five"></ul>
                 </div>
 
                 <div class="info-card-panel">
                     <h3 class="info-panel-title">
-                        <span>🧭 每日行程天氣與風速影響雷達</span>
-                        <span style="font-size:0.75rem; font-weight:500; color:#647F94;">點擊卡片開啟真實預報</span>
+                        <span>🧭 每日天氣與風速雷達</span>
+                        <span style="font-size:0.75rem;font-weight:500;color:#647F94;">點擊開啟預報</span>
                     </h3>
                     <div class="radar-grid" id="info-radar-grid"></div>
-                    <div style="font-size: 0.76rem; color: #718096; line-height: 1.5;">
-                        ＊點擊上方天數格或快捷鈕，可開啟 <strong>The Weather Channel</strong> 或 <strong>Windy 風速雷達</strong> 查看即時預報。
+                    <div style="font-size:0.76rem;color:#718096;line-height:1.5;">
+                        ＊點擊天數格可開啟 <strong>Weather</strong> 或 <strong>Windy</strong> 查看即時預報。
                     </div>
                 </div>
 
                 <div class="info-card-panel">
                     <h3 class="info-panel-title">
                         <span>📰 緊急快訊與情報剪報</span>
-                        <span id="clip-archive-badge" style="font-size:0.75rem; font-weight:600; color:#4A7696;"></span>
+                        <span id="clip-archive-badge" style="font-size:0.75rem;font-weight:600;color:#4A7696;"></span>
                     </h3>
                     <div class="clip-filter-pills" id="clip-cat-pills">
                         <button type="button" class="clip-pill active" data-cat="ALL">全部</button>
@@ -110,13 +111,13 @@
                         <select id="clip-region-select" class="clip-select" onchange="filterInfoClippings()">
                             <option value="ALL">全部地區</option>
                         </select>
-                        <input type="text" id="clip-search-input" class="clip-input" placeholder="🔍 搜尋關鍵字（如：交通、天氣、入境...）" oninput="filterInfoClippings()">
+                        <input type="text" id="clip-search-input" class="clip-input" autocomplete="off" placeholder="🔍 搜尋關鍵字（交通、天氣、入境…）" oninput="filterInfoClippings()">
                     </div>
                     <div id="info-clippings-list"></div>
                 </div>
             </div>
 
-            <!-- 視角 3：🎫 票券蒐集（行前清單、票券住宿、交通時刻、台幣記帳、美食紀錄、寫作素材庫） -->
+            <!-- 視角 3：票券蒐集（行前、憑證、時刻、記帳、美食、素材庫） -->
             <div id="view-pack" class="view-section">
                 <div class="pack-sub-tabs">
                     <button type="button" class="pack-sub-btn" data-panel="pack-checklist" onclick="switchPackSubTab('pack-checklist', this)">✅ 行前清單</button>
@@ -134,58 +135,58 @@
                 <div id="pack-notes" class="pack-panel"></div>
             </div>
 
-            <!-- 視角 4：📖 圖文遊記 -->
+            <!-- 視角 4：圖文遊記 -->
             <div id="view-journal" class="view-section">
                 <div id="content"></div>
             </div>
         </div>
     </div>
 
-    <!-- 點圖 / 點影片放大預覽燈箱 -->
+    <!-- === 3. 媒體放大燈箱 === -->
     <div id="lightbox-overlay" onclick="handleOverlayClick()">
         <button type="button" class="lightbox-nav prev" id="lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1)">❮</button>
-        <img id="lightbox-img" src="" alt="放大預覽" onclick="event.stopPropagation()">
-        <video id="lightbox-video" src="" controls loop playsinline onclick="event.stopPropagation()" style="display: none;"></video>
+        <img id="lightbox-img" alt="放大預覽" onclick="event.stopPropagation()">
+        <video id="lightbox-video" controls loop playsinline onclick="event.stopPropagation()" style="display:none;"></video>
         <button type="button" class="lightbox-nav next" id="lightbox-next" onclick="event.stopPropagation(); stepLightbox(1)">❯</button>
         <div id="lightbox-info" class="lightbox-info"></div>
     </div>
 
-    <!-- 📖 旅遊小冊匯出設定彈窗 -->
+    <!-- === 4. 旅遊小冊匯出彈窗 === -->
     <div id="booklet-modal-overlay" onclick="if(event.target===this)closeBookletModal()">
         <div class="booklet-modal" role="dialog" aria-modal="true" aria-labelledby="booklet-modal-title">
             <div class="booklet-modal-head">
-                <h3 id="booklet-modal-title">📖 匯出專屬旅遊小冊（PDF）</h3>
+                <h3 id="booklet-modal-title">📖 匯出旅遊小冊（PDF）</h3>
                 <button type="button" class="booklet-close-btn" onclick="closeBookletModal()" aria-label="關閉">✕</button>
             </div>
             <div class="booklet-modal-body">
-                <div class="booklet-group-label">1. 選擇紙張版面尺寸</div>
+                <div class="booklet-group-label">1. 紙張尺寸</div>
                 <div class="booklet-size-grid">
                     <label class="booklet-size-opt">
                         <input type="radio" name="pb-size" value="a4" checked>
-                        <div><strong>A4 標準閱讀版</strong><small>字體清晰、適合平板離線或直接列印</small></div>
+                        <div><strong>A4 標準版</strong><small>適合平板離線或直接列印</small></div>
                     </label>
                     <label class="booklet-size-opt">
                         <input type="radio" name="pb-size" value="a5">
-                        <div><strong>A5 隨身手冊版</strong><small>輕巧護照尺寸，適合對折裝訂隨身帶</small></div>
+                        <div><strong>A5 隨身版</strong><small>輕巧尺寸，適合對折裝訂</small></div>
                     </label>
                 </div>
 
-                <div class="booklet-group-label">2. 勾選要收錄的單元</div>
+                <div class="booklet-group-label">2. 收錄單元</div>
                 <div class="booklet-check-list">
-                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-cover" checked><span>📘 極簡手帳封面（含三格旅程拼貼照）</span></label>
-                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-vouchers" checked><span>🏨 住宿確認憑證與通關地址速查</span></label>
-                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-transit" checked><span>🚄 重要交通與跨城移動時刻表</span></label>
-                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-itinerary" checked><span>📅 每日詳細行程攻略（強制一天一頁）</span></label>
-                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-memo" checked><span>✍️ 每日頁尾附「手寫隨筆 / 蓋章留白格」</span></label>
-                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-checklist" checked><span>✅ 末頁帶核取框之行前準備清單</span></label>
+                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-cover" checked><span>📘 旅程封面（三格拼貼照）</span></label>
+                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-vouchers" checked><span>🏨 住宿憑證與地址速查</span></label>
+                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-transit" checked><span>🚄 重要交通與跨城時刻表</span></label>
+                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-itinerary" checked><span>📅 每日行程攻略（一天一頁）</span></label>
+                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-memo" checked><span>✍️ 頁尾附隨筆 / 蓋章留白格</span></label>
+                    <label class="booklet-check-item"><input type="checkbox" id="pb-inc-checklist" checked><span>✅ 末頁附行前準備清單</span></label>
                     <label class="booklet-check-item private-opt" id="pb-inc-notes-wrap" style="display:none;">
                         <input type="checkbox" id="pb-inc-notes">
-                        <span>⭐ <strong>併入已解鎖的隨手記 / 星級評價</strong>（回國紀念版）</span>
+                        <span>⭐ <strong>併入隨手記 / 星級評價</strong>（回國紀念版）</span>
                     </label>
                 </div>
 
                 <div class="booklet-tip-box">
-                    💡 點擊下方按鈕後，請在系統列印視窗將目的地選為「<strong>另存為 PDF</strong>」，並勾選「<strong>背景圖形</strong>」以完整保留莫蘭迪色塊。
+                    💡 列印視窗請選「<strong>另存為 PDF</strong>」並勾選「<strong>背景圖形</strong>」以保留色塊。
                 </div>
             </div>
             <div class="booklet-modal-foot">
@@ -195,7 +196,7 @@
         </div>
     </div>
 
-    <!-- 💮 收集景點印章彈窗（TRAIN TRIP × EKITAG 即時預覽與名稱防呆） -->
+    <!-- === 5. 收集景點印章彈窗 === -->
     <div id="stamp-modal-overlay" onclick="if(event.target===this)closeStampModal()">
         <div class="stamp-modal" role="dialog" aria-modal="true" aria-labelledby="stamp-modal-title">
             <div class="booklet-modal-head">
@@ -203,41 +204,39 @@
                 <button type="button" class="booklet-close-btn" onclick="closeStampModal()" aria-label="關閉">✕</button>
             </div>
             <div class="booklet-modal-body">
-                <!-- 本站已收集印章列表（若本站已蓋過，可切換編輯或同站再加一顆） -->
+                <!-- 本站已收印章列 -->
                 <div id="stamp-existing-on-spot" class="stamp-existing-box" style="display:none;"></div>
 
                 <!-- 即時印章預覽 -->
                 <div class="stamp-preview-stage">
                     <div id="stamp-modal-preview" class="stamp-preview-frame"></div>
                     <div class="stamp-preview-meta">
-                        <div id="stamp-modal-context" class="stamp-preview-context">準備蓋印中...</div>
-                        <div class="stamp-preview-hint">同名不同日會自動合併累計造訪次數（×2）；選擇「季節限定 / 期間限定」會自動標示限定徽章。</div>
+                        <div id="stamp-modal-context" class="stamp-preview-context">準備蓋印中…</div>
+                        <div class="stamp-preview-hint">同名不同日自動合併計次；限定分類將自動掛上徽章。</div>
                     </div>
                 </div>
 
-                <!-- 相似既有印章防呆提醒（避免同景點收兩顆重複印章） -->
+                <!-- 相似印章防呆與複合站名快選 -->
                 <div id="stamp-similar-box" class="stamp-suggest-panel warn" style="display:none;"></div>
-
-                <!-- 複合站名快選建議（自動拆解 → / ＆ / 括號） -->
                 <div id="stamp-suggest-box" class="stamp-suggest-panel" style="display:none;"></div>
 
-                <!-- 印章基本與外觀設定表單（對應新版 11 分類 × 15 外框 × 13 圖樣 × 11 色） -->
+                <!-- 印章外觀設定表單 -->
                 <div class="exp-form-grid">
                     <div class="exp-field full">
-                        <label for="stp-name">印章名稱（顯示於印章中央）</label>
-                        <input type="text" id="stp-name" class="exp-input" placeholder="例如：藏王樹冰、仙台站、瑞鳳殿" oninput="onStampFormInput()">
+                        <label for="stp-name">印章名稱</label>
+                        <input type="text" id="stp-name" class="exp-input" placeholder="如：藏王樹冰、仙台站、瑞鳳殿" oninput="onStampFormInput()">
                     </div>
                     <div class="exp-field full">
-                        <label for="stp-category">景點分類（切換後自動帶入預設外框、圖樣與色碼）</label>
-                        <select id="stp-category" class="exp-select" onchange="typeof onStampCategoryChange === 'function' ? onStampCategoryChange() : updateStampModalPreview()"></select>
+                        <label for="stp-category">景點分類（自動套用預設樣式）</label>
+                        <select id="stp-category" class="exp-select" onchange="onStampCategoryChange()"></select>
                     </div>
                     <div class="exp-field">
                         <label for="stp-country">國家</label>
-                        <input type="text" id="stp-country" class="exp-input" placeholder="例如：日本、台灣、馬來西亞" oninput="updateStampModalPreview()">
+                        <input type="text" id="stp-country" class="exp-input" placeholder="如：日本、台灣、馬來西亞" oninput="updateStampModalPreview()">
                     </div>
                     <div class="exp-field">
-                        <label for="stp-region">地區（外圈標示字）</label>
-                        <input type="text" id="stp-region" class="exp-input" placeholder="例如：宮城、山形、東京" oninput="updateStampModalPreview()">
+                        <label for="stp-region">地區（外圈字）</label>
+                        <input type="text" id="stp-region" class="exp-input" placeholder="如：宮城、山形、東京" oninput="updateStampModalPreview()">
                     </div>
                     <div class="exp-field">
                         <label for="stp-date">收集日期</label>
@@ -257,29 +256,30 @@
                         <div id="stp-color-swatches" class="stamp-color-swatches"></div>
                     </div>
                     <div class="exp-field full">
-                        <label for="stp-custom-img">自訂手繪 / 實體印章圖片路徑（選填，留空則自動繪製）</label>
-                        <input type="text" id="stp-custom-img" class="exp-input" placeholder="只填檔名如 zao_stamp.png（圖檔傳至 Cloudflare R2 _stamps/）或完整網址" oninput="updateStampModalPreview()">
+                        <label for="stp-custom-img">自訂圖片（留空自動繪製 SVG）</label>
+                        <input type="text" id="stp-custom-img" class="exp-input" placeholder="檔名如 zao_stamp.png（R2 _stamps/）或完整網址" oninput="updateStampModalPreview()">
                     </div>
                     <div class="exp-field full">
-                        <label for="stp-note">集章備註（選填）</label>
-                        <input type="text" id="stp-note" class="exp-input" placeholder="例如：在郵局蓋到限定風景印、車站改札口旁蓋章台">
+                        <label for="stp-note">集章備註</label>
+                        <input type="text" id="stp-note" class="exp-input" placeholder="如：郵局限定風景印、車站改札口旁">
                     </div>
                 </div>
             </div>
             <div class="booklet-modal-foot stamp-modal-foot">
-                <button type="button" class="cloud-btn danger" id="btn-delete-stamp" style="display:none;margin-right:auto;" onclick="deleteEditingStamp()">🗑️ 刪除此印章</button>
+                <button type="button" class="cloud-btn danger" id="btn-delete-stamp" style="display:none;margin-right:auto;" onclick="deleteEditingStamp()">🗑️ 刪除</button>
                 <button type="button" class="cloud-btn" onclick="closeStampModal()">取消</button>
-                <button type="button" class="cloud-btn primary" id="btn-save-stamp" onclick="submitStampModal()">💮 蓋章並收入護照</button>
+                <button type="button" class="cloud-btn primary" id="btn-save-stamp" onclick="submitStampModal()">💮 蓋章並收入集冊</button>
             </div>
         </div>
     </div>
 
-    <!-- 專屬列印容器（平時隱藏，列印時自動接管版面） -->
+    <!-- === 6. 專屬列印容器（平時隱藏） === -->
     <div id="print-booklet" aria-hidden="true"></div>
 
+    <!-- 【⚙️ 功能設定】載入地圖、印章與手帳核心腳本 -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="assets/stamp-engine.js?v=20261125"></script>
-    <script src="assets/journal-core.js?v=20261127"></script>
-    <script src="assets/journal-cloud.js?v=20261125"></script>
+    <script src="../assets/stamp-engine.js?v=20261129"></script>
+    <script src="./core.js?v=20261129"></script>
+    <script src="./cloud.js?v=20261129"></script>
 </body>
 </html>
