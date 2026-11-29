@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>朱印巡禮 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./pilgrimage.css?v=20261129">
+</head>
+<body data-book="jp_goshuin">
+
+  <!-- === 1. 全站頂部導覽列 === -->
+  <header class="site-header">
+    <div class="site-header-inner">
+      <a class="brand-logo" href="../index.html">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•°</a>
+      <nav class="site-nav" aria-label="全站主選單">
+        <a class="site-nav-link" href="../index.html#upcoming">未來旅程</a>
+        <a class="site-nav-link" href="../index.html#ongoing">旅途連載</a>
+        <a class="site-nav-link" href="../index.html#archive">歸檔風景</a>
+        <a class="site-nav-link active" href="./index.html">行旅集冊</a>
+        <a class="site-nav-link" href="../planner.html">漫遊提案</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- === 2. 行旅集冊三大四字分頁列 === -->
+  <div class="collection-subbar">
+    <div class="collection-subbar-inner">
+      <nav class="collection-tabs" aria-label="行旅集冊分頁">
+        <a class="collection-tab" href="./index.html?tab=border">🛂 國境足跡</a>
+        <a class="collection-tab" href="./index.html?tab=stamps">📍 景點印記</a>
+        <a class="collection-tab active" href="./pilgrimage.html">⛩️ 朱印巡禮</a>
+      </nav>
+      <div class="collection-subbar-tools">
+        <button type="button" id="plgAuthBtn" class="auth-pill" title="輸入編輯密碼以新增或修改紀錄">🔒 編輯解鎖</button>
+        <button type="button" id="plgRefreshBtn" class="plg-btn plg-btn-ghost plg-btn-sm" title="重新同步雲端資料">🔄 同步</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === 3. 主內容區 === -->
+  <main class="plg-main">
+
+    <!-- Hero 橫幅與雙冊切換器 -->
+    <section class="plg-hero">
+      <div class="plg-hero-top">
+        <div class="plg-title-group">
+          <div id="plgHeroEyebrow" class="plg-eyebrow">JAPAN GOSHUIN BOOK</div>
+          <h1 id="plgHeroTitle" class="plg-hero-title">⛩️ 日本・御朱印帳</h1>
+          <p id="plgHeroSubtitle" class="plg-hero-subtitle">47 都道府縣社寺參拜墨寶與主題巡禮</p>
+          <div id="bookSwitcher" class="book-switcher" role="tablist" aria-label="巡禮分冊切換"></div>
+        </div>
+
+        <div class="plg-hero-actions">
+          <div class="plg-action-row">
+            <button type="button" id="plgAddBtn" class="plg-btn plg-btn-primary">＋ 登錄新頁</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPI 統計條 -->
+      <div id="plgKpiStrip" class="plg-kpi-strip"></div>
+    </section>
+
+    <!-- 冊內三檢視切換列 -->
+    <div class="plg-view-bar">
+      <div class="plg-view-tabs" role="tablist" aria-label="冊內檢視模式">
+        <button type="button" class="plg-view-tab active" data-view="gallery">📖 我的集冊</button>
+        <button type="button" class="plg-view-tab" data-view="regions">🗾 47 縣制霸</button>
+        <button type="button" class="plg-view-tab" data-view="catalog">✨ 巡禮圖鑑</button>
+      </div>
+    </div>
+
+    <!-- 檢視一：我的集冊 (篩選列 ＋ 和紙卡片牆) -->
+    <section id="plgViewGallery">
+      <div class="plg-filter-bar">
+        <div class="plg-filter-row">
+          <div class="plg-search-box">
+            <span class="plg-search-icon">🔍</span>
+            <input type="text" id="plgSearchInput" class="plg-search-input" placeholder="搜尋社寺名稱、日文原名、城市、心得或旅程 ID…">
+          </div>
+          <select id="plgRegionFilter" class="plg-select" aria-label="地區或國家篩選"></select>
+          <select id="plgSiteTypeFilter" class="plg-select" aria-label="場域類型篩選"></select>
+          <select id="plgSortSelect" class="plg-select" aria-label="排序方式">
+            <option value="date_desc">參拜日期：新 ➔ 舊</option>
+            <option value="date_asc">參拜日期：舊 ➔ 新</option>
+            <option value="name_asc">名稱筆畫排序</option>
+          </select>
+        </div>
+        <div id="plgArtifactChips" class="plg-chip-row"></div>
+      </div>
+
+      <div id="plgActiveFilterBanner" class="plg-active-filter-banner" style="display:none;"></div>
+      <div id="plgGalleryGrid" class="plg-gallery"></div>
+    </section>
+
+    <!-- 檢視二：47 都道府縣制霸 / 世界版圖 -->
+    <section id="plgViewRegions" style="display:none;">
+      <div id="plgRegionsContainer"></div>
+    </section>
+
+    <!-- 檢視三：主題巡禮圖鑑 -->
+    <section id="plgViewCatalog" style="display:none;">
+      <div id="plgCatalogTabs" class="catalog-tabs"></div>
+      <div id="plgCatalogBanner" class="catalog-banner"></div>
+      <div id="plgCatalogGrid" class="catalog-grid"></div>
+    </section>
+
+  </main>
+
+  <!-- === 4. 詳情彈窗 === -->
+  <div id="plgDetailModal" class="plg-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="plgDetailTitle">
+    <div class="plg-modal plg-modal-wide">
+      <div class="plg-modal-header">
+        <h2 id="plgDetailTitle" class="plg-modal-title">巡禮詳情</h2>
+        <button type="button" class="plg-modal-close" onclick="PlgApp.closeDetailModal()" aria-label="關閉">×</button>
+      </div>
+      <div id="plgDetailBody" class="plg-modal-body"></div>
+      <div id="plgDetailFooter" class="plg-modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- === 5. 新增 / 編輯表單彈窗 === -->
+  <div id="plgFormModal" class="plg-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="plgFormModalTitle">
+    <div class="plg-modal">
+      <div class="plg-modal-header">
+        <h2 id="plgFormModalTitle" class="plg-modal-title">✨ 登錄新的一頁收藏</h2>
+        <button type="button" class="plg-modal-close" onclick="PlgApp.closeFormModal()" aria-label="關閉">×</button>
+      </div>
+
+      <form id="plgForm" style="display:flex;flex-direction:column;overflow:hidden;flex:1;">
+        <div class="plg-modal-body">
+          <input type="hidden" id="fId">
+          <input type="hidden" id="fCatalogId">
+
+          <!-- 智慧搜尋：本地圖鑑 ＋ OpenStreetMap 全球查詢 -->
+          <div class="osm-search-panel">
+            <div class="osm-search-label">
+              <span>🔎 智慧搜尋社寺 / 教堂 / 朝聖地標</span>
+            </div>
+            <div id="plgOsmHint" class="plg-field-hint" style="margin-bottom:8px;">
+              優先比對內建圖鑑 ＋ 即時查詢全日本社寺（OpenStreetMap）
+            </div>
+            <div class="osm-search-row">
+              <input type="text" id="plgOsmInput" class="plg-input" placeholder="輸入如：根津神社、大崎八幡宮、瑞巌寺、極樂寺…">
+              <button type="button" id="plgOsmBtn" class="plg-btn plg-btn-primary plg-btn-sm">搜尋帶入</button>
+            </div>
+            <div id="plgOsmResults" class="osm-results"></div>
+          </div>
+
+          <div class="plg-form-grid">
+            <div class="plg-field">
+              <label for="fBookId">收錄分冊</label>
+              <select id="fBookId" class="plg-input"></select>
+            </div>
+
+            <div class="plg-field">
+              <label for="fCountry">國家 / 地區</label>
+              <select id="fCountry" class="plg-input"></select>
+            </div>
+
+            <div class="plg-field" id="fPrefWrap">
+              <label for="fPrefCode">都道府縣（47 縣制霸連動）</label>
+              <select id="fPrefCode" class="plg-input"></select>
+            </div>
+
+            <div class="plg-field" id="fRegionWrap" style="display:none;">
+              <label for="fRegion">州省 / 地區</label>
+              <input type="text" id="fRegion" class="plg-input" placeholder="如：檳城、馬六甲、台北市、加利西亞">
+            </div>
+
+            <div class="plg-field">
+              <label for="fCity">城市 / 區域</label>
+              <input type="text" id="fCity" class="plg-input" placeholder="如：仙台市、松島町、文京區">
+            </div>
+
+            <div class="plg-field">
+              <label for="fName">地標名稱（必填）</label>
+              <input type="text" id="fName" class="plg-input" required placeholder="如：根津神社">
+            </div>
+
+            <div class="plg-field">
+              <label for="fLocalName">當地原名（選填，供外連情報站搜尋）</label>
+              <input type="text" id="fLocalName" class="plg-input" placeholder="如：根津神社 / Kek Lok Si Temple">
+            </div>
+
+            <div class="plg-field">
+              <label for="fSiteType">場域類型</label>
+              <select id="fSiteType" class="plg-input"></select>
+            </div>
+
+            <div class="plg-field">
+              <label for="fDate">參拜日期</label>
+              <input type="date" id="fDate" class="plg-input">
+            </div>
+
+            <div class="plg-field full">
+              <label>授與形式標籤（可多選）</label>
+              <div id="fArtifactGroup" class="artifact-check-group"></div>
+            </div>
+
+            <div class="plg-field">
+              <label for="fOffering">初穗料 / 奉納備註（選填）</label>
+              <input type="text" id="fOffering" class="plg-input" placeholder="如：初穗料 ¥500 / 隨喜">
+            </div>
+
+            <div class="plg-field">
+              <label for="fWebsite">官方網站（選填）</label>
+              <input type="text" id="fWebsite" class="plg-input" placeholder="https://…">
+            </div>
+
+            <div class="plg-field full">
+              <label for="fImageFile">實拍照片檔名或完整網址（選填）</label>
+              <input type="text" id="fImageFile" class="plg-input" placeholder="如：jp_tokyo_nezu.jpg（自動讀取 R2 的 _pilgrimage/）">
+              <div class="photo-preview-row">
+                <div id="fPhotoPreview" class="photo-preview-thumb">無圖</div>
+                <div class="plg-field-hint">
+                  上傳至 Cloudflare R2 的 <code>_pilgrimage/</code> 資料夾後，直接填寫檔名即可自動顯示；留空則會生成和紙直書墨韻卡面。
+                </div>
+              </div>
+            </div>
+
+            <div class="plg-field">
+              <label for="fLat">緯度 Lat（選填，搜尋可自動帶入）</label>
+              <input type="text" id="fLat" class="plg-input" placeholder="如：35.7202">
+            </div>
+
+            <div class="plg-field">
+              <label for="fLng">經度 Lng（選填，搜尋可自動帶入）</label>
+              <input type="text" id="fLng" class="plg-input" placeholder="如：139.7607">
+            </div>
+
+            <div class="plg-field">
+              <label for="fTripId">連動旅程 ID（選填）</label>
+              <input type="text" id="fTripId" class="plg-input" placeholder="如：tohoku_2026（點擊可飛回對應遊記）">
+            </div>
+
+            <div class="plg-field">
+              <label for="fDay">對應天數 / 站點（選填）</label>
+              <div style="display:flex;gap:8px;">
+                <input type="text" id="fDay" class="plg-input" placeholder="如：Day 03" style="flex:1;">
+                <input type="text" id="fSpotId" class="plg-input" placeholder="站點ID（選填）" style="flex:1;">
+              </div>
+            </div>
+
+            <div class="plg-field full">
+              <label for="fNote">參拜心得與授與小記（選填）</label>
+              <textarea id="fNote" class="plg-textarea" placeholder="記錄當下的季節景色、筆跡特色、御朱印帳頁次或排隊小故事…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="plg-modal-footer">
+          <button type="button" id="fDeleteBtn" class="plg-btn plg-btn-danger plg-btn-sm" style="display:none;">🗑️ 刪除此紀錄</button>
+          <div style="display:flex;gap:8px;margin-left:auto;">
+            <button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.closeFormModal()">取消</button>
+            <button type="submit" id="fSubmitBtn" class="plg-btn plg-btn-primary">💾 儲存至巡禮冊</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- === 6. 全螢幕實拍檢視燈箱 === -->
+  <div id="plgLightbox" class="plg-lightbox" title="點擊任意處關閉">
+    <img id="plgLightboxImg" src="" alt="御朱印實拍大圖">
+  </div>
+
+  <!-- === 7. 浮動提示 Toast === -->
+  <div id="plgToast" class="plg-toast" role="status" aria-live="polite"></div>
+
+  <script src="./pilgrimage.js?v=20261129"></script>
+</body>
+</html>
