@@ -1,183 +1,92 @@
 /* =====================================================================
    °•* Flâneur *•° 共用數位景點印章引擎（assets/stamp-engine.js）
-   風格融合：JR TRAIN TRIP 數位版畫章 × EKITAG 全國車站章
-   架構核心：11 大景點分類 × 15 種外框 × 13 種圖樣 × 11 種標準印章色
-   適用頁面：journal.html（收集預覽＆防呆建議）與 passport.html（印章牆渲染＆篩選）
+   架構：11 大景點分類 × 15 種外框 × 13 種圖樣 × 11 種標準印章色
+   適用：journal/（集章預覽與防呆）與 collection/（景點印記牆與篩選）
    ===================================================================== */
 
 (function (global) {
     'use strict';
 
-    /* 【⚙️ 功能設定】Cloudflare R2 媒體與景點印章公開網址（結尾不加斜線） */
+    /* 【⚙️ 功能設定】Cloudflare R2 媒體與景點印章網址（結尾不加斜線） */
     const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
     const R2_STAMPS_BASE = `${R2_MEDIA_BASE}/_stamps`;
 
     let _svgUid = 0;
 
-    /* === 1. 景點分類（11 類）、外框（15 種）、圖樣（13 種）與標準色盤（11 色） === */
+    /* === 1. 景點分類（11 類）、外框（15 種）、圖樣（13 種）與色盤（11 色） === */
     const STAMP_CATEGORIES = [
-        {
-            key: 'rail',
-            shortLabel: '鐵道交通',
-            label: '🚄 鐵道交通（JR 與私鐵車站 / 廢站遺址 / 都市軌道 / 登山纜車 / 新幹線、特急與觀光列車）',
-            defaultShape: 'ticket',
-            defaultMotif: 'train',
-            defaultColor: '#1B5AA6'
-        },
-        {
-            key: 'religion',
-            shortLabel: '宗教信仰',
-            label: '⛩️ 宗教信仰（神社 / 神宮 / 佛寺 / 參拜巡禮點 / 車站御朱印）',
-            defaultShape: 'goshuin',
-            defaultMotif: 'shrine',
-            defaultColor: '#E0482A'
-        },
-        {
-            key: 'heritage',
-            shortLabel: '古蹟街區',
-            label: '🏯 古蹟街區（城跡 / 文化財古蹟 / 歷史建築 / 地方老街 / 港灣散策地）',
-            defaultShape: 'octagon',
-            defaultMotif: 'heritage',
-            defaultColor: '#7A4E2D'
-        },
-        {
-            key: 'nature',
-            shortLabel: '自然景觀',
-            label: '🏔️ 自然景觀（山岳 / 海洋 / 湖泊 / 溪谷 / 海岸與自然公園）',
-            defaultShape: 'circle',
-            defaultMotif: 'nature',
-            defaultColor: '#1E7E46'
-        },
-        {
-            key: 'onsen',
-            shortLabel: '溫泉名湯',
-            label: '♨️ 溫泉名湯（溫泉鄉 / 秘湯湯屋 / 溫泉街 / 溫泉巡禮點）',
-            defaultShape: 'wave',
-            defaultMotif: 'onsen',
-            defaultColor: '#6E3B8E'
-        },
-        {
-            key: 'gourmet',
-            shortLabel: '美食物產',
-            label: '🍱 美食物產（車站便當 / 蕎麥麵與地方料理 / 地酒清酒 / 農特產 / 傳統工藝品）',
-            defaultShape: 'none',
-            defaultMotif: 'food',
-            defaultColor: '#EE6D00'
-        },
-        {
-            key: 'wildlife',
-            shortLabel: '生態傳說',
-            label: '🦊 生態傳說（野生動物 / 海洋生物 / 特有花卉 / 動物雕像 / 地方妖怪與神話傳說）',
-            defaultShape: 'oval',
-            defaultMotif: 'wildlife',
-            defaultColor: '#44AF35'
-        },
-        {
-            key: 'landmark',
-            shortLabel: '展館地標',
-            label: '🏛️ 展館地標（鐵道與各類博物館 / 展示中心 / 現代建築 / 展望塔 / 運動與休閒設施）',
-            defaultShape: 'square',
-            defaultMotif: 'landmark',
-            defaultColor: '#6B1D2F'
-        },
-        {
-            key: 'festival',
-            shortLabel: '藝文祭典',
-            label: '🏮 藝文祭典（地方祭典 / 國際藝術祭 / 民俗活動 / 地方產業 / 鐵道職人）',
-            defaultShape: 'pentagon',
-            defaultMotif: 'festival',
-            defaultColor: '#C8282D'
-        },
-        {
-            key: 'seasonal',
-            shortLabel: '季節限定',
-            label: '❄️ 季節限定（春夏秋冬主題 / 特定節氣 / 賞花與楓雪 / 燈飾列車 / 季節企劃章）',
-            defaultShape: 'badge',
-            defaultMotif: 'nature',
-            defaultColor: '#00ACD1',
-            isLimited: true
-        },
-        {
-            key: 'limited',
-            shortLabel: '期間限定',
-            label: '✨ 期間限定（路線與城市週年紀念 / 車型引退與製造紀念 / 跨路線主題巡禮 / IP 角色與運動聯名 / 特別典藏企劃）',
-            defaultShape: 'breakout',
-            defaultMotif: 'mascot',
-            defaultColor: '#222222',
-            isLimited: true
-        }
+        { key: 'rail',     shortLabel: '鐵道交通', label: '🚄 鐵道交通（車站 / 列車 / 纜車 / 廢站）',     defaultShape: 'ticket',   defaultMotif: 'train',    defaultColor: '#1B5AA6' },
+        { key: 'religion', shortLabel: '宗教信仰', label: '⛩️ 宗教信仰（神社 / 神宮 / 佛寺 / 巡禮點）',   defaultShape: 'goshuin',  defaultMotif: 'shrine',   defaultColor: '#E0482A' },
+        { key: 'heritage', shortLabel: '古蹟街區', label: '🏯 古蹟街區（城跡 / 古蹟 / 老街 / 港灣）',     defaultShape: 'octagon',  defaultMotif: 'heritage', defaultColor: '#7A4E2D' },
+        { key: 'nature',   shortLabel: '自然景觀', label: '🏔️ 自然景觀（山岳 / 海洋 / 湖泊 / 溪谷）',     defaultShape: 'circle',   defaultMotif: 'nature',   defaultColor: '#1E7E46' },
+        { key: 'onsen',    shortLabel: '溫泉名湯', label: '♨️ 溫泉名湯（溫泉鄉 / 秘湯 / 溫泉街）',       defaultShape: 'wave',     defaultMotif: 'onsen',    defaultColor: '#6E3B8E' },
+        { key: 'gourmet',  shortLabel: '美食物產', label: '🍱 美食物產（駅弁 / 料理 / 地酒 / 工藝）',     defaultShape: 'none',     defaultMotif: 'food',     defaultColor: '#EE6D00' },
+        { key: 'wildlife', shortLabel: '生態傳說', label: '🦊 生態傳說（動物 / 花卉 / 妖怪與神話）',     defaultShape: 'oval',     defaultMotif: 'wildlife', defaultColor: '#44AF35' },
+        { key: 'landmark', shortLabel: '展館地標', label: '🏛️ 展館地標（博物館 / 展望塔 / 現代建築）',   defaultShape: 'square',   defaultMotif: 'landmark', defaultColor: '#6B1D2F' },
+        { key: 'festival', shortLabel: '藝文祭典', label: '🏮 藝文祭典（祭典 / 藝術祭 / 民俗 / 職人）',   defaultShape: 'pentagon', defaultMotif: 'festival', defaultColor: '#C8282D' },
+        { key: 'seasonal', shortLabel: '季節限定', label: '❄️ 季節限定（四季風景 / 賞花楓雪 / 燈飾）',    defaultShape: 'badge',    defaultMotif: 'nature',   defaultColor: '#00ACD1', isLimited: true },
+        { key: 'limited',  shortLabel: '期間限定', label: '✨ 期間限定（週年 / 引退 / 聯名 / 特別企劃）', defaultShape: 'breakout', defaultMotif: 'mascot',   defaultColor: '#222222', isLimited: true }
     ];
 
     const STAMP_SHAPES = [
-        { key: 'circle',   label: 'Double-Border Circle / 雙層圓形框' },
-        { key: 'oval',     label: 'Oval / 橢圓形框' },
-        { key: 'square',   label: 'Rounded Square / 圓角方形框' },
-        { key: 'pentagon', label: 'Pentagon / 五角形框' },
-        { key: 'hexagon',  label: 'Hexagon / 六角形框' },
-        { key: 'octagon',  label: 'Octagon / 八角形框' },
-        { key: 'goshuin',  label: 'Vertical Rectangle (Goshuin) / 直式矩形框（御朱印式）' },
-        { key: 'arch',     label: 'Arch / 拱形框（建築・隧道式）' },
-        { key: 'rings',    label: 'Interlocking Rings / 多圓環交疊框（家紋式）' },
-        { key: 'shield',   label: 'Shield & Crest / 盾形徽章框' },
-        { key: 'ticket',   label: 'Hard Ticket / 硬券車票框' },
-        { key: 'wave',     label: 'Wavy & Postmark / 波浪與風景印戳框' },
-        { key: 'badge',    label: 'Decorative & Ribbon Badge / 不規則裝飾與緞帶框' },
-        { key: 'breakout', label: 'Breakout Frame / 破框設計' },
-        { key: 'none',     label: 'Silhouette / Contour (Frameless) / 物象隨形與無外框' }
+        { key: 'circle',   label: '雙層圓形框' },
+        { key: 'oval',     label: '橢圓形框' },
+        { key: 'square',   label: '圓角方形框' },
+        { key: 'pentagon', label: '五角形框' },
+        { key: 'hexagon',  label: '六角形框' },
+        { key: 'octagon',  label: '八角形框' },
+        { key: 'goshuin',  label: '直式矩形框（御朱印式）' },
+        { key: 'arch',     label: '拱形框（建築・隧道式）' },
+        { key: 'rings',    label: '多圓環交疊框（家紋式）' },
+        { key: 'shield',   label: '盾形徽章框' },
+        { key: 'ticket',   label: '硬券車票框' },
+        { key: 'wave',     label: '波浪與風景印戳框' },
+        { key: 'badge',    label: '不規則裝飾與緞帶框' },
+        { key: 'breakout', label: '破框設計' },
+        { key: 'none',     label: '物象隨形 / 無外框' }
     ];
 
     const STAMP_MOTIFS = [
-        { key: 'train',       label: '🚄 Train & Transit / 列車與運具特寫' },
-        { key: 'station',     label: '🚉 Station & Rail Structure / 車站建築與鐵道設施' },
-        { key: 'kanji_crest', label: '🔰 Kanji-Crest Fusion / 站名漢字與家紋融合' },
-        { key: 'shrine',      label: '⛩️ Shrine & Sacred Motif / 社寺建築與神紋鳥居' },
-        { key: 'goshuin',     label: '🖌️ Calligraphy & Goshuin / 毛筆書法與御朱印落款' },
-        { key: 'heritage',    label: '🏯 Heritage & Townscape / 城郭古蹟與歷史街景' },
-        { key: 'nature',      label: '🏔️ Nature & Seasonal Scenery / 山海自然與季節風景' },
-        { key: 'onsen',       label: '♨️ Onsen & Bathhouse / 溫泉湯煙與名湯意象' },
-        { key: 'food',        label: '🍱 Food, Sake & Craft / 鐵道美食、地酒與工藝' },
-        { key: 'wildlife',    label: '🦊 Wildlife & Folklore / 動植物生態與傳說妖怪' },
-        { key: 'landmark',    label: '🏛️ Landmark & Museum / 現代地標與展館設施' },
-        { key: 'festival',    label: '🏮 Festival & Art / 地方祭典與藝文象徵' },
-        { key: 'mascot',      label: '🧢 Staff, Mascot & IP / 鐵道職人與角色 IP' }
+        { key: 'train',       label: '🚄 列車與運具' },
+        { key: 'station',     label: '🚉 車站與鐵道設施' },
+        { key: 'kanji_crest', label: '🔰 漢字與家紋融合' },
+        { key: 'shrine',      label: '⛩️ 社寺與神紋鳥居' },
+        { key: 'goshuin',     label: '🖌️ 書法與御朱印落款' },
+        { key: 'heritage',    label: '🏯 城郭古蹟與老街' },
+        { key: 'nature',      label: '🏔️ 山海自然與季節風景' },
+        { key: 'onsen',       label: '♨️ 溫泉湯煙與名湯' },
+        { key: 'food',        label: '🍱 美食、地酒與工藝' },
+        { key: 'wildlife',    label: '🦊 生態與傳說妖怪' },
+        { key: 'landmark',    label: '🏛️ 現代地標與展館' },
+        { key: 'festival',    label: '🏮 祭典與藝文象徵' },
+        { key: 'mascot',      label: '🧢 職人與角色 IP' }
     ];
 
     const STAMP_COLORS = [
-        { key: '#222222', label: '墨黑 / Sumi Black' },
-        { key: '#C8282D', label: '茜紅 / Crimson Red' },
-        { key: '#E0482A', label: '朱紅 / Vermilion' },
-        { key: '#6B1D2F', label: '鐵道栗紅 / Maroon' },
-        { key: '#EE6D00', label: '東海橙 / Tangerine Orange' },
-        { key: '#7A4E2D', label: '焦茶棕 / Dark Brown' },
-        { key: '#44AF35', label: '萌黃綠 / Fresh Green' },
-        { key: '#1E7E46', label: '常盤綠 / Evergreen' },
-        { key: '#00ACD1', label: '晴空水藍 / Sky Blue' },
-        { key: '#1B5AA6', label: '紺青藍 / Indigo Blue' },
-        { key: '#6E3B8E', label: '江戶紫 / Edo Purple' }
+        { key: '#222222', label: '墨黑' },
+        { key: '#C8282D', label: '茜紅' },
+        { key: '#E0482A', label: '朱紅' },
+        { key: '#6B1D2F', label: '鐵道栗紅' },
+        { key: '#EE6D00', label: '東海橙' },
+        { key: '#7A4E2D', label: '焦茶棕' },
+        { key: '#44AF35', label: '萌黃綠' },
+        { key: '#1E7E46', label: '常盤綠' },
+        { key: '#00ACD1', label: '晴空水藍' },
+        { key: '#1B5AA6', label: '紺青藍' },
+        { key: '#6E3B8E', label: '江戶紫' }
     ];
 
     const COUNTRY_EN_MAP = {
-        '日本': 'JAPAN',
-        '台灣': 'TAIWAN',
-        '臺灣': 'TAIWAN',
-        '馬來西亞': 'MALAYSIA',
-        '新加坡': 'SINGAPORE',
-        '韓國': 'KOREA',
-        '香港': 'HONG KONG',
-        '澳門': 'MACAU',
-        '泰國': 'THAILAND',
-        '越南': 'VIETNAM',
-        '法國': 'FRANCE',
-        '英國': 'UK',
-        '義大利': 'ITALY',
-        '德國': 'GERMANY',
-        '美國': 'USA',
-        '澳洲': 'AUSTRALIA'
+        '日本': 'JAPAN', '台灣': 'TAIWAN', '臺灣': 'TAIWAN',
+        '馬來西亞': 'MALAYSIA', '新加坡': 'SINGAPORE', '韓國': 'KOREA',
+        '香港': 'HONG KONG', '澳門': 'MACAU', '泰國': 'THAILAND',
+        '越南': 'VIETNAM', '法國': 'FRANCE', '英國': 'UK',
+        '義大利': 'ITALY', '德國': 'GERMANY', '美國': 'USA', '澳洲': 'AUSTRALIA'
     };
 
     const AIRPORT_CODE_RE = /\b(KHH|TPE|TSA|RMQ|NRT|HND|KIX|CTS|SDJ|FUK|OKA|ICN|GMP|HKG|KUL|SIN|PEN|BKK|DMK)\b/i;
 
-    /* === 2. 基礎小工具 === */
+    /* === 2. 基礎工具 === */
     function escSvg(str) {
         return String(str || '').replace(/[&<>"']/g, m => ({
             '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
@@ -196,8 +105,7 @@
 
     function formatStampDate(dateStr) {
         const s = String(dateStr || '').trim();
-        if (!s) return 'FLÂNEUR STAMP';
-        return s.replace(/-/g, '.');
+        return s ? s.replace(/-/g, '.') : 'FLÂNEUR STAMP';
     }
 
     function normalizeStampImagePath(raw) {
@@ -207,13 +115,9 @@
 
         const clean = s.replace(/^\/+/, '');
         if (/^(media\/passport\/stamps\/|media\/stamps\/|_stamps\/)/i.test(clean)) {
-            const fileName = clean.replace(/^(media\/passport\/stamps\/|media\/stamps\/|_stamps\/)/i, '');
-            return `${R2_STAMPS_BASE}/${fileName}`;
+            return `${R2_STAMPS_BASE}/${clean.replace(/^(media\/passport\/stamps\/|media\/stamps\/|_stamps\/)/i, '')}`;
         }
-        if (clean.includes('/')) {
-            return `${R2_MEDIA_BASE}/${clean}`;
-        }
-        return `${R2_STAMPS_BASE}/${clean}`;
+        return clean.includes('/') ? `${R2_MEDIA_BASE}/${clean}` : `${R2_STAMPS_BASE}/${clean}`;
     }
 
     function calcTripDayDate(startDate, dayStr) {
@@ -223,13 +127,10 @@
         const m = String(dayStr || '').match(/(\d+)/);
         const offset = m ? Math.max(0, parseInt(m[1], 10) - 1) : 0;
         const target = new Date(base.getTime() + offset * 86400000);
-        const y = target.getFullYear();
-        const mo = String(target.getMonth() + 1).padStart(2, '0');
-        const d = String(target.getDate()).padStart(2, '0');
-        return `${y}-${mo}-${d}`;
+        return `${target.getFullYear()}-${String(target.getMonth() + 1).padStart(2, '0')}-${String(target.getDate()).padStart(2, '0')}`;
     }
 
-    /* === 3. 依 11 大分類自動推斷外框、圖樣、色碼與篩選統計 === */
+    /* === 3. 11 大分類推斷、預設配對與篩選統計 === */
     function inferCountryFromContext(countryHint, regionHint, tripIdHint, timezoneHint) {
         const direct = String(countryHint || '').trim();
         if (direct) return direct;
@@ -240,11 +141,8 @@
         if (/首爾|釜山|韓國|ICN\b/i.test(hay)) return '韓國';
         if (/香港|HKG\b/i.test(hay)) return '香港';
         if (/日本|東京|山形|仙台|藏王|銀山|松島|上野|成田|關西|大阪|京都|tohoku|NRT\b|KIX\b/i.test(hay)) return '日本';
-        if (timezoneHint === 'Asia/Tokyo') return '日本';
-        if (timezoneHint === 'Asia/Kuala_Lumpur') return '馬來西亞';
-        if (timezoneHint === 'Asia/Singapore') return '新加坡';
-        if (timezoneHint === 'Asia/Taipei') return '台灣';
-        return '日本';
+        const tzMap = { 'Asia/Tokyo': '日本', 'Asia/Kuala_Lumpur': '馬來西亞', 'Asia/Singapore': '新加坡', 'Asia/Taipei': '台灣' };
+        return tzMap[timezoneHint] || '日本';
     }
 
     function inferCategoryFromMeta(name = '', cat = '', isFood = false) {
@@ -259,35 +157,27 @@
         if (isFood || cat.includes('美饌') || /駅弁|便當|蕎麥麵|そば|清酒|地酒|酒造|餐廳|料理|拉麵|牛舌|燒肉|咖啡|茶室|甜點|美食|農產|伴手禮|工藝|Cafe|Coffee/i.test(hay)) return 'gourmet';
         if (/祭典|祭り|藝術祭|花火|民俗|職人|站務員|運轉士|手作|地方產業/i.test(hay)) return 'festival';
         if (/山|峰|峽|溪谷|瀑布|湖|海岸|海灣|海洋|森林|自然公園|夕陽/i.test(hay)) return 'nature';
-        if (/博物館|美術館|鐵道館|展示中心|水族館|展望台|摩天輪|鐵塔|雙峰塔|晴空塔|塔|星耀樟宜|球場|Tower|Sky/i.test(hay)) return 'landmark';
         return 'landmark';
     }
 
     function getCategoryDef(categoryKey) {
-        return STAMP_CATEGORIES.find(c => c.key === categoryKey) || STAMP_CATEGORIES[7];
+        return STAMP_CATEGORIES.find(c => c.key === categoryKey)
+            || STAMP_CATEGORIES.find(c => c.key === 'landmark');
+    }
+
+    function resolveCategoryKey(stamp = {}) {
+        return STAMP_CATEGORIES.some(c => c.key === stamp.category)
+            ? stamp.category
+            : inferCategoryFromMeta(stamp.name || stamp.spotName || '', stamp.categoryLabel || '', Boolean(stamp.isFood));
     }
 
     function filterStampsByCategory(stamps = [], filters = {}) {
-        const {
-            country = 'ALL',
-            category = 'ALL',
-            limitedOnly = false
-        } = filters;
-
+        const { country = 'ALL', category = 'ALL', limitedOnly = false } = filters;
         return (Array.isArray(stamps) ? stamps : []).filter(st => {
-            if (country && country !== 'ALL' && String(st.country || '').trim() !== country) {
-                return false;
-            }
-            const resolvedCat = STAMP_CATEGORIES.some(c => c.key === st.category)
-                ? st.category
-                : inferCategoryFromMeta(st.name || st.spotName || '', st.categoryLabel || '', Boolean(st.isFood));
-
-            if (category && category !== 'ALL' && resolvedCat !== category) {
-                return false;
-            }
-            if (limitedOnly && !getCategoryDef(resolvedCat).isLimited) {
-                return false;
-            }
+            if (country && country !== 'ALL' && String(st.country || '').trim() !== country) return false;
+            const resolvedCat = resolveCategoryKey(st);
+            if (category && category !== 'ALL' && resolvedCat !== category) return false;
+            if (limitedOnly && !getCategoryDef(resolvedCat).isLimited) return false;
             return true;
         });
     }
@@ -299,13 +189,10 @@
 
         let limitedCount = 0;
         list.forEach(st => {
-            const resolvedCat = STAMP_CATEGORIES.some(c => c.key === st.category)
-                ? st.category
-                : inferCategoryFromMeta(st.name || st.spotName || '', st.categoryLabel || '', Boolean(st.isFood));
-            if (counts[resolvedCat] !== undefined) counts[resolvedCat]++;
-            if (getCategoryDef(resolvedCat).isLimited) limitedCount++;
+            const cat = resolveCategoryKey(st);
+            if (counts[cat] !== undefined) counts[cat]++;
+            if (getCategoryDef(cat).isLimited) limitedCount++;
         });
-
         return { total: list.length, counts, limitedCount };
     }
 
@@ -317,16 +204,14 @@
         const hay = `${name} ${cat}`;
 
         const hasExplicitCategory = STAMP_CATEGORIES.some(c => c.key === meta.category);
-        const categoryKey = hasExplicitCategory
-            ? meta.category
-            : inferCategoryFromMeta(name, cat, Boolean(meta.isFood));
+        const categoryKey = hasExplicitCategory ? meta.category : inferCategoryFromMeta(name, cat, Boolean(meta.isFood));
         const catDef = getCategoryDef(categoryKey);
 
         let shape = catDef.defaultShape;
         let motif = catDef.defaultMotif;
         let color = catDef.defaultColor;
 
-        // 細粒度微調（對應 TRAIN TRIP × EKITAG 的外框與圖樣習慣）
+        // 未手動指定分類時，依站點特徵微調外框與圖樣
         if (!hasExplicitCategory) {
             if (categoryKey === 'religion' && /御朱印|朱印/i.test(hay)) {
                 shape = 'goshuin'; motif = 'goshuin'; color = '#222222';
@@ -422,7 +307,6 @@
 
         add(cleaned.replace(/[（(][^）)]*[）)]/g, '').trim());
         add(cleaned);
-
         return candidates.slice(0, 5);
     }
 
@@ -447,15 +331,9 @@
             const key = n.toLowerCase();
             if (!byName.has(key)) {
                 byName.set(key, {
-                    name: n,
-                    country: st.country || '',
-                    region: st.region || '',
-                    category: st.category || '',
-                    shape: st.shape,
-                    motif: st.motif,
-                    color: st.color,
-                    customImage: st.customImage || '',
-                    dates: new Set()
+                    name: n, country: st.country || '', region: st.region || '',
+                    category: st.category || '', shape: st.shape, motif: st.motif,
+                    color: st.color, customImage: st.customImage || '', dates: new Set()
                 });
             }
             if (st.date) byName.get(key).dates.add(st.date);
@@ -469,13 +347,10 @@
             let score = 0;
             const exAirport = (item.name.match(AIRPORT_CODE_RE) || [])[1]?.toUpperCase() || '';
 
-            if (normEx === normInput) {
-                score = 100;
-            } else if (inputAirport && exAirport && inputAirport === exAirport) {
-                score = 92;
-            } else if (normInput.length >= 2 && (normEx.includes(normInput) || normInput.includes(normEx))) {
-                score = 80;
-            } else {
+            if (normEx === normInput) score = 100;
+            else if (inputAirport && exAirport && inputAirport === exAirport) score = 92;
+            else if (normInput.length >= 2 && (normEx.includes(normInput) || normInput.includes(normEx))) score = 80;
+            else {
                 const biA = getBigrams(normInput);
                 const biB = getBigrams(normEx);
                 if (biA.size && biB.size) {
@@ -487,12 +362,7 @@
             }
 
             if (score >= 34) {
-                scored.push({
-                    ...item,
-                    visitCount: Math.max(1, item.dates.size),
-                    exact: score === 100,
-                    score
-                });
+                scored.push({ ...item, visitCount: Math.max(1, item.dates.size), exact: score === 100, score });
             }
         });
 
@@ -502,76 +372,76 @@
     /* === 5. 13 種單色線條向量圖樣（48×48 畫布） === */
     function getMotifSvgPath(motif) {
         switch (motif) {
-            case 'train': // 列車與運具特寫
+            case 'train':
                 return `
                     <rect x="11" y="7" width="26" height="27" rx="8" fill="none" stroke="currentColor" stroke-width="2.1"/>
                     <rect x="15" y="13" width="18" height="7" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/>
                     <circle cx="17" cy="27" r="2" fill="currentColor"/>
                     <circle cx="31" cy="27" r="2" fill="currentColor"/>
                     <path d="M16 34 L11 42 M32 34 L37 42 M13 39 H35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
-            case 'station': // 車站建築與鐵道設施
+            case 'station':
                 return `
                     <path d="M7 22 L24 9 L41 22 M11 20 V39 H37 V20 M7 39 H41" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <circle cx="24" cy="19" r="3.2" fill="none" stroke="currentColor" stroke-width="1.6"/>
                     <path d="M24 17.5 V19.2 L25.4 20" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
                     <path d="M19 39 V29 A5 5 0 0 1 29 29 V39" fill="none" stroke="currentColor" stroke-width="1.9"/>`;
-            case 'kanji_crest': // 站名漢字與家紋融合
+            case 'kanji_crest':
                 return `
                     <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M14 14 H34 M14 24 H34 M14 34 H34 M24 11 V37" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                     <rect x="17" y="17" width="14" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <circle cx="24" cy="24" r="2.2" fill="currentColor"/>`;
-            case 'shrine': // 社寺建築與神紋鳥居
+            case 'shrine':
                 return `
                     <path d="M7 12 Q24 16 41 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
                     <path d="M10 17 H38 M11 23 H37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     <path d="M16 17 V41 M32 17 V41 M24 17 V23" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
                     <path d="M13 41 H19 M29 41 H35" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>`;
-            case 'goshuin': // 毛筆書法與御朱印落款
+            case 'goshuin':
                 return `
                     <path d="M16 11 C21 10 27 11 32 10 M24 8 C24 17 23 27 24 37 M17 20 C22 19 27 20 31 19 M15 29 C21 28 28 28 33 27"
                           fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/>
                     <rect x="29" y="29" width="11" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M32 32 H37 M34.5 32 V37 M32 37 H37" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>`;
-            case 'heritage': // 城郭古蹟與歷史街景
+            case 'heritage':
                 return `
                     <path d="M15 17 Q24 11 33 17 H15 Z M11 26 Q24 21 37 26 H11 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                     <path d="M18 17 V23 M30 17 V23 M15 26 V32 M33 26 V32" stroke="currentColor" stroke-width="1.8"/>
                     <path d="M9 40 L13 32 H35 L39 40 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
                     <path d="M24 8 V12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>`;
-            case 'nature': // 山海自然與季節風景
+            case 'nature':
                 return `
                     <path d="M5 35 L18 14 L28 29 L34 21 L43 35 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
                     <path d="M14 21 L18 23.5 L21 21 L23.5 23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
                     <circle cx="34" cy="12" r="3.8" fill="none" stroke="currentColor" stroke-width="1.7"/>
                     <path d="M6 40 Q12 37 18 40 T30 40 T42 40" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>`;
-            case 'onsen': // 溫泉湯煙與名湯意象
+            case 'onsen':
                 return `
                     <path d="M16 25 C13 20 19 16 16 10 M24 23 C21 17 27 13 24 7 M32 25 C29 20 35 16 32 10"
                           fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
                     <path d="M11 29 C7 31 8 38 24 38 C40 38 41 31 37 29" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>`;
-            case 'food': // 鐵道美食、地酒與工藝
+            case 'food':
                 return `
                     <path d="M17 17 C15 13 19 12 17 8 M24 16 C22 12 26 11 24 7 M31 17 C29 13 33 12 31 8"
                           fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
                     <path d="M9 22 H39 C39 32 33 37 24 37 C15 37 9 32 9 22 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
                     <path d="M17 37 V40 H31 V37 M27 22 L40 13" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>`;
-            case 'wildlife': // 動植物生態與傳說妖怪
+            case 'wildlife':
                 return `
                     <path d="M11 11 L19 17 H29 L37 11 L39 25 L24 39 L9 25 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
                     <path d="M15 24 L19 25 M33 24 L29 25 M14 14 L16 19 M34 14 L32 19" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
                     <circle cx="24" cy="34" r="2.2" fill="currentColor"/>`;
-            case 'landmark': // 現代地標與展館設施
+            case 'landmark':
                 return `
                     <path d="M24 6 V12 M21 12 H27 L31 30 L37 41 H29 C28 36 20 36 19 41 H11 L17 30 Z"
                           fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
                     <path d="M16 24 H32 M18 31 H30 M19 19 L29 24 M29 19 L19 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>`;
-            case 'festival': // 地方祭典與藝文象徵
+            case 'festival':
                 return `
                     <path d="M18 11 H30 M24 7 V11 M18 35 H30 M24 35 V41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
                     <ellipse cx="24" cy="23" rx="11" ry="12" fill="none" stroke="currentColor" stroke-width="2.1"/>
                     <path d="M14 18 H34 M13 23 H35 M14 28 H34" stroke="currentColor" stroke-width="1.4"/>`;
-            case 'mascot': // 鐵道職人與角色 IP
+            case 'mascot':
                 return `
                     <path d="M10 21 C10 13 16 10 24 10 C32 10 38 13 38 21 L35 28 H13 Z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
                     <path d="M12 28 C16 33 32 33 36 28" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>
@@ -587,7 +457,7 @@
         }
     }
 
-    /* === 6. 15 種外框繪製（留足安全邊距，完整不裁切） === */
+    /* === 6. 15 種外框繪製 === */
     function buildWavyCirclePath(cx, cy, r, waves, amp) {
         const steps = waves * 8;
         let d = '';
@@ -686,7 +556,7 @@
         }
     }
 
-    /* === 7. 站點名稱智慧斷行（避免超出印章外框） === */
+    /* === 7. 站點名稱智慧斷行 === */
     function splitStampTitleLines(title, maxCharsPerLine = 7) {
         const clean = String(title || '旅途印記').trim();
         if (clean.length <= maxCharsPerLine) return [clean];
@@ -720,7 +590,7 @@
         return [l1, l2, l3.length > maxCharsPerLine + 1 ? l3.slice(0, maxCharsPerLine) + '…' : l3];
     }
 
-    /* === 8. 產生 TRAIN TRIP × EKITAG 風格純 SVG 印章 === */
+    /* === 8. 產生純 SVG 數位印章 === */
     function buildStampSvg(stamp = {}, options = {}) {
         const uid = ++_svgUid;
         const name = String(stamp.name || '景點印章').trim();
@@ -733,14 +603,12 @@
 
         const countryEn = COUNTRY_EN_MAP[country] || (country ? country.toUpperCase() : 'TRAVEL');
         const regionShort = region.replace(/地區/g, '').split(/[・｜|]/)[0].trim();
-        const topLabel = regionShort && regionShort !== country
-            ? `${countryEn} ・ ${regionShort}`
-            : countryEn;
+        const topLabel = regionShort && regionShort !== country ? `${countryEn} ・ ${regionShort}` : countryEn;
 
         const isCurved = (shape === 'circle' || shape === 'wave' || shape === 'badge');
-        const maxPerLine = (shape === 'goshuin')
+        const maxPerLine = shape === 'goshuin'
             ? 5
-            : ((shape === 'hexagon' || shape === 'pentagon' || shape === 'shield' || shape === 'rings') ? 6 : 7);
+            : (['hexagon', 'pentagon', 'shield', 'rings'].includes(shape) ? 6 : 7);
 
         const lines = splitStampTitleLines(name, maxPerLine);
         const maxLineLen = Math.max(...lines.map(l => l.length));
@@ -752,10 +620,7 @@
 
         const lineHeight = titleFontSize + 3.5;
         const baseStartY = shape === 'breakout' ? 106 : 124;
-        const startY = lines.length === 1
-            ? baseStartY
-            : (lines.length === 2 ? baseStartY - 8 : baseStartY - 14);
-
+        const startY = lines.length === 1 ? baseStartY : (lines.length === 2 ? baseStartY - 8 : baseStartY - 14);
         const titleTspans = lines.map((line, i) =>
             `<tspan x="100" y="${(startY + i * lineHeight).toFixed(1)}">${escSvg(line)}</tspan>`
         ).join('');
@@ -786,17 +651,11 @@
                 <line x1="60" y1="158" x2="140" y2="158" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 2.5" opacity="0.55"/>
                 <text x="100" y="170" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="1.5" fill="currentColor" opacity="0.82">${escSvg(dateLabel)}</text>`;
         } else {
-            const topYMap = {
-                goshuin: 35, oval: 46, pentagon: 55, hexagon: 47,
-                arch: 48, rings: 48, shield: 43, ticket: 47
-            };
-            const botYMap = {
-                goshuin: 168, oval: 156, pentagon: 166, hexagon: 160,
-                arch: 164, rings: 158, shield: 156, ticket: 158
-            };
+            const topYMap = { goshuin: 35, oval: 46, pentagon: 55, hexagon: 47, arch: 48, rings: 48, shield: 43, ticket: 47 };
+            const botYMap = { goshuin: 168, oval: 156, pentagon: 166, hexagon: 160, arch: 164, rings: 158, shield: 156, ticket: 158 };
             const topY = topYMap[shape] || 42;
             const botY = botYMap[shape] || 162;
-            const dividerW = (shape === 'goshuin' || shape === 'hexagon' || shape === 'pentagon') ? 36 : 48;
+            const dividerW = ['goshuin', 'hexagon', 'pentagon'].includes(shape) ? 36 : 48;
 
             headerFooterSvg = `
                 <text x="100" y="${topY}" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="1.4" fill="currentColor" opacity="0.86">${escSvg(topLabel)}</text>
@@ -804,10 +663,7 @@
                 <text x="100" y="${botY}" text-anchor="middle" font-size="9.2" font-weight="700" letter-spacing="1.5" fill="currentColor" opacity="0.82">${escSvg(dateLabel)}</text>`;
         }
 
-        const motifYMap = {
-            breakout: 24, pentagon: 60, hexagon: 54, goshuin: 50,
-            oval: 54, arch: 55, rings: 54
-        };
+        const motifYMap = { breakout: 24, pentagon: 60, hexagon: 54, goshuin: 50, oval: 54, arch: 55, rings: 54 };
         const motifTranslateY = isCurved ? 52 : (motifYMap[shape] || 50);
 
         return `
@@ -827,15 +683,11 @@
             </svg>`;
     }
 
-    /* === 9. 統一渲染入口（支援自訂圖片、限定分類徽章＋失敗自動退回 SVG） === */
+    /* === 9. 統一渲染入口（自訂圖片 / 限定徽章 / 失敗自動退回 SVG） === */
     function renderStampVisualHTML(stamp = {}, options = {}) {
         const svgHtml = buildStampSvg(stamp, options);
         const imgPath = normalizeStampImagePath(stamp.customImage);
-        const catDef = getCategoryDef(
-            STAMP_CATEGORIES.some(c => c.key === stamp.category)
-                ? stamp.category
-                : inferCategoryFromMeta(stamp.name || stamp.spotName || '', stamp.categoryLabel || '', Boolean(stamp.isFood))
-        );
+        const catDef = getCategoryDef(resolveCategoryKey(stamp));
 
         const showLimitedBadge = Boolean(catDef.isLimited) && !options.hideLimitedBadge;
         const badgeHtml = showLimitedBadge
