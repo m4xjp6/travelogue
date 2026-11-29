@@ -5,7 +5,7 @@
 
 /* === 1. 雲端同步與圖床設定 === */
 // 【⚙️ 必填】請貼上你現有的 Google Apps Script 網頁應用程式網址（結尾為 /exec）
-const GAS_API_URL = window.GAS_API_URL || '請貼上你的GAS同步網址';
+const GAS_API_URL = window.GAS_API_URL || 'https://script.google.com/macros/s/AKfycbyRbstjJeBCcJaO4hfQxovl46GEmA_l0YrY9UkhglvVA1zRG7RVazHrbHcIau8gl2c4/exec';
 
 // Cloudflare R2 圖床公開網址（比照 _stamps 結構，御朱印實拍放在 _pilgrimage/）
 const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
