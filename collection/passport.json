@@ -3,8 +3,6 @@
     "tohoku_2026",
     "malaysia_2027"
   ],
-  "excludedCategories": [],
-  "hiddenStampNames": [],
   "manualCrossings": [
     {
       "date": "2025-05-17",
@@ -15,9 +13,7 @@
       "portName": "香港國際機場",
       "flightNo": "UO134",
       "route": "HKG → KHH",
-      "tripName": "2025 香港初夏快閃",
-      "tripId": "",
-      "note": ""
+      "tripName": "2025 香港初夏快閃"
     },
     {
       "date": "2025-05-14",
@@ -28,9 +24,7 @@
       "portName": "香港國際機場",
       "flightNo": "UO131",
       "route": "KHH → HKG",
-      "tripName": "2025 香港初夏快閃",
-      "tripId": "",
-      "note": ""
+      "tripName": "2025 香港初夏快閃"
     },
     {
       "date": "2025-03-08",
@@ -41,9 +35,7 @@
       "portName": "香港國際機場",
       "flightNo": "UO134",
       "route": "HKG → KHH",
-      "tripName": "2025 香港春季漫遊",
-      "tripId": "",
-      "note": ""
+      "tripName": "2025 香港春季漫遊"
     },
     {
       "date": "2025-03-06",
@@ -54,9 +46,7 @@
       "portName": "香港國際機場",
       "flightNo": "HX293",
       "route": "RMQ → HKG",
-      "tripName": "2025 香港春季漫遊",
-      "tripId": "",
-      "note": ""
+      "tripName": "2025 香港春季漫遊"
     },
     {
       "date": "2025-01-24",
@@ -68,8 +58,7 @@
       "flightNo": "OZ713",
       "route": "ICN → TPE",
       "tripName": "2025 首爾冬日散策",
-      "tripId": "",
-      "note": ""
+      "note": "已申辦韓國 SeS 自動通關（效期至 2034-12-06）"
     },
     {
       "date": "2025-01-18",
@@ -80,9 +69,7 @@
       "portName": "仁川國際機場",
       "flightNo": "IT602",
       "route": "TPE → ICN",
-      "tripName": "2025 首爾冬日散策",
-      "tripId": "",
-      "note": ""
+      "tripName": "2025 首爾冬日散策"
     },
     {
       "date": "2024-06-16",
@@ -93,9 +80,7 @@
       "portName": "關西國際機場",
       "flightNo": "CI103",
       "route": "KIX → KHH",
-      "tripName": "2024 關西初夏之旅",
-      "tripId": "",
-      "note": ""
+      "tripName": "2024 關西初夏之旅"
     },
     {
       "date": "2024-06-09",
@@ -106,9 +91,7 @@
       "portName": "關西國際機場",
       "flightNo": "IT284",
       "route": "KHH → KIX",
-      "tripName": "2024 關西初夏之旅",
-      "tripId": "",
-      "note": ""
+      "tripName": "2024 關西初夏之旅"
     },
     {
       "date": "2024-01-04",
@@ -119,9 +102,7 @@
       "portName": "關西國際機場",
       "flightNo": "IT285",
       "route": "KIX → KHH",
-      "tripName": "2023–2024 跨年關西旅",
-      "tripId": "",
-      "note": ""
+      "tripName": "2023–2024 跨年關西旅"
     },
     {
       "date": "2023-12-28",
@@ -132,40 +113,107 @@
       "portName": "關西國際機場",
       "flightNo": "IT284",
       "route": "KHH → KIX",
-      "tripName": "2023–2024 跨年關西旅",
-      "tripId": "",
-      "note": ""
+      "tripName": "2023–2024 跨年關西旅"
+    },
+    {
+      "date": "2019-10-27",
+      "direction": "departure",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "AOJ",
+      "portName": "青森機場",
+      "tripName": "2019 東北秋田・青森秋旅"
+    },
+    {
+      "date": "2019-10-23",
+      "direction": "arrival",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "AXT",
+      "portName": "秋田機場",
+      "tripName": "2019 東北秋田・青森秋旅"
+    },
+    {
+      "date": "2018-10-05",
+      "direction": "departure",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "OKA",
+      "portName": "那霸機場",
+      "tripName": "2018 沖繩秋日行"
+    },
+    {
+      "date": "2018-10-01",
+      "direction": "arrival",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "OKA",
+      "portName": "那霸機場",
+      "tripName": "2018 沖繩秋日行"
+    },
+    {
+      "date": "2017-11-04",
+      "direction": "departure",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "KIX",
+      "portName": "關西國際機場",
+      "tripName": "2017 關西秋日行"
+    },
+    {
+      "date": "2017-10-24",
+      "direction": "arrival",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "KIX",
+      "portName": "關西國際機場",
+      "route": "KHH → KIX",
+      "tripName": "2017 關西秋日行"
+    },
+    {
+      "date": "2015-06-15",
+      "direction": "departure",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "NRT",
+      "portName": "成田國際機場",
+      "route": "NRT → KHH",
+      "tripName": "2015 東京初夏行",
+      "note": "第 2 航廈"
+    },
+    {
+      "date": "2015-06-12",
+      "direction": "arrival",
+      "mode": "flight",
+      "country": "日本",
+      "portCode": "NRT",
+      "portName": "成田國際機場",
+      "route": "KHH → NRT",
+      "tripName": "2015 東京初夏行",
+      "note": "第 2 航廈"
     }
   ],
-  "manualSpotStamps": [],
   "countries": [
     {
       "code": "TW",
       "name": "台灣",
       "unlocked": true,
-      "badgeImage": "",
       "note": "出發的起點，每一趟遠行歸來的家。"
     },
     {
       "code": "JP",
       "name": "日本",
-      "unlocked": true,
-      "badgeImage": "",
-      "note": ""
+      "unlocked": true
     },
     {
       "code": "KR",
       "name": "韓國",
-      "unlocked": true,
-      "badgeImage": "",
-      "note": ""
+      "unlocked": true
     },
     {
       "code": "HK",
       "name": "香港",
-      "unlocked": true,
-      "badgeImage": "",
-      "note": ""
+      "unlocked": true
     }
   ]
 }
