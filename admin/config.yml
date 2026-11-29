@@ -3,11 +3,11 @@ backend:
   name: git-gateway
   branch: main
 
-# === 2. 全域媒體存放路徑（Decap CMS 啟動必填保留，實際照片 / 影片皆存放於 Cloudflare R2） ===
+# === 2. 全域媒體路徑（Decap CMS 必填保留；實際媒體皆存於 Cloudflare R2） ===
 media_folder: "media"
 public_folder: "media"
 
-# === 3. 三模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 旅遊護照） ===
+# === 3. 三模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊） ===
 collections:
   # =====================================================================
   # 模組 A：行程規劃、票券、花費與情報（對應 itinerary/*.json）
@@ -21,65 +21,65 @@ collections:
     extension: "json"
     format: "json"
     fields:
-      # --- 旅程基本與首頁倒數設定 ---
-      - {label: "旅程 ID（須與遊記相同，如 tohoku_2026）", name: "tripId", widget: "string"}
+      # --- 旅程基本與首頁設定 ---
+      - {label: "旅程 ID", name: "tripId", widget: "string", hint: "須與遊記相同，如 tohoku_2026"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
       - {label: "隱藏整份行程（草稿）", name: "isDraft", widget: "boolean", default: false, required: false}
-      - {label: "主要國家（單國行程填此即可；填「台灣」則為國內行程不蓋海關章）", name: "country", widget: "string", required: false, hint: "如 日本、台灣、韓國；跨國行程請改填在下方「每日行程」"}
-      - {label: "地圖移動頭貼（Emoji 或 R2 圖片路徑）", name: "avatar", widget: "string", default: "🦊", required: false}
-      - {label: "出發日期（YYYY-MM-DD）", name: "startDate", widget: "string", required: false, hint: "如 2027-04-07"}
-      - {label: "結束日期（YYYY-MM-DD）", name: "endDate", widget: "string", required: false, hint: "過期後情報站自動封存"}
+      - {label: "主要國家", name: "country", widget: "string", required: false, hint: "填「台灣」不蓋海關章；跨國請改填每日行程"}
+      - {label: "地圖頭貼", name: "avatar", widget: "string", default: "🦊", required: false, hint: "Emoji 或 R2 路徑"}
+      - {label: "出發日期", name: "startDate", widget: "string", required: false, hint: "YYYY-MM-DD，如 2027-04-07"}
+      - {label: "結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD，過期後自動封存情報"}
       - {label: "目的地時區", name: "timezone", widget: "string", default: "Asia/Tokyo", required: false, hint: "如 Asia/Tokyo、Asia/Kuala_Lumpur"}
-      - {label: "時區顯示名稱（選填）", name: "timezoneLabel", widget: "string", required: false, hint: "如 星馬時間"}
-      - {label: "首頁即時天氣城市（選填）", name: "weatherCity", widget: "string", required: false, hint: "如 吉隆坡"}
-      - {label: "首頁路線標籤（選填）", name: "routeTag", widget: "string", required: false, hint: "如 吉隆坡・怡保・馬六甲・新加坡"}
-      - {label: "首頁天數標籤（選填）", name: "memberTag", widget: "string", required: false, hint: "如 春季漫旅・11天10夜"}
-      - {label: "首頁日期副標題（選填）", name: "dateSubTitle", widget: "string", required: false}
-      - {label: "首頁交通標籤（選填）", name: "vehicleTag", widget: "string", required: false}
-      - {label: "首頁行前備忘 HTML（選填）", name: "memoHtml", widget: "text", required: false}
+      - {label: "時區顯示名", name: "timezoneLabel", widget: "string", required: false, hint: "如 星馬時間"}
+      - {label: "首頁天氣城市", name: "weatherCity", widget: "string", required: false, hint: "如 吉隆坡"}
+      - {label: "首頁路線標籤", name: "routeTag", widget: "string", required: false, hint: "如 吉隆坡・怡保・馬六甲・新加坡"}
+      - {label: "首頁天數標籤", name: "memberTag", widget: "string", required: false, hint: "如 春季漫旅・11天10夜"}
+      - {label: "首頁日期副標", name: "dateSubTitle", widget: "string", required: false}
+      - {label: "首頁交通標籤", name: "vehicleTag", widget: "string", required: false}
+      - {label: "首頁行前備忘 HTML", name: "memoHtml", widget: "text", required: false}
       - {label: "主要幣別代碼", name: "currency", widget: "string", default: "TWD", required: false, hint: "如 TWD、JPY、MYR、SGD"}
       - {label: "貨幣符號", name: "currencySymbol", widget: "string", default: "NT$", required: false, hint: "如 NT$、¥、RM、S$"}
-      - {label: "預估總預算上限", name: "budgetTotal", widget: "number", value_type: "int", default: 160000, required: false}
+      - {label: "預估總預算", name: "budgetTotal", widget: "number", value_type: "int", default: 160000, required: false}
 
-      # --- 護照出入境 / 通關紀錄（依各筆日期自動蓋章，未出發前隱藏） ---
-      - label: "🛂 護照出入境 / 通關紀錄"
+      # --- 國境足跡：出入境 / 通關紀錄 ---
+      - label: "🛂 出入境 / 通關紀錄"
         name: "borderCrossings"
         widget: "list"
         required: false
         summary: "{{fields.date}} ｜ {{fields.country}} {{fields.portCode}} ({{fields.direction}})"
         fields:
-          - {label: "通關日期（YYYY-MM-DD）", name: "date", widget: "string", hint: "如 2026-01-09"}
+          - {label: "通關日期", name: "date", widget: "string", hint: "YYYY-MM-DD，如 2026-01-09"}
           - label: "出入境方向"
             name: "direction"
             widget: "select"
             default: "arrival"
             options:
-              - { label: "🛬 入境 (ARRIVAL)", value: "arrival" }
-              - { label: "🛫 出境 (DEPARTURE)", value: "departure" }
+              - {label: "🛬 入境 (ARRIVAL)", value: "arrival"}
+              - {label: "🛫 出境 (DEPARTURE)", value: "departure"}
           - label: "通關方式"
             name: "mode"
             widget: "select"
             default: "flight"
             options:
-              - { label: "✈️ 航空通關", value: "flight" }
-              - { label: "🚗 陸路關卡", value: "land" }
-              - { label: "⛴️ 水路 / 郵輪", value: "sea" }
+              - {label: "✈️ 航空通關", value: "flight"}
+              - {label: "🚗 陸路關卡", value: "land"}
+              - {label: "⛴️ 水路 / 郵輪", value: "sea"}
           - {label: "國家 / 地區", name: "country", widget: "string", hint: "如 日本、馬來西亞、新加坡"}
-          - {label: "機場代碼 / 關卡代碼", name: "portCode", widget: "string", hint: "如 NRT、KUL、SIN、JB-WDL"}
-          - {label: "機場或關卡名稱（選填）", name: "portName", widget: "string", required: false, hint: "如 成田國際機場、新山 / 兀蘭陸路關卡"}
-          - {label: "航班號 / 車次（選填）", name: "flightNo", widget: "string", required: false, hint: "如 FD234（陸路通關可留空）"}
-          - {label: "航線 / 通關動線（選填）", name: "route", widget: "string", required: false, hint: "如 KHH → NRT 或 新山 → 新加坡"}
-          - {label: "備註（選填）", name: "note", widget: "string", required: false}
+          - {label: "機場 / 關卡代碼", name: "portCode", widget: "string", hint: "如 NRT、KUL、SIN、JB-WDL"}
+          - {label: "機場 / 關卡名稱", name: "portName", widget: "string", required: false, hint: "如 成田國際機場、新山 / 兀蘭關卡"}
+          - {label: "航班號 / 車次", name: "flightNo", widget: "string", required: false, hint: "如 FD234"}
+          - {label: "航線 / 動線", name: "route", widget: "string", required: false, hint: "如 KHH → NRT"}
+          - {label: "備註", name: "note", widget: "string", required: false}
 
-      # --- 情報站即時新聞搜尋關鍵字 ---
-      - label: "🔍 情報站新聞搜尋關鍵字"
+      # --- 情報站新聞關鍵字 ---
+      - label: "🔍 情報站新聞關鍵字"
         name: "newsKeywords"
         widget: "list"
         required: false
-        field: {label: "關鍵字", name: "keyword", widget: "string", hint: "如：吉隆坡 交通 天氣"}
+        field: {label: "關鍵字", name: "keyword", widget: "string", hint: "如 吉隆坡 交通 天氣"}
 
-      # --- 住宿確認憑證清單 ---
-      - label: "🏨 住宿確認憑證清單"
+      # --- 住宿憑證清單 ---
+      - label: "🏨 住宿確認憑證"
         name: "hotelVouchers"
         widget: "list"
         required: false
@@ -91,12 +91,12 @@ collections:
           - {label: "住宿晚數", name: "nights", widget: "number", value_type: "int", default: 1}
           - {label: "訂單編號", name: "bookingId", widget: "string", required: false}
           - {label: "預訂房型", name: "roomType", widget: "string", required: false}
-          - {label: "專案與設施說明", name: "mealPlan", widget: "string", required: false}
-          - {label: "地址與交通方式", name: "address", widget: "string", required: false}
+          - {label: "專案與設施", name: "mealPlan", widget: "string", required: false}
+          - {label: "地址與交通", name: "address", widget: "string", required: false}
           - {label: "預估每晚金額", name: "estNightCost", widget: "number", value_type: "int", required: false, default: 3000}
-          - {label: "推薦預訂按鈕文字（選填，留空則自動抓取行程站點連結）", name: "affiliateText", widget: "string", required: false}
-          - {label: "Travelpayouts 分潤網址（選填）", name: "affiliateUrl", widget: "string", required: false}
-          - label: "多筆推薦預訂按鈕（選填，如 Agoda / Booking / Trip 比價）"
+          - {label: "推薦預訂按鈕文字", name: "affiliateText", widget: "string", required: false}
+          - {label: "分潤網址", name: "affiliateUrl", widget: "string", required: false}
+          - label: "多筆推薦預訂按鈕"
             name: "affiliateLinks"
             widget: "list"
             required: false
@@ -105,8 +105,8 @@ collections:
               - {label: "按鈕文字", name: "text", widget: "string", required: false}
               - {label: "分潤網址", name: "url", widget: "string", required: false}
 
-      # --- 預估花費細項（與雲端記帳基底連動） ---
-      - label: "💰 行程預估花費細項"
+      # --- 預估花費細項 ---
+      - label: "💰 行程預估花費"
         name: "expenseItems"
         widget: "list"
         required: false
@@ -121,80 +121,80 @@ collections:
           - {label: "細項名稱", name: "title", widget: "string"}
           - {label: "預估金額", name: "amount", widget: "number", value_type: "int", default: 0}
 
-      # --- 資訊情報站：常駐快訊與提醒 ---
-      - label: "📡 資訊情報站：重要快訊與提醒"
+      # --- 資訊情報站：快訊與提醒 ---
+      - label: "📡 情報站：快訊與提醒"
         name: "urgentNews"
         widget: "list"
         required: false
         summary: "[{{fields.region}}・{{fields.category}}] {{fields.title}}"
         fields:
-          - {label: "快訊識別碼（避免重複）", name: "id", widget: "string"}
+          - {label: "快訊 ID", name: "id", widget: "string"}
           - label: "分類"
             name: "category"
             widget: "select"
             options: ["快訊", "交通", "天氣", "防災"]
             default: "交通"
-          - {label: "所屬地區", name: "region", widget: "string", hint: "如：吉隆坡、新加坡、山形地區"}
-          - {label: "標記為緊急注意", name: "urgent", widget: "boolean", default: true, required: false}
+          - {label: "所屬地區", name: "region", widget: "string", hint: "如 吉隆坡、新加坡、山形"}
+          - {label: "標記為緊急", name: "urgent", widget: "boolean", default: true, required: false}
           - {label: "副標標籤", name: "tag", widget: "string", required: false}
           - {label: "快訊標題", name: "title", widget: "string"}
           - {label: "快訊內容", name: "desc", widget: "text"}
 
       # --- 每日行程與站點攻略 ---
-      - label: "📅 每日行程與站點攻略"
+      - label: "📅 每日行程與站點"
         name: "days"
         widget: "list"
         summary: "{{fields.day}} ｜ {{fields.dayTitle}}"
         fields:
           - {label: "天數標籤", name: "day", widget: "string", hint: "如 Day 01"}
-          - {label: "當日主題標題", name: "dayTitle", widget: "string", required: false}
-          - {label: "當日所屬國家（跨國行程填寫，單國可留空）", name: "country", widget: "string", required: false, hint: "如 馬來西亞、新加坡"}
-          - {label: "當日所屬地區", name: "region", widget: "string", required: false, hint: "如 吉隆坡、怡保、新加坡、山形"}
+          - {label: "當日標題", name: "dayTitle", widget: "string", required: false}
+          - {label: "當日國家", name: "country", widget: "string", required: false, hint: "跨國行程填寫，單國可留空"}
+          - {label: "當日地區", name: "region", widget: "string", required: false, hint: "如 吉隆坡、山形"}
           - {label: "隱藏這一天（草稿）", name: "isDraft", widget: "boolean", default: false, required: false}
           - label: "當日站點清單"
             name: "spots"
             widget: "list"
             summary: "{{fields.time}} ｜ {{fields.spotName}}"
             fields:
-              - {label: "站點 ID（須與遊記 id 相同）", name: "id", widget: "string", hint: "如 d1-ch1"}
+              - {label: "站點 ID", name: "id", widget: "string", hint: "須與遊記 id 相同，如 d1-ch1"}
               - {label: "隱藏此站點（草稿）", name: "isDraft", widget: "boolean", default: false, required: false}
-              - {label: "🛂 站點所屬國家覆寫（選填，留空則繼承當日或旅程國家）", name: "country", widget: "string", required: false, hint: "同一天跨國或出發地機場時填寫，如 台灣、新加坡"}
-              - {label: "緯度（Lat，純行程時必填）", name: "lat", widget: "number", value_type: "float", required: false}
-              - {label: "經度（Lng，純行程時必填）", name: "lng", widget: "number", value_type: "float", required: false}
+              - {label: "站點國家覆寫", name: "country", widget: "string", required: false, hint: "單日跨國或出發機場時填寫"}
+              - {label: "緯度 (Lat)", name: "lat", widget: "number", value_type: "float", required: false}
+              - {label: "經度 (Lng)", name: "lng", widget: "number", value_type: "float", required: false}
               - label: "抵達交通方式"
                 name: "transport"
                 widget: "select"
                 default: "walk"
                 required: false
                 options:
-                  - { label: "🚶 步行 / 散步", value: "walk" }
-                  - { label: "🚌 巴士 / 公車 / 客運", value: "bus" }
-                  - { label: "🚗 自駕 / 專車 / 計程車", value: "drive" }
-                  - { label: "🚇 捷運 / 地鐵 / 輕軌", value: "metro" }
-                  - { label: "🚆 火車 / 台鐵 / JR / KTM", value: "train" }
-                  - { label: "🚄 高鐵 / 新幹線 / ETS", value: "hsr" }
-                  - { label: "🚡 纜車 / 索道", value: "ropeway" }
-                  - { label: "⛴️ 遊船 / 渡輪", value: "boat" }
-                  - { label: "✈️ 飛機 / 國際航班", value: "flight" }
+                  - {label: "🚶 步行 / 散步", value: "walk"}
+                  - {label: "🚌 巴士 / 公車 / 客運", value: "bus"}
+                  - {label: "🚗 自駕 / 專車 / 計程車", value: "drive"}
+                  - {label: "🚇 捷運 / 地鐵 / 輕軌", value: "metro"}
+                  - {label: "🚆 火車 / 台鐵 / JR / KTM", value: "train"}
+                  - {label: "🚄 高鐵 / 新幹線 / ETS", value: "hsr"}
+                  - {label: "🚡 纜車 / 索道", value: "ropeway"}
+                  - {label: "⛴️ 遊船 / 渡輪", value: "boat"}
+                  - {label: "✈️ 飛機 / 國際航班", value: "flight"}
               - {label: "預計時間", name: "time", widget: "string", required: false, hint: "如 09:00"}
               - {label: "站點 / 店鋪名稱", name: "spotName", widget: "string"}
               - {label: "分類標籤", name: "categoryLabel", widget: "string", required: false, default: "經典必訪"}
               - {label: "交通起訖動線", name: "routeFromTo", widget: "string", required: false}
-              - {label: "完整班次時刻說明", name: "scheduleTime", widget: "string", required: false}
-              - {label: "座位 / 票種性質", name: "seatType", widget: "string", required: false}
+              - {label: "班次時刻說明", name: "scheduleTime", widget: "string", required: false}
+              - {label: "座位 / 票種", name: "seatType", widget: "string", required: false}
               - {label: "移動分鐘數", name: "transitMins", widget: "number", value_type: "int", required: false}
               - {label: "單程車資", name: "transitCost", widget: "number", value_type: "int", required: false}
               - {label: "時刻表 / 地圖網址", name: "timetableUrl", widget: "string", required: false}
               - {label: "按鈕文字", name: "timetableLabel", widget: "string", required: false, default: "查看時刻表"}
               - {label: "📘 景點介紹", name: "intro", widget: "text", required: false}
               - {label: "⚠️ 注意事項＆攻略", name: "note", widget: "text", required: false}
-              - {label: "🍱 列入在地美食紀錄", name: "isFood", widget: "boolean", default: false, required: false}
-              - {label: "📘 美味紀錄（用餐後可更新實測）", name: "foodReview", widget: "text", required: false}
-              - {label: "⚠️ 用餐 / 預約注意與潛規則", name: "foodPolicy", widget: "text", required: false}
-              # --- Travelpayouts 聯盟行銷預訂按鈕（圖文遊記、票券與美食分頁皆自動同步讀取） ---
-              - {label: "推薦預訂按鈕文字（選填）", name: "affiliateText", widget: "string", required: false, hint: "填寫後將同步顯示於行程安排、圖文遊記與票券頁"}
-              - {label: "Travelpayouts 分潤網址（選填）", name: "affiliateUrl", widget: "string", required: false}
-              - label: "多筆推薦預訂按鈕（選填）"
+              - {label: "🍱 列入在地美食", name: "isFood", widget: "boolean", default: false, required: false}
+              - {label: "📘 美味紀錄", name: "foodReview", widget: "text", required: false}
+              - {label: "⚠️ 用餐 / 預約注意", name: "foodPolicy", widget: "text", required: false}
+              # --- 聯盟行銷按鈕（遊記、票券與美食分頁自動同步） ---
+              - {label: "推薦預訂按鈕文字", name: "affiliateText", widget: "string", required: false}
+              - {label: "分潤網址", name: "affiliateUrl", widget: "string", required: false}
+              - label: "多筆推薦預訂按鈕"
                 name: "affiliateLinks"
                 widget: "list"
                 required: false
@@ -204,7 +204,7 @@ collections:
                   - {label: "分潤網址", name: "url", widget: "string", required: false}
 
   # =====================================================================
-  # 模組 B：純圖文遊記手帳（對應 data/*.json，媒體路徑指向 Cloudflare R2）
+  # 模組 B：純圖文遊記手帳（對應 data/*.json，媒體指向 Cloudflare R2）
   # =====================================================================
   - name: "trips"
     label: "📖 圖文遊記手帳"
@@ -215,11 +215,11 @@ collections:
     extension: "json"
     format: "json"
     fields:
-      - {label: "旅程 ID（如 tohoku_2026）", name: "tripId", widget: "string"}
-      - {label: "地圖移動頭貼（Emoji 或 R2 圖片路徑）", name: "avatar", widget: "string", default: "🦊", required: false}
-      - {label: "旅程結束日期（YYYY-MM-DD）", name: "endDate", widget: "string", required: false, hint: "如 2026-01-17"}
+      - {label: "旅程 ID", name: "tripId", widget: "string", hint: "如 tohoku_2026"}
+      - {label: "地圖頭貼", name: "avatar", widget: "string", default: "🦊", required: false}
+      - {label: "旅程結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
-      - {label: "整本設為編輯中草稿（隱藏於首頁歸檔）", name: "isDraft", widget: "boolean", default: false, required: false}
+      - {label: "整本設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
 
       - label: "天數日記列表"
         name: "days"
@@ -227,9 +227,9 @@ collections:
         summary: "{{fields.day}} ｜ {{fields.dayTitle}}"
         fields:
           - {label: "天數標籤", name: "day", widget: "string", hint: "如 Day 01"}
-          - {label: "當日主題標題", name: "dayTitle", widget: "string"}
-          - {label: "單日設為草稿（暫時隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
-          - {label: "標記為【行程實測】", name: "isFieldTest", widget: "boolean", default: false, required: false}
+          - {label: "當日標題", name: "dayTitle", widget: "string"}
+          - {label: "單日設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
+          - {label: "標記【行程實測】", name: "isFieldTest", widget: "boolean", default: false, required: false}
 
           - label: "章節內容"
             name: "chapters"
@@ -239,59 +239,56 @@ collections:
               - {label: "章節 ID", name: "id", widget: "string"}
               - {label: "緯度 (Lat)", name: "lat", widget: "number", value_type: "float"}
               - {label: "經度 (Lng)", name: "lng", widget: "number", value_type: "float"}
-              - {label: "地圖縮放層級 (Zoom)", name: "zoom", widget: "number", value_type: "int", default: 13}
-              - label: "抵達交通方式（地圖路線與頭貼移動用）"
+              - {label: "地圖縮放 (Zoom)", name: "zoom", widget: "number", value_type: "int", default: 13}
+              - label: "抵達交通方式"
                 name: "transport"
                 widget: "select"
                 default: "walk"
                 required: false
                 options:
-                  - { label: "🚶 步行 / 散步", value: "walk" }
-                  - { label: "🚌 巴士 / 公車 / 客運", value: "bus" }
-                  - { label: "🚗 自駕 / 專車 / 計程車", value: "drive" }
-                  - { label: "🚇 捷運 / 地鐵 / 輕軌", value: "metro" }
-                  - { label: "🚆 火車 / 台鐵 / JR / KTM", value: "train" }
-                  - { label: "🚄 高鐵 / 新幹線 / ETS", value: "hsr" }
-                  - { label: "🚡 纜車 / 索道", value: "ropeway" }
-                  - { label: "⛴️ 遊船 / 渡輪", value: "boat" }
-                  - { label: "✈️ 飛機 / 國際航班", value: "flight" }
-              - {label: "章節標題", name: "title", widget: "string", hint: "格式：01. 動作 / 亮點｜地點與細節"}
+                  - {label: "🚶 步行 / 散步", value: "walk"}
+                  - {label: "🚌 巴士 / 公車 / 客運", value: "bus"}
+                  - {label: "🚗 自駕 / 專車 / 計程車", value: "drive"}
+                  - {label: "🚇 捷運 / 地鐵 / 輕軌", value: "metro"}
+                  - {label: "🚆 火車 / 台鐵 / JR / KTM", value: "train"}
+                  - {label: "🚄 高鐵 / 新幹線 / ETS", value: "hsr"}
+                  - {label: "🚡 纜車 / 索道", value: "ropeway"}
+                  - {label: "⛴️ 遊船 / 渡輪", value: "boat"}
+                  - {label: "✈️ 飛機 / 國際航班", value: "flight"}
+              - {label: "章節標題", name: "title", widget: "string", hint: "格式：01. 動作 / 亮點｜地點"}
               - label: "照片排版樣式"
                 name: "mediaLayout"
                 widget: "select"
                 required: false
                 default: "auto"
                 options:
-                  - { label: "✨ 自動智慧排版", value: "auto" }
-                  - { label: "📐 左寬右窄 (2:1)", value: "grid-2-1" }
-                  - { label: "📐 左窄右寬 (1:2)", value: "grid-1-2" }
-                  - { label: "📐 雙窄中寬 (1:2:1)", value: "grid-1-2-1" }
-                  - { label: "⚖️ 雙欄對稱 (1:1)", value: "grid-equal" }
-                  - { label: "⚖️ 三張並排 (1:1:1)", value: "grid-3" }
-                  - { label: "⚖️ 四張並排 (1:1:1:1)", value: "grid-4" }
-                  - { label: "🎠 橫向滑動輪播", value: "carousel" }
-                  - { label: "🖼️ 單欄垂直大圖", value: "stack" }
-              - label: "單張主圖 / 影片或佔位文字（相容舊資料）"
+                  - {label: "✨ 自動智慧排版", value: "auto"}
+                  - {label: "📐 左寬右窄 (2:1)", value: "grid-2-1"}
+                  - {label: "📐 左窄右寬 (1:2)", value: "grid-1-2"}
+                  - {label: "📐 雙窄中寬 (1:2:1)", value: "grid-1-2-1"}
+                  - {label: "⚖️ 雙欄對稱 (1:1)", value: "grid-equal"}
+                  - {label: "⚖️ 三張並排 (1:1:1)", value: "grid-3"}
+                  - {label: "⚖️ 四張並排 (1:1:1:1)", value: "grid-4"}
+                  - {label: "🎠 橫向滑動輪播", value: "carousel"}
+                  - {label: "🖼️ 單欄垂直大圖", value: "stack"}
+              - label: "單張主圖 / 佔位文字"
                 name: "mediaPlaceholder"
                 widget: "string"
                 required: false
-                hint: "請先上傳至 Cloudflare R2 再填相對路徑（如 jp-tohoku-2026/day01/d1-ch1-1.png），或填純文字提示"
-              - label: "多張照片與影片清單（Cloudflare R2 路徑）"
+                hint: "填 R2 路徑（如 jp-tohoku-2026/day01/d1-ch1-1.png）或純文字提示"
+              - label: "多張照片與影片（R2 路徑）"
                 name: "mediaList"
                 widget: "list"
                 required: false
                 summary: "{{fields.src}}"
                 fields:
-                  - label: "R2 媒體路徑（照片 / GIF / 影片）"
-                    name: "src"
-                    widget: "string"
-                    hint: "請先上傳至 Cloudflare R2，再填相對路徑（如 jp-tohoku-2026/day01/d1-ch1-1.png）或完整網址"
-                  - {label: "圖說（選填）", name: "caption", widget: "string", required: false}
+                  - {label: "R2 媒體路徑", name: "src", widget: "string", hint: "如 jp-tohoku-2026/day01/d1-ch1-1.png"}
+                  - {label: "圖說", name: "caption", widget: "string", required: false}
               - {label: "遊記內文", name: "content", widget: "text"}
-              # --- Travelpayouts 聯盟行銷預訂按鈕（備援相容：建議統一填寫於「行程規劃」，此處留空將自動讀取行程連結） ---
-              - {label: "推薦預訂按鈕文字（選填 / 備援）", name: "affiliateText", widget: "string", required: false, hint: "建議統一填在行程規劃；若行程未填時才讀取此處"}
-              - {label: "Travelpayouts 分潤網址（選填 / 備援）", name: "affiliateUrl", widget: "string", required: false}
-              - label: "多筆推薦預訂按鈕（選填 / 備援）"
+              # --- 聯盟行銷按鈕（備援：建議統一填於行程規劃） ---
+              - {label: "推薦預訂按鈕文字（備援）", name: "affiliateText", widget: "string", required: false}
+              - {label: "分潤網址（備援）", name: "affiliateUrl", widget: "string", required: false}
+              - label: "多筆推薦預訂按鈕（備援）"
                 name: "affiliateLinks"
                 widget: "list"
                 required: false
@@ -301,70 +298,66 @@ collections:
                   - {label: "分潤網址", name: "url", widget: "string", required: false}
 
   # =====================================================================
-  # 模組 C：旅遊護照＆國家蒐集冊（對應 passport/passport.json）
+  # 模組 C：行旅集冊＆國家蒐集冊（對應 collection/passport.json）
   # =====================================================================
   - name: "passport"
-    label: "🛂 旅遊護照＆國家蒐集冊"
+    label: "🛂 行旅集冊＆國家設定"
     extension: "json"
     format: "json"
     files:
       - name: "passport_data"
-        label: "護照印章與國家解鎖設定"
-        file: "passport/passport.json"
+        label: "國境足跡與國家解鎖設定"
+        file: "collection/passport.json"
         fields:
           # --- 1. 追蹤行程清單 ---
-          - label: "📂 追蹤的行程 ID 清單（自動抓取通關章）"
+          - label: "📂 追蹤的行程 ID（自動抓取通關章）"
             name: "trackedTrips"
             widget: "list"
             required: false
-            hint: "填入 itinerary/ 內的 tripId（如 tohoku_2026、malaysia_2027）；未出發或草稿會自動隱藏"
+            hint: "填入 itinerary/ 內的 tripId（如 tohoku_2026、malaysia_2027）"
             field: {label: "旅程 ID", name: "tripId", widget: "string"}
 
-          # --- 2. 手動補登出入境 / 通關紀錄（無行程檔的過去旅程） ---
-          - label: "✈️ 手動補登出入境紀錄（無行程檔之歷史旅程）"
+          # --- 2. 手動補登歷史出入境紀錄 ---
+          - label: "✈️ 手動補登出入境紀錄"
             name: "manualCrossings"
             widget: "list"
             required: false
             summary: "{{fields.date}} ｜ {{fields.country}} {{fields.portCode}} ({{fields.direction}}) {{fields.flightNo}}"
             fields:
-              - {label: "通關日期（YYYY-MM-DD）", name: "date", widget: "string", hint: "如 2025-05-14"}
+              - {label: "通關日期", name: "date", widget: "string", hint: "YYYY-MM-DD，如 2025-05-14"}
               - label: "出入境方向"
                 name: "direction"
                 widget: "select"
                 default: "arrival"
                 options:
-                  - { label: "🛬 入境 (ARRIVAL)", value: "arrival" }
-                  - { label: "🛫 出境 (DEPARTURE)", value: "departure" }
+                  - {label: "🛬 入境 (ARRIVAL)", value: "arrival"}
+                  - {label: "🛫 出境 (DEPARTURE)", value: "departure"}
               - label: "通關方式"
                 name: "mode"
                 widget: "select"
                 default: "flight"
                 options:
-                  - { label: "✈️ 航空通關", value: "flight" }
-                  - { label: "🚗 陸路關卡", value: "land" }
-                  - { label: "⛴️ 水路 / 郵輪", value: "sea" }
+                  - {label: "✈️ 航空通關", value: "flight"}
+                  - {label: "🚗 陸路關卡", value: "land"}
+                  - {label: "⛴️ 水路 / 郵輪", value: "sea"}
               - {label: "國家 / 地區", name: "country", widget: "string", hint: "如 日本、韓國、香港"}
-              - {label: "機場代碼 / 關卡代碼", name: "portCode", widget: "string", hint: "如 KIX、ICN、HKG"}
-              - {label: "機場或關卡名稱（選填）", name: "portName", widget: "string", required: false, hint: "如 關西國際機場、仁川國際機場"}
-              - {label: "航班號 / 車次（選填）", name: "flightNo", widget: "string", required: false, hint: "如 IT284、OZ713"}
-              - {label: "航線 / 通關動線（選填）", name: "route", widget: "string", required: false, hint: "如 KHH → KIX"}
-              - {label: "旅程名稱（選填）", name: "tripName", widget: "string", required: false, hint: "如 2024 關西初夏行"}
-              - {label: "對應遊記 tripId（選填）", name: "tripId", widget: "string", required: false, hint: "若有補寫遊記可填此自動串聯按鈕"}
-              - {label: "備註（選填）", name: "note", widget: "string", required: false}
+              - {label: "機場 / 關卡代碼", name: "portCode", widget: "string", hint: "如 KIX、ICN、HKG"}
+              - {label: "機場 / 關卡名稱", name: "portName", widget: "string", required: false, hint: "如 關西國際機場"}
+              - {label: "航班號 / 車次", name: "flightNo", widget: "string", required: false, hint: "如 IT284"}
+              - {label: "航線 / 動線", name: "route", widget: "string", required: false, hint: "如 KHH → KIX"}
+              - {label: "旅程名稱", name: "tripName", widget: "string", required: false, hint: "如 2024 關西初夏行"}
+              - {label: "對應遊記 tripId", name: "tripId", widget: "string", required: false}
+              - {label: "備註", name: "note", widget: "string", required: false}
 
-          # --- 3. 國家 / 地區蒐集冊設定（手動點亮與自訂徽章圖） ---
-          - label: "🌍 國家 / 地區蒐集冊設定（手動解鎖＆自訂徽章圖片）"
+          # --- 3. 國家 / 地區解鎖與徽章設定 ---
+          - label: "🌍 國家 / 地區解鎖設定"
             name: "countries"
             widget: "list"
             required: false
             summary: "{{fields.name}} ({{fields.code}}) ｜ 已解鎖: {{fields.unlocked}}"
             fields:
-              - {label: "國家 / 地區代碼（ISO-2）", name: "code", widget: "string", hint: "如 TW、JP、KR、HK、MY、SG"}
-              - {label: "國家 / 地區中文名稱", name: "name", widget: "string", hint: "如 台灣、日本、韓國、香港"}
+              - {label: "國家代碼 (ISO-2)", name: "code", widget: "string", hint: "如 TW、JP、KR、HK、MY、SG"}
+              - {label: "中文名稱", name: "name", widget: "string", hint: "如 台灣、日本、韓國"}
               - {label: "手動點亮解鎖", name: "unlocked", widget: "boolean", default: true, required: false}
-              - label: "自訂插畫徽章圖片（選填，留空則自動生成國旗徽章）"
-                name: "badgeImage"
-                widget: "string"
-                required: false
-                hint: "填寫 Cloudflare R2 相對路徑（如 _stamps/JP-badge.png）或完整網址，留空則自動生成國旗徽章"
-              - {label: "旅遊小語 / 收藏備註（選填）", name: "note", widget: "text", required: false}
+              - {label: "自訂徽章圖片", name: "badgeImage", widget: "string", required: false, hint: "填 R2 路徑（如 _stamps/JP-badge.png），留空自動生成國旗圓章"}
+              - {label: "旅遊小語 / 備註", name: "note", widget: "text", required: false}
