@@ -3,14 +3,14 @@ backend:
   name: git-gateway
   branch: main
 
-# === 2. 全域媒體路徑（Decap CMS 必填保留；實際媒體皆存於 Cloudflare R2） ===
+# === 2. 全域媒體路徑（Decap CMS 必填；實際媒體存於 Cloudflare R2） ===
 media_folder: "media"
 public_folder: "media"
 
 # === 3. 三模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊） ===
 collections:
   # =====================================================================
-  # 模組 A：行程規劃、票券、花費與情報（對應 itinerary/*.json）
+  # 模組 A：行程規劃、票券、花費與情報（itinerary/*.json）
   # =====================================================================
   - name: "itineraries"
     label: "📅 行程規劃＆票券情報"
@@ -21,11 +21,11 @@ collections:
     extension: "json"
     format: "json"
     fields:
-      # --- 旅程基本與首頁設定 ---
+      # --- 基本與首頁設定 ---
       - {label: "旅程 ID", name: "tripId", widget: "string", hint: "須與遊記相同，如 tohoku_2026"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
-      - {label: "隱藏整份行程（草稿）", name: "isDraft", widget: "boolean", default: false, required: false}
-      - {label: "主要國家", name: "country", widget: "string", required: false, hint: "填「台灣」不蓋海關章；跨國請改填每日行程"}
+      - {label: "設為草稿（隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
+      - {label: "主要國家", name: "country", widget: "string", required: false, hint: "填「台灣」不蓋海關章；跨國請填於每日行程"}
       - {label: "地圖頭貼", name: "avatar", widget: "string", default: "🦊", required: false, hint: "Emoji 或 R2 路徑"}
       - {label: "出發日期", name: "startDate", widget: "string", required: false, hint: "YYYY-MM-DD，如 2027-04-07"}
       - {label: "結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD，過期後自動封存情報"}
@@ -41,7 +41,7 @@ collections:
       - {label: "貨幣符號", name: "currencySymbol", widget: "string", default: "NT$", required: false, hint: "如 NT$、¥、RM、S$"}
       - {label: "預估總預算", name: "budgetTotal", widget: "number", value_type: "int", default: 160000, required: false}
 
-      # --- 國境足跡：出入境 / 通關紀錄 ---
+      # --- 出入境 / 通關紀錄 ---
       - label: "🛂 出入境 / 通關紀錄"
         name: "borderCrossings"
         widget: "list"
@@ -78,7 +78,7 @@ collections:
         required: false
         field: {label: "關鍵字", name: "keyword", widget: "string", hint: "如 吉隆坡 交通 天氣"}
 
-      # --- 住宿憑證清單 ---
+      # --- 住宿憑證 ---
       - label: "🏨 住宿確認憑證"
         name: "hotelVouchers"
         widget: "list"
@@ -94,9 +94,9 @@ collections:
           - {label: "專案與設施", name: "mealPlan", widget: "string", required: false}
           - {label: "地址與交通", name: "address", widget: "string", required: false}
           - {label: "預估每晚金額", name: "estNightCost", widget: "number", value_type: "int", required: false, default: 3000}
-          - {label: "推薦預訂按鈕文字", name: "affiliateText", widget: "string", required: false}
+          - {label: "預訂按鈕文字", name: "affiliateText", widget: "string", required: false}
           - {label: "分潤網址", name: "affiliateUrl", widget: "string", required: false}
-          - label: "多筆推薦預訂按鈕"
+          - label: "多筆預訂按鈕"
             name: "affiliateLinks"
             widget: "list"
             required: false
@@ -105,7 +105,7 @@ collections:
               - {label: "按鈕文字", name: "text", widget: "string", required: false}
               - {label: "分潤網址", name: "url", widget: "string", required: false}
 
-      # --- 預估花費細項 ---
+      # --- 預估花費 ---
       - label: "💰 行程預估花費"
         name: "expenseItems"
         widget: "list"
@@ -121,7 +121,7 @@ collections:
           - {label: "細項名稱", name: "title", widget: "string"}
           - {label: "預估金額", name: "amount", widget: "number", value_type: "int", default: 0}
 
-      # --- 資訊情報站：快訊與提醒 ---
+      # --- 情報站快訊 ---
       - label: "📡 情報站：快訊與提醒"
         name: "urgentNews"
         widget: "list"
@@ -135,12 +135,12 @@ collections:
             options: ["快訊", "交通", "天氣", "防災"]
             default: "交通"
           - {label: "所屬地區", name: "region", widget: "string", hint: "如 吉隆坡、新加坡、山形"}
-          - {label: "標記為緊急", name: "urgent", widget: "boolean", default: true, required: false}
+          - {label: "標記緊急", name: "urgent", widget: "boolean", default: true, required: false}
           - {label: "副標標籤", name: "tag", widget: "string", required: false}
           - {label: "快訊標題", name: "title", widget: "string"}
           - {label: "快訊內容", name: "desc", widget: "text"}
 
-      # --- 每日行程與站點攻略 ---
+      # --- 每日行程與站點 ---
       - label: "📅 每日行程與站點"
         name: "days"
         widget: "list"
@@ -148,17 +148,17 @@ collections:
         fields:
           - {label: "天數標籤", name: "day", widget: "string", hint: "如 Day 01"}
           - {label: "當日標題", name: "dayTitle", widget: "string", required: false}
-          - {label: "當日國家", name: "country", widget: "string", required: false, hint: "跨國行程填寫，單國可留空"}
+          - {label: "當日國家", name: "country", widget: "string", required: false, hint: "跨國行程填寫，單國留空"}
           - {label: "當日地區", name: "region", widget: "string", required: false, hint: "如 吉隆坡、山形"}
-          - {label: "隱藏這一天（草稿）", name: "isDraft", widget: "boolean", default: false, required: false}
+          - {label: "設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
           - label: "當日站點清單"
             name: "spots"
             widget: "list"
             summary: "{{fields.time}} ｜ {{fields.spotName}}"
             fields:
-              - {label: "站點 ID", name: "id", widget: "string", hint: "須與遊記 id 相同，如 d1-ch1"}
-              - {label: "隱藏此站點（草稿）", name: "isDraft", widget: "boolean", default: false, required: false}
-              - {label: "站點國家覆寫", name: "country", widget: "string", required: false, hint: "單日跨國或出發機場時填寫"}
+              - {label: "站點 ID", name: "id", widget: "string", hint: "須與遊記相同，如 d1-ch1"}
+              - {label: "設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
+              - {label: "國家覆寫", name: "country", widget: "string", required: false, hint: "單日跨國或出發機場時填寫"}
               - {label: "緯度 (Lat)", name: "lat", widget: "number", value_type: "float", required: false}
               - {label: "經度 (Lng)", name: "lng", widget: "number", value_type: "float", required: false}
               - label: "抵達交通方式"
@@ -192,9 +192,9 @@ collections:
               - {label: "📘 美味紀錄", name: "foodReview", widget: "text", required: false}
               - {label: "⚠️ 用餐 / 預約注意", name: "foodPolicy", widget: "text", required: false}
               # --- 聯盟行銷按鈕（遊記、票券與美食分頁自動同步） ---
-              - {label: "推薦預訂按鈕文字", name: "affiliateText", widget: "string", required: false}
+              - {label: "預訂按鈕文字", name: "affiliateText", widget: "string", required: false}
               - {label: "分潤網址", name: "affiliateUrl", widget: "string", required: false}
-              - label: "多筆推薦預訂按鈕"
+              - label: "多筆預訂按鈕"
                 name: "affiliateLinks"
                 widget: "list"
                 required: false
@@ -204,7 +204,7 @@ collections:
                   - {label: "分潤網址", name: "url", widget: "string", required: false}
 
   # =====================================================================
-  # 模組 B：純圖文遊記手帳（對應 data/*.json，媒體指向 Cloudflare R2）
+  # 模組 B：圖文遊記手帳（data/*.json，媒體指向 Cloudflare R2）
   # =====================================================================
   - name: "trips"
     label: "📖 圖文遊記手帳"
@@ -217,7 +217,7 @@ collections:
     fields:
       - {label: "旅程 ID", name: "tripId", widget: "string", hint: "如 tohoku_2026"}
       - {label: "地圖頭貼", name: "avatar", widget: "string", default: "🦊", required: false}
-      - {label: "旅程結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD"}
+      - {label: "結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
       - {label: "整本設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
 
@@ -285,10 +285,10 @@ collections:
                   - {label: "R2 媒體路徑", name: "src", widget: "string", hint: "如 jp-tohoku-2026/day01/d1-ch1-1.png"}
                   - {label: "圖說", name: "caption", widget: "string", required: false}
               - {label: "遊記內文", name: "content", widget: "text"}
-              # --- 聯盟行銷按鈕（備援：建議統一填於行程規劃） ---
-              - {label: "推薦預訂按鈕文字（備援）", name: "affiliateText", widget: "string", required: false}
+              # --- 聯盟行銷備援（建議統一填於行程規劃） ---
+              - {label: "預訂按鈕文字（備援）", name: "affiliateText", widget: "string", required: false}
               - {label: "分潤網址（備援）", name: "affiliateUrl", widget: "string", required: false}
-              - label: "多筆推薦預訂按鈕（備援）"
+              - label: "多筆預訂按鈕（備援）"
                 name: "affiliateLinks"
                 widget: "list"
                 required: false
@@ -298,7 +298,7 @@ collections:
                   - {label: "分潤網址", name: "url", widget: "string", required: false}
 
   # =====================================================================
-  # 模組 C：行旅集冊＆國家蒐集冊（對應 collection/passport.json）
+  # 模組 C：行旅集冊＆國家設定（collection/passport.json）
   # =====================================================================
   - name: "passport"
     label: "🛂 行旅集冊＆國家設定"
@@ -317,7 +317,7 @@ collections:
             hint: "填入 itinerary/ 內的 tripId（如 tohoku_2026、malaysia_2027）"
             field: {label: "旅程 ID", name: "tripId", widget: "string"}
 
-          # --- 2. 手動補登歷史出入境紀錄 ---
+          # --- 2. 手動補登出入境紀錄 ---
           - label: "✈️ 手動補登出入境紀錄"
             name: "manualCrossings"
             widget: "list"
@@ -349,7 +349,7 @@ collections:
               - {label: "對應遊記 tripId", name: "tripId", widget: "string", required: false}
               - {label: "備註", name: "note", widget: "string", required: false}
 
-          # --- 3. 國家 / 地區解鎖與徽章設定 ---
+          # --- 3. 國家 / 地區解鎖設定 ---
           - label: "🌍 國家 / 地區解鎖設定"
             name: "countries"
             widget: "list"
