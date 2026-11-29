@@ -3,12 +3,12 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 避免搜尋引擎收錄管理後台頁面 -->
+    <!-- 禁止搜尋引擎收錄後台 -->
     <meta name="robots" content="noindex">
     <!-- 【✏️ 文字修改】後台分頁標題 -->
     <title>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° ｜ 旅遊手帳管理後台</title>
 
-    <!-- 【⚙️ 功能設定】須於載入驗證套件前先綁定 Netlify 網址，讓 Cloudflare / GitHub Pages 可直接登入 -->
+    <!-- 【⚙️ 功能設定】綁定 Netlify 網址，供 Cloudflare / GitHub Pages 直接登入 -->
     <script>
         try {
             localStorage.setItem("netlifySiteURL", "https://gentle-buttercream-d75e97.netlify.app");
@@ -17,7 +17,7 @@
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
 </head>
 <body>
-    <!-- 【⚙️ 功能設定】載入 Decap CMS 後台主程式 -->
+    <!-- 【⚙️ 功能設定】載入 Decap CMS 主程式 -->
     <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 </body>
 </html>
