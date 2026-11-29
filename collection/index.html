@@ -5,14 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- 【✏️ 文字修改】瀏覽器分頁標題 -->
     <title>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛂</text></svg>">
 
     <!-- 【⚙️ 功能設定】Travelpayouts 分潤腳本（依網域自動切換） -->
     <script nowprocket data-noptimize="1" data-cfasync="false" data-wpfc-render="false" seraph-accel-crit="1" data-no-defer="1" data-cmp-ab="2">
     (function () {
         var isCloudflare = location.hostname.indexOf('workers.dev') !== -1 || location.hostname.indexOf('pages.dev') !== -1;
-        var script = document.createElement("script");
+        var script = document.createElement('script');
         script.async = 1;
-        script.setAttribute("data-cmp-ab", "2");
+        script.setAttribute('data-cmp-ab', '2');
         script.src = isCloudflare
             ? 'https://emrld.ltd/NjA1OTc5.js?t=605979'
             : 'https://emrld.ltd/NTk5Njg0.js?t=599684';
@@ -25,20 +26,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 
     <style>
-        /* === 【🎨 顏色修改區】全站共用溫潤奶茶色調色盤 === */
+        /* === 【🎨 顏色修改】全站共用溫潤奶茶色調 === */
         :root {
             --bg-color: #FDFBF7;          /* 網頁米白底色 */
-            --paper-warm: #FAF5EC;        /* 護照紙張暖米色 */
+            --paper-warm: #FAF5EC;        /* 紙張暖米色 */
             --accent-brown: #C4A99E;      /* 主題奶茶棕 */
             --accent-brown-dark: #a6897c; /* 深奶茶棕 */
-            --accent-pink: #E5D1C7;       /* 柔和藕粉 */
-            --accent-gold: #E8C984;       /* 護照燙金點綴 */
-            --accent-amber: #B27C35;      /* 限定印章復古琥珀金 */
+            --accent-amber: #B27C35;      /* 限定印章琥珀金 */
             --accent-sage: #D8E2D5;       /* 鼠尾草綠 */
             --accent-sage-dark: #5B7A67;  /* 深鼠尾草綠 */
-            --text-main: #7A6258;         /* 主要字色：深可可棕 */
-            --text-light: #9E887E;        /* 次要字色：淺可可棕 */
-            --callout-bg: #F5EFE6;        /* 提示框底色 */
+            --text-main: #7A6258;         /* 主要字色 */
+            --text-light: #9E887E;        /* 次要字色 */
             --border-soft: rgba(196, 169, 158, 0.35);
         }
 
@@ -50,7 +48,7 @@
         h1, .section-title, .passport-cover-title, .modal-title { font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark); }
         h1 { text-align: center; font-size: 1.85rem; font-weight: 700; letter-spacing: 0.06em; margin: 0 0 18px; }
 
-        /* === 頂部五大導覽列（桌機置中、手機單排橫向滑動） === */
+        /* === 頂部五大導覽列 === */
         .main-nav-tabs {
             display: flex; justify-content: center; align-items: center; flex-wrap: nowrap;
             gap: 10px; margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch;
@@ -66,10 +64,8 @@
         .main-tab-btn:hover { color: var(--accent-brown-dark); border-color: var(--border-soft); background: rgba(245, 239, 230, 0.5); }
         .main-tab-btn.active { background: var(--accent-brown); color: #fff; border-color: var(--accent-brown); box-shadow: 0 4px 12px rgba(196, 169, 158, 0.42); font-weight: 700; }
 
-        /* === 行旅集冊三大四字分頁列（國境足跡 ｜ 景點印記 ｜ 朱印巡禮） === */
-        .collection-subnav-wrap {
-            display: flex; justify-content: center; margin-bottom: 24px;
-        }
+        /* === 行旅集冊三大分頁（國境足跡 ｜ 景點印記 ｜ 朱印巡禮） === */
+        .collection-subnav-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
         .collection-tabs {
             display: inline-flex; align-items: center; gap: 6px;
             background: #F3ECE2; padding: 5px; border-radius: 30px;
@@ -80,17 +76,11 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
             padding: 8px 20px; border-radius: 24px; text-decoration: none;
             font-size: 0.9rem; font-weight: 700; letter-spacing: 0.06em;
-            color: var(--text-main); cursor: pointer; white-space: nowrap;
-            transition: all 0.22s ease;
+            color: var(--text-main); cursor: pointer; white-space: nowrap; transition: all 0.22s ease;
         }
         .collection-tab:hover { color: var(--accent-brown-dark); background: rgba(255, 255, 255, 0.65); }
-        .collection-tab.active {
-            background: var(--accent-brown-dark); color: #fff;
-            box-shadow: 0 3px 10px rgba(138, 114, 102, 0.28);
-        }
-        .collection-tab.pilgrimage-link:hover {
-            color: #A84438; background: rgba(168, 68, 56, 0.08);
-        }
+        .collection-tab.active { background: var(--accent-brown-dark); color: #fff; box-shadow: 0 3px 10px rgba(138, 114, 102, 0.28); }
+        .collection-tab.pilgrimage-link:hover { color: #A84438; background: rgba(168, 68, 56, 0.08); }
         .collection-tab-panel { display: none; animation: tabFadeIn 0.2s ease; }
         .collection-tab-panel.active { display: block; }
         @keyframes tabFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
@@ -100,17 +90,16 @@
             padding: 10px 16px; border-radius: 12px; margin-bottom: 18px; font-size: 0.86rem; text-align: center; font-weight: 600;
         }
 
-        /* 跨裝置行內真實向量小國旗 */
+        /* 行內小國旗 */
         .inline-flag-img {
             width: 18px; height: 13px; object-fit: cover; border-radius: 2.5px;
             box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14);
-            display: inline-block; flex-shrink: 0; vertical-align: -2px;
-            filter: sepia(0.08) saturate(0.95);
+            display: inline-block; flex-shrink: 0; vertical-align: -2px; filter: sepia(0.08) saturate(0.95);
         }
         .inline-flag-img.on-dark { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.2); }
         .inline-flag-img.lg { width: 24px; height: 17px; border-radius: 3px; vertical-align: -2px; margin-right: 7px; }
 
-        /* === 區塊一：上方「目前解鎖國家」可點擊護照總覽進度卡 === */
+        /* === 區塊一：解鎖國家總覽卡 === */
         .passport-hero-link { display: block; text-decoration: none; color: inherit; margin-bottom: 24px; }
         .passport-hero-card {
             position: relative; background: linear-gradient(135deg, #6E5850 0%, #8E7469 52%, #A6897C 100%);
@@ -154,7 +143,7 @@
         .hero-mini-stats { display: flex; gap: 14px; font-size: 0.82rem; color: rgba(253, 251, 247, 0.9); flex-wrap: wrap; }
         .hero-mini-stats strong { color: #FFE599; font-size: 0.94rem; }
 
-        /* === 集冊內頁共通卡片樣式 === */
+        /* === 集冊內頁共通卡片 === */
         .passport-page-panel {
             background: #fff; border: 1.5px solid var(--border-soft); border-radius: 20px;
             padding: 24px 26px 28px; margin-bottom: 26px; box-shadow: 0 4px 20px rgba(196, 169, 158, 0.13); position: relative;
@@ -170,7 +159,7 @@
         .section-header-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
         .section-sub-note { font-size: 0.82rem; color: var(--text-light); }
 
-        /* 印章牆管理小按鈕 */
+        /* 管理操作按鈕 */
         .mgr-btn {
             font-family: inherit; border: 1.2px solid var(--accent-brown); background: #fff;
             color: var(--accent-brown-dark); padding: 5px 12px; border-radius: 16px;
@@ -181,10 +170,8 @@
         .mgr-btn.primary { background: var(--accent-brown-dark); border-color: var(--accent-brown-dark); color: #fff; }
         .mgr-btn.primary:hover { filter: brightness(0.92); }
         .mgr-btn.sage { background: var(--accent-sage-dark); border-color: var(--accent-sage-dark); color: #fff; }
-        .mgr-btn.danger { background: #FFF1F2; border-color: #FDA4AF; color: #BE123C; }
-        .mgr-btn.danger:hover { background: #BE123C; border-color: #BE123C; color: #fff; }
 
-        /* === 篩選膠囊列、11 大分類列與搜尋欄 === */
+        /* === 篩選列、11 大分類與搜尋欄 === */
         .filter-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
         .capsule-row { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
         .capsule-btn {
@@ -198,29 +185,18 @@
         .capsule-btn.active .inline-flag-img { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45); }
         .capsule-count { opacity: 0.82; font-size: 0.76rem; }
 
-        /* 第二排：11 大景點分類 ＆ 限定印章篩選列 */
         .category-filter-bar {
             display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
             padding: 10px 12px; margin-bottom: 18px;
             background: rgba(245, 239, 230, 0.62); border: 1px dashed var(--border-soft); border-radius: 14px;
         }
-        .category-bar-label {
-            font-size: 0.75rem; font-weight: 700; color: var(--text-light); letter-spacing: 0.04em;
-            margin-right: 2px; white-space: nowrap;
-        }
+        .category-bar-label { font-size: 0.75rem; font-weight: 700; color: var(--text-light); letter-spacing: 0.04em; margin-right: 2px; white-space: nowrap; }
         .capsule-btn.cat-btn { padding: 5px 11px; font-size: 0.79rem; background: #fff; }
         .capsule-btn.cat-btn.is-empty { opacity: 0.56; border-style: dashed; }
         .capsule-btn.cat-btn.is-empty:hover { opacity: 0.88; }
-        .capsule-btn.limited-filter-btn {
-            padding: 5px 12px; font-size: 0.79rem;
-            border-color: rgba(178, 124, 53, 0.52); background: #FFFBF2; color: #8F5D22;
-        }
+        .capsule-btn.limited-filter-btn { padding: 5px 12px; font-size: 0.79rem; border-color: rgba(178, 124, 53, 0.52); background: #FFFBF2; color: #8F5D22; }
         .capsule-btn.limited-filter-btn:hover { background: #FFF3D9; border-color: var(--accent-amber); }
-        .capsule-btn.limited-filter-btn.active {
-            background: linear-gradient(135deg, #B27C35, #8F5D22);
-            border-color: #8F5D22; color: #FFFDF8;
-            box-shadow: 0 2px 10px rgba(178, 124, 53, 0.36);
-        }
+        .capsule-btn.limited-filter-btn.active { background: linear-gradient(135deg, #B27C35, #8F5D22); border-color: #8F5D22; color: #FFFDF8; box-shadow: 0 2px 10px rgba(178, 124, 53, 0.36); }
 
         .search-input-wrap { position: relative; flex: 1 1 220px; max-width: 300px; }
         .search-input {
@@ -231,7 +207,7 @@
         .search-input::placeholder { color: #B4A298; }
         .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.86rem; pointer-events: none; opacity: 0.7; }
 
-        /* === 分頁一：出入境 / 陸路通關印章牆 === */
+        /* === 分頁一：通關印章牆 === */
         .crossing-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 16px; }
         .crossing-stamp-btn {
             appearance: none; border: 1px solid rgba(196, 169, 158, 0.24); background: rgba(250, 245, 236, 0.65);
@@ -244,7 +220,7 @@
         .crossing-svg-wrap svg { width: 100%; height: 100%; overflow: visible; }
         .crossing-mini-caption { font-size: 0.74rem; color: var(--text-light); font-weight: 600; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
 
-        /* === 分頁二：景點紀念章牆（TRAIN TRIP × EKITAG 共用引擎） === */
+        /* === 分頁二：景點紀念章牆 === */
         .spot-stamp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); gap: 20px 14px; }
         .spot-stamp-btn {
             appearance: none; border: 1px solid transparent; background: transparent; border-radius: 18px;
@@ -263,20 +239,12 @@
         }
         .stamp-special-pill {
             position: absolute; bottom: -8px; left: 50%; transform: translateX(-50%); z-index: 4;
-            padding: 2px 8px; border-radius: 999px;
-            background: linear-gradient(135deg, #B27C35, #8F5D22);
+            padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, #B27C35, #8F5D22);
             color: #FDFBF7; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.05em;
-            box-shadow: 0 2px 6px rgba(110, 90, 79, 0.3);
-            pointer-events: none; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
+            box-shadow: 0 2px 6px rgba(110, 90, 79, 0.3); pointer-events: none; white-space: nowrap; max-width: 94%; overflow: hidden; text-overflow: ellipsis;
         }
-        .flaneur-stamp-svg {
-            width: 100%; height: 100%; display: block; overflow: visible;
-            filter: url(#vintage-ink) drop-shadow(0 2px 4px rgba(90, 72, 62, 0.08));
-        }
-        .flaneur-stamp-custom-img {
-            width: 100%; height: 100%; object-fit: contain; display: block;
-            mix-blend-mode: multiply;
-        }
+        .flaneur-stamp-svg { width: 100%; height: 100%; display: block; overflow: visible; filter: url(#vintage-ink) drop-shadow(0 2px 4px rgba(90, 72, 62, 0.08)); }
+        .flaneur-stamp-custom-img { width: 100%; height: 100%; object-fit: contain; display: block; mix-blend-mode: multiply; }
         .visit-count-badge {
             position: absolute; top: 6px; right: 8px; z-index: 4;
             background: var(--accent-brown-dark); color: #fff; font-size: 0.72rem; font-weight: 700;
@@ -285,7 +253,7 @@
 
         .empty-state-box { text-align: center; padding: 36px 20px; background: var(--bg-color); border: 1.5px dashed var(--accent-brown); border-radius: 14px; color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
 
-        /* === 印章放大詳情彈窗 ＆ 編輯 / 補蓋表單彈窗 === */
+        /* === 詳情與編輯彈窗 === */
         .stamp-modal-overlay {
             display: none; position: fixed; inset: 0; background: rgba(58, 46, 40, 0.68); backdrop-filter: blur(4px);
             z-index: 2000; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;
@@ -294,8 +262,7 @@
         .stamp-modal-card {
             background: #FDFBF7; border: 2px solid var(--accent-brown); border-radius: 22px;
             max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px 24px 22px;
-            box-sizing: border-box; box-shadow: 0 18px 46px rgba(45, 34, 28, 0.32); position: relative;
-            animation: modalPop 0.22s ease;
+            box-sizing: border-box; box-shadow: 0 18px 46px rgba(45, 34, 28, 0.32); position: relative; animation: modalPop 0.22s ease;
         }
         @keyframes modalPop { from { opacity: 0; transform: scale(0.94) translateY(8px); } to { opacity: 1; transform: scale(1) translateY(0); } }
         .modal-close-btn {
@@ -304,15 +271,14 @@
             cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; z-index: 5;
         }
         .modal-close-btn:hover { background: var(--accent-brown); color: #fff; }
-        .modal-stamp-preview { display: flex; justify-content: center; align-items: center; padding: 18px 14px 22px; background: #FAF5EC; border: 1px dashed var(--border-soft); border-radius: 16px; margin-bottom: 16px; }
+        .modal-stamp-preview { display: flex; justify-content: center; align-items: center; padding: 18px 14px 22px; background: var(--paper-warm); border: 1px dashed var(--border-soft); border-radius: 16px; margin-bottom: 16px; }
         .modal-stamp-preview .stamp-visual-box { width: 175px; height: 175px; }
         .modal-stamp-preview > svg { max-width: 210px; max-height: 210px; width: 100%; height: auto; }
         .modal-title { font-size: 1.24rem; margin: 0 0 8px; line-height: 1.4; padding-right: 28px; }
         .modal-tags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
         .modal-pill {
-            display: inline-flex; align-items: center; gap: 5px;
-            font-size: 0.78rem; font-weight: 600; padding: 3px 10px; border-radius: 12px;
-            background: #F5EFE6; color: var(--accent-brown-dark); border: 1px solid var(--border-soft);
+            display: inline-flex; align-items: center; gap: 5px; font-size: 0.78rem; font-weight: 600;
+            padding: 3px 10px; border-radius: 12px; background: #F5EFE6; color: var(--accent-brown-dark); border: 1px solid var(--border-soft);
         }
         .modal-pill.sage { background: var(--accent-sage); color: var(--text-main); border-color: #B8C9B4; }
         .modal-pill.special { background: #FFF6E2; color: #8F5D22; border-color: rgba(178, 124, 53, 0.5); font-weight: 700; }
@@ -326,10 +292,7 @@
         .modal-visit-date { font-weight: 700; color: var(--accent-brown-dark); }
         .modal-visit-trip { font-size: 0.78rem; color: var(--text-light); }
         .modal-visit-ops { display: flex; align-items: center; gap: 5px; }
-        .mini-op-btn {
-            font-family: inherit; border: 1px solid #E2D9CE; background: #FAF7F2; color: var(--text-light);
-            border-radius: 8px; padding: 2px 7px; font-size: 0.72rem; cursor: pointer;
-        }
+        .mini-op-btn { font-family: inherit; border: 1px solid #E2D9CE; background: #FAF7F2; color: var(--text-light); border-radius: 8px; padding: 2px 7px; font-size: 0.72rem; cursor: pointer; }
         .mini-op-btn:hover { background: #EFE7DC; color: var(--text-main); }
         .mini-op-btn.del:hover { background: #FFF1F2; border-color: #FDA4AF; color: #BE123C; }
         .modal-action-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
@@ -342,11 +305,8 @@
         .modal-link-btn.primary { background: var(--accent-brown); color: #fff; }
         .modal-link-btn.primary:hover { background: var(--accent-brown-dark); }
 
-        /* 編輯 / 補蓋印章表單樣式 */
-        .edit-preview-row {
-            display: flex; align-items: center; gap: 14px; padding: 14px 12px 18px;
-            background: #FAF5EC; border: 1px dashed var(--border-soft); border-radius: 14px; margin-bottom: 12px;
-        }
+        /* 編輯 / 補蓋表單 */
+        .edit-preview-row { display: flex; align-items: center; gap: 14px; padding: 14px 12px 18px; background: var(--paper-warm); border: 1px dashed var(--border-soft); border-radius: 14px; margin-bottom: 12px; }
         .edit-preview-box { width: 112px; height: 112px; flex-shrink: 0; }
         .edit-preview-desc { font-size: 0.78rem; color: var(--text-light); line-height: 1.55; }
         .edit-form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
@@ -359,21 +319,12 @@
             font-size: 0.85rem; color: var(--text-main); background: #fff;
         }
         .swatch-row { display: flex; flex-wrap: wrap; gap: 7px; padding: 4px 2px; }
-        .swatch-btn {
-            width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff;
-            box-shadow: 0 0 0 1.5px rgba(0,0,0,0.16); cursor: pointer; padding: 0; transition: transform 0.15s;
-        }
+        .swatch-btn { width: 24px; height: 24px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.16); cursor: pointer; padding: 0; transition: transform 0.15s; }
         .swatch-btn:hover { transform: scale(1.14); }
         .swatch-btn.active { transform: scale(1.16); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--accent-brown-dark); }
-        .similar-warn-box {
-            background: #FFF9EB; border: 1px solid #EBD08E; border-left: 4px solid #D97724;
-            border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; font-size: 0.76rem; color: #A65310;
-        }
+        .similar-warn-box { background: #FFF9EB; border: 1px solid #EBD08E; border-left: 4px solid #D97724; border-radius: 10px; padding: 9px 11px; margin-bottom: 10px; font-size: 0.76rem; color: #A65310; }
         .similar-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
-        .similar-chip {
-            font-family: inherit; border: 1px solid #E7B966; background: #FFFDF7; color: #9C5214;
-            border-radius: 14px; padding: 3px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
-        }
+        .similar-chip { font-family: inherit; border: 1px solid #E7B966; background: #FFFDF7; color: #9C5214; border-radius: 14px; padding: 3px 9px; font-size: 0.74rem; font-weight: 600; cursor: pointer; }
         .similar-chip:hover { background: #D97724; color: #fff; border-color: #D97724; }
         .edit-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #E5D9CC; flex-wrap: wrap; }
 
@@ -389,8 +340,8 @@
         @media (max-width: 768px) {
             body { padding: 18px 14px 116px; }
             h1 { font-size: 1.42rem; }
-            .main-nav-tabs { justify-content: flex-start; flex-wrap: nowrap; gap: 6px; margin: 0 -14px 14px; padding: 2px 14px 6px; }
-            .main-tab-btn { flex: 0 0 auto; padding: 8px 14px; font-size: 0.86rem; text-align: center; }
+            .main-nav-tabs { justify-content: flex-start; gap: 6px; margin: 0 -14px 14px; padding: 2px 14px 6px; }
+            .main-tab-btn { padding: 8px 14px; font-size: 0.86rem; text-align: center; }
             .collection-tabs { width: 100%; justify-content: space-between; }
             .collection-tab { flex: 1; padding: 8px 8px; font-size: 0.83rem; letter-spacing: 0.03em; }
             .passport-hero-card { padding: 18px 16px; }
@@ -410,7 +361,7 @@
 </head>
 <body>
 
-    <!-- 隱藏共用 SVG 濾鏡：輕量復古橡皮章墨跡微紋理 -->
+    <!-- 隱藏共用 SVG 濾鏡：復古橡皮章墨跡微紋理 -->
     <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
         <defs>
             <filter id="vintage-ink" x="-5%" y="-5%" width="110%" height="110%">
@@ -431,7 +382,7 @@
         <a href="../planner.html" class="main-tab-btn">漫遊提案</a>
     </nav>
 
-    <!-- 行旅集冊三大四字分頁列 -->
+    <!-- 行旅集冊三大分頁 -->
     <div class="collection-subnav-wrap">
         <nav class="collection-tabs" role="tablist" aria-label="行旅集冊分類分頁">
             <button type="button" id="tab-btn-border" class="collection-tab active" role="tab" aria-selected="true" onclick="switchCollectionTab('border')">🛂 國境足跡</button>
@@ -441,16 +392,12 @@
     </div>
 
     <div id="preview-banner" class="preview-banner">
-        📝 預覽模式：已顯示尚未出發的未來行程通關章（一般瀏覽會依出發日期自動解鎖）
+        📝 預覽模式：顯示未出發旅程通關章（一般瀏覽依出發日自動解鎖）
     </div>
 
-    <!-- ===============================================================
-         分頁一：國境足跡（解鎖國家總覽 ＋ 出入境 / 陸路通關印章牆）
-         =============================================================== -->
+    <!-- === 分頁一：國境足跡 === -->
     <div id="panel-border" class="collection-tab-panel active">
-
-        <!-- 區塊一：目前解鎖國家（點擊前往 ./countries.html 世界地圖＆蒐集冊） -->
-        <a href="./countries.html" id="countries-hero-link" class="passport-hero-link" aria-label="前往互動世界地圖與國家蒐集冊">
+        <a href="./countries.html" id="countries-hero-link" class="passport-hero-link" aria-label="前往世界地圖與國家蒐集冊">
             <section class="passport-hero-card">
                 <div class="passport-hero-top">
                     <div class="passport-emblem-row">
@@ -464,11 +411,11 @@
                 </div>
 
                 <div class="progress-meta-row">
-                    <span>目前解鎖國家 / 地區：<span class="progress-count-big" id="unlocked-count-num">0</span> <span style="opacity:0.8;">/ 197</span></span>
-                    <span id="unlocked-pct-label" style="font-weight:600;color:#FFE599;">讀取中...</span>
+                    <span>已解鎖國家 / 地區：<span class="progress-count-big" id="unlocked-count-num">0</span> <span style="opacity:0.8;">/ 197</span></span>
+                    <span id="unlocked-pct-label" style="font-weight:600;color:#FFE599;">讀取中…</span>
                 </div>
                 <div class="progress-track">
-                    <div class="progress-fill" id="unlocked-progress-fill" style="width: 2%;"></div>
+                    <div class="progress-fill" id="unlocked-progress-fill" style="width:2%;"></div>
                 </div>
 
                 <div class="unlocked-pills-row">
@@ -482,11 +429,10 @@
             </section>
         </a>
 
-        <!-- 區塊二：出入境 / 陸路通關印章牆（自動抓取，由新到舊） -->
         <section class="passport-page-panel paper-bg">
             <div class="section-header-bar">
                 <h2 class="section-title">✈️ 出入境 / 陸路通關印章牆</h2>
-                <span class="section-sub-note">依通關日期由新到舊自動蓋印・點擊查看航班與遊記</span>
+                <span class="section-sub-note">由新到舊自動蓋印・點擊查看航班與遊記</span>
             </div>
 
             <div class="filter-toolbar">
@@ -494,63 +440,56 @@
             </div>
 
             <div class="crossing-grid" id="crossing-stamps-grid">
-                <div class="empty-state-box" style="grid-column: 1 / -1;">讀取護照通關紀錄中...</div>
+                <div class="empty-state-box" style="grid-column:1 / -1;">讀取通關紀錄中…</div>
             </div>
         </section>
-
     </div>
 
-    <!-- ===============================================================
-         分頁二：景點印記（主動收集・國家篩選 ＋ 11 大分類 ＋ 限定章）
-         =============================================================== -->
+    <!-- === 分頁二：景點印記 === -->
     <div id="panel-stamps" class="collection-tab-panel">
-
         <section class="passport-page-panel paper-bg">
             <div class="section-header-bar">
                 <h2 class="section-title">🏮 景點紀念印章牆</h2>
                 <div class="section-header-right">
-                    <span class="section-sub-note">同名不同日自動合併計次・點擊直達對應遊記</span>
+                    <span class="section-sub-note">同名不同日自動合併計次・點擊直達遊記</span>
                     <span id="spot-manager-actions"></span>
                 </div>
             </div>
 
-            <!-- 第一排：國家篩選 ＆ 關鍵字搜尋 -->
             <div class="filter-toolbar">
                 <div class="capsule-row" id="spot-country-filters"></div>
                 <div class="search-input-wrap">
                     <span class="search-icon">🔍</span>
-                    <input type="text" id="spot-search-input" class="search-input" placeholder="搜尋景點、車站、分類或限定章...">
+                    <input type="text" id="spot-search-input" class="search-input" autocomplete="off" placeholder="搜尋景點、車站、分類或限定章…">
                 </div>
             </div>
 
-            <!-- 第二排：11 大景點分類 ＆ 限定印章篩選列 -->
             <div class="category-filter-bar" id="spot-category-filters" aria-label="11 大景點分類與限定印章篩選"></div>
 
             <div class="spot-stamp-grid" id="spot-stamps-grid">
-                <div class="empty-state-box" style="grid-column: 1 / -1;">讀取雲端景點紀念印章中...</div>
+                <div class="empty-state-box" style="grid-column:1 / -1;">讀取雲端景點印章中…</div>
             </div>
         </section>
-
     </div>
 
-    <!-- 印章詳情放大彈窗 -->
+    <!-- 印章放大詳情彈窗 -->
     <div class="stamp-modal-overlay" id="stamp-modal" onclick="closeStampModal()">
         <div class="stamp-modal-card" onclick="event.stopPropagation()">
-            <button type="button" class="modal-close-btn" onclick="closeStampModal()" aria-label="關閉視窗">✕</button>
+            <button type="button" class="modal-close-btn" onclick="closeStampModal()" aria-label="關閉">✕</button>
             <div id="stamp-modal-body"></div>
         </div>
     </div>
 
-    <!-- 印章編輯 / 補蓋隱藏景點彈窗（解鎖管理後使用） -->
+    <!-- 編輯 / 補蓋印章彈窗 -->
     <div class="stamp-modal-overlay" id="stamp-editor-modal" onclick="closeEditorModal()">
         <div class="stamp-modal-card" onclick="event.stopPropagation()">
-            <button type="button" class="modal-close-btn" onclick="closeEditorModal()" aria-label="關閉視窗">✕</button>
-            <h3 class="modal-title" id="editor-modal-title">💮 補蓋隱藏景點印章</h3>
+            <button type="button" class="modal-close-btn" onclick="closeEditorModal()" aria-label="關閉">✕</button>
+            <h3 class="modal-title" id="editor-modal-title">💮 補蓋景點印章</h3>
 
             <div class="edit-preview-row">
                 <div class="edit-preview-box" id="editor-stamp-preview"></div>
                 <div class="edit-preview-desc" id="editor-preview-hint">
-                    補登未寫在行程中的私房景點，或修改現有印章名稱、分類、外框、圖樣、標準色與自訂圖片。選擇「季節限定 / 期間限定」會自動掛上限定徽章。
+                    補登私房景點或調整印章外觀；選擇限定分類會自動掛上徽章。
                 </div>
             </div>
 
@@ -559,19 +498,19 @@
             <div class="edit-form-grid">
                 <div class="edit-field full">
                     <label for="ed-name">印章名稱</label>
-                    <input type="text" id="ed-name" class="edit-input" placeholder="例如：藏王溫泉郵便局、藏王樹冰" oninput="onEditorFormInput()">
+                    <input type="text" id="ed-name" class="edit-input" placeholder="如：藏王溫泉郵便局、藏王樹冰" oninput="onEditorFormInput()">
                 </div>
                 <div class="edit-field full">
-                    <label for="ed-category">景點分類（切換後自動帶入預設外框、圖樣與色碼）</label>
+                    <label for="ed-category">景點分類（自動套用預設樣式）</label>
                     <select id="ed-category" class="edit-select" onchange="onEditorCategoryChange()"></select>
                 </div>
                 <div class="edit-field">
                     <label for="ed-country">國家</label>
-                    <input type="text" id="ed-country" class="edit-input" placeholder="例如：日本、台灣、馬來西亞" oninput="updateEditorPreview()">
+                    <input type="text" id="ed-country" class="edit-input" placeholder="如：日本、台灣、馬來西亞" oninput="updateEditorPreview()">
                 </div>
                 <div class="edit-field">
-                    <label for="ed-region">地區（外圈標示字）</label>
-                    <input type="text" id="ed-region" class="edit-input" placeholder="例如：山形、宮城、東京" oninput="updateEditorPreview()">
+                    <label for="ed-region">地區（外圈字）</label>
+                    <input type="text" id="ed-region" class="edit-input" placeholder="如：山形、宮城、東京" oninput="updateEditorPreview()">
                 </div>
                 <div class="edit-field" id="ed-date-wrap">
                     <label for="ed-date">收集日期</label>
@@ -591,29 +530,29 @@
                     <div id="ed-color-swatches" class="swatch-row"></div>
                 </div>
                 <div class="edit-field full" id="ed-trip-wrap">
-                    <label for="ed-trip">關聯旅程（選填，方便串接該趟遊記）</label>
+                    <label for="ed-trip">關聯旅程（串聯遊記用）</label>
                     <select id="ed-trip" class="edit-select"></select>
                 </div>
                 <div class="edit-field full">
-                    <label for="ed-custom-img">自訂手繪 / 透明 PNG 印章檔名（選填，留空則自動繪製 SVG）</label>
-                    <input type="text" id="ed-custom-img" class="edit-input" placeholder="只填檔名如 jp_yamagata_zao_juhyo.png（圖檔傳至 Cloudflare R2 _stamps/）或完整網址" oninput="updateEditorPreview()">
+                    <label for="ed-custom-img">自訂圖片（留空自動繪製 SVG）</label>
+                    <input type="text" id="ed-custom-img" class="edit-input" placeholder="檔名如 jp_yamagata_zao.png（R2 _stamps/）或完整網址" oninput="updateEditorPreview()">
                 </div>
                 <div class="edit-field full" id="ed-note-wrap">
-                    <label for="ed-note">集章備註（選填）</label>
-                    <input type="text" id="ed-note" class="edit-input" placeholder="例如：郵局限定風景印、車站東口蓋章台">
+                    <label for="ed-note">集章備註</label>
+                    <input type="text" id="ed-note" class="edit-input" placeholder="如：郵局限定風景印、車站東口蓋章台">
                 </div>
             </div>
 
             <div class="edit-footer">
                 <button type="button" class="mgr-btn" onclick="closeEditorModal()">取消</button>
-                <button type="button" class="mgr-btn primary" id="btn-editor-save" onclick="submitEditorModal()">💾 儲存至雲端集冊</button>
+                <button type="button" class="mgr-btn primary" id="btn-editor-save" onclick="submitEditorModal()">💾 儲存至集冊</button>
             </div>
         </div>
     </div>
 
     <a href="../admin/" class="admin-fab">✏️ 管理手帳</a>
 
-    <script src="../assets/stamp-engine.js?v=20261125"></script>
+    <script src="../assets/stamp-engine.js?v=20261129"></script>
     <script>
         /* =====================================================================
            1. 全域設定、分頁切換、Google 試算表接口與工具函式
@@ -636,100 +575,66 @@
             $('tab-btn-border').setAttribute('aria-selected', target === 'border' ? 'true' : 'false');
             $('tab-btn-stamps').setAttribute('aria-selected', target === 'stamps' ? 'true' : 'false');
 
-            if (pushUrl && window.history && window.history.replaceState) {
+            if (pushUrl && window.history?.replaceState) {
                 const nextParams = new URLSearchParams(location.search);
                 nextParams.set('tab', target);
-                const nextUrl = `${location.pathname}?${nextParams.toString()}`;
-                window.history.replaceState(null, '', nextUrl);
+                window.history.replaceState(null, '', `${location.pathname}?${nextParams.toString()}`);
             }
         }
-
-        // 依網址參數決定初始顯示分頁（支援 ?tab=border 或 ?tab=stamps）
         switchCollectionTab(urlParams.get('tab') === 'stamps' ? 'stamps' : 'border', false);
 
         const TOTAL_WORLD_TARGETS = 197;
-
         const COUNTRY_META = {
-            '台灣':     { code: 'TW', en: 'TAIWAN' },
-            '日本':     { code: 'JP', en: 'JAPAN' },
-            '韓國':     { code: 'KR', en: 'KOREA' },
-            '香港':     { code: 'HK', en: 'HONG KONG' },
-            '澳門':     { code: 'MO', en: 'MACAU' },
-            '中國':     { code: 'CN', en: 'CHINA' },
-            '馬來西亞': { code: 'MY', en: 'MALAYSIA' },
-            '新加坡':   { code: 'SG', en: 'SINGAPORE' },
-            '泰國':     { code: 'TH', en: 'THAILAND' },
-            '越南':     { code: 'VN', en: 'VIETNAM' },
-            '印尼':     { code: 'ID', en: 'INDONESIA' },
-            '菲律賓':   { code: 'PH', en: 'PHILIPPINES' },
-            '印度':     { code: 'IN', en: 'INDIA' },
-            '土耳其':   { code: 'TR', en: 'TURKEY' },
-            '阿聯酋':   { code: 'AE', en: 'UAE' },
-            '英國':     { code: 'GB', en: 'UNITED KINGDOM' },
-            '法國':     { code: 'FR', en: 'FRANCE' },
-            '德國':     { code: 'DE', en: 'GERMANY' },
-            '義大利':   { code: 'IT', en: 'ITALY' },
-            '瑞士':     { code: 'CH', en: 'SWITZERLAND' },
-            '西班牙':   { code: 'ES', en: 'SPAIN' },
-            '葡萄牙':   { code: 'PT', en: 'PORTUGAL' },
-            '荷蘭':     { code: 'NL', en: 'NETHERLANDS' },
-            '奧地利':   { code: 'AT', en: 'AUSTRIA' },
-            '捷克':     { code: 'CZ', en: 'CZECHIA' },
-            '希臘':     { code: 'GR', en: 'GREECE' },
-            '冰島':     { code: 'IS', en: 'ICELAND' },
-            '挪威':     { code: 'NO', en: 'NORWAY' },
-            '芬蘭':     { code: 'FI', en: 'FINLAND' },
-            '美國':     { code: 'US', en: 'UNITED STATES' },
-            '加拿大':   { code: 'CA', en: 'CANADA' },
-            '墨西哥':   { code: 'MX', en: 'MEXICO' },
-            '巴西':     { code: 'BR', en: 'BRAZIL' },
-            '阿根廷':   { code: 'AR', en: 'ARGENTINA' },
-            '秘魯':     { code: 'PE', en: 'PERU' },
-            '智利':     { code: 'CL', en: 'CHILE' },
-            '澳洲':     { code: 'AU', en: 'AUSTRALIA' },
-            '紐西蘭':   { code: 'NZ', en: 'NEW ZEALAND' },
-            '埃及':     { code: 'EG', en: 'EGYPT' },
-            '摩洛哥':   { code: 'MA', en: 'MOROCCO' },
-            '南非':     { code: 'ZA', en: 'SOUTH AFRICA' },
-            '肯亞':     { code: 'KE', en: 'KENYA' }
+            '台灣': { code: 'TW', en: 'TAIWAN' }, '日本': { code: 'JP', en: 'JAPAN' }, '韓國': { code: 'KR', en: 'KOREA' },
+            '香港': { code: 'HK', en: 'HONG KONG' }, '澳門': { code: 'MO', en: 'MACAU' }, '中國': { code: 'CN', en: 'CHINA' },
+            '馬來西亞': { code: 'MY', en: 'MALAYSIA' }, '新加坡': { code: 'SG', en: 'SINGAPORE' }, '泰國': { code: 'TH', en: 'THAILAND' },
+            '越南': { code: 'VN', en: 'VIETNAM' }, '印尼': { code: 'ID', en: 'INDONESIA' }, '菲律賓': { code: 'PH', en: 'PHILIPPINES' },
+            '印度': { code: 'IN', en: 'INDIA' }, '土耳其': { code: 'TR', en: 'TURKEY' }, '阿聯酋': { code: 'AE', en: 'UAE' },
+            '英國': { code: 'GB', en: 'UNITED KINGDOM' }, '法國': { code: 'FR', en: 'FRANCE' }, '德國': { code: 'DE', en: 'GERMANY' },
+            '義大利': { code: 'IT', en: 'ITALY' }, '瑞士': { code: 'CH', en: 'SWITZERLAND' }, '西班牙': { code: 'ES', en: 'SPAIN' },
+            '葡萄牙': { code: 'PT', en: 'PORTUGAL' }, '荷蘭': { code: 'NL', en: 'NETHERLANDS' }, '奧地利': { code: 'AT', en: 'AUSTRIA' },
+            '捷克': { code: 'CZ', en: 'CZECHIA' }, '希臘': { code: 'GR', en: 'GREECE' }, '冰島': { code: 'IS', en: 'ICELAND' },
+            '挪威': { code: 'NO', en: 'NORWAY' }, '芬蘭': { code: 'FI', en: 'FINLAND' }, '美國': { code: 'US', en: 'UNITED STATES' },
+            '加拿大': { code: 'CA', en: 'CANADA' }, '墨西哥': { code: 'MX', en: 'MEXICO' }, '巴西': { code: 'BR', en: 'BRAZIL' },
+            '阿根廷': { code: 'AR', en: 'ARGENTINA' }, '秘魯': { code: 'PE', en: 'PERU' }, '智利': { code: 'CL', en: 'CHILE' },
+            '澳洲': { code: 'AU', en: 'AUSTRALIA' }, '紐西蘭': { code: 'NZ', en: 'NEW ZEALAND' }, '埃及': { code: 'EG', en: 'EGYPT' },
+            '摩洛哥': { code: 'MA', en: 'MOROCCO' }, '南非': { code: 'ZA', en: 'SOUTH AFRICA' }, '肯亞': { code: 'KE', en: 'KENYA' }
         };
 
-        // 向下相容舊版 Google Sheets / passport.json 曾儲存過的框型與圖樣鍵值
+        // 向下相容舊版 Google Sheets / passport.json 的框型與圖樣鍵值
         const LEGACY_SHAPE_MAP = { flower: 'badge', shrine: 'goshuin', shuin: 'goshuin', perforations: 'ticket' };
         const LEGACY_MOTIF_MAP = {
             torii: 'shrine', mountain: 'nature', snow_ice: 'nature', boat: 'nature',
-            tower: 'landmark', hotel: 'landmark', animal: 'wildlife',
-            shopping: 'heritage', flight: 'train'
+            tower: 'landmark', hotel: 'landmark', animal: 'wildlife', shopping: 'heritage', flight: 'train'
         };
 
-        function normalizeShapeKey(raw) {
+        const normalizeShapeKey = raw => {
             const k = LEGACY_SHAPE_MAP[raw] || raw;
             return FlaneurStampEngine.STAMP_SHAPES.some(s => s.key === k) ? k : 'circle';
-        }
-
-        function normalizeMotifKey(raw) {
+        };
+        const normalizeMotifKey = raw => {
             const k = LEGACY_MOTIF_MAP[raw] || raw;
             return FlaneurStampEngine.STAMP_MOTIFS.some(m => m.key === k) ? k : 'landmark';
-        }
-
-        function extractCategoryIcon(catDef) {
-            return String(catDef?.label || '').trim().split(/\s+/)[0] || '💮';
-        }
-
+        };
+        const extractCategoryIcon = catDef => String(catDef?.label || '').trim().split(/\s+/)[0] || '💮';
         const escHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         const normalizeCountry = name => String(name || '').trim().replace(/^臺灣$/, '台灣');
 
-        function getFlagSvgUrl(countryName) {
-            const meta = COUNTRY_META[normalizeCountry(countryName)];
-            const code = String(meta?.code || '').toLowerCase();
-            return /^[a-z]{2}$/.test(code) ? `https://flagcdn.com/${code}.svg` : '';
+        function sortByPrio(list, prio) {
+            return [...list].sort((a, b) => {
+                const ia = prio.indexOf(a), ib = prio.indexOf(b);
+                if (ia !== -1 && ib !== -1) return ia - ib;
+                if (ia !== -1) return -1;
+                if (ib !== -1) return 1;
+                return a.localeCompare(b, 'zh-Hant');
+            });
         }
 
         function buildFlagImgHtml(countryName, extraClass = '') {
-            const url = getFlagSvgUrl(countryName);
-            if (!url) return '';
+            const code = String(COUNTRY_META[normalizeCountry(countryName)]?.code || '').toLowerCase();
+            if (!/^[a-z]{2}$/.test(code)) return '';
             const cls = extraClass ? `inline-flag-img ${extraClass}` : 'inline-flag-img';
-            return `<img class="${cls}" src="${url}" alt="${escHtml(countryName)} 國旗" loading="lazy" onerror="this.style.display='none'">`;
+            return `<img class="${cls}" src="https://flagcdn.com/${code}.svg" alt="${escHtml(countryName)} 國旗" loading="lazy" onerror="this.style.display='none'">`;
         }
 
         function getTodayStrTW() {
@@ -746,15 +651,11 @@
 
         function hashString(str) {
             let h = 2166136261;
-            for (let i = 0; i < str.length; i++) {
-                h ^= str.charCodeAt(i);
-                h = Math.imul(h, 16777619);
-            }
+            for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
             return Math.abs(h);
         }
 
         const todayStr = getTodayStrTW();
-        let passportCfgCache = null;
         let allCrossings = [];
         let cloudStampsRaw = [];
         let legacyManualStampsRaw = [];
@@ -769,7 +670,7 @@
         let currentLimitedOnly = false;
         let currentSpotSearch = '';
 
-        // 雲端編輯密碼（與 journal.html、pilgrimage.html 共用 localStorage key）
+        // 雲端編輯密碼（與 journal/、pilgrimage.html 共用 localStorage key）
         let cloudEditPassword = '';
         try { cloudEditPassword = localStorage.getItem('flaneur_gas_pwd') || ''; } catch {}
 
@@ -781,7 +682,7 @@
         let editorSimilarList = [];
 
         /* =====================================================================
-           2. 海關出入境章 SVG 繪製引擎（維持原本經典樣式）
+           2. 海關出入境章 SVG 繪製引擎
            ===================================================================== */
         let _crossingSvgUid = 0;
 
@@ -791,15 +692,12 @@
             const isLand = item.mode === 'land';
             const isSea = item.mode === 'sea';
             const meta = COUNTRY_META[item.country] || { code: 'INT', en: (item.country || 'BORDER').toUpperCase() };
-            const ink = isLand
-                ? (isArr ? '#3D6B59' : '#8C584C')
-                : (isArr ? '#2E4A62' : '#A84438');
+            const ink = isLand ? (isArr ? '#3D6B59' : '#8C584C') : (isArr ? '#2E4A62' : '#A84438');
 
             const dirText = isArr ? 'ARRIVAL' : 'DEPARTURE';
             const modeText = isLand ? 'LAND BORDER' : (isSea ? 'SEA PORT' : 'IMMIGRATION');
             const dateFmt = (item.date || '').replace(/-/g, '.');
-            const seed = hashString(`${item.date}-${item.portCode}-${item.direction}`);
-            const tilt = ((seed % 7) - 3) * 0.9;
+            const tilt = ((hashString(`${item.date}-${item.portCode}-${item.direction}`) % 7) - 3) * 0.9;
 
             let shape = item.shape || 'rect';
             if (!item.shape) {
@@ -837,60 +735,35 @@
             } else if (isSea) {
                 modeIcon = `<path d="M-10,2 L10,2 L7,7 L-7,7 Z M-4,2 L-4,-4 L4,-4 L4,2" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
             } else {
-                const rot = isArr ? 18 : -18;
-                modeIcon = `<g transform="rotate(${rot})"><path d="M-11,0 L-3,-1 L2,-7 L4,-7 L2,-1 L8,-1 L11,-4 L12,-4 L11,0 L12,4 L11,4 L8,1 L2,1 L4,7 L2,7 L-3,1 Z" fill="${ink}"/></g>`;
+                modeIcon = `<g transform="rotate(${isArr ? 18 : -18})"><path d="M-11,0 L-3,-1 L2,-7 L4,-7 L2,-1 L8,-1 L11,-4 L12,-4 L11,0 L12,4 L11,4 L8,1 L2,1 L4,7 L2,7 L-3,1 Z" fill="${ink}"/></g>`;
             }
 
             const portCode = escHtml(item.portCode || meta.code);
             const flightLine = item.flightNo ? escHtml(item.flightNo) : (isLand ? 'BORDER CHECK' : '');
             const topRaw = `${meta.en}・${modeText}`;
             const botRaw = `${dirText}${flightLine ? ' ・ ' + flightLine : ''}`;
-            const topEsc = escHtml(topRaw);
-            const botEsc = escHtml(botRaw);
+            const topEsc = escHtml(topRaw), botEsc = escHtml(botRaw);
 
-            let defsSvg = '';
-            let contentSvg = '';
-
+            let defsSvg = '', contentSvg = '';
             if (shape === 'oval' || shape === 'circle') {
                 const isCircle = shape === 'circle';
-                const arcRx = isCircle ? 45 : 73;
-                const arcRy = isCircle ? 45 : 41;
-                const topId = `cross-top-${uid}`;
-                const botId = `cross-bot-${uid}`;
-
-                const topFont = isCircle
-                    ? (topRaw.length > 20 ? 6.4 : (topRaw.length > 16 ? 7.0 : 7.6))
-                    : (topRaw.length > 22 ? 7.4 : (topRaw.length > 18 ? 8.0 : 8.6));
-                const topTrack = isCircle
-                    ? (topRaw.length > 18 ? 0.45 : 0.8)
-                    : (topRaw.length > 20 ? 0.8 : 1.15);
-
-                const botFont = isCircle
-                    ? (botRaw.length > 18 ? 6.2 : 7.0)
-                    : (botRaw.length > 20 ? 7.2 : (botRaw.length > 16 ? 7.8 : 8.3));
-                const botTrack = isCircle
-                    ? (botRaw.length > 16 ? 0.45 : 0.75)
-                    : (botRaw.length > 18 ? 0.7 : 1.0);
-
-                const lineX1 = isCircle ? 67 : 54;
-                const lineX2 = isCircle ? 133 : 146;
+                const arcRx = isCircle ? 45 : 73, arcRy = isCircle ? 45 : 41;
+                const topId = `cross-top-${uid}`, botId = `cross-bot-${uid}`;
+                const topFont = isCircle ? (topRaw.length > 20 ? 6.4 : (topRaw.length > 16 ? 7.0 : 7.6)) : (topRaw.length > 22 ? 7.4 : (topRaw.length > 18 ? 8.0 : 8.6));
+                const topTrack = isCircle ? (topRaw.length > 18 ? 0.45 : 0.8) : (topRaw.length > 20 ? 0.8 : 1.15);
+                const botFont = isCircle ? (botRaw.length > 18 ? 6.2 : 7.0) : (botRaw.length > 20 ? 7.2 : (botRaw.length > 16 ? 7.8 : 8.3));
+                const botTrack = isCircle ? (botRaw.length > 16 ? 0.45 : 0.75) : (botRaw.length > 18 ? 0.7 : 1.0);
+                const lineX1 = isCircle ? 67 : 54, lineX2 = isCircle ? 133 : 146;
                 const lineTopY = isCircle ? 47 : 45;
-                const lineBotY = 77;
                 const iconTransform = isCircle ? 'translate(69, 63) scale(0.78)' : 'translate(56, 62) scale(0.9)';
                 const portX = isCircle ? 108 : 112;
-                const portSize = isCircle
-                    ? (portCode.length > 5 ? 14 : 19)
-                    : (portCode.length > 5 ? 16 : 22);
-                const dateY = isCircle ? 91 : 92;
-                const dateSize = isCircle ? 10.5 : 11.8;
-                const dateTrack = isCircle ? 0.8 : 1.1;
+                const portSize = isCircle ? (portCode.length > 5 ? 14 : 19) : (portCode.length > 5 ? 16 : 22);
 
                 defsSvg = `
                     <defs>
                         <path id="${topId}" d="M ${100 - arcRx},68 A ${arcRx},${arcRy} 0 0,1 ${100 + arcRx},68"/>
                         <path id="${botId}" d="M ${100 - arcRx},68 A ${arcRx},${arcRy} 0 0,0 ${100 + arcRx},68"/>
                     </defs>`;
-
                 contentSvg = `
                     <text fill="${ink}" font-size="${topFont}" font-weight="700" letter-spacing="${topTrack}" dominant-baseline="central">
                         <textPath href="#${topId}" xlink:href="#${topId}" startOffset="50%" text-anchor="middle">${topEsc}</textPath>
@@ -898,8 +771,8 @@
                     <line x1="${lineX1}" y1="${lineTopY}" x2="${lineX2}" y2="${lineTopY}" stroke="${ink}" stroke-width="0.9" opacity="0.55"/>
                     <g transform="${iconTransform}">${modeIcon}</g>
                     <text x="${portX}" y="69" text-anchor="middle" fill="${ink}" font-family="Noto Serif TC, serif" font-size="${portSize}" font-weight="700" letter-spacing="1.4">${portCode}</text>
-                    <line x1="${lineX1}" y1="${lineBotY}" x2="${lineX2}" y2="${lineBotY}" stroke="${ink}" stroke-width="0.9" opacity="0.55"/>
-                    <text x="100" y="${dateY}" text-anchor="middle" fill="${ink}" font-size="${dateSize}" font-weight="700" letter-spacing="${dateTrack}">${escHtml(dateFmt)}</text>
+                    <line x1="${lineX1}" y1="77" x2="${lineX2}" y2="77" stroke="${ink}" stroke-width="0.9" opacity="0.55"/>
+                    <text x="100" y="${isCircle ? 91 : 92}" text-anchor="middle" fill="${ink}" font-size="${isCircle ? 10.5 : 11.8}" font-weight="700" letter-spacing="${isCircle ? 0.8 : 1.1}">${escHtml(dateFmt)}</text>
                     <text fill="${ink}" font-size="${botFont}" font-weight="700" letter-spacing="${botTrack}" dominant-baseline="central">
                         <textPath href="#${botId}" xlink:href="#${botId}" startOffset="50%" text-anchor="middle">${botEsc}</textPath>
                     </text>`;
@@ -908,13 +781,12 @@
                 const topTrack = topRaw.length > 18 ? 1.0 : 1.6;
                 const botFont = botRaw.length > 20 ? 7.8 : 9;
                 const botTrack = botRaw.length > 18 ? 0.7 : 1.1;
-                const portFontSize = portCode.length > 5 ? 18 : 25;
 
                 contentSvg = `
                     <text x="100" y="30" text-anchor="middle" fill="${ink}" font-size="${topFont}" font-weight="700" letter-spacing="${topTrack}">${topEsc}</text>
                     <line x1="34" y1="36" x2="166" y2="36" stroke="${ink}" stroke-width="0.9" opacity="0.55"/>
                     <g transform="translate(46, 62)">${modeIcon}</g>
-                    <text x="114" y="70" text-anchor="middle" fill="${ink}" font-family="Noto Serif TC, serif" font-size="${portFontSize}" font-weight="700" letter-spacing="1.5">${portCode}</text>
+                    <text x="114" y="70" text-anchor="middle" fill="${ink}" font-family="Noto Serif TC, serif" font-size="${portCode.length > 5 ? 18 : 25}" font-weight="700" letter-spacing="1.5">${portCode}</text>
                     <line x1="34" y1="81" x2="166" y2="81" stroke="${ink}" stroke-width="0.9" opacity="0.55"/>
                     <text x="100" y="99" text-anchor="middle" fill="${ink}" font-size="13" font-weight="700" letter-spacing="1.3">${escHtml(dateFmt)}</text>
                     <text x="100" y="115" text-anchor="middle" fill="${ink}" font-size="${botFont}" font-weight="700" letter-spacing="${botTrack}">${botEsc}</text>`;
@@ -933,55 +805,42 @@
         /* =====================================================================
            3. 載入 ./passport.json、行程出入境章與雲端景點印章
            ===================================================================== */
-        async function callGasPost(payload) {
+        async function callGasPost(payload, pwdOverride = null) {
             const res = await fetch(GAS_API_URL, {
                 method: 'POST',
                 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                body: JSON.stringify({ ...payload, password: cloudEditPassword })
+                body: JSON.stringify({ ...payload, password: pwdOverride ?? cloudEditPassword })
             });
             return res.json();
         }
 
         async function initPassportPage() {
-            let passportCfg = {
-                trackedTrips: ['tohoku_2026', 'malaysia_2027'],
-                manualCrossings: [],
-                manualSpotStamps: [],
-                countries: []
-            };
+            let passportCfg = { trackedTrips: ['tohoku_2026', 'malaysia_2027'], manualCrossings: [], manualSpotStamps: [], countries: [] };
 
             const [cfgRes, cloudRes] = await Promise.all([
                 fetch(`./passport.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
                 fetch(`${GAS_API_URL}?action=getStamps`).then(r => r.ok ? r.json() : null).catch(() => null)
             ]);
-
             if (cfgRes) passportCfg = { ...passportCfg, ...cfgRes };
-            passportCfgCache = passportCfg;
 
             cloudStampsRaw = (cloudRes?.ok && Array.isArray(cloudRes.stamps))
-                ? cloudRes.stamps.map(s => ({
-                    ...s,
-                    shape: normalizeShapeKey(s.shape),
-                    motif: normalizeMotifKey(s.motif),
-                    isCloud: true
-                }))
+                ? cloudRes.stamps.map(s => ({ ...s, shape: normalizeShapeKey(s.shape), motif: normalizeMotifKey(s.motif), isCloud: true }))
                 : [];
 
-            const tripIdSet = new Set(Array.isArray(passportCfg.trackedTrips) ? passportCfg.trackedTrips.filter(Boolean) : []);
-            cloudStampsRaw.forEach(s => { if (s.tripId) tripIdSet.add(s.tripId); });
-            (passportCfg.manualCrossings || []).forEach(mc => { if (mc.tripId) tripIdSet.add(mc.tripId); });
-            (passportCfg.manualSpotStamps || []).forEach(ms => { if (ms.tripId) tripIdSet.add(ms.tripId); });
+            const trackedList = Array.isArray(passportCfg.trackedTrips) ? passportCfg.trackedTrips.filter(Boolean) : [];
+            const trackedSet = new Set(trackedList);
+            const tripIdSet = new Set(trackedList);
+            cloudStampsRaw.forEach(s => s.tripId && tripIdSet.add(s.tripId));
+            (passportCfg.manualCrossings || []).forEach(mc => mc.tripId && tripIdSet.add(mc.tripId));
+            (passportCfg.manualSpotStamps || []).forEach(ms => ms.tripId && tripIdSet.add(ms.tripId));
 
-            const trackedSet = new Set(Array.isArray(passportCfg.trackedTrips) ? passportCfg.trackedTrips.filter(Boolean) : []);
             const tripResults = await Promise.all([...tripIdSet].map(async id => {
                 const [itin, data] = await Promise.all([
                     fetch(`../itinerary/${id}.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
                     fetch(`../data/${id}.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null)
                 ]);
-                const hasPublishedJournal = Boolean(data && data.isDraft !== true && data.hidden !== true && data.status !== 'draft');
-                publishedJournalMap.set(id, hasPublishedJournal);
-                const cleanTitle = (itin?.tripTitle || data?.tripTitle || id).split('｜').pop().trim();
-                tripTitleMap.set(id, cleanTitle);
+                publishedJournalMap.set(id, Boolean(data && data.isDraft !== true && data.hidden !== true && data.status !== 'draft'));
+                tripTitleMap.set(id, (itin?.tripTitle || data?.tripTitle || id).split('｜').pop().trim());
                 return { id, itin, isTracked: trackedSet.has(id) };
             }));
 
@@ -999,8 +858,7 @@
             });
 
             (passportCfg.manualCrossings || []).forEach((mc, idx) => {
-                if (!mc?.date) return;
-                if (!isPreviewMode && mc.date > todayStr) return;
+                if (!mc?.date || (!isPreviewMode && mc.date > todayStr)) return;
                 const country = normalizeCountry(mc.country);
                 if (country) baseUnlockedCountries.add(country);
                 crossings.push({
@@ -1012,15 +870,13 @@
             });
 
             tripResults.forEach(({ id, itin, isTracked }) => {
-                if (!isTracked || !itin) return;
-                if (!isPreviewMode && (itin.isDraft === true || itin.hidden === true)) return;
+                if (!isTracked || !itin || (!isPreviewMode && (itin.isDraft === true || itin.hidden === true))) return;
                 const tripCountry = normalizeCountry(itin.country || '');
                 const tripCleanTitle = tripTitleMap.get(id) || id;
 
                 if (tripCountry !== '台灣' && Array.isArray(itin.borderCrossings)) {
                     itin.borderCrossings.forEach((bc, idx) => {
-                        if (!bc?.date) return;
-                        if (!isPreviewMode && bc.date > todayStr) return;
+                        if (!bc?.date || (!isPreviewMode && bc.date > todayStr)) return;
                         const country = normalizeCountry(bc.country || tripCountry);
                         if (country) baseUnlockedCountries.add(country);
                         crossings.push({
@@ -1034,8 +890,7 @@
 
             allCrossings = crossings.sort((a, b) => {
                 if (a.date !== b.date) return b.date.localeCompare(a.date);
-                const rank = d => (d === 'departure' ? 1 : 0);
-                return rank(b.direction) - rank(a.direction);
+                return (b.direction === 'departure' ? 1 : 0) - (a.direction === 'departure' ? 1 : 0);
             });
 
             // 向下相容舊版 passport.json 中的 manualSpotStamps
@@ -1043,28 +898,20 @@
                 .filter(ms => ms?.spotName)
                 .map((ms, idx) => {
                     const preset = FlaneurStampEngine.inferStampPreset({
-                        name: ms.spotName,
-                        categoryLabel: ms.categoryLabel,
-                        category: ms.category,
-                        country: ms.country,
-                        region: ms.region
+                        name: ms.spotName, categoryLabel: ms.categoryLabel, category: ms.category,
+                        country: ms.country, region: ms.region
                     });
                     return {
-                        id: `legacy_${idx}`,
-                        name: String(ms.spotName).trim(),
+                        id: `legacy_${idx}`, name: String(ms.spotName).trim(),
                         country: normalizeCountry(ms.country || preset.country),
                         region: String(ms.region || preset.region || '').trim(),
-                        date: String(ms.date || '').trim(),
-                        tripId: String(ms.tripId || '').trim(),
-                        day: '',
-                        spotId: '',
+                        date: String(ms.date || '').trim(), tripId: String(ms.tripId || '').trim(),
+                        day: '', spotId: '',
                         category: FlaneurStampEngine.STAMP_CATEGORIES.some(c => c.key === ms.category) ? ms.category : preset.category,
                         shape: ms.shape ? normalizeShapeKey(ms.shape) : preset.shape,
                         motif: ms.motif ? normalizeMotifKey(ms.motif) : preset.motif,
-                        color: ms.color || preset.color,
-                        customImage: ms.customImage || '',
-                        note: ms.note || '',
-                        tripName: ms.tripName || tripTitleMap.get(ms.tripId) || '歷史補登紀錄',
+                        color: ms.color || preset.color, customImage: ms.customImage || '',
+                        note: ms.note || '', tripName: ms.tripName || tripTitleMap.get(ms.tripId) || '歷史補登紀錄',
                         isCloud: false
                     };
                 });
@@ -1079,33 +926,21 @@
            ===================================================================== */
         function rebuildGroupedSpotsAndRender() {
             const spotMap = new Map();
-            const combined = [...cloudStampsRaw, ...legacyManualStampsRaw];
             const unlockedSet = new Set(baseUnlockedCountries);
 
-            combined.forEach(item => {
+            [...cloudStampsRaw, ...legacyManualStampsRaw].forEach(item => {
                 const name = String(item.name || '').trim();
                 if (!name) return;
                 const country = normalizeCountry(item.country) || '其他';
-                if (country && country !== '其他' && (!item.date || item.date <= todayStr || isPreviewMode)) {
-                    unlockedSet.add(country);
-                }
+                if (country !== '其他' && (!item.date || item.date <= todayStr || isPreviewMode)) unlockedSet.add(country);
 
                 const key = name.toLowerCase();
                 if (!spotMap.has(key)) {
                     spotMap.set(key, {
-                        key,
-                        name,
-                        country,
-                        region: item.region || '',
-                        category: item.category || '',
-                        shape: normalizeShapeKey(item.shape),
-                        motif: normalizeMotifKey(item.motif),
-                        color: item.color || '#1B5AA6',
-                        customImage: item.customImage || '',
-                        datesSet: new Set(),
-                        visits: [],
-                        latestDate: item.date || '',
-                        hasCloud: false
+                        key, name, country, region: item.region || '', category: item.category || '',
+                        shape: normalizeShapeKey(item.shape), motif: normalizeMotifKey(item.motif),
+                        color: item.color || '#1B5AA6', customImage: item.customImage || '',
+                        datesSet: new Set(), visits: [], latestDate: item.date || '', hasCloud: false
                     });
                 }
 
@@ -1129,23 +964,16 @@
                 if (!entry.region && item.region) entry.region = item.region;
                 if (entry.country === '其他' && country !== '其他') entry.country = country;
 
-                entry.visits.push({
-                    ...item,
-                    country,
-                    tripName: item.tripName || tripTitleMap.get(item.tripId) || item.tripId || ''
-                });
+                entry.visits.push({ ...item, country, tripName: item.tripName || tripTitleMap.get(item.tripId) || item.tripId || '' });
             });
 
             groupedSpotStamps = [...spotMap.values()].map((s, idx) => {
                 const resolvedCategory = FlaneurStampEngine.STAMP_CATEGORIES.some(c => c.key === s.category)
                     ? s.category
                     : FlaneurStampEngine.inferCategoryFromMeta(s.name, '', false);
-                const categoryDef = FlaneurStampEngine.getCategoryDef(resolvedCategory);
                 return {
-                    ...s,
-                    uid: `sg-${idx}`,
-                    category: resolvedCategory,
-                    categoryDef,
+                    ...s, uid: `sg-${idx}`, category: resolvedCategory,
+                    categoryDef: FlaneurStampEngine.getCategoryDef(resolvedCategory),
                     visitCount: Math.max(1, s.datesSet.size || s.visits.length),
                     visits: s.visits.sort((a, b) => (b.date || '').localeCompare(a.date || ''))
                 };
@@ -1161,66 +989,48 @@
         }
 
         /* =====================================================================
-           5. 畫面渲染：進度卡、通關印章牆、11 大分類列與景點紀念章牆
+           5. 畫面渲染：總覽進度、通關印章牆、11 大分類列與景點紀念章牆
            ===================================================================== */
         function renderHeroSummary(unlockedCountries) {
-            const ordered = unlockedCountries.sort((a, b) => {
-                const prio = ['台灣', '日本', '韓國', '香港', '馬來西亞', '新加坡'];
-                const ia = prio.indexOf(a), ib = prio.indexOf(b);
-                if (ia !== -1 && ib !== -1) return ia - ib;
-                if (ia !== -1) return -1;
-                if (ib !== -1) return 1;
-                return a.localeCompare(b, 'zh-Hant');
-            });
+            const ordered = sortByPrio(unlockedCountries, ['台灣', '日本', '韓國', '香港', '馬來西亞', '新加坡']);
+            const pct = ((ordered.length / TOTAL_WORLD_TARGETS) * 100).toFixed(1);
 
-            const count = ordered.length;
-            const pct = ((count / TOTAL_WORLD_TARGETS) * 100).toFixed(1);
-            const limitedTotal = groupedSpotStamps.filter(s => s.categoryDef?.isLimited).length;
-
-            $('unlocked-count-num').textContent = count;
+            $('unlocked-count-num').textContent = ordered.length;
             $('unlocked-pct-label').textContent = `世界探索度 ${pct}%`;
             $('unlocked-progress-fill').style.width = `${Math.max(3, Math.min(100, Number(pct)))}%`;
             $('stat-crossing-count').textContent = allCrossings.length;
             $('stat-spot-count').textContent = groupedSpotStamps.length;
-            if ($('stat-limited-count')) $('stat-limited-count').textContent = limitedTotal;
+            $('stat-limited-count').textContent = groupedSpotStamps.filter(s => s.categoryDef?.isLimited).length;
 
-            $('unlocked-flags-wrap').innerHTML = ordered.map(c => {
-                const flagHtml = buildFlagImgHtml(c, 'on-dark') || '<span>🌐</span>';
-                return `<span class="unlocked-flag-chip">${flagHtml}<span>${escHtml(c)}</span></span>`;
-            }).join('');
+            $('unlocked-flags-wrap').innerHTML = ordered.map(c =>
+                `<span class="unlocked-flag-chip">${buildFlagImgHtml(c, 'on-dark') || '<span>🌐</span>'}<span>${escHtml(c)}</span></span>`
+            ).join('');
         }
 
         function renderSpotManagerActions() {
             const slot = $('spot-manager-actions');
             if (!slot) return;
-            if (cloudEditPassword) {
-                slot.innerHTML = `
-                    <button type="button" class="mgr-btn sage" onclick="openAddStampModal()">＋ 補蓋印章</button>
-                    <button type="button" class="mgr-btn" onclick="lockPassportEdit()">🔒 鎖定</button>`;
-            } else {
-                slot.innerHTML = `<button type="button" class="mgr-btn" onclick="unlockPassportEdit()">🔑 解鎖管理</button>`;
-            }
+            slot.innerHTML = cloudEditPassword
+                ? `<button type="button" class="mgr-btn sage" onclick="openAddStampModal()">＋ 補蓋印章</button>
+                   <button type="button" class="mgr-btn" onclick="lockPassportEdit()">🔒 鎖定</button>`
+                : `<button type="button" class="mgr-btn" onclick="unlockPassportEdit()">🔑 解鎖管理</button>`;
         }
 
         async function unlockPassportEdit() {
-            const pwd = prompt('請輸入你的雲端編輯密碼（與手帳記帳 / 隨手記相同）：');
+            const pwd = prompt('請輸入雲端編輯密碼：');
             if (!pwd) return false;
             try {
-                const res = await fetch(GAS_API_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                    body: JSON.stringify({ action: 'verifyPassword', password: pwd })
-                }).then(r => r.json());
+                const res = await callGasPost({ action: 'verifyPassword' }, pwd);
                 if (res?.ok) {
                     cloudEditPassword = pwd;
                     try { localStorage.setItem('flaneur_gas_pwd', pwd); } catch {}
                     renderSpotManagerActions();
                     return true;
                 }
-                alert(res?.error || '密碼錯誤，請重新確認！');
+                alert(res?.error || '密碼錯誤，請重新確認');
                 return false;
             } catch {
-                alert('雲端驗證連線失敗，請稍後再試。');
+                alert('雲端驗證失敗，請稍後再試');
                 return false;
             }
         }
@@ -1253,14 +1063,14 @@
                 : allCrossings.filter(c => c.country === currentCrossingCountry);
 
             if (!list.length) {
-                $('crossing-stamps-grid').innerHTML = `<div class="empty-state-box" style="grid-column:1 / -1;">目前沒有符合條件的出入境通關紀錄。</div>`;
+                $('crossing-stamps-grid').innerHTML = `<div class="empty-state-box" style="grid-column:1 / -1;">尚無符合條件的通關紀錄。</div>`;
                 return;
             }
 
             $('crossing-stamps-grid').innerHTML = list.map(item => {
                 const dirZh = item.direction === 'departure' ? '出境' : '入境';
                 return `
-                    <button type="button" class="crossing-stamp-btn" onclick="openCrossingModal('${escHtml(item.uid)}')" title="${escHtml(item.date + ' ' + item.country + ' ' + item.portCode + ' ' + dirZh)}">
+                    <button type="button" class="crossing-stamp-btn" onclick="openCrossingModal('${escHtml(item.uid)}')" title="${escHtml(`${item.date} ${item.country} ${item.portCode} ${dirZh}`)}">
                         <div class="crossing-svg-wrap">${buildCrossingSVG(item)}</div>
                         <div class="crossing-mini-caption">${escHtml(item.country)}・${escHtml(item.portName || item.portCode)}（${dirZh}）</div>
                     </button>`;
@@ -1279,7 +1089,7 @@
                 currentLimitedOnly = false;
             } else {
                 currentLimitedOnly = false;
-                currentSpotCategory = (currentSpotCategory === categoryKey) ? 'ALL' : categoryKey;
+                currentSpotCategory = currentSpotCategory === categoryKey ? 'ALL' : categoryKey;
             }
             renderSpotCategoryFilters();
             renderSpotsWall();
@@ -1292,18 +1102,20 @@
             renderSpotsWall();
         }
 
+        function resetSpotFilters() {
+            currentSpotCountry = 'ALL';
+            currentSpotCategory = 'ALL';
+            currentLimitedOnly = false;
+            currentSpotSearch = '';
+            $('spot-search-input').value = '';
+            renderSpotFilters();
+            renderSpotsWall();
+        }
+
         function renderSpotFilters() {
             const counts = {};
             groupedSpotStamps.forEach(s => { counts[s.country] = (counts[s.country] || 0) + 1; });
-            const prio = ['日本', '台灣', '馬來西亞', '新加坡', '韓國', '香港'];
-            const countries = Object.keys(counts).sort((a, b) => {
-                const ia = prio.indexOf(a), ib = prio.indexOf(b);
-                if (ia !== -1 && ib !== -1) return ia - ib;
-                if (ia !== -1) return -1;
-                if (ib !== -1) return 1;
-                return a.localeCompare(b, 'zh-Hant');
-            });
-
+            const countries = sortByPrio(Object.keys(counts), ['日本', '台灣', '馬來西亞', '新加坡', '韓國', '香港']);
             if (currentSpotCountry !== 'ALL' && !counts[currentSpotCountry]) currentSpotCountry = 'ALL';
 
             const pills = [
@@ -1328,13 +1140,10 @@
 
             const catBtns = FlaneurStampEngine.STAMP_CATEGORIES.map(cat => {
                 const cnt = stats.counts[cat.key] || 0;
-                const activeCls = currentSpotCategory === cat.key ? 'active' : '';
-                const emptyCls = cnt === 0 ? 'is-empty' : '';
-                const icon = extractCategoryIcon(cat);
                 return `
-                    <button type="button" class="capsule-btn cat-btn ${activeCls} ${emptyCls}"
+                    <button type="button" class="capsule-btn cat-btn ${currentSpotCategory === cat.key ? 'active' : ''} ${cnt === 0 ? 'is-empty' : ''}"
                         onclick="selectSpotCategory('${escHtml(cat.key)}')" title="${escHtml(cat.label)}">
-                        <span>${escHtml(icon)} ${escHtml(cat.shortLabel)}</span><span class="capsule-count">(${cnt})</span>
+                        <span>${escHtml(extractCategoryIcon(cat))} ${escHtml(cat.shortLabel)}</span><span class="capsule-count">(${cnt})</span>
                     </button>`;
             }).join('');
 
@@ -1357,19 +1166,16 @@
                 limitedOnly: currentLimitedOnly
             });
 
-            const list = !kw ? categoryFiltered : categoryFiltered.filter(s => {
-                const catLabel = s.categoryDef?.label || '';
-                const hay = `${s.name} ${s.country} ${s.region} ${catLabel} ${s.visits.map(v => `${v.tripName} ${v.note}`).join(' ')}`.toLowerCase();
-                return hay.includes(kw);
-            });
+            const list = !kw ? categoryFiltered : categoryFiltered.filter(s =>
+                `${s.name} ${s.country} ${s.region} ${s.categoryDef?.label || ''} ${s.visits.map(v => `${v.tripName} ${v.note}`).join(' ')}`.toLowerCase().includes(kw)
+            );
 
             if (!groupedSpotStamps.length) {
                 $('spot-stamps-grid').innerHTML = `
                     <div class="empty-state-box" style="grid-column:1 / -1;">
                         <div style="font-size:1.7rem;margin-bottom:6px;">💮</div>
                         <strong>尚無已收集的景點紀念印章</strong><br>
-                        請前往任一旅程的「📅 行程安排」，在喜歡的站點卡片按下「<strong>💮 收集景點章</strong>」，<br>
-                        或點右上方「🔑 解鎖管理 ➔ ＋ 補蓋印章」直接在此建立你的第一枚收藏印章！
+                        請在行程站點卡片按下「<strong>💮 收集景點章</strong>」，或點右上「🔑 解鎖管理 ➔ ＋ 補蓋印章」新增。
                     </div>`;
                 return;
             }
@@ -1382,23 +1188,16 @@
                 if (currentSpotSearch.trim()) filterParts.push(currentSpotSearch.trim());
                 $('spot-stamps-grid').innerHTML = `
                     <div class="empty-state-box" style="grid-column:1 / -1;">
-                        找不到符合「${escHtml(filterParts.join(' / '))}」的景點紀念印章。<br>
-                        <button type="button" class="mgr-btn" style="margin-top:10px;" onclick="currentSpotCountry='ALL';currentSpotCategory='ALL';currentLimitedOnly=false;currentSpotSearch='';$('spot-search-input').value='';renderSpotFilters();renderSpotsWall();">↺ 顯示全部印章</button>
+                        找不到符合「${escHtml(filterParts.join(' / '))}」的景點印章。<br>
+                        <button type="button" class="mgr-btn" style="margin-top:10px;" onclick="resetSpotFilters()">↺ 顯示全部印章</button>
                     </div>`;
                 return;
             }
 
             $('spot-stamps-grid').innerHTML = list.map(stamp => {
                 const visual = FlaneurStampEngine.renderStampVisualHTML({
-                    name: stamp.name,
-                    country: stamp.country,
-                    region: stamp.region,
-                    category: stamp.category,
-                    date: stamp.latestDate,
-                    shape: stamp.shape,
-                    motif: stamp.motif,
-                    color: stamp.color,
-                    customImage: stamp.customImage
+                    name: stamp.name, country: stamp.country, region: stamp.region, category: stamp.category,
+                    date: stamp.latestDate, shape: stamp.shape, motif: stamp.motif, color: stamp.color, customImage: stamp.customImage
                 });
                 return `
                     <button type="button" class="spot-stamp-btn" onclick="openSpotModal('${escHtml(stamp.uid)}')" title="${escHtml(stamp.name)}">
@@ -1409,7 +1208,7 @@
         }
 
         /* =====================================================================
-           6. 印章詳情彈窗（含 11 類分類、外框標示、遊記跳轉 ＆ 管理入口）
+           6. 印章詳情彈窗
            ===================================================================== */
         function openCrossingModal(uid) {
             const item = allCrossings.find(c => c.uid === uid);
@@ -1436,10 +1235,10 @@
                 </table>
                 ${item.tripId ? `
                     <div class="modal-action-row">
-                        ${hasJournal ? `<a href="../journal.html?trip=${encodeURIComponent(item.tripId)}&view=journal" class="modal-link-btn primary">📖 看實拍遊記</a>` : ''}
-                        <a href="../journal.html?trip=${encodeURIComponent(item.tripId)}&view=itinerary" class="modal-link-btn">📅 看行程攻略</a>
+                        ${hasJournal ? `<a href="../journal/?trip=${encodeURIComponent(item.tripId)}&view=journal" class="modal-link-btn primary">📖 看實拍遊記</a>` : ''}
+                        <a href="../journal/?trip=${encodeURIComponent(item.tripId)}&view=itinerary" class="modal-link-btn">📅 看行程攻略</a>
                     </div>
-                ` : `<div style="font-size:0.8rem;color:var(--text-light);">✨ 此筆為歷史護照紀錄（日後補寫遊記時可於 /admin/ 填入 tripId 自動串聯）。</div>`}
+                ` : `<div style="font-size:0.8rem;color:var(--text-light);">✨ 歷史補登紀錄（補寫遊記後可於後台填入 tripId 自動串聯）。</div>`}
             `;
             $('stamp-modal').classList.add('open');
         }
@@ -1449,20 +1248,12 @@
             if (!stamp) return;
             const flagHtml = buildFlagImgHtml(stamp.country) || '📍';
             const catDef = stamp.categoryDef || FlaneurStampEngine.getCategoryDef(stamp.category);
-            const catIcon = extractCategoryIcon(catDef);
             const shapeObj = FlaneurStampEngine.STAMP_SHAPES.find(s => s.key === stamp.shape);
-            const shapeLabel = shapeObj ? shapeObj.label.split(' / ').pop() : '雙層圓形框';
+            const shapeLabel = shapeObj ? shapeObj.label : '雙層圓形框';
 
             const previewHtml = FlaneurStampEngine.renderStampVisualHTML({
-                name: stamp.name,
-                country: stamp.country,
-                region: stamp.region,
-                category: stamp.category,
-                date: stamp.latestDate,
-                shape: stamp.shape,
-                motif: stamp.motif,
-                color: stamp.color,
-                customImage: stamp.customImage
+                name: stamp.name, country: stamp.country, region: stamp.region, category: stamp.category,
+                date: stamp.latestDate, shape: stamp.shape, motif: stamp.motif, color: stamp.color, customImage: stamp.customImage
             }, { noTilt: true });
 
             const visitsHtml = stamp.visits.map(v => {
@@ -1479,16 +1270,16 @@
                             <div class="modal-visit-ops">
                                 ${v.tripName ? `<span class="modal-visit-trip">${escHtml(v.tripName)}</span>` : ''}
                                 ${(cloudEditPassword && v.isCloud) ? `
-                                    <button type="button" class="mini-op-btn" onclick="openEditSingleVisitModal('${escHtml(v.id)}')" title="編輯此筆日期或備註">✏️</button>
-                                    <button type="button" class="mini-op-btn del" onclick="deleteCloudStampVisit('${escHtml(v.id)}','${escHtml(stamp.uid)}')" title="刪除此筆印章">🗑️</button>
+                                    <button type="button" class="mini-op-btn" onclick="openEditSingleVisitModal('${escHtml(v.id)}')" title="編輯">✏️</button>
+                                    <button type="button" class="mini-op-btn del" onclick="deleteCloudStampVisit('${escHtml(v.id)}','${escHtml(stamp.uid)}')" title="刪除">🗑️</button>
                                 ` : (!v.isCloud ? `<span class="modal-visit-trip">(JSON)</span>` : '')}
                             </div>
                         </div>
                         ${v.note ? `<div style="font-size:0.82rem;color:var(--text-main);margin:4px 0 6px;">📝 ${escHtml(v.note)}</div>` : ''}
                         ${v.tripId ? `
                             <div class="modal-action-row">
-                                ${hasJournal ? `<a href="../journal.html?trip=${encodeURIComponent(v.tripId)}&view=journal${spotQuery}${dayQuery}" class="modal-link-btn primary">📖 看實拍遊記</a>` : ''}
-                                <a href="../journal.html?trip=${encodeURIComponent(v.tripId)}&view=itinerary${spotQuery}${dayQuery}" class="modal-link-btn">📅 看行程攻略</a>
+                                ${hasJournal ? `<a href="../journal/?trip=${encodeURIComponent(v.tripId)}&view=journal${spotQuery}${dayQuery}" class="modal-link-btn primary">📖 看實拍遊記</a>` : ''}
+                                <a href="../journal/?trip=${encodeURIComponent(v.tripId)}&view=itinerary${spotQuery}${dayQuery}" class="modal-link-btn">📅 看行程攻略</a>
                             </div>` : ''}
                     </div>`;
             }).join('');
@@ -1498,14 +1289,14 @@
                 <h3 class="modal-title">${escHtml(stamp.name)}</h3>
                 <div class="modal-tags-row">
                     <span class="modal-pill">${flagHtml}<span>${escHtml(stamp.country)}${stamp.region ? '・' + escHtml(stamp.region) : ''}</span></span>
-                    <span class="modal-pill ${catDef.isLimited ? 'special' : 'sage'}" title="${escHtml(catDef.label)}">${catDef.isLimited ? '★ ' : ''}${escHtml(catIcon)} ${escHtml(catDef.shortLabel)}</span>
-                    <span class="modal-pill" title="${escHtml(shapeObj?.label || shapeLabel)}">${escHtml(shapeLabel)}</span>
+                    <span class="modal-pill ${catDef.isLimited ? 'special' : 'sage'}" title="${escHtml(catDef.label)}">${catDef.isLimited ? '★ ' : ''}${escHtml(extractCategoryIcon(catDef))} ${escHtml(catDef.shortLabel)}</span>
+                    <span class="modal-pill">${escHtml(shapeLabel)}</span>
                     <span class="modal-pill">累計造訪 ${stamp.visitCount} 次</span>
                     ${stamp.customImage ? `<span class="modal-pill">🖼️ 自訂圖樣</span>` : ''}
                 </div>
                 <div class="modal-visits-head">
-                    <div class="modal-visits-title">造訪足跡（共 ${stamp.visits.length} 筆紀錄）</div>
-                    ${(cloudEditPassword && stamp.hasCloud) ? `<button type="button" class="mgr-btn" onclick="openEditGroupModal('${escHtml(stamp.uid)}')">✏️ 修改名稱 / 換樣式</button>` : ''}
+                    <div class="modal-visits-title">造訪足跡（共 ${stamp.visits.length} 筆）</div>
+                    ${(cloudEditPassword && stamp.hasCloud) ? `<button type="button" class="mgr-btn" onclick="openEditGroupModal('${escHtml(stamp.uid)}')">✏️ 改名 / 換樣式</button>` : ''}
                 </div>
                 <div>${visitsHtml}</div>
             `;
@@ -1515,23 +1306,21 @@
         function closeStampModal() { $('stamp-modal').classList.remove('open'); }
 
         /* =====================================================================
-           7. 集冊內直接管理：補蓋隱藏景點、修改 11 類分類與外觀樣式
+           7. 集冊內管理：補蓋景點、修改分類與外觀樣式
            ===================================================================== */
         function initEditorControls() {
             if (editorControlsInited) return;
-            $('ed-category').innerHTML = FlaneurStampEngine.STAMP_CATEGORIES
-                .map(c => `<option value="${c.key}">${escHtml(c.label)}</option>`).join('');
-            $('ed-shape').innerHTML = FlaneurStampEngine.STAMP_SHAPES
-                .map(s => `<option value="${s.key}">${escHtml(s.label)}</option>`).join('');
-            $('ed-motif').innerHTML = FlaneurStampEngine.STAMP_MOTIFS
-                .map(m => `<option value="${m.key}">${escHtml(m.label)}</option>`).join('');
-            $('ed-color-swatches').innerHTML = FlaneurStampEngine.STAMP_COLORS
+            const eng = FlaneurStampEngine;
+            $('ed-category').innerHTML = eng.STAMP_CATEGORIES.map(c => `<option value="${c.key}">${escHtml(c.label)}</option>`).join('');
+            $('ed-shape').innerHTML = eng.STAMP_SHAPES.map(s => `<option value="${s.key}">${escHtml(s.label)}</option>`).join('');
+            $('ed-motif').innerHTML = eng.STAMP_MOTIFS.map(m => `<option value="${m.key}">${escHtml(m.label)}</option>`).join('');
+            $('ed-color-swatches').innerHTML = eng.STAMP_COLORS
                 .map(c => `<button type="button" class="swatch-btn" data-color="${c.key}" style="background:${c.key};" title="${escHtml(c.label)}" onclick="selectEditorColor('${c.key}')"></button>`).join('');
             editorControlsInited = true;
         }
 
         function populateEditorTripOptions(selectedTripId = '') {
-            const opts = [`<option value="">不綁定特定旅程（純收集印章）</option>`];
+            const opts = [`<option value="">不綁定旅程</option>`];
             tripTitleMap.forEach((title, id) => {
                 opts.push(`<option value="${escHtml(id)}" ${id === selectedTripId ? 'selected' : ''}>${escHtml(title)} (${escHtml(id)})</option>`);
             });
@@ -1547,37 +1336,29 @@
         }
 
         function onEditorCategoryChange() {
-            const selectedCat = $('ed-category').value;
             const preset = FlaneurStampEngine.inferStampPreset({
                 name: ($('ed-name')?.value || '').trim(),
                 country: ($('ed-country')?.value || '').trim(),
                 region: ($('ed-region')?.value || '').trim(),
-                category: selectedCat
+                category: $('ed-category').value
             });
             $('ed-shape').value = preset.shape;
             $('ed-motif').value = preset.motif;
             selectEditorColor(preset.color);
-            updateEditorPreview();
         }
 
         async function openAddStampModal() {
-            if (!cloudEditPassword) {
-                const ok = await unlockPassportEdit();
-                if (!ok) return;
-            }
+            if (!cloudEditPassword && !(await unlockPassportEdit())) return;
             initEditorControls();
             editorMode = 'add';
             editorTargetOldName = '';
             editorTargetVisit = null;
 
             const defCat = FlaneurStampEngine.getCategoryDef('rail');
-
-            $('editor-modal-title').textContent = '💮 補蓋隱藏景點印章';
-            $('editor-preview-hint').textContent = '可補蓋沒寫在行程表裡的私房景點或歷史造訪；若與現有印章同名但不同日期，將自動合併累計次數。';
+            $('editor-modal-title').textContent = '💮 補蓋景點印章';
+            $('editor-preview-hint').textContent = '補蓋私房景點或歷史造訪；同名不同日自動合併計次。';
             $('btn-editor-save').textContent = '💮 蓋章並收入集冊';
-            $('ed-date-wrap').style.display = 'flex';
-            $('ed-trip-wrap').style.display = 'flex';
-            $('ed-note-wrap').style.display = 'flex';
+            $('ed-date-wrap').style.display = $('ed-trip-wrap').style.display = $('ed-note-wrap').style.display = 'flex';
 
             $('ed-name').value = '';
             $('ed-country').value = '日本';
@@ -1605,12 +1386,10 @@
             editorTargetOldName = stamp.name;
             editorTargetVisit = stamp;
 
-            $('editor-modal-title').textContent = '✏️ 編輯印章名稱與外觀樣式';
-            $('editor-preview-hint').textContent = '修改名稱、分類、外框、圖樣、標準印章色或自訂圖片後，將一次同步更新此景點的所有造訪紀錄。';
-            $('btn-editor-save').textContent = '💾 儲存印章變更';
-            $('ed-date-wrap').style.display = 'none';
-            $('ed-trip-wrap').style.display = 'none';
-            $('ed-note-wrap').style.display = 'none';
+            $('editor-modal-title').textContent = '✏️ 編輯名稱與外觀樣式';
+            $('editor-preview-hint').textContent = '儲存後將同步更新此景點的所有造訪紀錄。';
+            $('btn-editor-save').textContent = '💾 儲存變更';
+            $('ed-date-wrap').style.display = $('ed-trip-wrap').style.display = $('ed-note-wrap').style.display = 'none';
 
             $('ed-name').value = stamp.name || '';
             $('ed-country').value = stamp.country || '';
@@ -1637,11 +1416,9 @@
             editorTargetVisit = visit;
 
             $('editor-modal-title').textContent = '✏️ 編輯單筆造訪紀錄';
-            $('editor-preview-hint').textContent = '可修改這筆紀錄的收集日期、關聯旅程、集章備註、景點分類或印章外觀。';
-            $('btn-editor-save').textContent = '💾 更新此筆紀錄';
-            $('ed-date-wrap').style.display = 'flex';
-            $('ed-trip-wrap').style.display = 'flex';
-            $('ed-note-wrap').style.display = 'flex';
+            $('editor-preview-hint').textContent = '可修改收集日期、關聯旅程、備註、分類或外觀。';
+            $('btn-editor-save').textContent = '💾 更新紀錄';
+            $('ed-date-wrap').style.display = $('ed-trip-wrap').style.display = $('ed-note-wrap').style.display = 'flex';
 
             const inferredCat = FlaneurStampEngine.STAMP_CATEGORIES.some(c => c.key === visit.category)
                 ? visit.category
@@ -1669,9 +1446,7 @@
             $('ed-name').value = item.name;
             if (item.country) $('ed-country').value = item.country;
             if (item.region) $('ed-region').value = item.region;
-            if (item.category && FlaneurStampEngine.STAMP_CATEGORIES.some(c => c.key === item.category)) {
-                $('ed-category').value = item.category;
-            }
+            if (item.category && FlaneurStampEngine.STAMP_CATEGORIES.some(c => c.key === item.category)) $('ed-category').value = item.category;
             if (item.shape) $('ed-shape').value = normalizeShapeKey(item.shape);
             if (item.motif) $('ed-motif').value = normalizeMotifKey(item.motif);
             if (item.customImage) $('ed-custom-img').value = item.customImage;
@@ -1695,7 +1470,7 @@
                 if (editorSimilarList.length) {
                     simBox.style.display = 'block';
                     simBox.innerHTML = `
-                        <div>💡 集冊裡已有相似名稱的印章，點擊可直接沿用相同名稱與樣式（不同日將自動合併計次）：</div>
+                        <div>💡 集冊已有相似名稱，點擊沿用名稱與樣式（不同日自動合併計次）：</div>
                         <div class="similar-chips">
                             ${editorSimilarList.map((it, i) => `
                                 <button type="button" class="similar-chip" onclick="applyEditorSimilarSuggestion(${i})">
@@ -1733,20 +1508,18 @@
 
         async function submitEditorModal() {
             const name = ($('ed-name')?.value || '').trim();
-            if (!name) return alert('請輸入印章名稱！');
+            if (!name) return alert('請輸入印章名稱');
 
             const btn = $('btn-editor-save');
             const origText = btn.textContent;
             btn.disabled = true;
-            btn.textContent = '⏳ 雲端同步中...';
-
+            btn.textContent = '⏳ 同步中…';
             const category = $('ed-category').value || 'landmark';
 
             try {
                 if (editorMode === 'editGroup') {
                     const groupData = {
-                        oldName: editorTargetOldName,
-                        name,
+                        oldName: editorTargetOldName, name,
                         country: normalizeCountry($('ed-country').value),
                         region: ($('ed-region').value || '').trim(),
                         category,
@@ -1760,17 +1533,7 @@
                         const oldNorm = editorTargetOldName.toLowerCase();
                         cloudStampsRaw = cloudStampsRaw.map(s =>
                             String(s.name || '').trim().toLowerCase() === oldNorm
-                                ? {
-                                    ...s,
-                                    name: groupData.name,
-                                    country: groupData.country,
-                                    region: groupData.region,
-                                    category: groupData.category,
-                                    shape: groupData.shape,
-                                    motif: groupData.motif,
-                                    color: groupData.color,
-                                    customImage: groupData.customImage
-                                }
+                                ? { ...s, ...groupData }
                                 : s
                         );
                         rebuildGroupedSpotsAndRender();
@@ -1817,12 +1580,11 @@
         }
 
         async function deleteCloudStampVisit(visitId, groupUid) {
-            if (!confirm('確定要從行旅集冊刪除這筆造訪印章紀錄嗎？')) return;
+            if (!confirm('確定要刪除這筆造訪印章紀錄嗎？')) return;
             try {
                 const res = await callGasPost({ action: 'deleteStamp', id: visitId });
                 if (res?.ok) {
-                    const prevGroup = groupedSpotStamps.find(s => s.uid === groupUid);
-                    const prevKey = prevGroup?.key;
+                    const prevKey = groupedSpotStamps.find(s => s.uid === groupUid)?.key;
                     cloudStampsRaw = cloudStampsRaw.filter(s => s.id !== visitId);
                     rebuildGroupedSpotsAndRender();
                     const updatedGroup = prevKey ? groupedSpotStamps.find(s => s.key === prevKey) : null;
