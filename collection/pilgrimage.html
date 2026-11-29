@@ -28,7 +28,7 @@
 </head>
 <body data-book="jp_goshuin">
 
-  <!-- === 1. 全站頂部導覽列 === -->
+  <!-- === 1. 頂部導覽列 === -->
   <header class="site-header">
     <div class="site-header-inner">
       <a class="brand-logo" href="../index.html">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•°</a>
@@ -42,7 +42,7 @@
     </div>
   </header>
 
-  <!-- === 2. 行旅集冊三大四字分頁列 === -->
+  <!-- === 2. 行旅集冊三分頁列 === -->
   <div class="collection-subbar">
     <div class="collection-subbar-inner">
       <nav class="collection-tabs" aria-label="行旅集冊分頁">
@@ -59,14 +59,13 @@
 
   <!-- === 3. 主內容區 === -->
   <main class="plg-main">
-
-    <!-- 冊頁橫幅與雙冊切換器 -->
+    <!-- 冊頁橫幅與雙冊切換 -->
     <section class="plg-hero">
       <div class="plg-hero-top">
         <div class="plg-title-group">
           <div id="plgHeroEyebrow" class="plg-eyebrow">JAPAN GOSHUIN BOOK</div>
           <h1 id="plgHeroTitle" class="plg-hero-title">⛩️ 日本・御朱印帳</h1>
-          <p id="plgHeroSubtitle" class="plg-hero-subtitle">47 都道府縣社寺參拜墨寶與主題巡禮</p>
+          <p id="plgHeroSubtitle" class="plg-hero-subtitle">47 都道府縣社寺墨寶與主題巡禮</p>
           <div id="bookSwitcher" class="book-switcher" role="tablist" aria-label="巡禮分冊切換"></div>
         </div>
         <div class="plg-hero-actions">
@@ -75,20 +74,20 @@
           </div>
         </div>
       </div>
-      <!-- KPI 統計條（由 JS 動態填入） -->
+      <!-- KPI 統計條 -->
       <div id="plgKpiStrip" class="plg-kpi-strip"></div>
     </section>
 
-    <!-- 冊內三種檢視切換 -->
+    <!-- 冊內檢視切換 -->
     <div class="plg-view-bar">
       <div class="plg-view-tabs" role="tablist" aria-label="冊內檢視模式">
-        <button type="button" class="plg-view-tab active" data-view="gallery">📖 我的集冊</button>
-        <button type="button" class="plg-view-tab" data-view="regions">🗾 47 縣制霸</button>
-        <button type="button" class="plg-view-tab" data-view="catalog">✨ 巡禮圖鑑</button>
+        <button type="button" class="plg-view-tab active" role="tab" data-view="gallery">📖 我的集冊</button>
+        <button type="button" class="plg-view-tab" role="tab" data-view="regions">🗾 47 縣制霸</button>
+        <button type="button" class="plg-view-tab" role="tab" data-view="catalog">✨ 巡禮圖鑑</button>
       </div>
     </div>
 
-    <!-- 檢視一：我的集冊（篩選列 ＋ 和紙卡片牆） -->
+    <!-- 檢視一：我的集冊 -->
     <section id="plgViewGallery">
       <div class="plg-filter-bar">
         <div class="plg-filter-row">
@@ -110,7 +109,7 @@
       <div id="plgGalleryGrid" class="plg-gallery"></div>
     </section>
 
-    <!-- 檢視二：47 都道府縣制霸 / 世界版圖 -->
+    <!-- 檢視二：47 縣制霸 / 世界版圖 -->
     <section id="plgViewRegions" style="display:none;">
       <div id="plgRegionsContainer"></div>
     </section>
@@ -121,7 +120,6 @@
       <div id="plgCatalogBanner" class="catalog-banner"></div>
       <div id="plgCatalogGrid" class="catalog-grid"></div>
     </section>
-
   </main>
 
   <!-- === 4. 詳情彈窗 === -->
@@ -149,10 +147,10 @@
           <input type="hidden" id="fId">
           <input type="hidden" id="fCatalogId">
 
-          <!-- 智慧搜尋：內建圖鑑 ＋ OpenStreetMap 即時查詢 -->
+          <!-- 智慧搜尋：內建圖鑑 ＋ OpenStreetMap -->
           <div class="osm-search-panel">
             <div class="osm-search-label"><span>🔎 智慧搜尋地標</span></div>
-            <div id="plgOsmHint" class="plg-field-hint" style="margin-bottom:8px;">優先比對內建圖鑑 ＋ 即時查詢 OpenStreetMap</div>
+            <div id="plgOsmHint" class="plg-field-hint" style="margin-bottom:8px;">比對內建圖鑑與 OpenStreetMap</div>
             <div class="osm-search-row">
               <input type="text" id="plgOsmInput" class="plg-input" autocomplete="off" placeholder="輸入社寺、古廟或教堂名稱…">
               <button type="button" id="plgOsmBtn" class="plg-btn plg-btn-primary plg-btn-sm">搜尋帶入</button>
@@ -226,18 +224,18 @@
               <input type="text" id="fImageFile" class="plg-input" placeholder="如：jp_tokyo_nezu.jpg">
               <div class="photo-preview-row">
                 <div id="fPhotoPreview" class="photo-preview-thumb">無圖</div>
-                <div class="plg-field-hint">圖檔傳至 R2 的 <code>_pilgrimage/</code> 後填檔名即可；留空將自動生成和紙卡面。</div>
+                <div class="plg-field-hint">圖檔傳至 R2 <code>_pilgrimage/</code> 後填檔名，留空自動生成和紙卡面。</div>
               </div>
             </div>
 
             <div class="plg-field">
               <label for="fLat">緯度 (Lat)</label>
-              <input type="text" id="fLat" class="plg-input" placeholder="35.7202">
+              <input type="text" id="fLat" class="plg-input" inputmode="decimal" placeholder="35.7202">
             </div>
 
             <div class="plg-field">
               <label for="fLng">經度 (Lng)</label>
-              <input type="text" id="fLng" class="plg-input" placeholder="139.7607">
+              <input type="text" id="fLng" class="plg-input" inputmode="decimal" placeholder="139.7607">
             </div>
 
             <div class="plg-field">
@@ -249,7 +247,7 @@
               <label for="fDay">天數 / 站點 ID</label>
               <div style="display:flex;gap:8px;">
                 <input type="text" id="fDay" class="plg-input" placeholder="如：Day 03" style="flex:1;">
-                <input type="text" id="fSpotId" class="plg-input" placeholder="站點 ID" style="flex:1;">
+                <input type="text" id="fSpotId" class="plg-input" aria-label="站點 ID" placeholder="站點 ID" style="flex:1;">
               </div>
             </div>
 
