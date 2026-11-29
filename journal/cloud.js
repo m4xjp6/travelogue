@@ -1,7 +1,7 @@
 /* =====================================================================
    °•* Flâneur *•° 雲端同步、站點隨手記、素材庫、景點集章與旅遊小冊引擎
-   檔案：assets/journal-cloud.js
-   相依：assets/stamp-engine.js、assets/journal-core.js（須在其之後載入）
+   檔案：journal/cloud.js
+   相依：../assets/stamp-engine.js、./core.js（須在其之後載入）
    ===================================================================== */
 
 /* === 1. 本模組專屬狀態 === */
@@ -21,7 +21,7 @@ let editingNoteId = null;
 let showLibraryNoteForm = false;
 let libraryFormRating = 0;
 
-// 行程卡片內建隨手記編輯狀態
+// 行程卡片內建隨手記狀態
 let activeInlineSpotIndex = null;
 let editingInlineNoteId = null;
 let inlineFormRating = 0;
@@ -33,7 +33,7 @@ let stampControlsInited = false;
 let modalSpotSuggestNames = [];
 let modalSimilarStamps = [];
 
-// 向下相容舊版 Google 試算表曾儲存過的框型與圖樣鍵值
+// 向下相容舊版 Google 試算表的框型與圖樣鍵值
 const LEGACY_STAMP_SHAPE_MAP = { flower: 'badge', shrine: 'goshuin', shuin: 'goshuin', perforations: 'ticket' };
 const LEGACY_STAMP_MOTIF_MAP = {
     torii: 'shrine', mountain: 'nature', snow_ice: 'nature', boat: 'nature',
@@ -43,37 +43,40 @@ const LEGACY_STAMP_MOTIF_MAP = {
 
 function normalizeStampShapeKey(raw) {
     const k = LEGACY_STAMP_SHAPE_MAP[raw] || raw;
-    if (typeof FlaneurStampEngine !== 'undefined' && FlaneurStampEngine.STAMP_SHAPES.some(s => s.key === k)) {
-        return k;
-    }
-    return 'circle';
+    return (typeof FlaneurStampEngine !== 'undefined' && FlaneurStampEngine.STAMP_SHAPES.some(s => s.key === k)) ? k : 'circle';
 }
 
 function normalizeStampMotifKey(raw) {
     const k = LEGACY_STAMP_MOTIF_MAP[raw] || raw;
-    if (typeof FlaneurStampEngine !== 'undefined' && FlaneurStampEngine.STAMP_MOTIFS.some(m => m.key === k)) {
-        return k;
-    }
-    return 'landmark';
+    return (typeof FlaneurStampEngine !== 'undefined' && FlaneurStampEngine.STAMP_MOTIFS.some(m => m.key === k)) ? k : 'landmark';
+}
+
+function getLocalNowStr() {
+    const now = new Date();
+    return `${todayISO()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
 
 /* === 2. Google 試算表雲端同步核心 === */
-async function callGasPost(payload) {
+async function callGasPost(payload, pwdOverride = null) {
     const res = await fetch(GAS_API_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 避開 CORS 預檢請求
-        body: JSON.stringify({ ...payload, password: cloudEditPassword })
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 避開 CORS 預檢
+        body: JSON.stringify({ ...payload, password: pwdOverride ?? cloudEditPassword })
     });
     return res.json();
 }
 
-async function loadCloudData() {
-    cloudSyncState = 'loading';
+function renderAllCloudViews() {
     renderBudgetPanel();
     renderChecklistPanel();
     renderNotesPanel();
     refreshItinerarySpotNotes();
     refreshItinerarySpotStamps();
+}
+
+async function loadCloudData() {
+    cloudSyncState = 'loading';
+    renderAllCloudViews();
 
     try {
         const pwdQuery = cloudEditPassword ? `&password=${encodeURIComponent(cloudEditPassword)}` : '';
@@ -104,33 +107,24 @@ async function loadCloudData() {
         cloudSyncState = 'error';
     }
 
-    renderBudgetPanel();
-    renderChecklistPanel();
-    renderNotesPanel();
-    refreshItinerarySpotNotes();
-    refreshItinerarySpotStamps();
+    renderAllCloudViews();
 }
 
 async function unlockCloudEdit() {
-    const pwd = prompt('請輸入你的雲端編輯密碼（Apps Script 中設定的 EDIT_PASSWORD）：');
+    const pwd = prompt('請輸入雲端編輯密碼：');
     if (!pwd) return false;
     try {
-        const res = await fetch(GAS_API_URL, {
-            method: 'POST',
-            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ action: 'verifyPassword', password: pwd })
-        }).then(r => r.json());
-
+        const res = await callGasPost({ action: 'verifyPassword' }, pwd);
         if (res?.ok) {
             cloudEditPassword = pwd;
             try { localStorage.setItem('flaneur_gas_pwd', pwd); } catch {}
-            await loadCloudData(); // 解鎖後同步拉取私密隨手記事
+            await loadCloudData(); // 解鎖後同步載入私人隨手記
             return true;
         }
-        alert(res?.error || '密碼錯誤，請再確認一次！');
+        alert(res?.error || '密碼錯誤，請重新確認');
         return false;
     } catch {
-        alert('連線雲端驗證失敗，請稍後再試。');
+        alert('雲端驗證連線失敗，請稍後再試');
         return false;
     }
 }
@@ -143,26 +137,22 @@ function lockCloudEdit() {
     editingInlineNoteId = null;
     showLibraryNoteForm = false;
     cloudNotes = [];
-    // 印章資料為公開展示內容，鎖定時僅關閉彈窗、不清空已讀取的印章清單
+    // 印章屬公開展示資料，鎖定時僅關閉彈窗、不清空已載入清單
     closeStampModal();
     try { localStorage.removeItem('flaneur_gas_pwd'); } catch {}
-    renderBudgetPanel();
-    renderChecklistPanel();
-    renderNotesPanel();
-    refreshItinerarySpotNotes();
-    refreshItinerarySpotStamps();
+    renderAllCloudViews();
 }
 
 function buildCloudAuthBarHTML() {
-    const syncTag = cloudSyncState === 'loading' ? '⏳ 雲端同步中...' : (cloudSyncState === 'error' ? '⚠️ 雲端連線失敗' : '☁️ Google 試算表已連線');
+    const syncTag = cloudSyncState === 'loading' ? '⏳ 同步中…' : (cloudSyncState === 'error' ? '⚠️ 連線失敗' : '☁️ 試算表已連線');
     return `
         <div class="cloud-auth-bar">
             <div class="cloud-auth-status">
-                <span>${cloudEditPassword ? '🔓 編輯已解鎖' : '🔒 唯讀瀏覽模式'}</span>
+                <span>${cloudEditPassword ? '🔓 編輯已解鎖' : '🔒 唯讀模式'}</span>
                 <span style="color:var(--text-light);font-weight:500;">｜ ${syncTag}</span>
             </div>
             <div class="cloud-auth-actions">
-                <button type="button" class="cloud-btn" onclick="loadCloudData()">↻ 重新同步</button>
+                <button type="button" class="cloud-btn" onclick="loadCloudData()">↻ 同步</button>
                 ${cloudEditPassword
                     ? `<button type="button" class="cloud-btn" onclick="lockCloudEdit()">🔒 鎖定</button>`
                     : `<button type="button" class="cloud-btn primary" onclick="unlockCloudEdit()">🔑 解鎖編輯</button>`}
@@ -171,7 +161,7 @@ function buildCloudAuthBarHTML() {
 }
 
 /* =====================================================================
-   3. 💰 統一台幣（NT$）互動記帳面板
+   3. 💰 台幣（NT$）互動記帳面板
    ===================================================================== */
 function renderBudgetPanel() {
     const bContainer = $('pack-budget');
@@ -187,8 +177,8 @@ function renderBudgetPanel() {
     combinedList.forEach(i => { sum[sum[i.category] !== undefined ? i.category : '其他'] += Number(i.twdAmount) || 0; });
     const totalTWD = Object.values(sum).reduce((a, b) => a + b, 0);
     const cloudOnlyTWD = cloudExpenses.reduce((a, b) => a + (Number(b.twdAmount) || 0), 0);
-
     const avgPerDayTWD = Math.round(totalTWD / Math.max(1, normalizedDays.length));
+
     const catRows = [
         { key: '交通', name: '🚄 交通車資', color: '#6B8EAD' },
         { key: '住宿', name: '🏨 住宿費用', color: '#8B7268' },
@@ -232,7 +222,7 @@ function renderBudgetPanel() {
                     <div style="font-size:1.35rem;font-weight:700;color:#B84A39;">NT$${totalTWD.toLocaleString()}</div>
                 </div>
             </div>
-            <div class="budget-stacked-bar" title="點擊色塊可篩選下方花費明細">
+            <div class="budget-stacked-bar" title="點擊色塊篩選明細">
                 ${totalTWD > 0 ? catRows.filter(c => sum[c.key] > 0).map(c => {
                     const w = (sum[c.key] / totalTWD * 100).toFixed(2);
                     const pct = Math.round(sum[c.key] / totalTWD * 100);
@@ -240,9 +230,9 @@ function renderBudgetPanel() {
                 }).join('') : ''}
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:0.8rem;color:var(--text-light);">
-                <span>雲端實支：NT$${cloudOnlyTWD.toLocaleString()} ｜ 日均約 NT$${avgPerDayTWD.toLocaleString()}</span>
+                <span>雲端實支：NT$${cloudOnlyTWD.toLocaleString()} ｜ 日均 NT$${avgPerDayTWD.toLocaleString()}</span>
                 <label style="display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:var(--text-dark);font-weight:600;">
-                    <input type="checkbox" ${includeBaselineEstimates ? 'checked' : ''} onchange="includeBaselineEstimates=this.checked;renderBudgetPanel();"> 併入行程預估項目
+                    <input type="checkbox" ${includeBaselineEstimates ? 'checked' : ''} onchange="includeBaselineEstimates=this.checked;renderBudgetPanel();"> 併入預估項目
                 </label>
             </div>
             <div class="budget-legend-grid">
@@ -261,12 +251,12 @@ function renderBudgetPanel() {
         ${cloudEditPassword ? `
             <div class="expense-form-panel" id="expense-form-panel">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:0.94rem;color:var(--accent-brown-dark);">${editingItem ? '✏️ 編輯花費（可覆蓋實際帳單台幣金額）' : '➕ 新增一筆花費（自動依消費日換算台幣）'}</strong>
+                    <strong style="font-size:0.94rem;color:var(--accent-brown-dark);">${editingItem ? '✏️ 編輯花費' : '➕ 新增花費'}</strong>
                     ${editingItem ? `<button type="button" class="cloud-btn" onclick="cancelEditExpense()">取消編輯</button>` : ''}
                 </div>
                 <div class="exp-form-grid">
                     <div class="exp-field">
-                        <label>消費日期（抓當日匯率）</label>
+                        <label>消費日期</label>
                         <input type="date" id="exp-date" class="exp-input" value="${escHtml(fDate)}" onchange="fetchRateForForm()">
                     </div>
                     <div class="exp-field">
@@ -289,10 +279,10 @@ function renderBudgetPanel() {
                     </div>
                     <div class="exp-field full">
                         <label>項目名稱</label>
-                        <input type="text" id="exp-title" class="exp-input" placeholder="例如：新源隆白咖啡、KLIA Ekspres、紀念品" value="${escHtml(fTitle)}">
+                        <input type="text" id="exp-title" class="exp-input" placeholder="如：白咖啡、機場快線、紀念品" value="${escHtml(fTitle)}">
                     </div>
                     <div class="exp-field">
-                        <label>刷卡 / 消費幣別</label>
+                        <label>消費幣別</label>
                         <select id="exp-cur" class="exp-select" onchange="onCurrencyChange()">
                             ${[
                                 ['TWD', 'TWD 台幣 (NT$)'], ['MYR', 'MYR 馬幣 (RM)'], ['SGD', 'SGD 新幣 (S$)'],
@@ -313,23 +303,23 @@ function renderBudgetPanel() {
                         </div>
                     </div>
                     <div class="exp-field">
-                        <label>台幣結算金額 NT$（對帳後可直接修改）</label>
-                        <input type="number" id="exp-twd" class="exp-input" placeholder="自動換算，亦可手動改" value="${fTwd}" style="font-weight:700;color:#B84A39;">
+                        <label>台幣結算 NT$（可手動覆蓋）</label>
+                        <input type="number" id="exp-twd" class="exp-input" placeholder="自動換算" value="${fTwd}" style="font-weight:700;color:#B84A39;">
                     </div>
                     <div class="exp-field full">
                         <label class="exp-check-row">
                             <input type="checkbox" id="exp-fee" ${fFee ? 'checked' : ''} onchange="recalcFormTWD()">
-                            <span>加計 <strong>1.5% 海外刷卡手續費</strong>（刷外幣時自動估算）</span>
+                            <span>加計 <strong>1.5% 海外刷卡手續費</strong></span>
                         </label>
                     </div>
                     <div class="exp-field full">
-                        <label>備註（選填）</label>
-                        <input type="text" id="exp-note" class="exp-input" placeholder="例如：永豐卡、已核對帳單、2人平分" value="${escHtml(fNote)}">
+                        <label>備註</label>
+                        <input type="text" id="exp-note" class="exp-input" placeholder="如：永豐卡、已對帳、2 人平分" value="${escHtml(fNote)}">
                     </div>
                 </div>
                 <div class="exp-form-footer">
-                    <span class="exp-rate-hint" id="exp-rate-hint">💡 選擇外幣與消費日期會自動抓取當日參考匯率</span>
-                    <button type="button" class="cloud-btn primary" id="btn-save-exp" onclick="submitExpenseForm()">${editingItem ? '💾 更新雲端紀錄' : '💾 儲存至 Google 試算表'}</button>
+                    <span class="exp-rate-hint" id="exp-rate-hint">💡 選外幣與日期會自動抓參考匯率</span>
+                    <button type="button" class="cloud-btn primary" id="btn-save-exp" onclick="submitExpenseForm()">${editingItem ? '💾 更新紀錄' : '💾 儲存至雲端'}</button>
                 </div>
             </div>
         ` : ''}
@@ -363,12 +353,12 @@ function renderBudgetPanel() {
                                 <div class="expense-item-amount">NT$${Number(i.twdAmount).toLocaleString()}</div>
                                 ${(!i.isBaseline && cloudEditPassword) ? `
                                     <div class="expense-row-ops">
-                                        <button type="button" class="icon-mini-btn" onclick="startEditExpense('${escHtml(i.id)}')" title="編輯 / 更新實際帳單金額">✏️ 編輯</button>
+                                        <button type="button" class="icon-mini-btn" onclick="startEditExpense('${escHtml(i.id)}')" title="編輯">✏️ 編輯</button>
                                         <button type="button" class="icon-mini-btn del" onclick="deleteCloudExpense('${escHtml(i.id)}')" title="刪除">🗑️</button>
                                     </div>` : ''}
                             </div>
                         </div>`;
-                }).join('') : `<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">目前尚無符合條件的花費紀錄</div>`}
+                }).join('') : `<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">尚無符合條件的花費紀錄</div>`}
             </div>
         </div>`;
 
@@ -421,22 +411,22 @@ async function fetchRateForForm(showFeedback = false) {
         recalcFormTWD();
         return;
     }
-    if (hint) hint.textContent = `⏳ 查詢 ${date} ${cur} ➔ TWD 匯率中...`;
+    if (hint) hint.textContent = `⏳ 查詢 ${date} ${cur} ➔ TWD 匯率中…`;
     try {
         const res = await fetch(`${GAS_API_URL}?action=rate&from=${encodeURIComponent(cur)}&date=${encodeURIComponent(date)}`).then(r => r.json());
         if (res?.ok && res.rate) {
             if ($('exp-rate')) $('exp-rate').value = res.rate;
             recalcFormTWD();
             if (hint) hint.textContent = res.isFallback
-                ? `✅ 已套用最新參考匯率 1 ${cur} = ${res.rate} TWD（${date} 尚未公布歷史匯率）`
-                : `✅ 已套用 ${res.dateUsed} 匯率：1 ${cur} = ${res.rate} TWD`;
+                ? `✅ 套用最新匯率 1 ${cur} = ${res.rate} TWD`
+                : `✅ 套用 ${res.dateUsed} 匯率：1 ${cur} = ${res.rate} TWD`;
             return;
         }
     } catch {}
     const fb = FALLBACK_TWD_RATES[cur] || 1;
     if ($('exp-rate')) $('exp-rate').value = fb;
     recalcFormTWD();
-    if (hint && showFeedback) hint.textContent = `⚠️ 暫改用預設參考匯率 ${fb}，你也可以直接手動修改`;
+    if (hint && showFeedback) hint.textContent = `⚠️ 暫用參考匯率 ${fb}，可手動修改`;
 }
 
 function startEditExpense(id) {
@@ -454,11 +444,11 @@ async function submitExpenseForm() {
     const title = ($('exp-title').value || '').trim();
     const twdAmount = Math.round(Number($('exp-twd').value) || 0);
     const origAmount = Number($('exp-orig').value) || twdAmount;
-    if (!title) return alert('請輸入花費項目名稱！');
-    if (!twdAmount) return alert('請輸入金額！');
+    if (!title) return alert('請輸入花費項目名稱');
+    if (!twdAmount) return alert('請輸入金額');
 
     const btn = $('btn-save-exp');
-    btn.disabled = true; btn.textContent = '⏳ 同步中...';
+    btn.disabled = true; btn.textContent = '⏳ 同步中…';
 
     const itemData = {
         id: editingExpenseId || `exp_${Date.now()}`,
@@ -485,17 +475,17 @@ async function submitExpenseForm() {
             editingExpenseId = null;
             renderBudgetPanel();
         } else {
-            alert(res?.error || '儲存失敗，請確認密碼是否正確');
-            btn.disabled = false; btn.textContent = '💾 儲存至 Google 試算表';
+            alert(res?.error || '儲存失敗，請確認密碼');
+            btn.disabled = false; btn.textContent = '💾 儲存至雲端';
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
-        btn.disabled = false; btn.textContent = '💾 儲存至 Google 試算表';
+        btn.disabled = false; btn.textContent = '💾 儲存至雲端';
     }
 }
 
 async function deleteCloudExpense(id) {
-    if (!confirm('確定要從 Google 試算表刪除這筆花費紀錄嗎？')) return;
+    if (!confirm('確定要刪除這筆花費紀錄嗎？')) return;
     try {
         const res = await callGasPost({ action: 'deleteExpense', id });
         if (res?.ok) {
@@ -513,32 +503,32 @@ async function deleteCloudExpense(id) {
    ===================================================================== */
 function getSuggestedChecklistForTrip() {
     const common = [
-        { group: '證件與入境', text: '護照正本（確認效期滿 6 個月以上）' },
-        { group: '證件與入境', text: '機票電子憑證、飯店訂房確認單離線存檔' },
-        { group: '交通與票券', text: '海外刷卡信用卡（開啟海外刷卡 / 確認免年費與回饋）' },
-        { group: '電子與網路', text: '行動電源（限隨身手提上機）與充電線' },
-        { group: '電子與網路', text: '海外 eSIM 或實體網卡設定完成' },
-        { group: '個人藥品雜項', text: '個人常備藥品（腸胃藥、止痛藥、OK繃）' }
+        { group: '證件與入境', text: '護照正本（效期滿 6 個月以上）' },
+        { group: '證件與入境', text: '機票電子憑證、飯店確認單離線存檔' },
+        { group: '交通與票券', text: '海外刷卡信用卡（開啟海外刷卡）' },
+        { group: '電子與網路', text: '行動電源（隨身手提上機）與充電線' },
+        { group: '電子與網路', text: '海外 eSIM 或實體網卡' },
+        { group: '個人藥品雜項', text: '常備藥品（腸胃藥、止痛藥、OK繃）' }
     ];
     if (tripId.includes('malaysia')) {
         return [
-            { group: '證件與入境', text: '馬來西亞 MDAC 電子入境卡（出發前 3 天內線上免費填寫）' },
-            { group: '證件與入境', text: '新加坡 SG Arrival Card（入境前 3 天內線上免費填寫）' },
+            { group: '證件與入境', text: '馬來西亞 MDAC 電子入境卡（出發前 3 天內填寫）' },
+            { group: '證件與入境', text: '新加坡 SG Arrival Card（入境前 3 天內填寫）' },
             ...common,
-            { group: '交通與票券', text: '下載 Grab App 並事先綁定信用卡' },
-            { group: '交通與票券', text: '確認 ETS 電動列車車票與跨國包車聯絡資訊' },
-            { group: '電子與網路', text: '英規三腳（Type G）萬國轉接頭' },
-            { group: '衣物與鞋履', text: '折疊晴雨傘、防曬乳、太陽眼鏡（防熱帶午後雷陣雨）' },
-            { group: '衣物與鞋履', text: '輕薄長袖外套（火車、商場與劇場冷氣強）' }
+            { group: '交通與票券', text: '下載 Grab App 並綁定信用卡' },
+            { group: '交通與票券', text: '確認 ETS 車票與跨國包車聯絡資訊' },
+            { group: '電子與網路', text: '英規三腳（Type G）轉接頭' },
+            { group: '衣物與鞋履', text: '晴雨傘、防曬乳、太陽眼鏡' },
+            { group: '衣物與鞋履', text: '輕薄長袖外套（商場與車廂冷氣強）' }
         ];
     }
     if (tripId.includes('tohoku') || currentTripTimezone === 'Asia/Tokyo') {
         return [
             { group: '證件與入境', text: 'Visit Japan Web 入境與海關 QR Code 截圖' },
             ...common,
-            { group: '交通與票券', text: 'Suica / ICOCA 交通卡儲值（或綁定 Apple Pay）' },
-            { group: '衣物與鞋履', text: '防風保暖外套、發熱衣、手套、毛帽、簡易冰爪' },
-            { group: '個人藥品雜項', text: '暖暖包（手握式＋貼式，防低溫手機掉電）' }
+            { group: '交通與票券', text: 'Suica / ICOCA 儲值（或綁定 Apple Pay）' },
+            { group: '衣物與鞋履', text: '保暖外套、發熱衣、手套、毛帽、簡易冰爪' },
+            { group: '個人藥品雜項', text: '暖暖包（防低溫手機掉電）' }
         ];
     }
     return common;
@@ -553,11 +543,7 @@ function renderChecklistPanel() {
     const pct = total > 0 ? Math.round((done / total) * 100) : 0;
 
     const groups = {};
-    cloudChecklist.forEach(item => {
-        const g = item.group || '必備物品';
-        if (!groups[g]) groups[g] = [];
-        groups[g].push(item);
-    });
+    cloudChecklist.forEach(item => { (groups[item.group || '必備物品'] ||= []).push(item); });
 
     box.innerHTML = `
         ${buildCloudAuthBarHTML()}
@@ -569,7 +555,7 @@ function renderChecklistPanel() {
             </div>
             <div class="chk-progress-bar"><div class="chk-progress-fill" style="width:${pct}%;"></div></div>
             <div style="font-size:0.78rem;color:var(--text-light);">
-                ${total === 0 ? '尚未建立本趟旅程的行前準備清單' : (pct === 100 ? '🎉 太棒了！行前物品已全數準備就緒，安心出發！' : '點擊項目即可打勾並即時同步至 Google 試算表')}
+                ${total === 0 ? '尚未建立行前準備清單' : (pct === 100 ? '🎉 已全數準備就緒！' : '點擊項目打勾並同步至雲端')}
             </div>
         </div>
 
@@ -583,7 +569,7 @@ function renderChecklistPanel() {
                         <option value="電子與網路">📱 電子與網路</option>
                         <option value="個人藥品雜項">💊 藥品雜項</option>
                     </select>
-                    <input type="text" id="chk-text" class="exp-input" placeholder="新增準備項目（如：轉接頭、泳衣...）" onkeydown="if(event.key==='Enter')addChecklistItem()">
+                    <input type="text" id="chk-text" class="exp-input" placeholder="新增準備項目（如：轉接頭、泳衣…）" onkeydown="if(event.key==='Enter')addChecklistItem()">
                     <button type="button" class="cloud-btn sage" onclick="addChecklistItem()">＋ 新增</button>
                 </div>
             ` : ''}
@@ -591,8 +577,8 @@ function renderChecklistPanel() {
             ${total === 0 ? `
                 <div class="draft-empty-box" style="margin:8px 0;padding:28px 16px;">
                     <div style="font-size:1.8rem;margin-bottom:6px;">🧳</div>
-                    <div style="margin-bottom:12px;">這趟旅程還沒有行前準備清單喔！</div>
-                    <button type="button" class="cloud-btn sage" onclick="importSuggestedChecklist()">✨ 一鍵匯入本趟建議清單</button>
+                    <div style="margin-bottom:12px;">尚無行前準備清單</div>
+                    <button type="button" class="cloud-btn sage" onclick="importSuggestedChecklist()">✨ 一鍵匯入建議清單</button>
                 </div>
             ` : Object.entries(groups).map(([gName, items]) => {
                 const gDone = items.filter(i => i.checked).length;
@@ -614,10 +600,7 @@ function renderChecklistPanel() {
 }
 
 async function importSuggestedChecklist() {
-    if (!cloudEditPassword) {
-        const ok = await unlockCloudEdit();
-        if (!ok) return;
-    }
+    if (!cloudEditPassword && !(await unlockCloudEdit())) return;
     const nowTs = Date.now();
     const items = getSuggestedChecklistForTrip().map((it, idx) => ({
         id: `chk_${nowTs}_${idx}`, tripId, group: it.group, text: it.text, checked: false
@@ -667,7 +650,7 @@ async function toggleChecklistItem(id, checked) {
         const res = await callGasPost({ action: 'toggleChecklist', id, checked });
         if (!res?.ok) {
             target.checked = !checked;
-            alert(res?.error || '更新狀態失敗');
+            alert(res?.error || '更新失敗');
             renderChecklistPanel();
         }
     } catch {
@@ -696,12 +679,11 @@ async function deleteChecklistItem(id) {
 }
 
 /* =====================================================================
-   5. ⭐ 星級評價小工具 ＆ 行程站點內建隨手記
+   5. ⭐ 星級評價與行程站點內建隨手記
    ===================================================================== */
 function formatStarsText(rating) {
     const r = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
-    if (!r) return '';
-    return '★'.repeat(r) + '☆'.repeat(5 - r);
+    return r ? '★'.repeat(r) + '☆'.repeat(5 - r) : '';
 }
 
 function buildStarPickerHTML(mode, rating, chIndex = 0) {
@@ -717,7 +699,7 @@ function buildStarPickerHTML(mode, rating, chIndex = 0) {
             ${cur > 0
                 ? `<span style="font-size:0.75rem;color:#B7791F;font-weight:700;margin-left:4px;">${cur}.0 ★</span>
                    <button type="button" class="star-clear-btn" onclick="${handler(0)}">清除</button>`
-                : `<span style="font-size:0.74rem;color:var(--text-light);margin-left:4px;">未評分（選填）</span>`}
+                : `<span style="font-size:0.74rem;color:var(--text-light);margin-left:4px;">未評分</span>`}
         </div>`;
 }
 
@@ -746,9 +728,9 @@ function refreshItinerarySpotNotes() {
             const ratedCount = cloudNotes.filter(n => n.rating > 0).length;
             unlockSlot.innerHTML = `
                 <div class="itin-unlock-bar">
-                    <span>🔓 <strong>編輯已解鎖</strong>（本趟 ${cloudNotes.length} 則筆記・${ratedCount} 筆評分・${tripStampCount} 枚印章）</span>
+                    <span>🔓 <strong>編輯已解鎖</strong>（${cloudNotes.length} 則筆記・${ratedCount} 筆評分・${tripStampCount} 枚印章）</span>
                     <div class="itin-unlock-actions">
-                        <a href="passport.html" class="cloud-btn" style="text-decoration:none;">🛂 護照印章牆</a>
+                        <a href="../collection/?tab=stamps" class="cloud-btn" style="text-decoration:none;">📍 景點印記</a>
                         <button type="button" class="cloud-btn sage" onclick="jumpToNotesLibrary()">📋 寫作素材庫</button>
                         <button type="button" class="cloud-btn" onclick="lockCloudEdit()">🔒 鎖定</button>
                     </div>
@@ -756,16 +738,16 @@ function refreshItinerarySpotNotes() {
         } else {
             unlockSlot.innerHTML = `
                 <div class="itin-unlock-bar">
-                    <span>🔒 隨手記與集章目前為唯讀狀態${tripStampCount > 0 ? `（本趟已收 ${tripStampCount} 枚印章）` : ''}</span>
+                    <span>🔒 隨手記與集章唯讀中${tripStampCount > 0 ? `（本趟已收 ${tripStampCount} 枚印章）` : ''}</span>
                     <div class="itin-unlock-actions">
-                        <a href="passport.html" class="cloud-btn" style="text-decoration:none;">🛂 護照印章牆</a>
+                        <a href="../collection/?tab=stamps" class="cloud-btn" style="text-decoration:none;">📍 景點印記</a>
                         <button type="button" class="cloud-btn primary" onclick="unlockCloudEdit()">🔑 解鎖編輯</button>
                     </div>
                 </div>`;
         }
     }
 
-    currentChaptersList.forEach((ch, chIndex) => renderSingleSpotNoteMount(chIndex));
+    currentChaptersList.forEach((_, chIndex) => renderSingleSpotNoteMount(chIndex));
 }
 
 function renderSingleSpotNoteMount(chIndex) {
@@ -774,7 +756,7 @@ function renderSingleSpotNoteMount(chIndex) {
     const mount = $(`spot-notes-mount-${chIndex}`);
     if (!ch || !starSlot || !mount) return;
 
-    // 未解鎖時完全不顯示私人筆記與星級
+    // 未解鎖時不顯示私人筆記與星級
     if (!cloudEditPassword) {
         starSlot.innerHTML = '';
         mount.innerHTML = '';
@@ -783,12 +765,9 @@ function renderSingleSpotNoteMount(chIndex) {
 
     const spotNotes = getNotesForSpot(ch._dayKey, ch._pureName);
     const ratedNotes = spotNotes.filter(n => n.rating > 0);
-    if (ratedNotes.length) {
-        const avg = (ratedNotes.reduce((a, b) => a + b.rating, 0) / ratedNotes.length).toFixed(1).replace(/\.0$/, '');
-        starSlot.innerHTML = `<span class="spot-star-badge" title="我的旅途評分">★ ${avg}</span>`;
-    } else {
-        starSlot.innerHTML = '';
-    }
+    starSlot.innerHTML = ratedNotes.length
+        ? `<span class="spot-star-badge" title="我的評分">★ ${(ratedNotes.reduce((a, b) => a + b.rating, 0) / ratedNotes.length).toFixed(1).replace(/\.0$/, '')}</span>`
+        : '';
 
     const isFormOpen = activeInlineSpotIndex === chIndex;
     if (!spotNotes.length && !isFormOpen) {
@@ -805,8 +784,8 @@ function renderSingleSpotNoteMount(chIndex) {
     mount.innerHTML = `
         <div class="spot-notes-section">
             <div class="spot-notes-head">
-                <span>📝 此站隨手記與評價（${spotNotes.length} 則）</span>
-                ${!isFormOpen ? `<button type="button" class="icon-mini-btn" onclick="openSpotNoteEditorByIndex(${chIndex})">＋ 新增一則</button>` : ''}
+                <span>📝 此站隨手記（${spotNotes.length} 則）</span>
+                ${!isFormOpen ? `<button type="button" class="icon-mini-btn" onclick="openSpotNoteEditorByIndex(${chIndex})">＋ 新增</button>` : ''}
             </div>
 
             ${spotNotes.map(n => {
@@ -837,10 +816,10 @@ function renderSingleSpotNoteMount(chIndex) {
                             ${NOTE_TAGS.map(t => `<option value="${t.key}" ${t.key === fTag ? 'selected' : ''}>${t.icon} ${t.key}</option>`).join('')}
                         </select>
                     </div>
-                    <textarea id="inline-note-content-${chIndex}" class="note-textarea" style="min-height:76px;" placeholder="記下【${escHtml(ch._pureName)}】的真實口感、排隊時間、避坑細節或當下心情...">${escHtml(fContent)}</textarea>
+                    <textarea id="inline-note-content-${chIndex}" class="note-textarea" style="min-height:76px;" placeholder="記下【${escHtml(ch._pureName)}】的口感、排隊時間、避坑細節或心情…">${escHtml(fContent)}</textarea>
                     <div class="spot-inline-row" style="justify-content:flex-end;">
                         <button type="button" class="cloud-btn" onclick="closeInlineSpotNoteEditor(${chIndex})">取消</button>
-                        <button type="button" class="cloud-btn primary" id="btn-save-inline-${chIndex}" onclick="submitInlineSpotNote(${chIndex})">${editingItem ? '💾 更新筆記' : '💾 儲存至雲端'}</button>
+                        <button type="button" class="cloud-btn primary" id="btn-save-inline-${chIndex}" onclick="submitInlineSpotNote(${chIndex})">${editingItem ? '💾 更新' : '💾 儲存'}</button>
                     </div>
                 </div>
             ` : ''}
@@ -848,15 +827,11 @@ function renderSingleSpotNoteMount(chIndex) {
 }
 
 async function openSpotNoteEditorByIndex(chIndex, editNoteId = null) {
-    if (!cloudEditPassword) {
-        const ok = await unlockCloudEdit();
-        if (!ok) return;
-    }
+    if (!cloudEditPassword && !(await unlockCloudEdit())) return;
     const ch = currentChaptersList[chIndex];
     if (!ch) return;
 
-    const card = $(`itin-card-${ch.id}`);
-    if (card) card.classList.add('open');
+    $(`itin-card-${ch.id}`)?.classList.add('open');
 
     activeInlineSpotIndex = chIndex;
     editingInlineNoteId = editNoteId;
@@ -865,8 +840,7 @@ async function openSpotNoteEditorByIndex(chIndex, editNoteId = null) {
 
     refreshItinerarySpotNotes();
     setTimeout(() => {
-        const formEl = $(`spot-inline-form-${chIndex}`);
-        formEl?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        $(`spot-inline-form-${chIndex}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
         $(`inline-note-content-${chIndex}`)?.focus();
     }, 60);
 }
@@ -888,15 +862,12 @@ async function submitInlineSpotNote(chIndex) {
     const ch = currentChaptersList[chIndex];
     if (!ch) return;
     const content = ($(`inline-note-content-${chIndex}`)?.value || '').trim();
-    if (!content && !inlineFormRating) return alert('請輸入記事內容，或先點選星級評分！');
+    if (!content && !inlineFormRating) return alert('請輸入內容或點選星級');
 
     const btn = $(`btn-save-inline-${chIndex}`);
-    if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中...'; }
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中…'; }
 
     const oldItem = editingInlineNoteId ? cloudNotes.find(n => n.id === editingInlineNoteId) : null;
-    const now = new Date();
-    const localNow = `${todayISO()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
     const noteData = {
         id: editingInlineNoteId || `note_${Date.now()}`,
         tripId,
@@ -905,7 +876,7 @@ async function submitInlineSpotNote(chIndex) {
         tag: normalizeNoteTag($(`inline-note-tag-${chIndex}`)?.value || '心情碎片'),
         content: content || `（給予 ${inlineFormRating} 顆星評價）`,
         rating: inlineFormRating,
-        createdAt: oldItem?.createdAt || localNow
+        createdAt: oldItem?.createdAt || getLocalNowStr()
     };
 
     try {
@@ -923,16 +894,16 @@ async function submitInlineSpotNote(chIndex) {
             renderNotesPanel();
         } else {
             alert(res?.error || '儲存失敗');
-            if (btn) { btn.disabled = false; btn.textContent = '💾 儲存至雲端'; }
+            if (btn) { btn.disabled = false; btn.textContent = '💾 儲存'; }
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
-        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存至雲端'; }
+        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存'; }
     }
 }
 
 /* =====================================================================
-   6. 📋 寫作素材庫（原隨手記事分頁升級：三維度篩選 ＆ 雙格式匯出）
+   6. 📋 寫作素材庫（三維度篩選與雙格式匯出）
    ===================================================================== */
 function getSpotOptionsForDay(dayKey) {
     const targetDays = (!dayKey || dayKey === '行前' || dayKey === 'ALL')
@@ -949,8 +920,7 @@ function getSpotOptionsForDay(dayKey) {
 function updateNoteSpotSuggestions() {
     const dayVal = $('note-day')?.value || 'Day 01';
     const dl = $('note-spot-list');
-    if (!dl) return;
-    dl.innerHTML = getSpotOptionsForDay(dayVal).map(s => `<option value="${escHtml(s)}"></option>`).join('');
+    if (dl) dl.innerHTML = getSpotOptionsForDay(dayVal).map(s => `<option value="${escHtml(s)}"></option>`).join('');
 }
 
 function getFilteredNotesForLibrary() {
@@ -994,10 +964,9 @@ function renderNotesPanel() {
                     私人寫作素材庫（未公開）
                 </div>
                 <p style="margin:0 0 16px;font-size:0.86rem;">
-                    旅途中於「📅 行程安排」各站點寫下的隨手記與星級評價，都會自動彙整在這裡。<br>
-                    為保護草稿隱私，請先輸入編輯密碼解鎖檢視與匯出素材。
+                    站點隨手記與星級評價皆彙整於此，請先輸入密碼解鎖檢視。
                 </p>
-                <button type="button" class="cloud-btn primary" onclick="unlockCloudEdit()">🔑 解鎖寫作素材庫</button>
+                <button type="button" class="cloud-btn primary" onclick="unlockCloudEdit()">🔑 解鎖素材庫</button>
             </div>`;
         return;
     }
@@ -1009,24 +978,20 @@ function renderNotesPanel() {
     const fSpot = editingItem?.spot || '';
     const fTag = normalizeNoteTag(editingItem?.tag || '心情碎片');
     const fContent = editingItem?.content || '';
-    if (editingItem && libraryFormRating === 0 && editingItem.rating > 0) {
-        libraryFormRating = editingItem.rating;
-    }
-
     const filteredNotes = getFilteredNotesForLibrary();
 
     box.innerHTML = `
         ${buildCloudAuthBarHTML()}
 
         <div class="notes-quick-toggle-bar">
-            <span>💡 景點筆記建議直接寫在「📅 行程安排」各站點卡片；零碎雜記可在此補記。</span>
-            <button type="button" class="cloud-btn primary" onclick="toggleLibraryNoteForm()">${isFormVisible ? '▲ 收合表單' : '＋ 補記零碎雜記'}</button>
+            <span>💡 景點筆記可寫在「📅 行程安排」卡片；零碎雜記於此補記。</span>
+            <button type="button" class="cloud-btn primary" onclick="toggleLibraryNoteForm()">${isFormVisible ? '▲ 收合表單' : '＋ 補記雜記'}</button>
         </div>
 
         ${isFormVisible ? `
             <div class="expense-form-panel" id="note-form-panel">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
-                    <strong style="font-size:0.94rem;color:var(--accent-brown-dark);">${editingItem ? '✏️ 編輯素材筆記' : '📝 補記一筆（同步至 Google 試算表）'}</strong>
+                    <strong style="font-size:0.94rem;color:var(--accent-brown-dark);">${editingItem ? '✏️ 編輯素材' : '📝 補記一筆'}</strong>
                     <button type="button" class="cloud-btn" onclick="cancelEditNote()">取消</button>
                 </div>
                 <div class="exp-form-grid">
@@ -1043,32 +1008,32 @@ function renderNotesPanel() {
                         </select>
                     </div>
                     <div class="exp-field full">
-                        <label>對應站點（選填，留空即為不綁定景點之雜記）</label>
-                        <input type="text" id="note-spot" class="exp-input" list="note-spot-list" placeholder="點選當日站點，或自由輸入新地點" value="${escHtml(fSpot)}">
+                        <label>對應站點（留空為零碎雜記）</label>
+                        <input type="text" id="note-spot" class="exp-input" list="note-spot-list" placeholder="選擇當日站點或自由輸入" value="${escHtml(fSpot)}">
                         <datalist id="note-spot-list"></datalist>
                     </div>
                     <div class="exp-field full">
-                        <label>星級評價（選填）</label>
+                        <label>星級評價</label>
                         <div id="library-star-wrap">${buildStarPickerHTML('library', libraryFormRating)}</div>
                     </div>
                     <div class="exp-field full">
                         <label>記事內容</label>
-                        <textarea id="note-content" class="note-textarea" placeholder="記下搭車心情、行前備忘、機場好物或想放進遊記的句子...">${escHtml(fContent)}</textarea>
+                        <textarea id="note-content" class="note-textarea" placeholder="記下搭車心情、行前備忘或遊記靈感…">${escHtml(fContent)}</textarea>
                     </div>
                 </div>
                 <div class="exp-form-footer">
-                    <span class="exp-rate-hint">💡 存檔後將即時同步回對應的行程站點卡片</span>
-                    <button type="button" class="cloud-btn primary" id="btn-save-note" onclick="submitNoteForm()">${editingItem ? '💾 更新這則素材' : '💾 儲存至素材庫'}</button>
+                    <span class="exp-rate-hint">💡 存檔後同步回對應站點卡片</span>
+                    <button type="button" class="cloud-btn primary" id="btn-save-note" onclick="submitNoteForm()">${editingItem ? '💾 更新素材' : '💾 儲存素材'}</button>
                 </div>
             </div>
         ` : ''}
 
         <div class="expense-detail-panel">
             <div class="notes-library-head">
-                <h4 style="margin:0;font-size:0.98rem;color:#3B4D54;">📋 寫作素材庫（共 ${filteredNotes.length} / ${cloudNotes.length} 則）</h4>
+                <h4 style="margin:0;font-size:0.98rem;color:#3B4D54;">📋 寫作素材庫（${filteredNotes.length} / ${cloudNotes.length} 則）</h4>
                 <div class="notes-copy-bar">
                     <button type="button" class="cloud-btn sage" id="btn-copy-draft" onclick="copyNotesMaterial('draft')">📋 複製結構化草稿</button>
-                    <button type="button" class="cloud-btn slate" id="btn-copy-ai" onclick="copyNotesMaterial('ai')">🤖 複製 AI 遊記素材包</button>
+                    <button type="button" class="cloud-btn slate" id="btn-copy-ai" onclick="copyNotesMaterial('ai')">🤖 複製 AI 素材包</button>
                 </div>
             </div>
 
@@ -1078,7 +1043,7 @@ function renderNotesPanel() {
                     ${dayOptions.map(d => `<option value="${escHtml(d)}" ${currentNoteDayFilter === d ? 'selected' : ''}>${escHtml(d)}</option>`).join('')}
                 </select>
                 <select class="exp-select" onchange="currentNoteTagFilter=this.value;renderNotesPanel();">
-                    <option value="ALL" ${currentNoteTagFilter === 'ALL' ? 'selected' : ''}>全部分類標籤</option>
+                    <option value="ALL" ${currentNoteTagFilter === 'ALL' ? 'selected' : ''}>全部標籤</option>
                     ${NOTE_TAGS.map(t => `<option value="${t.key}" ${currentNoteTagFilter === t.key ? 'selected' : ''}>${t.icon} ${t.key}</option>`).join('')}
                 </select>
                 <select class="exp-select" onchange="currentNoteRatingFilter=this.value;renderNotesPanel();">
@@ -1111,7 +1076,7 @@ function renderNotesPanel() {
                             </div>
                             <div class="note-content">${escHtml(n.content)}</div>
                         </div>`;
-                }).join('') : `<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">目前沒有符合條件的素材筆記，可直接在「📅 行程安排」的景點卡片裡隨手寫下第一則紀錄！</div>`}
+                }).join('') : `<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">尚無符合條件的素材筆記</div>`}
             </div>
         </div>`;
 
@@ -1136,15 +1101,12 @@ function cancelEditNote() {
 
 async function submitNoteForm() {
     const content = ($('note-content')?.value || '').trim();
-    if (!content && !libraryFormRating) return alert('請輸入記事內容或選擇星級！');
+    if (!content && !libraryFormRating) return alert('請輸入記事內容或選擇星級');
 
     const btn = $('btn-save-note');
-    btn.disabled = true; btn.textContent = '⏳ 同步中...';
+    btn.disabled = true; btn.textContent = '⏳ 同步中…';
 
     const oldItem = editingNoteId ? cloudNotes.find(n => n.id === editingNoteId) : null;
-    const now = new Date();
-    const localNow = `${todayISO()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
     const noteData = {
         id: editingNoteId || `note_${Date.now()}`,
         tripId,
@@ -1153,7 +1115,7 @@ async function submitNoteForm() {
         tag: normalizeNoteTag($('note-tag').value || '心情碎片'),
         content: content || `（給予 ${libraryFormRating} 顆星評價）`,
         rating: libraryFormRating,
-        createdAt: oldItem?.createdAt || localNow
+        createdAt: oldItem?.createdAt || getLocalNowStr()
     };
 
     try {
@@ -1170,11 +1132,11 @@ async function submitNoteForm() {
             refreshItinerarySpotNotes();
         } else {
             alert(res?.error || '儲存失敗');
-            btn.disabled = false; btn.textContent = '💾 儲存至素材庫';
+            btn.disabled = false; btn.textContent = '💾 儲存素材';
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
-        btn.disabled = false; btn.textContent = '💾 儲存至素材庫';
+        btn.disabled = false; btn.textContent = '💾 儲存素材';
     }
 }
 
@@ -1196,7 +1158,7 @@ async function deleteCloudNote(id) {
 
 async function copyNotesMaterial(mode = 'draft') {
     const list = getFilteredNotesForLibrary().slice().reverse();
-    if (!list.length) return alert('目前沒有可複製的素材筆記');
+    if (!list.length) return alert('目前沒有可複製的素材');
 
     const byDay = new Map();
     list.forEach(n => {
@@ -1226,11 +1188,11 @@ async function copyNotesMaterial(mode = 'draft') {
     let outputText = `# ${tripTitle}｜旅途寫作素材\n\n${sections.join('\n\n')}`;
     if (mode === 'ai') {
         outputText = [
-            `請根據以下我在「${tripTitle}」旅途中記錄的實測素材與星級評價，協助我潤飾整理成溫暖、有畫面感的繁體中文遊記草稿。`,
+            `請根據以下我在「${tripTitle}」旅途中記錄的實測素材與星級評價，協助潤飾整理成溫暖、有畫面感的繁體中文遊記草稿。`,
             `整理需求：`,
-            `1. 依天數與站點分段，保留我的真實口感、排隊時間、星級評價與避坑提醒。`,
-            `2. 遇到「避坑提醒」或「實用情報」時，可額外整理成簡短的重點提示。`,
-            `3. 語氣自然親切，不要過度浮誇，適合直接貼回我的電子旅行手帳（data/${tripId}.json）。`,
+            `1. 依天數與站點分段，保留真實口感、排隊時間、星級評價與避坑提醒。`,
+            `2. 遇到「避坑提醒」或「實用情報」時，額外整理成簡短重點提示。`,
+            `3. 語氣自然親切，適合貼回電子旅行手帳（data/${tripId}.json）。`,
             ``,
             `=== 旅途原始素材開始 ===`,
             outputText
@@ -1246,16 +1208,16 @@ async function copyNotesMaterial(mode = 'draft') {
     }
 
     const btnId = mode === 'ai' ? 'btn-copy-ai' : 'btn-copy-draft';
-    const origText = mode === 'ai' ? '🤖 複製 AI 遊記素材包' : '📋 複製結構化草稿';
+    const origText = mode === 'ai' ? '🤖 複製 AI 素材包' : '📋 複製結構化草稿';
     const btn = $(btnId);
     if (btn) {
-        btn.textContent = '✔ 已複製到剪貼簿！';
+        btn.textContent = '✔ 已複製！';
         setTimeout(() => { btn.textContent = origText; }, 1800);
     }
 }
 
 /* =====================================================================
-   7. 📖 旅遊小冊產生器（@media print 專屬 PDF 排版）
+   7. 📖 旅遊小冊產生器（@media print PDF 排版）
    ===================================================================== */
 function openBookletModal() {
     const overlay = $('booklet-modal-overlay');
@@ -1267,7 +1229,6 @@ function openBookletModal() {
         privWrap.style.display = cloudEditPassword ? 'flex' : 'none';
         privChk.checked = false;
     }
-
     overlay.classList.add('open');
 }
 
@@ -1355,7 +1316,7 @@ function generateAndPrintBooklet() {
                         <div>住宿飯店<strong>${cachedMergedHotels.length} 間</strong></div>
                     </div>
                     <div class="pb-cover-foot" style="margin-top:12px;">
-                        ${incPersonalNotes ? '含個人實測星級與旅途隨手記 ｜ ' : ''}匯出日期：${todayISO()}
+                        ${incPersonalNotes ? '含個人星級與隨手記 ｜ ' : ''}匯出日期：${todayISO()}
                     </div>
                 </div>
             </section>`);
@@ -1364,7 +1325,7 @@ function generateAndPrintBooklet() {
     if ((incVouchers && cachedMergedHotels.length) || (incTransit && cachedTransits.length)) {
         let secHtml = `<section class="pb-section-page">`;
         if (incVouchers && cachedMergedHotels.length) {
-            secHtml += `<h2 class="pb-section-title">🏨 住宿憑證與通關地址速查</h2>`;
+            secHtml += `<h2 class="pb-section-title">🏨 住宿憑證與地址速查</h2>`;
             secHtml += cachedMergedHotels.map(h => `
                 <div class="pb-hotel-card">
                     <div class="pb-hotel-head">
@@ -1380,7 +1341,7 @@ function generateAndPrintBooklet() {
         }
         if (incTransit && cachedTransits.length) {
             secHtml += `
-                <h2 class="pb-section-title" style="margin-top:14px;">🚄 重要交通與跨城移動時刻表</h2>
+                <h2 class="pb-section-title" style="margin-top:14px;">🚄 重要交通與跨城時刻表</h2>
                 <table class="pb-transit-table">
                     <thead><tr><th>天數</th><th>時間</th><th>動線與交通方式</th><th>席次 / 預估車資</th></tr></thead>
                     <tbody>
@@ -1443,10 +1404,10 @@ function generateAndPrintBooklet() {
                 <section class="pb-day-page">
                     <div class="pb-day-banner">
                         <h2>${escHtml(dayObj.day)}｜${escHtml(dayObj.itinDayTitle || dayObj.dayTitle || '')}</h2>
-                        <div class="pb-day-banner-meta">📍 ${escHtml(dayObj.region || '')} ｜ 當日區域移動約 ${moveSummary} ｜ 預估交通 NT$${dayCost.toLocaleString()}</div>
+                        <div class="pb-day-banner-meta">📍 ${escHtml(dayObj.region || '')} ｜ 當日移動約 ${moveSummary} ｜ 預估交通 NT$${dayCost.toLocaleString()}</div>
                     </div>
                     ${spotCards.join('')}
-                    ${incMemo ? `<div class="pb-memo-box"><span class="pb-memo-title">✍️ 旅途隨筆 / 車站紀念章留白區</span></div>` : ''}
+                    ${incMemo ? `<div class="pb-memo-box"><span class="pb-memo-title">✍️ 旅途隨筆 / 紀念章留白區</span></div>` : ''}
                 </section>`);
         });
     }
@@ -1454,11 +1415,7 @@ function generateAndPrintBooklet() {
     if (incChecklist) {
         const srcList = cloudChecklist.length ? cloudChecklist : getSuggestedChecklistForTrip().map(i => ({ ...i, checked: false }));
         const grouped = {};
-        srcList.forEach(item => {
-            const g = item.group || '必備物品';
-            if (!grouped[g]) grouped[g] = [];
-            grouped[g].push(item);
-        });
+        srcList.forEach(item => { (grouped[item.group || '必備物品'] ||= []).push(item); });
         htmlParts.push(`
             <section class="pb-checklist-page">
                 <h2 class="pb-section-title">✅ 行前準備確認清單</h2>
@@ -1474,12 +1431,11 @@ function generateAndPrintBooklet() {
 
     container.innerHTML = htmlParts.join('');
     closeBookletModal();
-
     setTimeout(() => window.print(), 180);
 }
 
 /* =====================================================================
-   8. 💮 行程站點主動收集景點印章（11 分類 × 15 外框 × 13 圖樣 × 11 標準色）
+   8. 💮 行程站點主動收集景點印章（11 分類 × 15 外框 × 13 圖樣 × 11 色）
    ===================================================================== */
 function getStampsForSpot(ch) {
     if (!ch || !Array.isArray(cloudStamps) || !cloudStamps.length) return [];
@@ -1494,7 +1450,7 @@ function refreshItinerarySpotStamps() {
 
         if (slot) {
             slot.innerHTML = spotStamps.length
-                ? `<span class="spot-stamp-badge" title="已收入旅遊護照">💮 ${spotStamps.length > 1 ? `已收 ${spotStamps.length} 章` : '已收印章'}</span>`
+                ? `<span class="spot-stamp-badge" title="已收入行旅集冊">💮 ${spotStamps.length > 1 ? `已收 ${spotStamps.length} 章` : '已收印章'}</span>`
                 : '';
         }
         if (btn) {
@@ -1508,33 +1464,19 @@ function refreshItinerarySpotStamps() {
 
 function initStampModalControls() {
     if (stampControlsInited || typeof FlaneurStampEngine === 'undefined') return;
-    const catSel = $('stp-category');
-    const shapeSel = $('stp-shape');
-    const motifSel = $('stp-motif');
-    const swatchBox = $('stp-color-swatches');
-
-    if (catSel) {
-        catSel.innerHTML = FlaneurStampEngine.STAMP_CATEGORIES
-            .map(c => `<option value="${c.key}">${escHtml(c.label)}</option>`).join('');
-    }
-    if (shapeSel) {
-        shapeSel.innerHTML = FlaneurStampEngine.STAMP_SHAPES
-            .map(s => `<option value="${s.key}">${escHtml(s.label)}</option>`).join('');
-    }
-    if (motifSel) {
-        motifSel.innerHTML = FlaneurStampEngine.STAMP_MOTIFS
-            .map(m => `<option value="${m.key}">${escHtml(m.label)}</option>`).join('');
-    }
-    if (swatchBox) {
-        swatchBox.innerHTML = FlaneurStampEngine.STAMP_COLORS
+    const eng = FlaneurStampEngine;
+    if ($('stp-category')) $('stp-category').innerHTML = eng.STAMP_CATEGORIES.map(c => `<option value="${c.key}">${escHtml(c.label)}</option>`).join('');
+    if ($('stp-shape')) $('stp-shape').innerHTML = eng.STAMP_SHAPES.map(s => `<option value="${s.key}">${escHtml(s.label)}</option>`).join('');
+    if ($('stp-motif')) $('stp-motif').innerHTML = eng.STAMP_MOTIFS.map(m => `<option value="${m.key}">${escHtml(m.label)}</option>`).join('');
+    if ($('stp-color-swatches')) {
+        $('stp-color-swatches').innerHTML = eng.STAMP_COLORS
             .map(c => `<button type="button" class="stamp-color-swatch" data-color="${c.key}" style="background:${c.key};" title="${escHtml(c.label)}" onclick="selectStampColor('${c.key}')"></button>`).join('');
     }
     stampControlsInited = true;
 }
 
 function selectStampColor(colorKey) {
-    const input = $('stp-color');
-    if (input) input.value = colorKey;
+    if ($('stp-color')) $('stp-color').value = colorKey;
     document.querySelectorAll('#stp-color-swatches .stamp-color-swatch').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.color.toUpperCase() === String(colorKey || '').toUpperCase());
     });
@@ -1543,12 +1485,11 @@ function selectStampColor(colorKey) {
 
 function onStampCategoryChange() {
     if (typeof FlaneurStampEngine === 'undefined') return updateStampModalPreview();
-    const selectedCat = $('stp-category')?.value || 'landmark';
     const preset = FlaneurStampEngine.inferStampPreset({
         name: ($('stp-name')?.value || '').trim(),
         country: ($('stp-country')?.value || '').trim(),
         region: ($('stp-region')?.value || '').trim(),
-        category: selectedCat
+        category: $('stp-category')?.value || 'landmark'
     });
     if ($('stp-shape')) $('stp-shape').value = preset.shape;
     if ($('stp-motif')) $('stp-motif').value = preset.motif;
@@ -1556,13 +1497,8 @@ function onStampCategoryChange() {
 }
 
 async function openSpotStampModal(chIndex, editId = null) {
-    if (typeof FlaneurStampEngine === 'undefined') {
-        return alert('印章引擎尚未載入完成，請重新整理頁面再試。');
-    }
-    if (!cloudEditPassword) {
-        const ok = await unlockCloudEdit();
-        if (!ok) return;
-    }
+    if (typeof FlaneurStampEngine === 'undefined') return alert('印章引擎尚未載入，請重新整理');
+    if (!cloudEditPassword && !(await unlockCloudEdit())) return;
 
     initStampModalControls();
     const ch = currentChaptersList[chIndex];
@@ -1570,8 +1506,6 @@ async function openSpotStampModal(chIndex, editId = null) {
 
     stampModalChIndex = chIndex;
     const spotStamps = getStampsForSpot(ch);
-
-    // 若本站已收過印章且沒有指定新建，預設開啟第一顆供管理，同時上方可切換「＋ 同站再收一顆」
     const targetStamp = editId === '__NEW__'
         ? null
         : (editId ? spotStamps.find(s => s.id === editId) : (spotStamps[0] || null));
@@ -1602,7 +1536,7 @@ function loadStampIntoModalForm(stampObj, ch, spotStamps) {
         selectStampColor(stampObj.color || '#1B5AA6');
 
         $('stamp-modal-title').textContent = '✏️ 管理景點印章';
-        $('btn-save-stamp').textContent = '💾 更新護照印章';
+        $('btn-save-stamp').textContent = '💾 更新集冊印章';
         $('btn-delete-stamp').style.display = 'inline-block';
     } else {
         const preset = eng.inferStampPreset({
@@ -1626,7 +1560,7 @@ function loadStampIntoModalForm(stampObj, ch, spotStamps) {
         selectStampColor(preset.color);
 
         $('stamp-modal-title').textContent = '💮 收集景點印章';
-        $('btn-save-stamp').textContent = '💮 蓋章並收入護照';
+        $('btn-save-stamp').textContent = '💮 蓋章並收入集冊';
         $('btn-delete-stamp').style.display = 'none';
     }
 
@@ -1637,7 +1571,7 @@ function loadStampIntoModalForm(stampObj, ch, spotStamps) {
             existingBox.style.display = 'block';
             existingBox.innerHTML = `
                 <div class="stamp-existing-head">
-                    <span>✓ 本站已收錄 ${spotStamps.length} 枚印章（點擊可修改，或同站再蓋一顆）</span>
+                    <span>✓ 本站已收錄 ${spotStamps.length} 枚印章（點擊編輯或再蓋一顆）</span>
                 </div>
                 <div class="stamp-existing-chips">
                     ${spotStamps.map(s => `
@@ -1656,14 +1590,14 @@ function loadStampIntoModalForm(stampObj, ch, spotStamps) {
         }
     }
 
-    // 2. 複合站名快選建議（自動拆解 → / ＆ / 括號）
+    // 2. 複合站名快選建議
     const suggestBox = $('stamp-suggest-box');
     modalSpotSuggestNames = eng.suggestStampNames(ch.spotName || ch.title || ch._pureName);
     if (suggestBox) {
         if (modalSpotSuggestNames.length > 1) {
             suggestBox.style.display = 'block';
             suggestBox.innerHTML = `
-                <div class="stamp-suggest-title">✨ 站點名稱快選（偵測到複合站名，點擊可直接套用簡潔章名）：</div>
+                <div class="stamp-suggest-title">✨ 複合站名快選：</div>
                 <div class="stamp-suggest-chips">
                     ${modalSpotSuggestNames.map((n, idx) => `
                         <button type="button" class="stamp-suggest-chip" onclick="applySuggestedStampName(${idx})">${escHtml(n)}</button>
@@ -1682,7 +1616,6 @@ function applySuggestedStampName(idx) {
     const picked = modalSpotSuggestNames[idx];
     if (!picked) return;
     $('stp-name').value = picked;
-    // 若正在新增印章，順便依新名稱自動切換對應分類、外框、圖樣與標準印章色
     if (!editingStampId && typeof FlaneurStampEngine !== 'undefined') {
         const ch = currentChaptersList[stampModalChIndex] || {};
         const preset = FlaneurStampEngine.inferStampPreset({
@@ -1732,16 +1665,15 @@ function onStampFormInput() {
 
         if (sameDayDup) {
             simBox.style.display = 'block';
-            simBox.innerHTML = `
-                <div class="stamp-suggest-title">⚠️ 「${escHtml(sameDayDup.name)}」在 ${escHtml(dateVal)} 已經收錄過囉！為避免重複蓋章，請修改名稱或點上方已收印章直接編輯。</div>`;
+            simBox.innerHTML = `<div class="stamp-suggest-title">⚠️ 「${escHtml(sameDayDup.name)}」在 ${escHtml(dateVal)} 已收錄，請改名或編輯上方已收印章。</div>`;
         } else if (modalSimilarStamps.length) {
             const hasExact = modalSimilarStamps.some(m => m.exact);
             simBox.style.display = 'block';
             simBox.innerHTML = `
                 <div class="stamp-suggest-title">
                     ${hasExact
-                        ? '💡 護照裡已有同名印章！不同日期儲存後將自動合併為同一顆並累計次數（點擊可同步沿用舊章樣式）：'
-                        : '💡 防呆提醒：護照裡已有相似名稱的印章，點擊可直接沿用相同名稱與樣式，避免收成兩顆重複章：'}
+                        ? '💡 集冊已有同名印章，不同日期將自動合併計次（點擊沿用樣式）：'
+                        : '💡 集冊已有相似名稱，點擊可直接沿用名稱與樣式：'}
                 </div>
                 <div class="stamp-suggest-chips">
                     ${modalSimilarStamps.map((item, idx) => `
@@ -1763,7 +1695,7 @@ function updateStampModalPreview() {
     const ctxEl = $('stamp-modal-context');
     if (!previewEl || typeof FlaneurStampEngine === 'undefined') return;
 
-    const stampObj = {
+    previewEl.innerHTML = FlaneurStampEngine.renderStampVisualHTML({
         name: ($('stp-name')?.value || '').trim() || '景點印章',
         country: ($('stp-country')?.value || '').trim(),
         region: ($('stp-region')?.value || '').trim(),
@@ -1773,9 +1705,7 @@ function updateStampModalPreview() {
         motif: $('stp-motif')?.value || 'landmark',
         color: $('stp-color')?.value || '#1B5AA6',
         customImage: ($('stp-custom-img')?.value || '').trim()
-    };
-
-    previewEl.innerHTML = FlaneurStampEngine.renderStampVisualHTML(stampObj, { noTilt: true });
+    }, { noTilt: true });
 
     const ch = currentChaptersList[stampModalChIndex];
     if (ctxEl && ch) {
@@ -1797,20 +1727,18 @@ async function submitStampModal() {
 
     const name = ($('stp-name')?.value || '').trim();
     const dateVal = ($('stp-date')?.value || '').trim();
-    if (!name) return alert('請輸入印章名稱！');
+    if (!name) return alert('請輸入印章名稱');
 
-    // 前端即時攔截同日同名重複
+    // 前端攔截同日同名重複
     const dup = dateVal
         ? cloudStamps.find(s => s.id !== editingStampId && s.date === dateVal && String(s.name || '').trim().toLowerCase() === name.toLowerCase())
         : null;
-    if (dup) {
-        return alert(`「${name}」在 ${dateVal} 已經收集過囉！請修改名稱或直接編輯原本的印章。`);
-    }
+    if (dup) return alert(`「${name}」在 ${dateVal} 已收集過，請改名或編輯原印章`);
 
     const btn = $('btn-save-stamp');
     const origText = btn.textContent;
     btn.disabled = true;
-    btn.textContent = '⏳ 蓋印同步中...';
+    btn.textContent = '⏳ 蓋印同步中…';
 
     const stampData = {
         id: editingStampId || `stp_${Date.now()}`,
@@ -1840,7 +1768,7 @@ async function submitStampModal() {
             refreshItinerarySpotNotes();
             closeStampModal();
         } else {
-            alert(res?.error || '儲存印章失敗，請確認密碼與網路連線');
+            alert(res?.error || '儲存印章失敗');
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
@@ -1852,7 +1780,7 @@ async function submitStampModal() {
 
 async function deleteEditingStamp() {
     if (!editingStampId) return;
-    if (!confirm('確定要從旅遊護照移除這枚印章紀錄嗎？')) return;
+    if (!confirm('確定要從行旅集冊移除這枚印章嗎？')) return;
 
     const btn = $('btn-delete-stamp');
     btn.disabled = true;
