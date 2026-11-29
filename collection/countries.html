@@ -25,12 +25,12 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
 
-    <!-- 互動世界地圖向量引擎（D3 + TopoJSON） -->
+    <!-- 互動世界地圖引擎（D3 + TopoJSON） -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/topojson-client@3/dist/topojson-client.min.js"></script>
 
     <style>
-        /* === 【🎨 顏色修改區】全站共用溫潤奶茶色調色盤 === */
+        /* === 【🎨 顏色修改】全站共用溫潤奶茶色調 === */
         :root {
             --bg-color: #FDFBF7;          /* 網頁米白底色 */
             --paper-warm: #FAF5EC;        /* 暖米紙張色 */
@@ -41,9 +41,9 @@
             --text-main: #7A6258;         /* 主要字色 */
             --text-light: #9E887E;        /* 次要字色 */
             --border-soft: rgba(196, 169, 158, 0.35);
-            --map-land: #E8DFD5;          /* 未解鎖國家淺灰米 */
+            --map-land: #E8DFD5;          /* 未解鎖國家 */
             --map-land-stroke: #FDFBF7;   /* 國界線 */
-            --map-unlocked: #B98E7C;      /* 已解鎖國家焦糖奶茶色 */
+            --map-unlocked: #B98E7C;      /* 已解鎖國家 */
             --map-unlocked-hover: #9C6F5C;
         }
 
@@ -71,7 +71,7 @@
         .main-tab-btn:hover { color: var(--accent-brown-dark); border-color: var(--border-soft); background: rgba(245, 239, 230, 0.5); }
         .main-tab-btn.active { background: var(--accent-brown); color: #fff; border-color: var(--accent-brown); box-shadow: 0 4px 12px rgba(196, 169, 158, 0.42); font-weight: 700; }
 
-        /* 返回集冊與總覽進度列 */
+        /* 返回集冊與進度列 */
         .subpage-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
         .back-passport-btn {
             display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
@@ -156,7 +156,7 @@
         .legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
         .legend-dot { width: 11px; height: 11px; border-radius: 50%; background: #C66B4F; box-shadow: 0 0 0 3px rgba(232, 168, 92, 0.35); display: inline-block; }
 
-        /* === 區塊二：各洲國家蒐集冊（真實國旗 × 復古郵戳圓章） === */
+        /* === 區塊二：各洲國家蒐集冊（國旗 × 郵戳圓章） === */
         .filter-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
         .capsule-row { display: flex; flex-wrap: wrap; gap: 7px; }
         .capsule-btn {
@@ -310,7 +310,7 @@
     </div>
 
     <div id="preview-banner" class="preview-banner">
-        📝 預覽模式：已顯示未來行程國家（一般瀏覽依出發日自動解鎖）
+        📝 預覽模式：顯示未出發國家（一般瀏覽依出發日自動解鎖）
     </div>
 
     <!-- 區塊一：互動 SVG 世界地圖 -->
@@ -339,7 +339,7 @@
                 <span class="legend-item"><span class="legend-dot"></span>香港 / 新加坡等袖珍地區</span>
                 <span class="legend-item"><span class="legend-swatch" style="background:var(--map-land);border:1px solid #D5C8BC;"></span>待探索</span>
             </div>
-            <span>雙指或滾輪可縮放地圖</span>
+            <span>雙指或滾輪可縮放</span>
         </div>
     </section>
 
@@ -347,7 +347,7 @@
     <section class="panel-card">
         <div class="section-header-bar">
             <h2 class="section-title">🎖️ 各洲國家 / 地區蒐集冊</h2>
-            <span class="section-sub">真實國旗 × 復古郵戳圓章</span>
+            <span class="section-sub">國旗 × 復古郵戳圓章</span>
         </div>
 
         <div class="filter-toolbar">
@@ -380,9 +380,10 @@
         const $ = id => document.getElementById(id);
         const urlParams = new URLSearchParams(location.search);
         const isPreviewMode = ['1', 'true'].includes(urlParams.get('preview'));
+        const backCollectionHref = `./index.html?tab=border${isPreviewMode ? '&preview=1' : ''}`;
         if (isPreviewMode) {
             $('preview-banner').style.display = 'block';
-            $('back-collection-btn').href = './index.html?tab=border&preview=1';
+            $('back-collection-btn').href = backCollectionHref;
         }
 
         /* 【⚙️ 功能設定】Cloudflare R2 公開網址（解析自訂國家徽章） */
@@ -526,7 +527,7 @@
         }
 
         /* =====================================================================
-           2. 真實國旗 × 復古郵戳圓章渲染器
+           2. 國旗 × 復古郵戳圓章渲染器
            ===================================================================== */
         function buildFlagSealHtml(rec, uid, isModal = false) {
             const datesSorted = [...rec.dates].sort();
@@ -604,8 +605,7 @@
             });
 
             (passportCfg.manualCrossings || []).forEach(mc => {
-                if (!mc?.country || !mc?.date) return;
-                if (!isPreviewMode && mc.date > todayStr) return;
+                if (!mc?.country || !mc?.date || (!isPreviewMode && mc.date > todayStr)) return;
                 const rec = ensureRecord(mc.country);
                 if (!rec) return;
                 rec.unlocked = true;
@@ -617,8 +617,7 @@
             });
 
             (passportCfg.manualSpotStamps || []).forEach(ms => {
-                if (!ms?.country) return;
-                if (!isPreviewMode && ms.date && ms.date > todayStr) return;
+                if (!ms?.country || (!isPreviewMode && ms.date && ms.date > todayStr)) return;
                 const rec = ensureRecord(ms.country);
                 if (!rec) return;
                 rec.unlocked = true;
@@ -866,7 +865,7 @@
             const firstDate = datesSorted[0] || '-';
             const latestDate = datesSorted[datesSorted.length - 1] || '-';
             const tripsHtml = [...rec.trips.values()].map(t => `
-                <a href="../journal.html?trip=${encodeURIComponent(t.tripId)}&view=${t.hasPublishedJournal ? 'journal' : 'itinerary'}" class="modal-link-btn">
+                <a href="../journal/?trip=${encodeURIComponent(t.tripId)}&view=${t.hasPublishedJournal ? 'journal' : 'itinerary'}" class="modal-link-btn">
                     ${t.hasPublishedJournal ? '📖' : '📅'} ${escHtml(t.tripName)}
                 </a>`).join('');
 
@@ -890,10 +889,10 @@
                 </table>
 
                 <div class="modal-actions">
-                    ${rec.unlocked ? `<a href="./index.html?tab=border" class="modal-link-btn primary">🛂 返回行旅集冊</a>` : ''}
+                    ${rec.unlocked ? `<a href="${backCollectionHref}" class="modal-link-btn primary">🛂 返回行旅集冊</a>` : ''}
                     ${tripsHtml}
                 </div>
-                ${!rec.unlocked ? `<div style="margin-top:10px;font-size:0.78rem;color:var(--text-light);">💡 新增行程檔或於後台手動解鎖後，地圖與圓章即自動點亮。</div>` : ''}
+                ${!rec.unlocked ? `<div style="margin-top:10px;font-size:0.78rem;color:var(--text-light);">💡 新增行程檔或於後台解鎖後，地圖與圓章即自動點亮。</div>` : ''}
             `;
             $('country-modal').classList.add('open');
         }
