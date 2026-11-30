@@ -1,260 +1,826 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 【✏️ 文字修改】瀏覽器分頁標題 -->
-  <title>旅價尋蹤 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+/* =====================================================================
+   °•* Flâneur *•° 旅價尋蹤（Travel Watch）樣式表
+   ===================================================================== */
 
-  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
-  <script src="../assets/affiliate.js"></script>
+/* 【🎨 顏色修改】全站莫蘭迪與暖紙色票 */
+:root {
+  --bg-cream: #FDFBF7;
+  --bg-card: #FFFFFF;
+  --bg-soft: #F6F2EC;
+  --ink-main: #3A3532;
+  --ink-muted: #756D66;
+  --border-warm: #E8E0D5;
 
-  <!-- 字體與樣式 -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./watch.css?v=20261130">
-</head>
-<body>
+  --accent-clay: #C4A99E;
+  --accent-clay-dark: #9E7F72;
+  --accent-sage: #7A9A8B;
+  --accent-sage-soft: #E5EFEA;
+  --accent-slate: #5E747F;
+  --accent-slate-soft: #E6EEF2;
+  --accent-amber: #B88B5A;
+  --accent-amber-soft: #F7EFE3;
+  --accent-rose: #B46B6B;
+  --accent-rose-soft: #F8E8E8;
 
-  <!-- === 1. 頂部導覽列 === -->
-  <header class="watch-header">
-    <div class="watch-header-inner">
-      <div class="watch-brand-group">
-        <a href="../index.html" class="watch-back-btn">← 書櫃</a>
-        <div>
-          <h1 class="watch-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅價尋蹤</h1>
-          <div class="watch-site-sub">外幣甜價・機票旅宿・優惠雷達</div>
-        </div>
-      </div>
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 8px 24px rgba(58, 53, 50, 0.05);
+  --shadow-hover: 0 12px 28px rgba(58, 53, 50, 0.09);
+}
 
-      <nav class="watch-nav-pills" aria-label="全站主選單">
-        <a href="../index.html?tab=tab-upcoming" class="watch-nav-link">未來旅程</a>
-        <a href="../index.html?tab=tab-ongoing" class="watch-nav-link">旅途連載</a>
-        <a href="../index.html?tab=tab-completed" class="watch-nav-link">歸檔風景</a>
-        <a href="../collection/index.html" class="watch-nav-link">行旅集冊</a>
-        <a href="../planner.html" class="watch-nav-link">漫遊提案</a>
-        <a href="./index.html" class="watch-nav-link active">旅價尋蹤</a>
-      </nav>
+/* 【✏️ 文字修改】全域字體設定 */
+* {
+  box-sizing: border-box;
+}
 
-      <div class="watch-header-actions">
-        <button type="button" id="btn-refresh-watch" class="watch-btn sm" title="重新讀取雲端資料">🔄 同步</button>
-        <button type="button" id="btn-run-watch-now" class="watch-btn sm sage" style="display:none;" title="手動觸發 GAS 抓今日匯率與促銷">⚡ 立即巡邏</button>
-        <button type="button" id="btn-watch-auth" class="watch-btn sm">🔑 解鎖編輯</button>
-      </div>
-    </div>
-  </header>
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-cream);
+  color: var(--ink-main);
+  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
 
-  <!-- === 2. 主內容容器 === -->
-  <main class="watch-container">
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    <!-- 頂部橫幅 Hero -->
-    <section class="watch-hero">
-      <div>
-        <span class="watch-hero-kicker">FLÂNEUR TRAVEL WATCH</span>
-        <h2 class="watch-hero-title">旅價尋蹤・出國優惠與匯率觀測站</h2>
-        <p class="watch-hero-desc">
-          每日自動追蹤常用外幣即期匯率與航空促銷快訊，並可搭配分批換匯均價試算；解鎖後可管理個人換匯批次帳本與旅宿免費取消追蹤。
-        </p>
-      </div>
-      <div class="watch-hero-meta">
-        <span id="watch-sync-status" class="watch-status-pill">⏳ 雲端同步中...</span>
-        <span>每日 09:00 自動巡邏並整合 LINE 推播</span>
-      </div>
-    </section>
+button, input, select, textarea {
+  font-family: inherit;
+}
 
-    <!-- 區塊一：外幣匯率紅綠燈（公開） -->
-    <section class="watch-section" aria-labelledby="sec-fx-title">
-      <div class="watch-section-head">
-        <div>
-          <h2 id="sec-fx-title" class="watch-section-title">💱 外幣匯率甜價紅綠燈</h2>
-          <p class="watch-section-sub">低於或等於目標匯率自動亮起「甜價達標」，解鎖後可直接在卡片調整目標線與推播開關</p>
-        </div>
-      </div>
-      <div id="fx-watch-grid" class="fx-grid">
-        <div class="watch-empty">讀取匯率監控資料中...</div>
-      </div>
-    </section>
+/* === 頂部導覽與頁首 === */
+.watch-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(253, 251, 247, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border-warm);
+}
 
-    <!-- 區塊二：匯率歷史走勢圖（公開） -->
-    <section class="watch-section" aria-labelledby="sec-chart-title">
-      <div class="watch-section-head">
-        <div>
-          <h2 id="sec-chart-title" class="watch-section-title">📈 匯率歷史走勢</h2>
-          <p class="watch-section-sub">綠色虛線為設定之目標甜價，隨每日排程自動累積歷史曲線</p>
-        </div>
-      </div>
+.watch-header-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
 
-      <div class="fx-chart-toolbar">
-        <div id="fx-chart-currency-pills" class="filter-pill-group" role="tablist" aria-label="幣別切換"></div>
-        <div class="filter-pill-group" aria-label="區間切換">
-          <button type="button" class="filter-pill" data-fx-days="30">近 30 日</button>
-          <button type="button" class="filter-pill active" data-fx-days="90">近 90 日</button>
-          <button type="button" class="filter-pill" data-fx-days="180">近 180 日</button>
-        </div>
-      </div>
+.watch-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-      <div class="fx-chart-box">
-        <canvas id="fx-history-canvas"></canvas>
-      </div>
-    </section>
+.watch-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--ink-main);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
 
-    <!-- 區塊三：分批換匯均價試算器（公開試玩版） -->
-    <section class="watch-section" aria-labelledby="sec-calc-title">
-      <div class="watch-section-head">
-        <div>
-          <h2 id="sec-calc-title" class="watch-section-title">🧮 分批換匯均價計算機</h2>
-          <p class="watch-section-sub">自由試算分批逢低買進後的加權平均成本（此區為本機試算，不會寫入雲端試算表）</p>
-        </div>
-        <button type="button" id="btn-add-calc-row" class="watch-btn sm">＋ 增加一批</button>
-      </div>
+.watch-back-btn:hover {
+  background: var(--accent-clay);
+  border-color: var(--accent-clay);
+  color: #FFFFFF;
+}
 
-      <div class="calc-summary-strip">
-        <div class="calc-stat-box">
-          <div class="calc-stat-label">試算外幣總額</div>
-          <div id="calc-total-foreign" class="calc-stat-value">0</div>
-        </div>
-        <div class="calc-stat-box">
-          <div class="calc-stat-label">預估台幣總成本</div>
-          <div id="calc-total-twd" class="calc-stat-value">NT$ 0</div>
-        </div>
-        <div class="calc-stat-box">
-          <div class="calc-stat-label">加權平均匯率</div>
-          <div id="calc-avg-rate" class="calc-stat-value">0.0000</div>
-        </div>
-      </div>
+.watch-site-title {
+  margin: 0;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
 
-      <div class="watch-table-wrap">
-        <table class="watch-table">
-          <thead>
-            <tr>
-              <th>批次</th>
-              <th>換匯外幣金額</th>
-              <th>成交匯率</th>
-              <th>小計（台幣）</th>
-              <th>操作</th>
-            </tr>
-          </thead>
-          <tbody id="fx-calc-tbody"></tbody>
-        </table>
-      </div>
-    </section>
+.watch-site-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
 
-    <!-- 區塊四：全站優惠雷達牆（公開） -->
-    <section class="watch-section" aria-labelledby="sec-deals-title">
-      <div class="watch-section-head">
-        <div>
-          <h2 id="sec-deals-title" class="watch-section-title">✈️ 優惠雷達・促銷與折扣碼牆</h2>
-          <p class="watch-section-sub">整合每日廉航促銷快訊與精選折扣碼，已過期項目自動隱藏</p>
-        </div>
-        <button type="button" id="btn-add-deal" class="watch-btn sm primary">＋ 新增優惠</button>
-      </div>
+.watch-nav-pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
 
-      <div class="deals-filter-bar">
-        <div id="deals-category-pills" class="filter-pill-group" role="tablist" aria-label="優惠分類篩選"></div>
-      </div>
+.watch-nav-link {
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
 
-      <div id="deals-grid" class="deals-grid">
-        <div class="watch-empty">讀取優惠情報中...</div>
-      </div>
-    </section>
+.watch-nav-link:hover {
+  background: var(--bg-soft);
+  color: var(--ink-main);
+}
 
-    <!-- 區塊五：私人解鎖區提示橫幅（未解鎖時顯示） -->
-    <section id="private-locked-banner" class="private-locked-banner">
-      <div>
-        <strong>🔒 私人監控帳本（換匯批次紀錄・旅宿免費取消追蹤）</strong>
-        <div style="font-size:0.84rem;color:#756D66;margin-top:4px;">
-          為保護個人訂房與換匯紀錄，須輸入編輯密碼解鎖後才從雲端載入。
-        </div>
-      </div>
-      <button type="button" id="btn-unlock-banner" class="watch-btn primary">🔑 輸入密碼解鎖</button>
-    </section>
+.watch-nav-link.active {
+  background: var(--accent-slate);
+  color: #FFFFFF;
+  font-weight: 600;
+}
 
-    <!-- 私人解鎖區內容（驗證密碼後顯示） -->
-    <div id="private-panels-wrap" style="display:none;">
+.watch-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
 
-      <!-- 5A. 換匯批次帳本 -->
-      <section class="watch-section" aria-labelledby="sec-lots-title">
-        <div class="watch-section-head">
-          <div>
-            <h2 id="sec-lots-title" class="watch-section-title">💼 我的換匯批次帳本</h2>
-            <p id="fx-lots-summary" class="watch-section-sub">累計換匯統計讀取中...</p>
-          </div>
-          <button type="button" id="btn-add-fx-lot" class="watch-btn sm primary">＋ 新增換匯批次</button>
-        </div>
+.watch-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background: var(--bg-card);
+  color: var(--ink-main);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
 
-        <div class="watch-table-wrap">
-          <table class="watch-table">
-            <thead>
-              <tr>
-                <th>日期</th>
-                <th>旅程 ID</th>
-                <th>幣別</th>
-                <th>外幣金額</th>
-                <th>台幣成本</th>
-                <th>成交匯率</th>
-                <th>管道 / 備註</th>
-                <th>操作</th>
-              </tr>
-            </thead>
-            <tbody id="fx-lots-tbody"></tbody>
-          </table>
-        </div>
-      </section>
+.watch-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-soft);
+}
 
-      <!-- 5B. 旅宿 / 機票價格與免費取消追蹤 -->
-      <section class="watch-section" aria-labelledby="sec-booking-title">
-        <div class="watch-section-head">
-          <div>
-            <h2 id="sec-booking-title" class="watch-section-title">🏨 旅宿 / 機票價格與免費取消追蹤</h2>
-            <p class="watch-section-sub">距離「可免費取消日」剩餘 3 天內或報價達標時，將自動高亮並觸發每日 LINE 提醒</p>
-          </div>
-          <button type="button" id="btn-add-booking" class="watch-btn sm primary">＋ 新增追蹤項目</button>
-        </div>
+.watch-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
 
-        <div class="watch-table-wrap">
-          <table class="watch-table">
-            <thead>
-              <tr>
-                <th>類型</th>
-                <th>項目與條件</th>
-                <th>目標價</th>
-                <th>目前報價</th>
-                <th>免費取消日</th>
-                <th>狀態</th>
-                <th>連結 / 平台</th>
-                <th>操作</th>
-              </tr>
-            </thead>
-            <tbody id="booking-watch-tbody"></tbody>
-          </table>
-        </div>
-      </section>
+.watch-btn.primary {
+  background: var(--accent-clay-dark);
+  border-color: var(--accent-clay-dark);
+  color: #FFFFFF;
+}
 
-    </div>
-  </main>
+.watch-btn.primary:hover {
+  background: #87695C;
+}
 
-  <!-- === 3. 共用新增 / 編輯彈窗 === -->
-  <div id="watch-modal-backdrop" class="watch-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="watch-modal-title">
-    <div class="watch-modal-card">
-      <div class="watch-modal-head">
-        <h3 id="watch-modal-title" class="watch-modal-title">編輯項目</h3>
-        <button type="button" id="watch-modal-close" class="watch-modal-close" aria-label="關閉視窗">✕</button>
-      </div>
-      <div id="watch-modal-body" class="watch-modal-body"></div>
-      <div class="watch-modal-foot">
-        <button type="button" id="watch-modal-cancel" class="watch-btn sm">取消</button>
-        <button type="button" id="watch-modal-confirm" class="watch-btn sm primary">💾 儲存</button>
-      </div>
-    </div>
-  </div>
+.watch-btn.sage {
+  background: var(--accent-sage);
+  border-color: var(--accent-sage);
+  color: #FFFFFF;
+}
 
-  <!-- === 4. 浮動提示 Toast === -->
-  <div id="watch-toast" class="watch-toast" role="status" aria-live="polite"></div>
+.watch-btn.unlocked {
+  background: var(--accent-sage-soft);
+  border-color: var(--accent-sage);
+  color: #2E5A48;
+}
 
-  <!-- 圖表套件與核心腳本 -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="./watch.js?v=20261130"></script>
-</body>
-</html>
+.watch-btn.sm {
+  padding: 5px 11px;
+  font-size: 0.8rem;
+}
+
+.watch-btn.danger {
+  background: var(--accent-rose-soft);
+  border-color: #E5BDBD;
+  color: #8F3B3B;
+}
+
+/* === 主容器與 Hero 區 === */
+.watch-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+.watch-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F2EB 100%);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 24px 26px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.watch-hero-kicker {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-amber-soft);
+  color: #8C6232;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.watch-hero-title {
+  margin: 0 0 6px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.55rem;
+  font-weight: 700;
+}
+
+.watch-hero-desc {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  max-width: 680px;
+}
+
+.watch-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.watch-status-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
+  font-weight: 600;
+  color: var(--ink-main);
+}
+
+/* === 區塊卡片與標題 === */
+.watch-section {
+  background: var(--bg-card);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 22px 24px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+
+.watch-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border-warm);
+}
+
+.watch-section-title {
+  margin: 0;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.watch-section-sub {
+  margin: 4px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+/* === 1. 匯率紅綠燈網格 === */
+.fx-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fx-card {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 15px 16px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.fx-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.fx-card.hit {
+  background: #F4F9F6;
+  border-color: var(--accent-sage);
+}
+
+.fx-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.fx-currency-label {
+  font-weight: 700;
+  font-size: 0.98rem;
+}
+
+.fx-currency-code {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  margin-left: 4px;
+}
+
+.fx-badge {
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.fx-badge.hit {
+  background: var(--accent-sage-soft);
+  color: #2B624B;
+}
+
+.fx-badge.watch {
+  background: var(--accent-amber-soft);
+  color: #8A5E2B;
+}
+
+.fx-rate-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.fx-current-rate {
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink-main);
+  letter-spacing: -0.01em;
+}
+
+.fx-diff {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.fx-diff.down {
+  color: #2E7D5B;
+}
+
+.fx-diff.up {
+  color: #B24C4C;
+}
+
+.fx-foot-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding-top: 8px;
+  border-top: 1px dashed var(--border-warm);
+}
+
+/* === 2. 匯率歷史走勢區 === */
+.fx-chart-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.filter-pill-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.filter-pill {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-pill:hover {
+  color: var(--ink-main);
+  background: var(--bg-soft);
+}
+
+.filter-pill.active {
+  background: var(--accent-slate);
+  border-color: var(--accent-slate);
+  color: #FFFFFF;
+}
+
+.fx-chart-box {
+  position: relative;
+  height: 250px;
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 12px;
+}
+
+/* === 3. 換匯均價試算器 & 表格 === */
+.calc-summary-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.calc-stat-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.calc-stat-label {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.calc-stat-value {
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.watch-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+}
+
+.watch-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.watch-table th,
+.watch-table td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-warm);
+  white-space: nowrap;
+}
+
+.watch-table th {
+  background: var(--bg-soft);
+  font-weight: 700;
+  color: var(--ink-main);
+}
+
+.watch-table tr:last-child td {
+  border-bottom: none;
+}
+
+.watch-table tr:hover td {
+  background: #FAF7F2;
+}
+
+/* === 4. 優惠雷達卡片牆 === */
+.deals-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.deals-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.deal-card {
+  background: var(--bg-cream);
+  border: 1px solid var(--border-warm);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  transition: all 0.2s ease;
+}
+
+.deal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
+.deal-card-tags {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.deal-tag {
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: var(--accent-slate-soft);
+  color: var(--accent-slate);
+}
+
+.deal-tag.source {
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+}
+
+.deal-title {
+  margin: 6px 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.deal-content {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--ink-muted);
+}
+
+.deal-code-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #FFF9EE;
+  border: 1px dashed var(--accent-amber);
+  font-size: 0.8rem;
+}
+
+.deal-code-text {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-weight: 700;
+  color: #7E511E;
+}
+
+.deal-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-warm);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  flex-wrap: wrap;
+}
+
+/* === 5. 私人解鎖區與表單 / 彈窗 === */
+.private-locked-banner {
+  background: var(--bg-soft);
+  border: 1px dashed var(--accent-clay);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.alert-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.alert-badge.urgent {
+  background: var(--accent-rose-soft);
+  color: #8F3B3B;
+}
+
+.alert-badge.hit {
+  background: var(--accent-sage-soft);
+  color: #2B624B;
+}
+
+.alert-badge.normal {
+  background: var(--bg-soft);
+  color: var(--ink-muted);
+}
+
+.watch-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(42, 38, 35, 0.45);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.watch-modal-backdrop.open {
+  display: flex;
+}
+
+.watch-modal-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-warm);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.watch-modal-head {
+  padding: 15px 20px;
+  background: var(--bg-soft);
+  border-bottom: 1px solid var(--border-warm);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.watch-modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.watch-modal-close {
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: var(--ink-muted);
+}
+
+.watch-modal-body {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-row-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-field label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  padding: 8px 11px;
+  border-radius: 10px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--ink-main);
+  font-size: 0.88rem;
+}
+
+.watch-modal-foot {
+  padding: 12px 20px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border-warm);
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.watch-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 24px 16px;
+  color: var(--ink-muted);
+  font-size: 0.88rem;
+  background: var(--bg-cream);
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-warm);
+}
+
+.watch-toast {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  z-index: 120;
+  background: var(--ink-main);
+  color: #FFFFFF;
+  padding: 10px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all 0.22s ease;
+  pointer-events: none;
+}
+
+.watch-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === 手機版 RWD === */
+@media (max-width: 900px) {
+  .fx-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .deals-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .watch-header-inner {
+    padding: 10px 14px;
+  }
+  .watch-nav-pills {
+    width: 100%;
+    order: 3;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scrollbar-width: none;
+  }
+  .watch-nav-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .watch-container {
+    padding: 16px 14px 48px;
+  }
+  .watch-hero,
+  .watch-section {
+    padding: 18px 16px;
+  }
+  .watch-hero-meta {
+    align-items: flex-start;
+  }
+  .fx-grid,
+  .calc-summary-strip,
+  .form-row-2 {
+    grid-template-columns: 1fr;
+  }
+}
