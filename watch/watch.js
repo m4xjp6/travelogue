@@ -1,14 +1,15 @@
 /* =====================================================================
-   °•* Flâneur *•° 旅價尋蹤（Travel Watch）前端邏輯
+   °•* Flâneur *•° 旅價尋蹤（Travel Watch）前端邏輯（watch/watch.js）
+   相依：Chart.js 4.x、watch/index.html、watch/watch.css
    ===================================================================== */
 
 /* 【⚙️ 功能設定】Google 試算表雲端同步網址（與全站共用同一個 /exec） */
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyRbstjJeBCcJaO4hfQxovl46GEmA_l0YrY9UkhglvVA1zRG7RVazHrbHcIau8gl2c4/exec';
 
-/* 【⚙️ 功能設定】密碼快取鍵名 */
+/* 【⚙️ 功能設定】編輯密碼快取鍵名（與 journal / collection 共用） */
 const WATCH_PWD_STORAGE_KEY = 'flaneur_gas_pwd';
 
-/* === 1. 全域狀態 === */
+/* === 1. 全域狀態與共用工具 === */
 const watchState = {
   password: '',
   fxWatch: [],
@@ -24,7 +25,8 @@ const watchState = {
     { amount: 50000, rate: 0.215 },
     { amount: 50000, rate: 0.210 }
   ],
-  activeModal: null
+  activeModalSubmit: null,
+  isModalSubmitting: false
 };
 
 const $w = id => document.getElementById(id);
@@ -54,7 +56,7 @@ async function callWatchGasPost(payload, pwdOverride = null) {
   const pwd = pwdOverride !== null ? pwdOverride : watchState.password;
   const res = await fetch(GAS_API_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // 避開 CORS 預檢請求
     body: JSON.stringify({ ...payload, password: pwd })
   });
   return res.json();
@@ -74,6 +76,12 @@ async function loadWatchData() {
     const res = await fetch(`${GAS_API_URL}?${qs.toString()}`, { cache: 'no-store' });
     const data = await res.json();
     if (!data || !data.ok) throw new Error(data?.error || '讀取失敗');
+
+    // 若快取的密碼已失效，自動恢復鎖定狀態避免畫面顯示空白私人區
+    if (watchState.password && data.privateLocked) {
+      watchState.password = '';
+      try { localStorage.removeItem(WATCH_PWD_STORAGE_KEY); } catch {}
+    }
 
     watchState.fxWatch = Array.isArray(data.fxWatch) ? data.fxWatch : [];
     watchState.fxHistory = Array.isArray(data.fxHistory) ? data.fxHistory : [];
@@ -95,20 +103,22 @@ async function loadWatchData() {
 }
 
 async function unlockWatchAuth() {
-  const pwd = prompt('請輸入編輯密碼（與 Apps Script 的 EDIT_PASSWORD 相同）：');
-  if (!pwd) return;
+  const pwd = prompt('請輸入你的雲端編輯密碼（Apps Script 中設定的 EDIT_PASSWORD）：');
+  if (!pwd) return false;
   try {
     const res = await callWatchGasPost({ action: 'verifyPassword' }, pwd);
-    if (res && res.ok) {
+    if (res?.ok) {
       watchState.password = pwd;
       try { localStorage.setItem(WATCH_PWD_STORAGE_KEY, pwd); } catch {}
       showWatchToast('🔓 已解鎖私人監控與編輯模式');
       await loadWatchData();
-    } else {
-      alert(res?.error || '編輯密碼錯誤');
+      return true;
     }
+    alert(res?.error || '密碼錯誤，請再確認一次！');
+    return false;
   } catch {
-    alert('連線驗證失敗，請稍後再試');
+    alert('連線雲端驗證失敗，請稍後再試。');
+    return false;
   }
 }
 
@@ -118,9 +128,7 @@ function lockWatchAuth() {
   watchState.bookings = [];
   try { localStorage.removeItem(WATCH_PWD_STORAGE_KEY); } catch {}
   showWatchToast('🔒 已鎖定私人資料');
-  renderAuthUI();
-  renderFxLotsTable();
-  renderBookingsTable();
+  renderAllWatchSections();
 }
 
 function renderAuthUI() {
@@ -151,7 +159,7 @@ function renderAllWatchSections() {
   renderBookingsTable();
 }
 
-/* --- 3A. 匯率紅綠燈卡片 --- */
+/* --- 3A. 匯率甜價紅綠燈卡片 --- */
 function renderFxCards() {
   const grid = $w('fx-watch-grid');
   if (!grid) return;
@@ -169,6 +177,7 @@ function renderFxCards() {
     const diffText = diff === 0 ? '持平' : `${diff > 0 ? '+' : ''}${diff}%`;
     const curDisplay = item.currentRate > 0 ? item.currentRate : '—';
     const tgtDisplay = item.targetRate > 0 ? item.targetRate : '未設定';
+    const notifyTag = item.enabled ? '🔔' : '🔕';
 
     return `
       <div class="fx-card ${isHit ? 'hit' : ''}">
@@ -184,8 +193,11 @@ function renderFxCards() {
           <span class="fx-diff ${diffCls}">較前次 ${diffText}</span>
         </div>
         <div class="fx-foot-info">
-          <span>目標線：<strong>${tgtDisplay}</strong></span>
-          <span>${isAuthed ? `<button type="button" class="watch-btn sm" onclick="openFxTargetModal('${escWatch(item.code)}')">調整目標</button>` : (item.updatedAt ? `更新 ${escWatch(item.updatedAt.slice(5, 16))}` : '待巡邏')}</span>
+          <span>${notifyTag} 目標線：<strong>${tgtDisplay}</strong></span>
+          <span>${isAuthed
+            ? `<button type="button" class="watch-btn sm" onclick="openFxTargetModal('${escWatch(item.code)}')">調整目標</button>`
+            : (item.updatedAt ? `更新 ${escWatch(item.updatedAt.slice(5, 16))}` : '待巡邏')
+          }</span>
         </div>
       </div>`;
   }).join('');
@@ -195,9 +207,13 @@ function renderFxCards() {
 function renderFxChartPills() {
   const wrap = $w('fx-chart-currency-pills');
   if (!wrap) return;
-  const codes = watchState.fxWatch.length ? watchState.fxWatch.map(x => x.code) : ['JPY', 'KRW', 'MYR', 'USD', 'EUR', 'SGD'];
+
+  const codes = watchState.fxWatch.length
+    ? watchState.fxWatch.map(x => x.code)
+    : ['JPY', 'KRW', 'MYR', 'USD', 'EUR', 'SGD'];
+
   wrap.innerHTML = codes.map(code => `
-    <button type="button" class="filter-pill ${watchState.selectedFxCode === code ? 'active' : ''}" onclick="selectFxChartCode('${code}')">${code}</button>
+    <button type="button" class="filter-pill ${watchState.selectedFxCode === code ? 'active' : ''}" onclick="selectFxChartCode('${escWatch(code)}')">${escWatch(code)}</button>
   `).join('');
 
   document.querySelectorAll('[data-fx-days]').forEach(btn => {
@@ -244,7 +260,7 @@ function renderFxChart() {
     borderColor: '#5E747F',
     backgroundColor: 'rgba(94, 116, 127, 0.12)',
     borderWidth: 2.2,
-    pointRadius: labels.length > 30 ? 1.5 : 3,
+    pointRadius: labels.length > 30 ? 1.5 : 3.5,
     tension: 0.25,
     fill: true
   }];
@@ -323,13 +339,17 @@ function removeCalcRow(idx) {
   renderCalcTable();
 }
 
-/* --- 3D. 優惠雷達牆 --- */
+/* --- 3D. 優惠雷達卡片牆 --- */
 function renderDealsSection() {
   const pillsWrap = $w('deals-category-pills');
   const grid = $w('deals-grid');
   if (!grid) return;
 
   const categories = ['ALL', ...new Set(watchState.deals.map(d => d.category).filter(Boolean))];
+  if (!categories.includes(watchState.selectedDealCategory)) {
+    watchState.selectedDealCategory = 'ALL';
+  }
+
   if (pillsWrap) {
     pillsWrap.innerHTML = categories.map(cat => `
       <button type="button" class="filter-pill ${watchState.selectedDealCategory === cat ? 'active' : ''}" onclick="selectDealCategory('${escWatch(cat)}')">${cat === 'ALL' ? '全部情報' : escWatch(cat)}</button>
@@ -386,7 +406,7 @@ function selectDealCategory(cat) {
 }
 
 function copyDealCode(code) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (navigator.clipboard?.writeText) {
     navigator.clipboard.writeText(code).then(() => showWatchToast(`已複製折扣碼：${code}`));
   } else {
     showWatchToast(`折扣碼：${code}`);
@@ -410,16 +430,18 @@ function renderFxLotsTable() {
     return;
   }
 
-  let sumForeign = 0;
-  let sumTwd = 0;
+  const byCur = {};
   tbody.innerHTML = watchState.fxLots.map(lot => {
-    sumForeign += Number(lot.foreignAmount) || 0;
-    sumTwd += Number(lot.twdCost) || 0;
+    const cur = lot.currency || 'JPY';
+    if (!byCur[cur]) byCur[cur] = { foreign: 0, twd: 0 };
+    byCur[cur].foreign += Number(lot.foreignAmount) || 0;
+    byCur[cur].twd += Number(lot.twdCost) || 0;
+
     return `
       <tr>
         <td>${escWatch(lot.date)}</td>
         <td>${escWatch(lot.tripId || '—')}</td>
-        <td><strong>${escWatch(lot.currency)}</strong></td>
+        <td><strong>${escWatch(cur)}</strong></td>
         <td>${(Number(lot.foreignAmount) || 0).toLocaleString()}</td>
         <td>NT$ ${(Number(lot.twdCost) || 0).toLocaleString()}</td>
         <td>${Number(lot.rate) || 0}</td>
@@ -428,16 +450,20 @@ function renderFxLotsTable() {
       </tr>`;
   }).join('');
 
-  const avgCost = sumForeign > 0 ? (sumTwd / sumForeign).toFixed(4) : '0.0000';
   if (summaryEl) {
-    summaryEl.textContent = `共 ${watchState.fxLots.length} 筆｜外幣合計 ${sumForeign.toLocaleString()}｜台幣成本 NT$ ${sumTwd.toLocaleString()}｜平均匯率 ${avgCost}`;
+    const parts = Object.entries(byCur).map(([cur, s]) => {
+      const avg = s.foreign > 0 ? (s.twd / s.foreign).toFixed(4) : '0.0000';
+      return `${cur} ${s.foreign.toLocaleString()}（NT$ ${s.twd.toLocaleString()}，均價 ${avg}）`;
+    });
+    summaryEl.textContent = `共 ${watchState.fxLots.length} 筆｜${parts.join(' ｜ ')}`;
   }
 }
 
-/* --- 3F. 私人區：旅宿 / 機票追蹤 --- */
+/* --- 3F. 私人區：旅宿 / 機票價格與免費取消追蹤 --- */
 function renderBookingsTable() {
   const tbody = $w('booking-watch-tbody');
   if (!tbody) return;
+
   if (!watchState.password) {
     tbody.innerHTML = '';
     return;
@@ -468,54 +494,77 @@ function renderBookingsTable() {
         <td><strong>${escWatch(b.type)}</strong></td>
         <td>
           <div><strong>${escWatch(b.title)}</strong></div>
-          <div style="font-size:0.78rem;color:#756D66;">${escWatch(b.dateRange || '')} ${b.condition ? `· ${escWatch(b.condition)}` : ''}</div>
+          <div style="font-size:0.78rem;color:#756D66;">${escWatch(b.dateRange || '')}${b.condition ? ` · ${escWatch(b.condition)}` : ''}</div>
         </td>
         <td>${escWatch(b.currency)} ${(Number(b.targetPrice) || 0).toLocaleString()}</td>
         <td>${escWatch(b.currency)} ${(Number(b.currentPrice) || 0).toLocaleString()}</td>
         <td>${cancelBadge}</td>
         <td>${statusBadge}</td>
         <td>${b.url ? `<a href="${escWatch(b.url)}" target="_blank" rel="noopener sponsored" class="watch-btn sm">連結 ↗</a>` : escWatch(b.platform || '—')}</td>
-        <td><button type="button" class="watch-btn sm danger" onclick="deleteWatchBooking('${escWatch(b.id)}')">刪除</button></td>
+        <td>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="watch-btn sm" onclick="openBookingWatchModal('${escWatch(b.id)}')">編輯</button>
+            <button type="button" class="watch-btn sm danger" onclick="deleteWatchBooking('${escWatch(b.id)}')">刪除</button>
+          </div>
+        </td>
       </tr>`;
   }).join('');
 }
 
-/* === 4. 彈窗與寫入操作 === */
+/* === 4. 共用彈窗與雲端寫入操作 === */
 function closeWatchModal() {
-  watchState.activeModal = null;
-  const backdrop = $w('watch-modal-backdrop');
-  if (backdrop) backdrop.classList.remove('open');
+  if (watchState.isModalSubmitting) return;
+  watchState.activeModalSubmit = null;
+  $w('watch-modal-backdrop')?.classList.remove('open');
 }
 
 function openWatchModal(title, bodyHtml, onSubmit) {
-  watchState.activeModal = onSubmit;
+  watchState.activeModalSubmit = onSubmit;
   $w('watch-modal-title').textContent = title;
   $w('watch-modal-body').innerHTML = bodyHtml;
   $w('watch-modal-backdrop').classList.add('open');
 }
 
+async function handleWatchModalConfirm() {
+  if (watchState.isModalSubmitting || typeof watchState.activeModalSubmit !== 'function') return;
+  const btn = $w('watch-modal-confirm');
+  watchState.isModalSubmitting = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ 儲存中...'; }
+  try {
+    await watchState.activeModalSubmit();
+  } catch (err) {
+    alert(err?.message || '雲端儲存失敗，請稍後再試');
+  } finally {
+    watchState.isModalSubmitting = false;
+    if (btn) { btn.disabled = false; btn.textContent = '💾 儲存'; }
+  }
+}
+
+/* --- 4A. 調整目標匯率 --- */
 function openFxTargetModal(code) {
   if (!watchState.password) return unlockWatchAuth();
   const item = watchState.fxWatch.find(x => x.code === code) || { code, name: code, targetRate: 0.21, enabled: true };
   openWatchModal(`調整 ${item.name} (${item.code}) 目標匯率`, `
     <div class="form-field">
-      <label>目標匯率（低於或等於此數值即觸發通知）</label>
+      <label>目標匯率（低於或等於此數值即亮燈並推播）</label>
       <input type="number" id="m-fx-target" step="0.0001" value="${item.targetRate || ''}">
     </div>
     <div class="form-field">
-      <label><input type="checkbox" id="m-fx-enabled" ${item.enabled ? 'checked' : ''}> 啟用達標推播通知</label>
+      <label><input type="checkbox" id="m-fx-enabled" ${item.enabled ? 'checked' : ''}> 啟用達標 LINE 推播通知</label>
     </div>
   `, async () => {
     const targetRate = Number($w('m-fx-target').value) || 0;
     const enabled = Boolean($w('m-fx-enabled').checked);
     const res = await callWatchGasPost({ action: 'saveFxWatch', data: { code: item.code, name: item.name, targetRate, enabled } });
-    if (!res.ok) return alert(res.error || '儲存失敗');
+    if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast(`已更新 ${item.code} 目標匯率`);
+    watchState.isModalSubmitting = false;
     closeWatchModal();
     await loadWatchData();
   });
 }
 
+/* --- 4B. 新增 / 刪除換匯批次 --- */
 function openFxLotModal() {
   if (!watchState.password) return unlockWatchAuth();
   openWatchModal('新增換匯批次紀錄', `
@@ -555,8 +604,9 @@ function openFxLotModal() {
         channel: $w('m-lot-channel').value.trim()
       }
     });
-    if (!res.ok) return alert(res.error || '儲存失敗');
+    if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast('已新增換匯批次');
+    watchState.isModalSubmitting = false;
     closeWatchModal();
     await loadWatchData();
   });
@@ -565,43 +615,66 @@ function openFxLotModal() {
 async function deleteWatchFxLot(id) {
   if (!confirm('確定要刪除這筆換匯紀錄嗎？')) return;
   const res = await callWatchGasPost({ action: 'deleteFxLot', id });
-  if (!res.ok) return alert(res.error || '刪除失敗');
+  if (!res?.ok) return alert(res?.error || '刪除失敗');
   showWatchToast('已刪除換匯紀錄');
   await loadWatchData();
 }
 
-function openBookingWatchModal() {
+/* --- 4C. 新增 / 編輯 / 刪除旅宿與機票追蹤 --- */
+function openBookingWatchModal(editId = '') {
   if (!watchState.password) return unlockWatchAuth();
-  openWatchModal('新增旅宿 / 機票價格追蹤', `
+  const existing = editId ? watchState.bookings.find(b => b.id === editId) : null;
+  const d = existing || {
+    id: '', type: '飯店', currency: 'TWD', title: '', dateRange: '',
+    freeCancelDate: '', targetPrice: '', currentPrice: '', platform: '',
+    tripId: '', condition: '', url: '', status: '追蹤中', notify: true
+  };
+
+  openWatchModal(existing ? '編輯旅宿 / 機票追蹤' : '新增旅宿 / 機票價格追蹤', `
     <div class="form-row-2">
       <div class="form-field"><label>類型</label>
-        <select id="m-bkw-type"><option value="飯店">飯店</option><option value="機票">機票</option><option value="票券">票券</option></select>
+        <select id="m-bkw-type">
+          ${['飯店', '機票', '票券'].map(v => `<option value="${v}" ${d.type === v ? 'selected' : ''}>${v}</option>`).join('')}
+        </select>
       </div>
       <div class="form-field"><label>幣別</label>
-        <select id="m-bkw-cur"><option value="TWD">TWD</option><option value="JPY">JPY</option><option value="MYR">MYR</option><option value="USD">USD</option></select>
+        <select id="m-bkw-cur">
+          ${['TWD', 'JPY', 'MYR', 'KRW', 'SGD', 'USD', 'EUR'].map(v => `<option value="${v}" ${d.currency === v ? 'selected' : ''}>${v}</option>`).join('')}
+        </select>
       </div>
     </div>
-    <div class="form-field"><label>項目名稱</label><input type="text" id="m-bkw-title" placeholder="例如 御宿野乃 仙台 或 KHH→NRT 機票"></div>
+    <div class="form-field"><label>項目名稱</label><input type="text" id="m-bkw-title" value="${escWatch(d.title)}" placeholder="例如 御宿野乃 仙台 或 KHH→NRT 機票"></div>
     <div class="form-row-2">
-      <div class="form-field"><label>入住 / 出發日期區間</label><input type="text" id="m-bkw-range" placeholder="例如 2027-04-07 ~ 2027-04-10"></div>
-      <div class="form-field"><label>可免費取消日（YYYY-MM-DD）</label><input type="date" id="m-bkw-cancel"></div>
+      <div class="form-field"><label>入住 / 出發日期區間</label><input type="text" id="m-bkw-range" value="${escWatch(d.dateRange)}" placeholder="例如 2027-04-07 ~ 2027-04-10"></div>
+      <div class="form-field"><label>可免費取消日（YYYY-MM-DD）</label><input type="date" id="m-bkw-cancel" value="${escWatch(d.freeCancelDate)}"></div>
     </div>
     <div class="form-row-2">
-      <div class="form-field"><label>目標價格</label><input type="number" id="m-bkw-target" step="1"></div>
-      <div class="form-field"><label>目前報價</label><input type="number" id="m-bkw-curprice" step="1"></div>
+      <div class="form-field"><label>目標價格</label><input type="number" id="m-bkw-target" step="1" value="${d.targetPrice || ''}"></div>
+      <div class="form-field"><label>目前報價</label><input type="number" id="m-bkw-curprice" step="1" value="${d.currentPrice || ''}"></div>
     </div>
     <div class="form-row-2">
-      <div class="form-field"><label>平台 / 航司</label><input type="text" id="m-bkw-plat" placeholder="例如 Agoda、Trip.com、虎航"></div>
-      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-bkw-trip"></div>
+      <div class="form-field"><label>平台 / 航司</label><input type="text" id="m-bkw-plat" value="${escWatch(d.platform)}" placeholder="例如 Agoda、Trip.com、虎航"></div>
+      <div class="form-field"><label>狀態</label>
+        <select id="m-bkw-status">
+          ${['追蹤中', '達標', '已完成', '已取消'].map(v => `<option value="${v}" ${d.status === v ? 'selected' : ''}>${v}</option>`).join('')}
+        </select>
+      </div>
     </div>
-    <div class="form-field"><label>方案條件備註</label><input type="text" id="m-bkw-cond" placeholder="例如 雙人房、含早餐、可免費取消"></div>
-    <div class="form-field"><label>比價 / 訂房網址（選填）</label><input type="url" id="m-bkw-url" placeholder="https://..."></div>
+    <div class="form-row-2">
+      <div class="form-field"><label>方案條件備註</label><input type="text" id="m-bkw-cond" value="${escWatch(d.condition)}" placeholder="雙人房、含早餐、可免費取消"></div>
+      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-bkw-trip" value="${escWatch(d.tripId)}"></div>
+    </div>
+    <div class="form-field"><label>比價 / 訂房網址（選填）</label><input type="url" id="m-bkw-url" value="${escWatch(d.url)}" placeholder="https://..."></div>
+    <div class="form-field">
+      <label><input type="checkbox" id="m-bkw-notify" ${d.notify !== false ? 'checked' : ''}> 啟用達標與免費取消倒數 LINE 提醒</label>
+    </div>
   `, async () => {
     const title = $w('m-bkw-title').value.trim();
     if (!title) return alert('請輸入項目名稱');
     const res = await callWatchGasPost({
       action: 'saveBookingWatch',
       data: {
+        id: d.id || undefined,
         type: $w('m-bkw-type').value,
         currency: $w('m-bkw-cur').value,
         title,
@@ -610,14 +683,16 @@ function openBookingWatchModal() {
         targetPrice: Number($w('m-bkw-target').value) || 0,
         currentPrice: Number($w('m-bkw-curprice').value) || 0,
         platform: $w('m-bkw-plat').value.trim(),
+        status: $w('m-bkw-status').value,
         tripId: $w('m-bkw-trip').value.trim(),
         condition: $w('m-bkw-cond').value.trim(),
         url: $w('m-bkw-url').value.trim(),
-        notify: true
+        notify: Boolean($w('m-bkw-notify').checked)
       }
     });
-    if (!res.ok) return alert(res.error || '儲存失敗');
-    showWatchToast('已加入價格追蹤');
+    if (!res?.ok) throw new Error(res?.error || '儲存失敗');
+    showWatchToast(existing ? '已更新追蹤項目' : '已加入價格追蹤');
+    watchState.isModalSubmitting = false;
     closeWatchModal();
     await loadWatchData();
   });
@@ -626,11 +701,12 @@ function openBookingWatchModal() {
 async function deleteWatchBooking(id) {
   if (!confirm('確定要移除這筆追蹤項目嗎？')) return;
   const res = await callWatchGasPost({ action: 'deleteBookingWatch', id });
-  if (!res.ok) return alert(res.error || '刪除失敗');
+  if (!res?.ok) return alert(res?.error || '刪除失敗');
   showWatchToast('已移除追蹤項目');
   await loadWatchData();
 }
 
+/* --- 4D. 新增 / 刪除優惠雷達 --- */
 function openDealModal() {
   if (!watchState.password) return unlockWatchAuth();
   openWatchModal('新增精選優惠 / 折扣碼', `
@@ -674,8 +750,9 @@ function openDealModal() {
         status: '有效'
       }
     });
-    if (!res.ok) return alert(res.error || '儲存失敗');
+    if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast('已新增優惠情報');
+    watchState.isModalSubmitting = false;
     closeWatchModal();
     await loadWatchData();
   });
@@ -684,24 +761,25 @@ function openDealModal() {
 async function deleteWatchDeal(id) {
   if (!confirm('確定要刪除這則優惠嗎？')) return;
   const res = await callWatchGasPost({ action: 'deleteDeal', id });
-  if (!res.ok) return alert(res.error || '刪除失敗');
+  if (!res?.ok) return alert(res?.error || '刪除失敗');
   showWatchToast('已刪除優惠');
   await loadWatchData();
 }
 
+/* --- 4E. 手動觸發立即巡邏 --- */
 async function triggerWatchJobNow() {
   if (!watchState.password) return unlockWatchAuth();
   const btn = $w('btn-run-watch-now');
   if (btn) { btn.disabled = true; btn.textContent = '⏳ 巡邏中...'; }
   try {
     const res = await callWatchGasPost({ action: 'runWatchNow', forceNotify: false });
-    if (!res.ok) throw new Error(res.error || '執行失敗');
+    if (!res?.ok) throw new Error(res?.error || '執行失敗');
     showWatchToast(`巡邏完成：匯率達標 ${res.summary?.fxAlertsCount || 0} 筆、促銷 ${res.summary?.promoAlertsCount || 0} 則`);
     await loadWatchData();
   } catch (err) {
-    alert(err.message || '立即巡邏失敗');
+    alert(err?.message || '立即巡邏失敗');
   } finally {
-    if (btn) { btn.disabled = false; btn.textContent = '🔄 立即巡邏'; }
+    if (btn) { btn.disabled = false; btn.textContent = '⚡ 立即巡邏'; }
   }
 }
 
@@ -722,7 +800,7 @@ function initWatchPage() {
   $w('btn-run-watch-now')?.addEventListener('click', triggerWatchJobNow);
   $w('btn-add-calc-row')?.addEventListener('click', addCalcRow);
   $w('btn-add-fx-lot')?.addEventListener('click', openFxLotModal);
-  $w('btn-add-booking')?.addEventListener('click', openBookingWatchModal);
+  $w('btn-add-booking')?.addEventListener('click', () => openBookingWatchModal(''));
   $w('btn-add-deal')?.addEventListener('click', openDealModal);
 
   $w('watch-modal-close')?.addEventListener('click', closeWatchModal);
@@ -730,9 +808,7 @@ function initWatchPage() {
   $w('watch-modal-backdrop')?.addEventListener('click', e => {
     if (e.target === $w('watch-modal-backdrop')) closeWatchModal();
   });
-  $w('watch-modal-confirm')?.addEventListener('click', async () => {
-    if (typeof watchState.activeModal === 'function') await watchState.activeModal();
-  });
+  $w('watch-modal-confirm')?.addEventListener('click', handleWatchModalConfirm);
 
   document.querySelectorAll('[data-fx-days]').forEach(btn => {
     btn.addEventListener('click', async () => {
