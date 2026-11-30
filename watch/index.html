@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【✏️ 文字修改】瀏覽器分頁標題 -->
+  <title>旅價尋蹤 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+
+  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+  <script src="../assets/affiliate.js"></script>
+
+  <!-- 字體與樣式 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./watch.css?v=20261130">
+</head>
+<body>
+
+  <!-- === 1. 頂部導覽列 === -->
+  <header class="watch-header">
+    <div class="watch-header-inner">
+      <div class="watch-brand-group">
+        <a href="../index.html" class="watch-back-btn">← 書櫃</a>
+        <div>
+          <h1 class="watch-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅價尋蹤</h1>
+          <div class="watch-site-sub">外幣甜價・機票旅宿・優惠雷達</div>
+        </div>
+      </div>
+
+      <nav class="watch-nav-pills" aria-label="全站主選單">
+        <a href="../index.html?tab=tab-upcoming" class="watch-nav-link">未來旅程</a>
+        <a href="../index.html?tab=tab-ongoing" class="watch-nav-link">旅途連載</a>
+        <a href="../index.html?tab=tab-completed" class="watch-nav-link">歸檔風景</a>
+        <a href="../collection/index.html" class="watch-nav-link">行旅集冊</a>
+        <a href="../planner.html" class="watch-nav-link">漫遊提案</a>
+        <a href="./index.html" class="watch-nav-link active">旅價尋蹤</a>
+      </nav>
+
+      <div class="watch-header-actions">
+        <button type="button" id="btn-refresh-watch" class="watch-btn sm" title="重新讀取雲端資料">🔄 同步</button>
+        <button type="button" id="btn-run-watch-now" class="watch-btn sm sage" style="display:none;" title="手動觸發 GAS 抓今日匯率與促銷">⚡ 立即巡邏</button>
+        <button type="button" id="btn-watch-auth" class="watch-btn sm">🔑 解鎖編輯</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- === 2. 主內容容器 === -->
+  <main class="watch-container">
+
+    <!-- 頂部橫幅 Hero -->
+    <section class="watch-hero">
+      <div>
+        <span class="watch-hero-kicker">FLÂNEUR TRAVEL WATCH</span>
+        <h2 class="watch-hero-title">旅價尋蹤・出國優惠與匯率觀測站</h2>
+        <p class="watch-hero-desc">
+          每日自動追蹤常用外幣即期匯率與航空促銷快訊，並可搭配分批換匯均價試算；解鎖後可管理個人換匯批次帳本與旅宿免費取消追蹤。
+        </p>
+      </div>
+      <div class="watch-hero-meta">
+        <span id="watch-sync-status" class="watch-status-pill">⏳ 雲端同步中...</span>
+        <span>每日 09:00 自動巡邏並整合 LINE 推播</span>
+      </div>
+    </section>
+
+    <!-- 區塊一：外幣匯率紅綠燈（公開） -->
+    <section class="watch-section" aria-labelledby="sec-fx-title">
+      <div class="watch-section-head">
+        <div>
+          <h2 id="sec-fx-title" class="watch-section-title">💱 外幣匯率甜價紅綠燈</h2>
+          <p class="watch-section-sub">低於或等於目標匯率自動亮起「甜價達標」，解鎖後可直接在卡片調整目標線與推播開關</p>
+        </div>
+      </div>
+      <div id="fx-watch-grid" class="fx-grid">
+        <div class="watch-empty">讀取匯率監控資料中...</div>
+      </div>
+    </section>
+
+    <!-- 區塊二：匯率歷史走勢圖（公開） -->
+    <section class="watch-section" aria-labelledby="sec-chart-title">
+      <div class="watch-section-head">
+        <div>
+          <h2 id="sec-chart-title" class="watch-section-title">📈 匯率歷史走勢</h2>
+          <p class="watch-section-sub">綠色虛線為設定之目標甜價，隨每日排程自動累積歷史曲線</p>
+        </div>
+      </div>
+
+      <div class="fx-chart-toolbar">
+        <div id="fx-chart-currency-pills" class="filter-pill-group" role="tablist" aria-label="幣別切換"></div>
+        <div class="filter-pill-group" aria-label="區間切換">
+          <button type="button" class="filter-pill" data-fx-days="30">近 30 日</button>
+          <button type="button" class="filter-pill active" data-fx-days="90">近 90 日</button>
+          <button type="button" class="filter-pill" data-fx-days="180">近 180 日</button>
+        </div>
+      </div>
+
+      <div class="fx-chart-box">
+        <canvas id="fx-history-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- 區塊三：分批換匯均價試算器（公開試玩版） -->
+    <section class="watch-section" aria-labelledby="sec-calc-title">
+      <div class="watch-section-head">
+        <div>
+          <h2 id="sec-calc-title" class="watch-section-title">🧮 分批換匯均價計算機</h2>
+          <p class="watch-section-sub">自由試算分批逢低買進後的加權平均成本（此區為本機試算，不會寫入雲端試算表）</p>
+        </div>
+        <button type="button" id="btn-add-calc-row" class="watch-btn sm">＋ 增加一批</button>
+      </div>
+
+      <div class="calc-summary-strip">
+        <div class="calc-stat-box">
+          <div class="calc-stat-label">試算外幣總額</div>
+          <div id="calc-total-foreign" class="calc-stat-value">0</div>
+        </div>
+        <div class="calc-stat-box">
+          <div class="calc-stat-label">預估台幣總成本</div>
+          <div id="calc-total-twd" class="calc-stat-value">NT$ 0</div>
+        </div>
+        <div class="calc-stat-box">
+          <div class="calc-stat-label">加權平均匯率</div>
+          <div id="calc-avg-rate" class="calc-stat-value">0.0000</div>
+        </div>
+      </div>
+
+      <div class="watch-table-wrap">
+        <table class="watch-table">
+          <thead>
+            <tr>
+              <th>批次</th>
+              <th>換匯外幣金額</th>
+              <th>成交匯率</th>
+              <th>小計（台幣）</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="fx-calc-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 區塊四：全站優惠雷達牆（公開） -->
+    <section class="watch-section" aria-labelledby="sec-deals-title">
+      <div class="watch-section-head">
+        <div>
+          <h2 id="sec-deals-title" class="watch-section-title">✈️ 優惠雷達・促銷與折扣碼牆</h2>
+          <p class="watch-section-sub">整合每日廉航促銷快訊與精選折扣碼，已過期項目自動隱藏</p>
+        </div>
+        <button type="button" id="btn-add-deal" class="watch-btn sm primary">＋ 新增優惠</button>
+      </div>
+
+      <div class="deals-filter-bar">
+        <div id="deals-category-pills" class="filter-pill-group" role="tablist" aria-label="優惠分類篩選"></div>
+      </div>
+
+      <div id="deals-grid" class="deals-grid">
+        <div class="watch-empty">讀取優惠情報中...</div>
+      </div>
+    </section>
+
+    <!-- 區塊五：私人解鎖區提示橫幅（未解鎖時顯示） -->
+    <section id="private-locked-banner" class="private-locked-banner">
+      <div>
+        <strong>🔒 私人監控帳本（換匯批次紀錄・旅宿免費取消追蹤）</strong>
+        <div style="font-size:0.84rem;color:#756D66;margin-top:4px;">
+          為保護個人訂房與換匯紀錄，須輸入編輯密碼解鎖後才從雲端載入。
+        </div>
+      </div>
+      <button type="button" id="btn-unlock-banner" class="watch-btn primary">🔑 輸入密碼解鎖</button>
+    </section>
+
+    <!-- 私人解鎖區內容（驗證密碼後顯示） -->
+    <div id="private-panels-wrap" style="display:none;">
+
+      <!-- 5A. 換匯批次帳本 -->
+      <section class="watch-section" aria-labelledby="sec-lots-title">
+        <div class="watch-section-head">
+          <div>
+            <h2 id="sec-lots-title" class="watch-section-title">💼 我的換匯批次帳本</h2>
+            <p id="fx-lots-summary" class="watch-section-sub">累計換匯統計讀取中...</p>
+          </div>
+          <button type="button" id="btn-add-fx-lot" class="watch-btn sm primary">＋ 新增換匯批次</button>
+        </div>
+
+        <div class="watch-table-wrap">
+          <table class="watch-table">
+            <thead>
+              <tr>
+                <th>日期</th>
+                <th>旅程 ID</th>
+                <th>幣別</th>
+                <th>外幣金額</th>
+                <th>台幣成本</th>
+                <th>成交匯率</th>
+                <th>管道 / 備註</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="fx-lots-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 5B. 旅宿 / 機票價格與免費取消追蹤 -->
+      <section class="watch-section" aria-labelledby="sec-booking-title">
+        <div class="watch-section-head">
+          <div>
+            <h2 id="sec-booking-title" class="watch-section-title">🏨 旅宿 / 機票價格與免費取消追蹤</h2>
+            <p class="watch-section-sub">距離「可免費取消日」剩餘 3 天內或報價達標時，將自動高亮並觸發每日 LINE 提醒</p>
+          </div>
+          <button type="button" id="btn-add-booking" class="watch-btn sm primary">＋ 新增追蹤項目</button>
+        </div>
+
+        <div class="watch-table-wrap">
+          <table class="watch-table">
+            <thead>
+              <tr>
+                <th>類型</th>
+                <th>項目與條件</th>
+                <th>目標價</th>
+                <th>目前報價</th>
+                <th>免費取消日</th>
+                <th>狀態</th>
+                <th>連結 / 平台</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="booking-watch-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- === 3. 共用新增 / 編輯彈窗 === -->
+  <div id="watch-modal-backdrop" class="watch-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="watch-modal-title">
+    <div class="watch-modal-card">
+      <div class="watch-modal-head">
+        <h3 id="watch-modal-title" class="watch-modal-title">編輯項目</h3>
+        <button type="button" id="watch-modal-close" class="watch-modal-close" aria-label="關閉視窗">✕</button>
+      </div>
+      <div id="watch-modal-body" class="watch-modal-body"></div>
+      <div class="watch-modal-foot">
+        <button type="button" id="watch-modal-cancel" class="watch-btn sm">取消</button>
+        <button type="button" id="watch-modal-confirm" class="watch-btn sm primary">💾 儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- === 4. 浮動提示 Toast === -->
+  <div id="watch-toast" class="watch-toast" role="status" aria-live="polite"></div>
+
+  <!-- 圖表套件與核心腳本 -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <script src="./watch.js?v=20261130"></script>
+</body>
+</html>
