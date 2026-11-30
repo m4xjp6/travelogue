@@ -30,6 +30,3 @@
         'https://cdn.adotone.com/production/adlinks/c4a8fa7fac0b5f37eccb389f56da2aa4ee7412bd7582a931f5c534f27c68d43d.js';
     document.head.appendChild(converlyScript);
 })();
-
-<script>var ConverlyCustomData = {channelId: null};</script>
-<script async defer src="https://cdn.adotone.com/production/adlinks/c4a8fa7fac0b5f37eccb389f56da2aa4ee7412bd7582a931f5c534f27c68d43d.js"></script>
