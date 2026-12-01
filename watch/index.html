@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./watch.css?v=20261130">
+  <link rel="stylesheet" href="./watch.css?v=20261201">
 </head>
 <body>
 
@@ -60,7 +60,7 @@
       </div>
       <div class="watch-hero-meta">
         <span id="watch-sync-status" class="watch-status-pill">⏳ 雲端同步中...</span>
-        <span>每日 09:00 自動巡邏並整合 LINE 推播</span>
+        <span>每日 09:00 自動巡邏・每 2 小時轉推 Gmail 降價信</span>
       </div>
     </section>
 
@@ -69,7 +69,7 @@
       <div class="watch-section-head">
         <div>
           <h2 id="sec-fx-title" class="watch-section-title">💱 外幣匯率甜價紅綠燈</h2>
-          <p class="watch-section-sub">低於或等於目標匯率自動亮起「甜價達標」，解鎖後可直接在卡片調整目標線與推播開關</p>
+          <p class="watch-section-sub">低於或等於目標匯率自動亮起「甜價達標」；目標留空或填 0 則為「📉 有跌就通知」，解鎖後可直接在卡片調整</p>
         </div>
       </div>
       <div id="fx-watch-grid" class="fx-grid">
@@ -214,7 +214,7 @@
         </div>
 
         <div class="watch-table-wrap">
-          <table class="watch-table">
+          <table class="watch-table booking-watch-table">
             <thead>
               <tr>
                 <th>類型</th>
@@ -255,6 +255,6 @@
 
   <!-- 圖表套件與核心腳本 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="./watch.js?v=20261130"></script>
+  <script src="./watch.js?v=20261201"></script>
 </body>
 </html>
