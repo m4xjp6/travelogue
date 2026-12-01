@@ -9,6 +9,16 @@ const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyRbstjJeBCcJaO4hfQ
 /* 【⚙️ 功能設定】編輯密碼快取鍵名（與 journal / collection 共用） */
 const WATCH_PWD_STORAGE_KEY = 'flaneur_gas_pwd';
 
+/* 試算器各幣別預設參考金額與備援匯率 */
+const CALC_DEFAULTS = {
+  JPY: { amount: 50000, rate: 0.2100 },
+  KRW: { amount: 300000, rate: 0.0230 },
+  MYR: { amount: 1000, rate: 7.2000 },
+  SGD: { amount: 500, rate: 24.0000 },
+  USD: { amount: 300, rate: 32.0000 },
+  EUR: { amount: 300, rate: 34.5000 }
+};
+
 /* === 1. 全域狀態與共用工具 === */
 const watchState = {
   password: '',
@@ -20,11 +30,14 @@ const watchState = {
   selectedFxCode: 'JPY',
   selectedDays: 90,
   selectedDealCategory: 'ALL',
+  bookingSortBy: 'cancel', // 'cancel'（預設：依免費取消日）| 'checkin'（依入住日）
   chartInstance: null,
+  calcCurrency: 'JPY',
   calcRows: [
-    { amount: 50000, rate: 0.215 },
-    { amount: 50000, rate: 0.210 }
+    { amount: '50000', rate: '0.2150' },
+    { amount: '50000', rate: '0.2100' }
   ],
+  calcRateSyncedOnce: false,
   activeModalSubmit: null,
   isModalSubmitting: false
 };
@@ -49,6 +62,106 @@ function showWatchToast(msg) {
 function todayWatchISO() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+function getLatestRateForCode(code) {
+  const found = watchState.fxWatch.find(x => x.code === code);
+  if (found && Number(found.currentRate) > 0) return Number(found.currentRate);
+  return CALC_DEFAULTS[code]?.rate || 1;
+}
+
+/* --- 日期區間與多平台比價連結解析工具 --- */
+function parseBookingDateRange(dateRangeStr) {
+  const matches = String(dateRangeStr || '').match(/\d{4}-\d{2}-\d{2}/g) || [];
+  if (matches.length >= 2) return { startDate: matches[0], endDate: matches[1] };
+  if (matches.length === 1) return { startDate: matches[0], endDate: '' };
+  return { startDate: '', endDate: '' };
+}
+
+function calcBookingNights(startDate, endDate) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return 0;
+  const startMs = new Date(`${startDate}T00:00:00+08:00`).getTime();
+  const endMs = new Date(`${endDate}T00:00:00+08:00`).getTime();
+  const diff = Math.round((endMs - startMs) / 86400000);
+  return diff > 0 ? diff : 0;
+}
+
+function formatBookingDateRange(startDate, endDate) {
+  const s = String(startDate || '').trim();
+  const e = String(endDate || '').trim();
+  if (s && e && e > s) return `${s} ~ ${e}`;
+  return s || e || '';
+}
+
+function inferPlatformLabelFromUrl(urlStr) {
+  try {
+    const host = new URL(urlStr).hostname.toLowerCase();
+    if (host.includes('agoda')) return 'Agoda';
+    if (host.includes('booking')) return 'Booking';
+    if (host.includes('trip.com')) return 'Trip.com';
+    if (host.includes('hotels.com')) return 'Hotels';
+    if (host.includes('expedia')) return 'Expedia';
+    if (host.includes('klook')) return 'Klook';
+    if (host.includes('kkday')) return 'KKday';
+    if (host.includes('skyscanner')) return 'Skyscanner';
+    if (host.includes('google.')) return 'Google';
+    if (host.includes('airbnb')) return 'Airbnb';
+    if (host.includes('rakuten')) return '樂天';
+    if (host.includes('jalan')) return 'Jalan';
+    if (host.includes('tigerair')) return '虎航';
+    if (host.includes('starlux')) return '星宇';
+    if (host.includes('evaair')) return '長榮';
+    if (host.includes('china-airlines')) return '華航';
+    return host.replace(/^www\./, '').split('.')[0] || '連結';
+  } catch {
+    return '連結';
+  }
+}
+
+function normalizeHttpUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^https?:\/\//i.test(s)) return s;
+  return `https://${s}`;
+}
+
+function parseBookingLinks(rawUrlField, fallbackPlatform = '') {
+  const lines = String(rawUrlField || '')
+    .split(/\r?\n/)
+    .map(l => l.trim())
+    .filter(Boolean);
+
+  if (!lines.length) return [];
+
+  return lines.map((line, idx) => {
+    const pipeIdx = line.indexOf('|');
+    if (pipeIdx > 0) {
+      const label = line.slice(0, pipeIdx).trim();
+      const url = normalizeHttpUrl(line.slice(pipeIdx + 1));
+      if (!url) return null;
+      return { label: label || inferPlatformLabelFromUrl(url), url };
+    }
+    const url = normalizeHttpUrl(line);
+    if (!url) return null;
+    const autoLabel = inferPlatformLabelFromUrl(url);
+    const label = (lines.length === 1 && fallbackPlatform && !fallbackPlatform.includes('+') && fallbackPlatform.length <= 14)
+      ? fallbackPlatform.trim()
+      : (autoLabel || `連結${idx + 1}`);
+    return { label, url };
+  }).filter(Boolean);
+}
+
+function serializeBookingLinks(linkItems) {
+  const cleaned = (Array.isArray(linkItems) ? linkItems : [])
+    .map(it => ({
+      label: String(it.label || '').replace(/\|/g, '').trim(),
+      url: normalizeHttpUrl(it.url)
+    }))
+    .filter(it => it.url);
+
+  if (!cleaned.length) return '';
+  if (cleaned.length === 1 && !cleaned[0].label) return cleaned[0].url;
+  return cleaned.map(it => (it.label ? `${it.label} | ${it.url}` : it.url)).join('\n');
 }
 
 /* === 2. 雲端 API 讀寫與密碼解鎖 === */
@@ -91,6 +204,18 @@ async function loadWatchData() {
 
     if (watchState.fxWatch.length && !watchState.fxWatch.some(x => x.code === watchState.selectedFxCode)) {
       watchState.selectedFxCode = watchState.fxWatch[0].code;
+    }
+
+    // 初次同步到最新匯率時，自動幫試算機帶入當前幣別的即時參考匯率
+    if (!watchState.calcRateSyncedOnce && watchState.fxWatch.length) {
+      const liveRate = getLatestRateForCode(watchState.calcCurrency);
+      if (liveRate > 0) {
+        watchState.calcRows = [
+          { amount: String(CALC_DEFAULTS[watchState.calcCurrency]?.amount || 50000), rate: liveRate.toFixed(4) },
+          { amount: String(CALC_DEFAULTS[watchState.calcCurrency]?.amount || 50000), rate: Math.max(0.0001, liveRate * 0.985).toFixed(4) }
+        ];
+        watchState.calcRateSyncedOnce = true;
+      }
     }
 
     if (statusEl) statusEl.textContent = '☁️ Google 試算表已同步';
@@ -153,9 +278,11 @@ function renderAllWatchSections() {
   renderFxCards();
   renderFxChartPills();
   renderFxChart();
+  renderCalcToolbar();
   renderCalcTable();
   renderDealsSection();
   renderFxLotsTable();
+  renderBookingToolbar();
   renderBookingsTable();
 }
 
@@ -311,46 +438,140 @@ function renderFxChart() {
   });
 }
 
-/* --- 3C. 分批換匯均價試算器（公開試玩版） --- */
+/* --- 3C. 分批換匯均價試算器（幣別切換＋即時流暢輸入） --- */
+function ensureCalcToolbarEl() {
+  let el = $w('fx-calc-toolbar');
+  if (!el) {
+    const strip = document.querySelector('.calc-summary-strip');
+    if (strip && strip.parentNode) {
+      el = document.createElement('div');
+      el.id = 'fx-calc-toolbar';
+      el.className = 'calc-toolbar';
+      strip.parentNode.insertBefore(el, strip);
+    }
+  }
+  return el;
+}
+
+function renderCalcToolbar() {
+  const wrap = ensureCalcToolbarEl();
+  if (!wrap) return;
+
+  const codes = watchState.fxWatch.length
+    ? watchState.fxWatch.map(x => x.code)
+    : Object.keys(CALC_DEFAULTS);
+  if (!codes.includes(watchState.calcCurrency)) {
+    watchState.calcCurrency = codes[0] || 'JPY';
+  }
+
+  const liveRate = getLatestRateForCode(watchState.calcCurrency);
+  wrap.innerHTML = `
+    <div class="filter-pill-group" role="tablist" aria-label="試算幣別選擇">
+      ${codes.map(code => `
+        <button type="button" class="filter-pill ${watchState.calcCurrency === code ? 'active' : ''}" onclick="selectCalcCurrency('${escWatch(code)}')">${escWatch(code)}</button>
+      `).join('')}
+    </div>
+    <div class="calc-toolbar-actions">
+      <span class="calc-rate-hint">今日參考匯率：<strong>${liveRate}</strong></span>
+      <button type="button" class="watch-btn sm" onclick="applyLiveRateToCalc()">套用今日匯率</button>
+    </div>`;
+}
+
+function selectCalcCurrency(code) {
+  if (!code) return;
+  watchState.calcCurrency = code;
+  const liveRate = getLatestRateForCode(code);
+  const defAmt = CALC_DEFAULTS[code]?.amount || 1000;
+
+  watchState.calcRows = watchState.calcRows.map((row, idx) => ({
+    amount: String(defAmt),
+    rate: (idx === 0 ? liveRate : Math.max(0.0001, liveRate * (1 - idx * 0.015))).toFixed(4)
+  }));
+  renderCalcToolbar();
+  renderCalcTable();
+  showWatchToast(`試算幣別已切換為 ${code}（參考匯率 ${liveRate}）`);
+}
+
+function applyLiveRateToCalc() {
+  const liveRate = getLatestRateForCode(watchState.calcCurrency);
+  watchState.calcRows = watchState.calcRows.map(row => ({
+    ...row,
+    rate: liveRate.toFixed(4)
+  }));
+  renderCalcTable();
+  showWatchToast(`已套用 ${watchState.calcCurrency} 今日匯率 ${liveRate}`);
+}
+
 function renderCalcTable() {
   const tbody = $w('fx-calc-tbody');
   if (!tbody) return;
 
+  tbody.innerHTML = watchState.calcRows.map((row, idx) => {
+    const amtNum = Math.max(0, Number(row.amount) || 0);
+    const rateNum = Math.max(0, Number(row.rate) || 0);
+    const subTwd = Math.round(amtNum * rateNum);
+
+    return `
+      <tr>
+        <td>第 ${idx + 1} 批</td>
+        <td>
+          <input type="number" class="calc-input" min="0" step="any" inputmode="decimal"
+            placeholder="輸入金額"
+            value="${escWatch(row.amount)}"
+            oninput="updateCalcRow(${idx}, 'amount', this.value)">
+        </td>
+        <td>
+          <input type="number" class="calc-input rate" min="0" step="any" inputmode="decimal"
+            placeholder="輸入匯率"
+            value="${escWatch(row.rate)}"
+            oninput="updateCalcRow(${idx}, 'rate', this.value)">
+        </td>
+        <td id="calc-sub-${idx}">NT$ ${subTwd.toLocaleString()}</td>
+        <td>${watchState.calcRows.length > 1 ? `<button type="button" class="watch-btn sm danger" onclick="removeCalcRow(${idx})">移除</button>` : '—'}</td>
+      </tr>`;
+  }).join('');
+
+  recalcSummaryOnly();
+}
+
+function recalcSummaryOnly() {
   let totalForeign = 0;
   let totalTwd = 0;
 
-  tbody.innerHTML = watchState.calcRows.map((row, idx) => {
+  watchState.calcRows.forEach((row, idx) => {
     const amt = Math.max(0, Number(row.amount) || 0);
     const rate = Math.max(0, Number(row.rate) || 0);
     const subTwd = Math.round(amt * rate);
     totalForeign += amt;
     totalTwd += subTwd;
 
-    return `
-      <tr>
-        <td>第 ${idx + 1} 批</td>
-        <td><input type="number" min="0" step="100" value="${amt}" onchange="updateCalcRow(${idx}, 'amount', this.value)" style="width:120px;padding:5px 8px;border:1px solid #E8E0D5;border-radius:8px;"></td>
-        <td><input type="number" min="0" step="0.0001" value="${rate}" onchange="updateCalcRow(${idx}, 'rate', this.value)" style="width:110px;padding:5px 8px;border:1px solid #E8E0D5;border-radius:8px;"></td>
-        <td>NT$ ${subTwd.toLocaleString()}</td>
-        <td>${watchState.calcRows.length > 1 ? `<button type="button" class="watch-btn sm danger" onclick="removeCalcRow(${idx})">移除</button>` : '—'}</td>
-      </tr>`;
-  }).join('');
+    const subEl = $w(`calc-sub-${idx}`);
+    if (subEl) subEl.textContent = `NT$ ${subTwd.toLocaleString()}`;
+  });
 
   const avgRate = totalForeign > 0 ? (totalTwd / totalForeign).toFixed(4) : '0.0000';
-  if ($w('calc-total-foreign')) $w('calc-total-foreign').textContent = totalForeign.toLocaleString();
+  if ($w('calc-total-foreign')) {
+    $w('calc-total-foreign').textContent = `${watchState.calcCurrency} ${totalForeign.toLocaleString()}`;
+  }
   if ($w('calc-total-twd')) $w('calc-total-twd').textContent = `NT$ ${totalTwd.toLocaleString()}`;
   if ($w('calc-avg-rate')) $w('calc-avg-rate').textContent = avgRate;
 }
 
 function updateCalcRow(idx, field, val) {
   if (!watchState.calcRows[idx]) return;
-  watchState.calcRows[idx][field] = Number(val) || 0;
-  renderCalcTable();
+  // 保留原始輸入字串並只重算數字，不重畫 DOM，確保游標不跳動、可自由刪改
+  watchState.calcRows[idx][field] = val;
+  recalcSummaryOnly();
 }
 
 function addCalcRow() {
-  const lastRate = watchState.calcRows.at(-1)?.rate || 0.215;
-  watchState.calcRows.push({ amount: 30000, rate: lastRate });
+  const liveRate = getLatestRateForCode(watchState.calcCurrency);
+  const lastRate = Number(watchState.calcRows.at(-1)?.rate) || liveRate;
+  const defAmt = CALC_DEFAULTS[watchState.calcCurrency]?.amount || 1000;
+  watchState.calcRows.push({
+    amount: String(defAmt),
+    rate: Number(lastRate).toFixed(4)
+  });
   renderCalcTable();
 }
 
@@ -434,7 +655,7 @@ function copyDealCode(code) {
   }
 }
 
-/* --- 3E. 私人區：換匯批次帳本 --- */
+/* --- 3E. 私人區：換匯批次帳本（支援編輯與刪除） --- */
 function renderFxLotsTable() {
   const tbody = $w('fx-lots-tbody');
   const summaryEl = $w('fx-lots-summary');
@@ -467,7 +688,12 @@ function renderFxLotsTable() {
         <td>NT$ ${(Number(lot.twdCost) || 0).toLocaleString()}</td>
         <td>${Number(lot.rate) || 0}</td>
         <td>${escWatch(lot.channel || lot.note || '—')}</td>
-        <td><button type="button" class="watch-btn sm danger" onclick="deleteWatchFxLot('${escWatch(lot.id)}')">刪除</button></td>
+        <td>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="watch-btn sm" onclick="openFxLotModal('${escWatch(lot.id)}')">編輯</button>
+            <button type="button" class="watch-btn sm danger" onclick="deleteWatchFxLot('${escWatch(lot.id)}')">刪除</button>
+          </div>
+        </td>
       </tr>`;
   }).join('');
 
@@ -480,7 +706,70 @@ function renderFxLotsTable() {
   }
 }
 
-/* --- 3F. 私人區：旅宿 / 機票價格與免費取消追蹤 --- */
+/* --- 3F. 私人區：旅宿 / 機票價格與免費取消追蹤（排序＋退房晚數＋多平台連結） --- */
+function ensureBookingToolbarEl() {
+  let el = $w('booking-sort-toolbar');
+  if (!el) {
+    const tbody = $w('booking-watch-tbody');
+    const tableWrap = tbody?.closest('.watch-table-wrap');
+    if (tableWrap && tableWrap.parentNode) {
+      el = document.createElement('div');
+      el.id = 'booking-sort-toolbar';
+      el.className = 'booking-toolbar';
+      tableWrap.parentNode.insertBefore(el, tableWrap);
+    }
+  }
+  return el;
+}
+
+function renderBookingToolbar() {
+  const wrap = ensureBookingToolbarEl();
+  if (!wrap) return;
+
+  if (!watchState.password) {
+    wrap.innerHTML = '';
+    return;
+  }
+
+  wrap.innerHTML = `
+    <div class="filter-pill-group" role="tablist" aria-label="旅宿追蹤排序方式">
+      <span class="booking-sort-label">排序方式：</span>
+      <button type="button" class="filter-pill ${watchState.bookingSortBy === 'cancel' ? 'active' : ''}" onclick="selectBookingSort('cancel')">⏳ 免費取消日（急 → 緩）</button>
+      <button type="button" class="filter-pill ${watchState.bookingSortBy === 'checkin' ? 'active' : ''}" onclick="selectBookingSort('checkin')">📅 入住日（近 → 遠）</button>
+    </div>
+    <span class="booking-sort-label">共 ${watchState.bookings.length} 筆追蹤</span>`;
+}
+
+function selectBookingSort(mode) {
+  watchState.bookingSortBy = mode === 'checkin' ? 'checkin' : 'cancel';
+  renderBookingToolbar();
+  renderBookingsTable();
+}
+
+function getSortedBookings() {
+  const isArchived = b => b.status === '已完成' || b.status === '已取消';
+  const getCancelKey = b => (/^\d{4}-\d{2}-\d{2}$/.test(b.freeCancelDate) ? b.freeCancelDate : '9999-99-99');
+  const getCheckinKey = b => {
+    const { startDate } = parseBookingDateRange(b.dateRange);
+    return startDate || '9999-99-99';
+  };
+
+  return watchState.bookings.slice().sort((a, b) => {
+    const archDiff = Number(isArchived(a)) - Number(isArchived(b));
+    if (archDiff !== 0) return archDiff;
+
+    if (watchState.bookingSortBy === 'checkin') {
+      const c1 = getCheckinKey(a).localeCompare(getCheckinKey(b));
+      if (c1 !== 0) return c1;
+      return getCancelKey(a).localeCompare(getCancelKey(b));
+    }
+
+    const c1 = getCancelKey(a).localeCompare(getCancelKey(b));
+    if (c1 !== 0) return c1;
+    return getCheckinKey(a).localeCompare(getCheckinKey(b));
+  });
+}
+
 function renderBookingsTable() {
   const tbody = $w('booking-watch-tbody');
   if (!tbody) return;
@@ -495,8 +784,11 @@ function renderBookingsTable() {
     return;
   }
 
+  const sortedList = getSortedBookings();
   const todayMs = new Date(`${todayWatchISO()}T00:00:00+08:00`).getTime();
-  tbody.innerHTML = watchState.bookings.map(b => {
+
+  tbody.innerHTML = sortedList.map(b => {
+    const isArchived = b.status === '已完成' || b.status === '已取消';
     let cancelBadge = '<span class="alert-badge normal">—</span>';
     if (/^\d{4}-\d{2}-\d{2}$/.test(b.freeCancelDate)) {
       const daysLeft = Math.round((new Date(`${b.freeCancelDate}T00:00:00+08:00`).getTime() - todayMs) / 86400000);
@@ -506,22 +798,38 @@ function renderBookingsTable() {
     }
 
     const isHit = b.currentPrice > 0 && b.targetPrice > 0 && b.currentPrice <= b.targetPrice;
-    const statusBadge = isHit
+    const statusBadge = (isHit && !isArchived)
       ? '<span class="alert-badge hit">✨ 達標</span>'
       : `<span class="alert-badge normal">${escWatch(b.status || '追蹤中')}</span>`;
 
+    const { startDate, endDate } = parseBookingDateRange(b.dateRange);
+    const nights = calcBookingNights(startDate, endDate);
+    const displayRange = formatBookingDateRange(startDate, endDate) || (b.dateRange || '');
+    const nightsTag = nights > 0
+      ? `<span class="booking-nights-tag">${b.type === '機票' ? `${nights + 1} 天` : `${nights} 晚`}</span>`
+      : '';
+
+    const links = parseBookingLinks(b.url, b.platform);
+    const linkCellHtml = links.length
+      ? `<div class="booking-links-wrap">
+          ${links.map(lk => `<a href="${escWatch(lk.url)}" target="_blank" rel="noopener sponsored" class="booking-link-chip">${escWatch(lk.label)} ↗</a>`).join('')}
+        </div>`
+      : escWatch(b.platform || '—');
+
     return `
-      <tr>
+      <tr class="${isArchived ? 'booking-row-archived' : ''}">
         <td><strong>${escWatch(b.type)}</strong></td>
         <td>
           <div><strong>${escWatch(b.title)}</strong></div>
-          <div style="font-size:0.78rem;color:#756D66;">${escWatch(b.dateRange || '')}${b.condition ? ` · ${escWatch(b.condition)}` : ''}</div>
+          <div style="font-size:0.78rem;color:#756D66;">
+            ${escWatch(displayRange)}${nightsTag}${b.condition ? ` · ${escWatch(b.condition)}` : ''}
+          </div>
         </td>
         <td>${escWatch(b.currency)} ${(Number(b.targetPrice) || 0).toLocaleString()}</td>
         <td>${escWatch(b.currency)} ${(Number(b.currentPrice) || 0).toLocaleString()}</td>
         <td>${cancelBadge}</td>
         <td>${statusBadge}</td>
-        <td>${b.url ? `<a href="${escWatch(b.url)}" target="_blank" rel="noopener sponsored" class="watch-btn sm">連結 ↗</a>` : escWatch(b.platform || '—')}</td>
+        <td>${linkCellHtml}</td>
         <td>
           <div style="display:flex;gap:6px;">
             <button type="button" class="watch-btn sm" onclick="openBookingWatchModal('${escWatch(b.id)}')">編輯</button>
@@ -585,29 +893,36 @@ function openFxTargetModal(code) {
   });
 }
 
-/* --- 4B. 新增 / 刪除換匯批次 --- */
-function openFxLotModal() {
+/* --- 4B. 新增 / 編輯 / 刪除換匯批次 --- */
+function openFxLotModal(editId = '') {
   if (!watchState.password) return unlockWatchAuth();
-  openWatchModal('新增換匯批次紀錄', `
+  const existing = editId ? watchState.fxLots.find(x => x.id === editId) : null;
+  const d = existing || {
+    id: '', date: todayWatchISO(), currency: 'JPY',
+    foreignAmount: '', twdCost: '', rate: '', tripId: '', channel: '', note: ''
+  };
+
+  openWatchModal(existing ? '編輯換匯批次紀錄' : '新增換匯批次紀錄', `
     <div class="form-row-2">
-      <div class="form-field"><label>換匯日期</label><input type="date" id="m-lot-date" value="${todayWatchISO()}"></div>
+      <div class="form-field"><label>換匯日期</label><input type="date" id="m-lot-date" value="${escWatch(d.date || todayWatchISO())}"></div>
       <div class="form-field"><label>幣別</label>
         <select id="m-lot-cur">
-          <option value="JPY">JPY 日圓</option><option value="KRW">KRW 韓元</option>
-          <option value="MYR">MYR 馬幣</option><option value="SGD">SGD 新幣</option>
-          <option value="USD">USD 美元</option><option value="EUR">EUR 歐元</option>
+          ${[
+            ['JPY', 'JPY 日圓'], ['KRW', 'KRW 韓元'], ['MYR', 'MYR 馬幣'],
+            ['SGD', 'SGD 新幣'], ['USD', 'USD 美元'], ['EUR', 'EUR 歐元']
+          ].map(([v, lbl]) => `<option value="${v}" ${d.currency === v ? 'selected' : ''}>${lbl}</option>`).join('')}
         </select>
       </div>
     </div>
     <div class="form-row-2">
-      <div class="form-field"><label>外幣金額</label><input type="number" id="m-lot-amt" step="1" placeholder="例如 50000"></div>
-      <div class="form-field"><label>台幣成本（NT$）</label><input type="number" id="m-lot-twd" step="1" placeholder="例如 10650"></div>
+      <div class="form-field"><label>外幣金額</label><input type="number" id="m-lot-amt" step="any" value="${d.foreignAmount || ''}" placeholder="例如 50000"></div>
+      <div class="form-field"><label>台幣成本（NT$）</label><input type="number" id="m-lot-twd" step="1" value="${d.twdCost || ''}" placeholder="例如 10650"></div>
     </div>
     <div class="form-row-2">
-      <div class="form-field"><label>成交匯率（留空自動算）</label><input type="number" id="m-lot-rate" step="0.0001" placeholder="例如 0.2130"></div>
-      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-lot-trip" placeholder="例如 tohoku_2026"></div>
+      <div class="form-field"><label>成交匯率（留空自動算）</label><input type="number" id="m-lot-rate" step="0.0001" value="${d.rate || ''}" placeholder="例如 0.2130"></div>
+      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-lot-trip" value="${escWatch(d.tripId)}" placeholder="例如 malaysia_2027"></div>
     </div>
-    <div class="form-field"><label>換匯管道 / 備註</label><input type="text" id="m-lot-channel" placeholder="例如 台銀線上結匯、ATM 提領"></div>
+    <div class="form-field"><label>換匯管道 / 備註</label><input type="text" id="m-lot-channel" value="${escWatch(d.channel || d.note || '')}" placeholder="例如 台銀線上結匯、ATM 提領"></div>
   `, async () => {
     const foreignAmount = Number($w('m-lot-amt').value) || 0;
     const twdCost = Math.round(Number($w('m-lot-twd').value) || 0);
@@ -616,6 +931,7 @@ function openFxLotModal() {
     const res = await callWatchGasPost({
       action: 'saveFxLot',
       data: {
+        id: d.id || undefined,
         date: $w('m-lot-date').value,
         currency: $w('m-lot-cur').value,
         foreignAmount,
@@ -626,7 +942,7 @@ function openFxLotModal() {
       }
     });
     if (!res?.ok) throw new Error(res?.error || '儲存失敗');
-    showWatchToast('已新增換匯批次');
+    showWatchToast(existing ? '已更新換匯批次' : '已新增換匯批次');
     watchState.isModalSubmitting = false;
     closeWatchModal();
     await loadWatchData();
@@ -641,7 +957,60 @@ async function deleteWatchFxLot(id) {
   await loadWatchData();
 }
 
-/* --- 4C. 新增 / 編輯 / 刪除旅宿與機票追蹤 --- */
+/* --- 4C. 新增 / 編輯 / 刪除旅宿與機票追蹤（雙日曆＋多平台連結） --- */
+function buildLinkEditorRowHtml(label = '', url = '') {
+  return `
+    <div class="link-editor-row">
+      <input type="text" class="m-bkw-link-label" value="${escWatch(label)}" placeholder="平台名（如 Agoda）">
+      <input type="url" class="m-bkw-link-url" value="${escWatch(url)}" placeholder="https://...">
+      <button type="button" class="watch-btn sm danger" onclick="removeBookingLinkRow(this)" title="移除此連結">✕</button>
+    </div>`;
+}
+
+function addBookingLinkRow() {
+  const listEl = $w('m-bkw-links-list');
+  if (!listEl) return;
+  listEl.insertAdjacentHTML('beforeend', buildLinkEditorRowHtml('', ''));
+}
+
+function removeBookingLinkRow(btn) {
+  const listEl = $w('m-bkw-links-list');
+  const row = btn?.closest('.link-editor-row');
+  if (!listEl || !row) return;
+  if (listEl.querySelectorAll('.link-editor-row').length <= 1) {
+    row.querySelector('.m-bkw-link-label').value = '';
+    row.querySelector('.m-bkw-link-url').value = '';
+    return;
+  }
+  row.remove();
+}
+
+function updateModalNightsPreview() {
+  const startVal = $w('m-bkw-start')?.value || '';
+  const endVal = $w('m-bkw-end')?.value || '';
+  const hint = $w('m-bkw-nights-hint');
+  if (!hint) return;
+  if (startVal && endVal) {
+    const nights = calcBookingNights(startVal, endVal);
+    if (endVal < startVal) {
+      hint.textContent = '⚠️ 退房 / 回程日不能早於入住 / 出發日';
+      hint.style.color = '#8F3B3B';
+    } else if (nights > 0) {
+      hint.textContent = `✓ 自動組合：${startVal} ~ ${endVal}（共 ${nights} 晚）`;
+      hint.style.color = '#2B624B';
+    } else {
+      hint.textContent = `✓ 單日行程：${startVal}`;
+      hint.style.color = '';
+    }
+  } else if (startVal) {
+    hint.textContent = `單日可留空退房日（目前：${startVal}）`;
+    hint.style.color = '';
+  } else {
+    hint.textContent = '選擇入住與退房日後將自動計算晚數';
+    hint.style.color = '';
+  }
+}
+
 function openBookingWatchModal(editId = '') {
   if (!watchState.password) return unlockWatchAuth();
   const existing = editId ? watchState.bookings.find(b => b.id === editId) : null;
@@ -650,6 +1019,12 @@ function openBookingWatchModal(editId = '') {
     freeCancelDate: '', targetPrice: '', currentPrice: '', platform: '',
     tripId: '', condition: '', url: '', status: '追蹤中', notify: true
   };
+
+  const { startDate, endDate } = parseBookingDateRange(d.dateRange);
+  const existingLinks = parseBookingLinks(d.url, d.platform);
+  const linkRowsHtml = existingLinks.length
+    ? existingLinks.map(lk => buildLinkEditorRowHtml(lk.label, lk.url)).join('')
+    : buildLinkEditorRowHtml('', '');
 
   openWatchModal(existing ? '編輯旅宿 / 機票追蹤' : '新增旅宿 / 機票價格追蹤', `
     <div class="form-row-2">
@@ -666,15 +1041,12 @@ function openBookingWatchModal(editId = '') {
     </div>
     <div class="form-field"><label>項目名稱</label><input type="text" id="m-bkw-title" value="${escWatch(d.title)}" placeholder="例如 御宿野乃 仙台 或 KHH→NRT 機票"></div>
     <div class="form-row-2">
-      <div class="form-field"><label>入住 / 出發日期區間</label><input type="text" id="m-bkw-range" value="${escWatch(d.dateRange)}" placeholder="例如 2027-04-07 ~ 2027-04-10"></div>
+      <div class="form-field"><label>入住 / 出發日期</label><input type="date" id="m-bkw-start" value="${escWatch(startDate)}" onchange="updateModalNightsPreview()"></div>
+      <div class="form-field"><label>退房 / 回程日期（選填）</label><input type="date" id="m-bkw-end" value="${escWatch(endDate)}" onchange="updateModalNightsPreview()"></div>
+    </div>
+    <div id="m-bkw-nights-hint" class="form-hint"></div>
+    <div class="form-row-2">
       <div class="form-field"><label>可免費取消日（YYYY-MM-DD）</label><input type="date" id="m-bkw-cancel" value="${escWatch(d.freeCancelDate)}"></div>
-    </div>
-    <div class="form-row-2">
-      <div class="form-field"><label>目標價格</label><input type="number" id="m-bkw-target" step="1" value="${d.targetPrice || ''}"></div>
-      <div class="form-field"><label>目前報價</label><input type="number" id="m-bkw-curprice" step="1" value="${d.currentPrice || ''}"></div>
-    </div>
-    <div class="form-row-2">
-      <div class="form-field"><label>平台 / 航司</label><input type="text" id="m-bkw-plat" value="${escWatch(d.platform)}" placeholder="例如 Agoda、Trip.com、虎航"></div>
       <div class="form-field"><label>狀態</label>
         <select id="m-bkw-status">
           ${['追蹤中', '達標', '已完成', '已取消'].map(v => `<option value="${v}" ${d.status === v ? 'selected' : ''}>${v}</option>`).join('')}
@@ -682,16 +1054,45 @@ function openBookingWatchModal(editId = '') {
       </div>
     </div>
     <div class="form-row-2">
-      <div class="form-field"><label>方案條件備註</label><input type="text" id="m-bkw-cond" value="${escWatch(d.condition)}" placeholder="雙人房、含早餐、可免費取消"></div>
-      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-bkw-trip" value="${escWatch(d.tripId)}"></div>
+      <div class="form-field"><label>目標價格</label><input type="number" id="m-bkw-target" step="1" value="${d.targetPrice || ''}"></div>
+      <div class="form-field"><label>目前報價</label><input type="number" id="m-bkw-curprice" step="1" value="${d.currentPrice || ''}"></div>
     </div>
-    <div class="form-field"><label>比價 / 訂房網址（選填）</label><input type="url" id="m-bkw-url" value="${escWatch(d.url)}" placeholder="https://..."></div>
+    <div class="form-row-2">
+      <div class="form-field"><label>主平台 / 航司（未貼網址時顯示）</label><input type="text" id="m-bkw-plat" value="${escWatch(d.platform)}" placeholder="例如 Agoda、Trip.com、虎航"></div>
+      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-bkw-trip" value="${escWatch(d.tripId)}" placeholder="例如 malaysia_2027"></div>
+    </div>
+    <div class="form-field"><label>方案條件備註</label><input type="text" id="m-bkw-cond" value="${escWatch(d.condition)}" placeholder="雙人房、含早餐、可免費取消"></div>
+    <div class="form-field">
+      <div class="link-editor-head">
+        <label>比價 / 訂房連結（可掛多個平台，一鍵比價）</label>
+        <button type="button" class="watch-btn sm" onclick="addBookingLinkRow()">＋ 新增連結</button>
+      </div>
+      <div id="m-bkw-links-list" class="link-editor-list">${linkRowsHtml}</div>
+    </div>
     <div class="form-field">
       <label><input type="checkbox" id="m-bkw-notify" ${d.notify !== false ? 'checked' : ''}> 啟用達標與免費取消倒數 LINE 提醒</label>
     </div>
   `, async () => {
     const title = $w('m-bkw-title').value.trim();
     if (!title) return alert('請輸入項目名稱');
+
+    const startVal = $w('m-bkw-start').value;
+    const endVal = $w('m-bkw-end').value;
+    if (startVal && endVal && endVal < startVal) {
+      return alert('退房 / 回程日期不能早於入住 / 出發日期');
+    }
+
+    const linkItems = Array.from(document.querySelectorAll('#m-bkw-links-list .link-editor-row')).map(row => ({
+      label: row.querySelector('.m-bkw-link-label')?.value || '',
+      url: row.querySelector('.m-bkw-link-url')?.value || ''
+    })).filter(it => it.url.trim());
+
+    const serializedUrl = serializeBookingLinks(linkItems);
+    let platformText = $w('m-bkw-plat').value.trim();
+    if (!platformText && linkItems.length) {
+      platformText = linkItems.map(it => it.label.trim() || inferPlatformLabelFromUrl(normalizeHttpUrl(it.url))).join(' + ');
+    }
+
     const res = await callWatchGasPost({
       action: 'saveBookingWatch',
       data: {
@@ -699,15 +1100,15 @@ function openBookingWatchModal(editId = '') {
         type: $w('m-bkw-type').value,
         currency: $w('m-bkw-cur').value,
         title,
-        dateRange: $w('m-bkw-range').value.trim(),
+        dateRange: formatBookingDateRange(startVal, endVal),
         freeCancelDate: $w('m-bkw-cancel').value,
         targetPrice: Number($w('m-bkw-target').value) || 0,
         currentPrice: Number($w('m-bkw-curprice').value) || 0,
-        platform: $w('m-bkw-plat').value.trim(),
+        platform: platformText,
         status: $w('m-bkw-status').value,
         tripId: $w('m-bkw-trip').value.trim(),
         condition: $w('m-bkw-cond').value.trim(),
-        url: $w('m-bkw-url').value.trim(),
+        url: serializedUrl,
         notify: Boolean($w('m-bkw-notify').checked)
       }
     });
@@ -717,6 +1118,8 @@ function openBookingWatchModal(editId = '') {
     closeWatchModal();
     await loadWatchData();
   });
+
+  updateModalNightsPreview();
 }
 
 async function deleteWatchBooking(id) {
@@ -820,7 +1223,7 @@ function initWatchPage() {
   $w('btn-refresh-watch')?.addEventListener('click', loadWatchData);
   $w('btn-run-watch-now')?.addEventListener('click', triggerWatchJobNow);
   $w('btn-add-calc-row')?.addEventListener('click', addCalcRow);
-  $w('btn-add-fx-lot')?.addEventListener('click', openFxLotModal);
+  $w('btn-add-fx-lot')?.addEventListener('click', () => openFxLotModal(''));
   $w('btn-add-booking')?.addEventListener('click', () => openBookingWatchModal(''));
   $w('btn-add-deal')?.addEventListener('click', openDealModal);
 
