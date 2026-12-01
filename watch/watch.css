@@ -336,6 +336,11 @@ button, input, select, textarea {
   border-color: var(--accent-sage);
 }
 
+.fx-card.drop {
+  background: #F3F7F9;
+  border-color: var(--accent-slate);
+}
+
 .fx-card-top {
   display: flex;
   align-items: center;
@@ -365,6 +370,11 @@ button, input, select, textarea {
 .fx-badge.hit {
   background: var(--accent-sage-soft);
   color: #2B624B;
+}
+
+.fx-badge.drop {
+  background: var(--accent-slate-soft);
+  color: var(--accent-slate);
 }
 
 .fx-badge.watch {
@@ -404,6 +414,7 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   font-size: 0.78rem;
   color: var(--ink-muted);
   padding-top: 8px;
@@ -501,6 +512,7 @@ button, input, select, textarea {
 .watch-table td {
   padding: 10px 12px;
   text-align: left;
+  vertical-align: middle;
   border-bottom: 1px solid var(--border-warm);
   white-space: nowrap;
 }
@@ -517,6 +529,45 @@ button, input, select, textarea {
 
 .watch-table tr:hover td {
   background: #FAF7F2;
+}
+
+/* 旅宿 / 機票追蹤表：收緊內距並開放項目與條件自然換行，避免右側刪除鈕被截斷 */
+.booking-watch-table th,
+.booking-watch-table td,
+.watch-table:has(#booking-watch-tbody) th,
+.watch-table:has(#booking-watch-tbody) td {
+  padding: 9px 8px;
+  font-size: 0.84rem;
+}
+
+.booking-watch-table th:nth-child(2),
+.booking-watch-table td:nth-child(2),
+.watch-table:has(#booking-watch-tbody) th:nth-child(2),
+.watch-table:has(#booking-watch-tbody) td:nth-child(2) {
+  white-space: normal;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  min-width: 180px;
+  max-width: 280px;
+  line-height: 1.45;
+}
+
+.booking-watch-table td:nth-child(7),
+.watch-table:has(#booking-watch-tbody) td:nth-child(7) {
+  white-space: normal;
+  word-break: break-word;
+  max-width: 110px;
+}
+
+.booking-watch-table td:last-child,
+.watch-table:has(#booking-watch-tbody) td:last-child {
+  white-space: nowrap;
+}
+
+.booking-watch-table .watch-btn.sm,
+.watch-table:has(#booking-watch-tbody) .watch-btn.sm {
+  padding: 4px 9px;
+  font-size: 0.76rem;
 }
 
 /* === 4. 優惠雷達卡片牆 === */
