@@ -26,6 +26,10 @@ let activeInlineSpotIndex = null;
 let editingInlineNoteId = null;
 let inlineFormRating = 0;
 
+// 行前清單「建議換匯進度」內嵌表單狀態
+let activeFxLotFormCur = null;
+let activeFxTargetFormCur = null;
+
 // 景點印章收集彈窗狀態
 let stampModalChIndex = null;
 let editingStampId = null;
@@ -39,6 +43,23 @@ const LEGACY_STAMP_MOTIF_MAP = {
     torii: 'shrine', mountain: 'nature', snow_ice: 'nature', boat: 'nature',
     tower: 'landmark', hotel: 'landmark', animal: 'wildlife',
     shopping: 'heritage', flight: 'train'
+};
+
+// 各幣別每日現金消費基準與換匯小提醒
+const FX_CURRENCY_PROFILES = {
+    JPY: { name: '日圓', daily: 9000, buffer: 10000, step: 5000, tip: '交通卡儲值、神社御朱印與地方小店多需現鈔，建議逢低分批換匯。' },
+    MYR: { name: '馬幣', daily: 80, buffer: 150, step: 50, tip: '茶室、夜市與小販以現金為主；台灣先換首日零用，其餘帶台幣到當地換匯所通常更划算。' },
+    SGD: { name: '新幣', daily: 45, buffer: 80, step: 50, tip: '地鐵與商場可直接感應刷卡，現金主要留給熟食中心與老店。' },
+    KRW: { name: '韓元', daily: 35000, buffer: 50000, step: 10000, tip: '刷卡普及度高，現金主要供交通卡儲值、傳統市場與路邊攤使用。' },
+    USD: { name: '美元', daily: 40, buffer: 80, step: 20, tip: '刷卡為主，現金主要留作小費與小型攤販備用。' },
+    EUR: { name: '歐元', daily: 40, buffer: 80, step: 20, tip: '大多數商店可刷卡，現金主要供小店、市集與零星交通使用。' },
+    HKD: { name: '港幣', daily: 250, buffer: 300, step: 100, tip: '八達通儲值與茶餐廳、街邊小店多需現金。' }
+};
+
+const FX_STYLE_MULTIPLIERS = {
+    lean: { label: '精簡（多刷卡）', factor: 0.7 },
+    standard: { label: '標準', factor: 1.0 },
+    comfort: { label: '寬裕（多現鈔）', factor: 1.35 }
 };
 
 function normalizeStampShapeKey(raw) {
@@ -99,6 +120,10 @@ async function loadCloudData() {
                     motif: normalizeStampMotifKey(s.motif)
                 }))
                 : [];
+            cloudFxWatch = Array.isArray(cloudRes.fxWatch) ? cloudRes.fxWatch : [];
+            cloudFxHistory = Array.isArray(cloudRes.fxHistory) ? cloudRes.fxHistory : [];
+            cloudFxLots = Array.isArray(cloudRes.fxLots) ? cloudRes.fxLots : [];
+            cloudTripFxTargets = (cloudRes.fxTargets && typeof cloudRes.fxTargets === 'object') ? cloudRes.fxTargets : {};
             cloudSyncState = 'ready';
         } else {
             cloudSyncState = 'error';
@@ -118,7 +143,7 @@ async function unlockCloudEdit() {
         if (res?.ok) {
             cloudEditPassword = pwd;
             try { localStorage.setItem('flaneur_gas_pwd', pwd); } catch {}
-            await loadCloudData(); // 解鎖後同步載入私人隨手記
+            await loadCloudData(); // 解鎖後同步載入私人隨手記與換匯進度
             return true;
         }
         alert(res?.error || '密碼錯誤，請重新確認');
@@ -136,7 +161,11 @@ function lockCloudEdit() {
     activeInlineSpotIndex = null;
     editingInlineNoteId = null;
     showLibraryNoteForm = false;
+    activeFxLotFormCur = null;
+    activeFxTargetFormCur = null;
     cloudNotes = [];
+    cloudFxLots = [];
+    cloudTripFxTargets = {};
     // 印章屬公開展示資料，鎖定時僅關閉彈窗、不清空已載入清單
     closeStampModal();
     try { localStorage.removeItem('flaneur_gas_pwd'); } catch {}
@@ -499,24 +528,363 @@ async function deleteCloudExpense(id) {
 }
 
 /* =====================================================================
-   4. ✅ 行前準備互動式 Check List 面板
+   4. ✅ 行前準備互動式 Check List 與 💱 建議換匯進度面板
    ===================================================================== */
+function detectTripCurrencyBreakdown() {
+    const counts = {};
+    const addDay = code => {
+        if (!code || code === 'TWD' || !FX_CURRENCY_PROFILES[code]) return;
+        counts[code] = (counts[code] || 0) + 1;
+    };
+
+    const days = Array.isArray(normalizedDays) ? normalizedDays : [];
+    days.forEach(d => {
+        const hay = `${d.country || ''} ${d.region || ''} ${d.dayTitle || ''} ${(d.chapters || []).map(c => `${c.country || ''} ${c.dayRegion || ''} ${c.spotName || ''} ${c.title || ''}`).join(' ')}`;
+        const hasSG = /(新加坡|Singapore|樟宜|聖淘沙|牛車水|魚尾獅|武吉士|烏節路|濱海灣)/i.test(hay);
+        const hasMY = /(馬來西亞|Malaysia|吉隆坡|怡保|馬六甲|檳城|沙巴|KLIA|雙子塔|茨廠街)/i.test(hay);
+        const hasJP = /(日本|Japan|東京|仙台|山形|青森|福島|宮城|秋田|岩手|北海道|大阪|京都|福岡|沖繩|名古屋|成田|羽田)/i.test(hay);
+        const hasKR = /(韓國|Korea|首爾|釜山|濟州|大邱|仁川)/i.test(hay);
+        const hasHK = /(香港|Hong Kong|澳門|Macau)/i.test(hay);
+        const hasEU = /(歐洲|法國|巴黎|德國|義大利|瑞士|英國|荷蘭|西班牙|奧地利|捷克)/i.test(hay);
+        const hasUS = /(美國|USA|紐約|洛杉磯|舊金山|西雅圖|關島|夏威夷)/i.test(hay);
+
+        if (hasSG && hasMY) { addDay('MYR'); addDay('SGD'); }
+        else if (hasSG) addDay('SGD');
+        else if (hasMY) addDay('MYR');
+        else if (hasJP) addDay('JPY');
+        else if (hasKR) addDay('KRW');
+        else if (hasHK) addDay('HKD');
+        else if (hasEU) addDay('EUR');
+        else if (hasUS) addDay('USD');
+    });
+
+    if (!Object.keys(counts).length) {
+        const totalDays = Math.max(1, days.length || 5);
+        if (tripId.includes('malaysia')) {
+            counts.MYR = Math.max(1, Math.round(totalDays * 0.7));
+            counts.SGD = Math.max(1, totalDays - counts.MYR);
+        } else if (FX_CURRENCY_PROFILES[currentCurrencyCode]) {
+            counts[currentCurrencyCode] = totalDays;
+        } else if (currentTripTimezone === 'Asia/Tokyo' || tripId.includes('tohoku') || tripId.includes('japan')) {
+            counts.JPY = totalDays;
+        }
+    }
+
+    return Object.entries(counts).map(([code, dayCount]) => ({ code, days: dayCount }));
+}
+
+function calcSuggestedFxTarget(code, days, styleKey = 'standard') {
+    const prof = FX_CURRENCY_PROFILES[code] || { daily: 50, buffer: 100, step: 50 };
+    const factor = FX_STYLE_MULTIPLIERS[styleKey]?.factor || 1.0;
+    const raw = (prof.daily * Math.max(1, days) + prof.buffer) * factor;
+    return Math.max(prof.step, Math.ceil(raw / prof.step) * prof.step);
+}
+
+function getFxRateAdvice(code) {
+    const watchItem = (cloudFxWatch || []).find(x => x.code === code);
+    const curRate = Number(watchItem?.currentRate) || FALLBACK_TWD_RATES[code] || 0;
+    const targetRate = Number(watchItem?.targetRate) || 0;
+
+    const cutoffMs = Date.now() - 30 * 86400000;
+    const histRates = (cloudFxHistory || [])
+        .filter(h => h.code === code && Number(h.rate) > 0)
+        .filter(h => {
+            const ts = new Date(`${h.date}T00:00:00+08:00`).getTime();
+            return isNaN(ts) || ts >= cutoffMs;
+        })
+        .map(h => Number(h.rate));
+
+    const avg30 = histRates.length ? Number((histRates.reduce((a, b) => a + b, 0) / histRates.length).toFixed(4)) : 0;
+    const min30 = histRates.length ? Number(Math.min(...histRates).toFixed(4)) : 0;
+
+    if (!curRate) {
+        return { curRate: 0, cls: '', text: '尚無即時匯率資料，請先至「旅價尋蹤」同步。' };
+    }
+
+    if (targetRate > 0) {
+        if (curRate <= targetRate) {
+            return {
+                curRate,
+                cls: 'good',
+                text: `✨ 今日匯率 ${curRate} 已達標（目標 ${targetRate}），建議把握甜價分批兌換！`
+            };
+        }
+        return {
+            curRate,
+            cls: 'wait',
+            text: `👀 今日匯率 ${curRate}（目標線 ${targetRate}${avg30 ? `｜近 30 日均價 ${avg30}` : ''}），建議等回落至 ${targetRate} 以下再換。`
+        };
+    }
+
+    if (avg30 > 0) {
+        if (curRate <= avg30) {
+            return {
+                curRate,
+                cls: 'good',
+                text: `📉 今日匯率 ${curRate} 低於近 30 日均價 ${avg30}（近月低點 ${min30}），適合分批買進！`
+            };
+        }
+        return {
+            curRate,
+            cls: 'wait',
+            text: `⏳ 今日匯率 ${curRate} 略高於近 30 日均價 ${avg30}（近月低點 ${min30}），可先觀望或等跌破 ${avg30} 再出手。`
+        };
+    }
+
+    return {
+        curRate,
+        cls: '',
+        text: `💱 今日參考匯率 ${curRate}（尚在累積歷史曲線，可先小額分批試水溫）。`
+    };
+}
+
+function buildFxExchangePlanCardHTML() {
+    const breakdown = detectTripCurrencyBreakdown();
+    if (!breakdown.length) return ''; // 純台幣國內行程不顯示
+
+    const activeStyle = FX_STYLE_MULTIPLIERS[cloudTripFxTargets?.style] ? cloudTripFxTargets.style : 'standard';
+    const customMap = (cloudTripFxTargets?.currencies && typeof cloudTripFxTargets.currencies === 'object')
+        ? cloudTripFxTargets.currencies
+        : {};
+
+    const blocksHtml = breakdown.map(({ code, days }) => {
+        const prof = FX_CURRENCY_PROFILES[code] || { name: code, tip: '' };
+        const suggestedAmt = calcSuggestedFxTarget(code, days, activeStyle);
+        const hasCustom = Number(customMap[code]) > 0;
+        const targetAmt = hasCustom ? Math.round(Number(customMap[code])) : suggestedAmt;
+
+        const lots = (cloudFxLots || []).filter(l => String(l.currency || '').toUpperCase() === code);
+        const exchangedForeign = lots.reduce((s, l) => s + (Number(l.foreignAmount) || 0), 0);
+        const exchangedTwd = lots.reduce((s, l) => s + (Number(l.twdCost) || 0), 0);
+        const avgBoughtRate = exchangedForeign > 0 ? (exchangedTwd / exchangedForeign).toFixed(4) : '';
+        const remain = Math.max(0, targetAmt - exchangedForeign);
+        const pct = targetAmt > 0 ? Math.min(100, Math.round((exchangedForeign / targetAmt) * 100)) : 0;
+
+        const advice = getFxRateAdvice(code);
+        const isTargetFormOpen = activeFxTargetFormCur === code;
+        const isLotFormOpen = activeFxLotFormCur === code;
+
+        return `
+            <div class="fx-cur-block">
+                <div class="fx-cur-head">
+                    <div class="fx-cur-title">
+                        <span>${escHtml(prof.name)} (${code})</span>
+                        <span class="fx-cur-days-tag">約 ${days} 天</span>
+                        ${hasCustom ? `<span class="fx-cur-days-tag">自訂目標</span>` : ''}
+                    </div>
+                    <span class="fx-cur-pct">${pct}%${pct >= 100 ? ' ✓' : ''}</span>
+                </div>
+
+                <div class="fx-progress-bar">
+                    <div class="fx-progress-fill ${pct >= 100 ? 'done' : ''}" style="width:${pct}%;"></div>
+                </div>
+
+                <div class="fx-cur-metrics">
+                    <span>
+                        目前已換：<strong>${code} ${exchangedForeign.toLocaleString()}</strong>
+                        ${avgBoughtRate ? `<small>（均價 ${avgBoughtRate}・NT$${exchangedTwd.toLocaleString()}）</small>` : ''}
+                    </span>
+                    <span>
+                        目標：<strong>${code} ${targetAmt.toLocaleString()}</strong>
+                        <small>${remain > 0 ? `（尚差 ${remain.toLocaleString()}）` : '（已達標 🎉）'}</small>
+                    </span>
+                </div>
+
+                <div class="fx-rate-advice ${advice.cls}">${escHtml(advice.text)}</div>
+                ${prof.tip ? `<div class="fx-cur-tip">💡 ${escHtml(prof.tip)}</div>` : ''}
+
+                ${cloudEditPassword ? `
+                    <div class="fx-cur-actions">
+                        <button type="button" class="icon-mini-btn" onclick="toggleTripFxTargetForm('${code}')">${isTargetFormOpen ? '▲ 收合目標' : '✏️ 調整目標'}</button>
+                        <button type="button" class="cloud-btn sage" onclick="toggleTripFxLotForm('${code}')">${isLotFormOpen ? '▲ 收合記帳' : '＋ 記一筆換匯'}</button>
+                    </div>
+
+                    ${isTargetFormOpen ? `
+                        <div class="fx-inline-form">
+                            <div style="font-size:0.78rem;font-weight:700;color:var(--accent-brown-dark);">調整本趟 ${code} 目標兌換額度（系統建議：${suggestedAmt.toLocaleString()}）</div>
+                            <div class="fx-inline-grid">
+                                <div class="exp-field">
+                                    <label>自訂目標外幣（填 0 恢復系統建議）</label>
+                                    <input type="number" id="fx-tgt-input-${code}" class="exp-input" min="0" step="any" value="${targetAmt}">
+                                </div>
+                                <div class="exp-field" style="justify-content:flex-end;">
+                                    <button type="button" class="cloud-btn primary" id="btn-save-fxtgt-${code}" onclick="submitTripFxTarget('${code}')">💾 儲存目標</button>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${isLotFormOpen ? `
+                        <div class="fx-inline-form">
+                            <div style="font-size:0.78rem;font-weight:700;color:var(--accent-sage-dark);">新增 ${code} 換匯紀錄（自動綁定本趟旅程 ${escHtml(tripId)}，同步至旅價尋蹤）</div>
+                            <div class="fx-inline-grid">
+                                <div class="exp-field">
+                                    <label>換匯日期</label>
+                                    <input type="date" id="fx-lot-date-${code}" class="exp-input" value="${todayISO()}">
+                                </div>
+                                <div class="exp-field">
+                                    <label>外幣金額 (${code})</label>
+                                    <input type="number" id="fx-lot-amt-${code}" class="exp-input" step="any" placeholder="如 ${remain || suggestedAmt}" oninput="recalcInlineFxLotTwd('${code}')">
+                                </div>
+                                <div class="exp-field">
+                                    <label>成交匯率</label>
+                                    <input type="number" id="fx-lot-rate-${code}" class="exp-input" step="0.0001" value="${advice.curRate || ''}" oninput="recalcInlineFxLotTwd('${code}')">
+                                </div>
+                                <div class="exp-field">
+                                    <label>台幣成本 (NT$)</label>
+                                    <input type="number" id="fx-lot-twd-${code}" class="exp-input" step="1" placeholder="自動換算">
+                                </div>
+                                <div class="exp-field full">
+                                    <label>換匯管道 / 備註（選填）</label>
+                                    <input type="text" id="fx-lot-channel-${code}" class="exp-input" placeholder="如：台銀線上結匯、外幣 ATM、當地換匯所">
+                                </div>
+                            </div>
+                            <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+                                <button type="button" class="cloud-btn" onclick="toggleTripFxLotForm(null)">取消</button>
+                                <button type="button" class="cloud-btn sage" id="btn-save-fxlot-${code}" onclick="submitTripFxLot('${code}')">💾 儲存至換匯帳本</button>
+                            </div>
+                        </div>
+                    ` : ''}
+                ` : `
+                    <div class="fx-cur-tip" style="margin-top:8px;">🔒 解鎖編輯後可顯示個人已換匯進度、調整目標與直接記錄換匯批次。</div>
+                `}
+            </div>`;
+    }).join('');
+
+    return `
+        <div class="fx-plan-card">
+            <div class="fx-plan-head">
+                <div>
+                    <div class="fx-plan-title">💱 建議換匯進度</div>
+                    <div class="fx-plan-sub">依本趟 ${normalizedDays.length} 天行程地點估算現鈔需求，連動旅價尋蹤最新匯率</div>
+                </div>
+                <div class="fx-style-pills" role="tablist" aria-label="換匯寬鬆度">
+                    ${Object.entries(FX_STYLE_MULTIPLIERS).map(([k, v]) => `
+                        <button type="button" class="fx-style-btn ${activeStyle === k ? 'active' : ''}" onclick="setTripFxStyle('${k}')">${v.label.split('（')[0]}</button>
+                    `).join('')}
+                </div>
+            </div>
+            ${blocksHtml}
+        </div>`;
+}
+
+async function setTripFxStyle(styleKey) {
+    if (!FX_STYLE_MULTIPLIERS[styleKey]) return;
+    cloudTripFxTargets = { ...(cloudTripFxTargets || {}), style: styleKey };
+    renderChecklistPanel();
+    if (cloudEditPassword) {
+        try {
+            await callGasPost({ action: 'saveTripFxTarget', data: { tripId, style: styleKey } });
+        } catch {}
+    }
+}
+
+function toggleTripFxTargetForm(code) {
+    activeFxTargetFormCur = activeFxTargetFormCur === code ? null : code;
+    activeFxLotFormCur = null;
+    renderChecklistPanel();
+}
+
+function toggleTripFxLotForm(code) {
+    activeFxLotFormCur = activeFxLotFormCur === code ? null : code;
+    activeFxTargetFormCur = null;
+    renderChecklistPanel();
+}
+
+function recalcInlineFxLotTwd(code) {
+    const amt = parseFloat($(`fx-lot-amt-${code}`)?.value);
+    const rate = parseFloat($(`fx-lot-rate-${code}`)?.value);
+    if (!isNaN(amt) && !isNaN(rate) && amt > 0 && rate > 0) {
+        const twdEl = $(`fx-lot-twd-${code}`);
+        if (twdEl) twdEl.value = Math.round(amt * rate);
+    }
+}
+
+async function submitTripFxTarget(code) {
+    const val = Math.max(0, Math.round(Number($(`fx-tgt-input-${code}`)?.value) || 0));
+    const btn = $(`btn-save-fxtgt-${code}`);
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 儲存中…'; }
+    try {
+        const res = await callGasPost({
+            action: 'saveTripFxTarget',
+            data: { tripId, currency: code, targetAmount: val, style: cloudTripFxTargets?.style || 'standard' }
+        });
+        if (res?.ok) {
+            cloudTripFxTargets = res.target || {
+                ...(cloudTripFxTargets || {}),
+                currencies: { ...(cloudTripFxTargets?.currencies || {}), [code]: val }
+            };
+            activeFxTargetFormCur = null;
+            renderChecklistPanel();
+        } else {
+            alert(res?.error || '儲存目標失敗');
+            if (btn) { btn.disabled = false; btn.textContent = '💾 儲存目標'; }
+        }
+    } catch {
+        alert('雲端連線失敗，請稍後再試');
+        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存目標'; }
+    }
+}
+
+async function submitTripFxLot(code) {
+    const foreignAmount = Number($(`fx-lot-amt-${code}`)?.value) || 0;
+    const rateInput = Number($(`fx-lot-rate-${code}`)?.value) || 0;
+    let twdCost = Math.round(Number($(`fx-lot-twd-${code}`)?.value) || 0);
+    if (!twdCost && foreignAmount > 0 && rateInput > 0) twdCost = Math.round(foreignAmount * rateInput);
+
+    if (foreignAmount <= 0 || twdCost <= 0) return alert('請輸入有效的外幣金額與台幣成本');
+
+    const btn = $(`btn-save-fxlot-${code}`);
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中…'; }
+
+    const lotData = {
+        id: `lot_${Date.now()}`,
+        tripId,
+        date: $(`fx-lot-date-${code}`)?.value || todayISO(),
+        currency: code,
+        foreignAmount,
+        twdCost,
+        rate: rateInput || Number((twdCost / foreignAmount).toFixed(4)),
+        channel: ($(`fx-lot-channel-${code}`)?.value || '').trim(),
+        note: ''
+    };
+
+    try {
+        const res = await callGasPost({ action: 'saveFxLot', data: lotData });
+        if (res?.ok) {
+            cloudFxLots.unshift(lotData);
+            activeFxLotFormCur = null;
+            renderChecklistPanel();
+        } else {
+            alert(res?.error || '新增換匯紀錄失敗');
+            if (btn) { btn.disabled = false; btn.textContent = '💾 儲存至換匯帳本'; }
+        }
+    } catch {
+        alert('雲端連線失敗，請稍後再試');
+        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存至換匯帳本'; }
+    }
+}
+
 function getSuggestedChecklistForTrip() {
     const common = [
         { group: '證件與入境', text: '護照正本（效期滿 6 個月以上）' },
         { group: '證件與入境', text: '機票電子憑證、飯店確認單離線存檔' },
-        { group: '交通與票券', text: '海外刷卡信用卡（開啟海外刷卡）' },
+        { group: '證件與入境', text: '旅遊平安險與旅遊不便險保單資訊' },
+        { group: '換匯與支付', text: '外幣現鈔分批兌換完成（依上方建議換匯進度）' },
+        { group: '換匯與支付', text: '海外高回饋 / 免手續費信用卡確認（開啟海外刷卡）' },
+        { group: '交通與票券', text: '核對各飯店免費取消截止日與房型備註' },
+        { group: '電子與網路', text: '海外 eSIM 或實體網卡開通確認' },
         { group: '電子與網路', text: '行動電源（隨身手提上機）與充電線' },
-        { group: '電子與網路', text: '海外 eSIM 或實體網卡' },
-        { group: '個人藥品雜項', text: '常備藥品（腸胃藥、止痛藥、OK繃）' }
+        { group: '個人藥品雜項', text: '常備藥品（腸胃藥、止痛藥、暈車藥、OK繃）' },
+        { group: '旅途記錄', text: '御朱印帳 / 旅遊印章本（確認空白頁數）' }
     ];
     if (tripId.includes('malaysia')) {
         return [
             { group: '證件與入境', text: '馬來西亞 MDAC 電子入境卡（出發前 3 天內填寫）' },
             { group: '證件與入境', text: '新加坡 SG Arrival Card（入境前 3 天內填寫）' },
             ...common,
-            { group: '交通與票券', text: '下載 Grab App 並綁定信用卡' },
-            { group: '交通與票券', text: '確認 ETS 車票與跨國包車聯絡資訊' },
+            { group: '換匯與支付', text: 'Touch \'n Go eWallet / Grab 綁定信用卡與海外感應卡' },
+            { group: '交通與票券', text: '確認 ETS 車票與跨國包車司機聯絡資訊' },
             { group: '電子與網路', text: '英規三腳（Type G）轉接頭' },
             { group: '衣物與鞋履', text: '晴雨傘、防曬乳、太陽眼鏡' },
             { group: '衣物與鞋履', text: '輕薄長袖外套（商場與車廂冷氣強）' }
@@ -526,7 +894,7 @@ function getSuggestedChecklistForTrip() {
         return [
             { group: '證件與入境', text: 'Visit Japan Web 入境與海關 QR Code 截圖' },
             ...common,
-            { group: '交通與票券', text: 'Suica / ICOCA 儲值（或綁定 Apple Pay）' },
+            { group: '換匯與支付', text: 'Suica / ICOCA 儲值（或綁定 Apple Pay）' },
             { group: '衣物與鞋履', text: '保暖外套、發熱衣、手套、毛帽、簡易冰爪' },
             { group: '個人藥品雜項', text: '暖暖包（防低溫手機掉電）' }
         ];
@@ -559,15 +927,19 @@ function renderChecklistPanel() {
             </div>
         </div>
 
+        ${buildFxExchangePlanCardHTML()}
+
         <div class="checklist-card">
             ${cloudEditPassword ? `
                 <div class="chk-add-row">
                     <select id="chk-group" class="exp-select">
                         <option value="證件與入境">🛂 證件與入境</option>
+                        <option value="換匯與支付">💱 換匯與支付</option>
                         <option value="交通與票券">🚄 交通與票券</option>
                         <option value="衣物與鞋履">👕 衣物與鞋履</option>
                         <option value="電子與網路">📱 電子與網路</option>
                         <option value="個人藥品雜項">💊 藥品雜項</option>
+                        <option value="旅途記錄">📔 旅途記錄</option>
                     </select>
                     <input type="text" id="chk-text" class="exp-input" placeholder="新增準備項目（如：轉接頭、泳衣…）" onkeydown="if(event.key==='Enter')addChecklistItem()">
                     <button type="button" class="cloud-btn sage" onclick="addChecklistItem()">＋ 新增</button>
