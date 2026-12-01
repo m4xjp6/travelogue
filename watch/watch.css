@@ -471,6 +471,48 @@ button, input, select, textarea {
 }
 
 /* === 3. 換匯均價試算器 & 表格 === */
+.calc-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.calc-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calc-rate-hint {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+}
+
+.calc-input {
+  width: 128px;
+  padding: 6px 9px;
+  border: 1px solid var(--border-warm);
+  border-radius: 8px;
+  background: var(--bg-cream);
+  color: var(--ink-main);
+  font-size: 0.86rem;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.calc-input.rate {
+  width: 112px;
+}
+
+.calc-input:focus {
+  outline: none;
+  border-color: var(--accent-slate);
+  background: #FFFFFF;
+}
+
 .calc-summary-strip {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -531,7 +573,67 @@ button, input, select, textarea {
   background: #FAF7F2;
 }
 
-/* 旅宿 / 機票追蹤表：收緊內距並開放項目與條件自然換行，避免右側刪除鈕被截斷 */
+/* 旅宿 / 機票追蹤表：排序列、晚數標籤、多平台比價膠囊與防右側截斷 */
+.booking-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.booking-sort-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.booking-nights-tag {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-soft);
+  border: 1px solid var(--border-warm);
+  color: var(--ink-muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.booking-links-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.booking-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--accent-slate);
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: all 0.18s ease;
+}
+
+.booking-link-chip:hover {
+  background: var(--accent-slate);
+  border-color: var(--accent-slate);
+  color: #FFFFFF;
+}
+
+.booking-row-archived td {
+  opacity: 0.6;
+}
+
 .booking-watch-table th,
 .booking-watch-table td,
 .watch-table:has(#booking-watch-tbody) th,
@@ -547,8 +649,8 @@ button, input, select, textarea {
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
-  min-width: 180px;
-  max-width: 280px;
+  min-width: 170px;
+  max-width: 260px;
   line-height: 1.45;
 }
 
@@ -556,7 +658,8 @@ button, input, select, textarea {
 .watch-table:has(#booking-watch-tbody) td:nth-child(7) {
   white-space: normal;
   word-break: break-word;
-  max-width: 110px;
+  min-width: 96px;
+  max-width: 155px;
 }
 
 .booking-watch-table td:last-child,
@@ -721,7 +824,7 @@ button, input, select, textarea {
 
 .watch-modal-card {
   width: 100%;
-  max-width: 520px;
+  max-width: 540px;
   background: var(--bg-card);
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-warm);
@@ -790,6 +893,42 @@ button, input, select, textarea {
   background: var(--bg-cream);
   color: var(--ink-main);
   font-size: 0.88rem;
+}
+
+.form-hint {
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.link-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.link-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.link-editor-row {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr) auto;
+  gap: 6px;
+  align-items: center;
+}
+
+.link-editor-row input {
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border-warm);
+  background: var(--bg-cream);
+  color: var(--ink-main);
+  font-size: 0.84rem;
 }
 
 .watch-modal-foot {
@@ -871,7 +1010,11 @@ button, input, select, textarea {
   }
   .fx-grid,
   .calc-summary-strip,
-  .form-row-2 {
+  .form-row-2,
+  .link-editor-row {
     grid-template-columns: 1fr;
+  }
+  .calc-input {
+    width: 104px;
   }
 }
