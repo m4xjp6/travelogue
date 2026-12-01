@@ -432,7 +432,7 @@ body, html {
 .icon-mini-btn:hover { background: #F4EFE6; color: var(--text-dark); }
 .icon-mini-btn.del:hover { background: #FFF1F2; color: #BE123C; border-color: #FDA4AF; }
 
-/* 行前準備清單 */
+/* 行前準備清單與建議換匯進度 */
 .chk-progress-bar { height: 10px; background: #EAEFE8; border-radius: 8px; overflow: hidden; margin: 10px 0 6px; }
 .chk-progress-fill { height: 100%; background: var(--accent-sage-dark); border-radius: 8px; transition: width 0.3s; }
 .chk-add-row { display: grid; grid-template-columns: 120px 1fr auto; gap: 8px; margin-bottom: 14px; }
@@ -442,6 +442,66 @@ body, html {
 .chk-label { display: flex; align-items: center; gap: 10px; flex: 1; cursor: pointer; font-size: 0.88rem; line-height: 1.45; }
 .chk-label input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent-sage-dark); cursor: pointer; flex-shrink: 0; }
 .chk-label.done span { text-decoration: line-through; color: #A0A0A0; }
+
+.fx-plan-card {
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F2 100%);
+    border: 1.5px solid #D9CFC4; border-radius: 16px;
+    padding: 16px 18px; margin-bottom: 16px;
+    box-shadow: 0 3px 12px rgba(196, 169, 158, 0.12);
+}
+.fx-plan-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+}
+.fx-plan-title { font-size: 1rem; font-weight: 700; color: #3B4D54; }
+.fx-plan-sub { font-size: 0.76rem; color: var(--text-light); margin-top: 2px; }
+.fx-style-pills { display: inline-flex; gap: 4px; background: #EFE9E1; padding: 3px; border-radius: 16px; }
+.fx-style-btn {
+    font-family: inherit; border: none; background: transparent; color: var(--text-light);
+    padding: 4px 10px; border-radius: 13px; font-size: 0.74rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.fx-style-btn.active { background: #3B4D54; color: #fff; }
+.fx-cur-block {
+    background: #fff; border: 1px solid #E8DFD5; border-radius: 12px;
+    padding: 13px 14px; margin-top: 10px;
+}
+.fx-cur-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 6px; margin-bottom: 6px;
+}
+.fx-cur-title { font-size: 0.92rem; font-weight: 700; color: #2F3E46; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.fx-cur-days-tag {
+    font-size: 0.72rem; font-weight: 600; color: #6E5A4F;
+    background: #F4EFE6; border: 1px solid #E2D6C8; padding: 1px 7px; border-radius: 10px;
+}
+.fx-cur-pct { font-size: 0.84rem; font-weight: 700; color: var(--accent-sage-dark); }
+.fx-progress-bar { height: 9px; background: #ECE8E2; border-radius: 8px; overflow: hidden; margin: 6px 0 8px; }
+.fx-progress-fill { height: 100%; background: linear-gradient(90deg, #5E747F 0%, #5B7A67 100%); border-radius: 8px; transition: width 0.35s ease; }
+.fx-progress-fill.done { background: #3D7A57; }
+.fx-cur-metrics {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 6px 12px; font-size: 0.8rem; color: var(--text-dark);
+}
+.fx-cur-metrics small { color: var(--text-light); font-size: 0.74rem; }
+.fx-rate-advice {
+    margin-top: 8px; padding: 7px 10px; border-radius: 9px;
+    font-size: 0.78rem; line-height: 1.5;
+    background: #F4F7F9; border-left: 3px solid #5E747F; color: #364954;
+}
+.fx-rate-advice.good { background: #EFF8F2; border-left-color: #3D7A57; color: #245339; }
+.fx-rate-advice.wait { background: #FFF8EE; border-left-color: #D98A2B; color: #7A4E15; }
+.fx-cur-tip { margin-top: 6px; font-size: 0.74rem; color: var(--text-light); line-height: 1.48; }
+.fx-cur-actions {
+    display: flex; justify-content: flex-end; align-items: center;
+    flex-wrap: wrap; gap: 6px; margin-top: 9px; padding-top: 8px;
+    border-top: 1px dashed #ECE4DA;
+}
+.fx-inline-form {
+    margin-top: 10px; padding: 11px 12px; border-radius: 10px;
+    background: #FAF6F0; border: 1px dashed var(--accent-brown);
+}
+.fx-inline-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 8px; }
 
 /* 寫作素材庫 */
 .note-textarea {
@@ -719,7 +779,7 @@ body, html {
     .lightbox-nav.next { right: 10px; }
     .affiliate-btn { width: 100%; justify-content: center; box-sizing: border-box; }
     .radar-grid { grid-template-columns: repeat(2, 1fr); }
-    .clip-search-row, .exp-form-grid, .notes-filter-grid, .chk-add-row, .booklet-size-grid { grid-template-columns: 1fr; }
+    .clip-search-row, .exp-form-grid, .notes-filter-grid, .chk-add-row, .booklet-size-grid, .fx-inline-grid { grid-template-columns: 1fr; }
     .stamp-preview-stage { flex-direction: column; text-align: center; gap: 10px; }
     .stamp-preview-frame { width: 118px; height: 118px; }
     .stamp-modal-foot { justify-content: flex-end; }
