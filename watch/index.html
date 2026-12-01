@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./watch.css?v=20261201">
+  <link rel="stylesheet" href="./watch.css?v=20261201b">
 </head>
 <body>
 
@@ -105,10 +105,12 @@
       <div class="watch-section-head">
         <div>
           <h2 id="sec-calc-title" class="watch-section-title">🧮 分批換匯均價計算機</h2>
-          <p class="watch-section-sub">自由試算分批逢低買進後的加權平均成本（此區為本機試算，不會寫入雲端試算表）</p>
+          <p class="watch-section-sub">切換常用外幣並自由修改金額與匯率，即時試算分批換匯後的加權平均成本（本機試算，不寫入雲端）</p>
         </div>
         <button type="button" id="btn-add-calc-row" class="watch-btn sm">＋ 增加一批</button>
       </div>
+
+      <div id="fx-calc-toolbar" class="calc-toolbar"></div>
 
       <div class="calc-summary-strip">
         <div class="calc-stat-box">
@@ -146,7 +148,7 @@
       <div class="watch-section-head">
         <div>
           <h2 id="sec-deals-title" class="watch-section-title">✈️ 優惠雷達・促銷與折扣碼牆</h2>
-          <p class="watch-section-sub">整合每日廉航促銷快訊與精選折扣碼，已過期項目自動隱藏</p>
+          <p class="watch-section-sub">整合每日廉航促銷快訊與精選折扣碼，自動去重留最新並隱藏過期項目</p>
         </div>
         <button type="button" id="btn-add-deal" class="watch-btn sm primary">＋ 新增優惠</button>
       </div>
@@ -208,10 +210,12 @@
         <div class="watch-section-head">
           <div>
             <h2 id="sec-booking-title" class="watch-section-title">🏨 旅宿 / 機票價格與免費取消追蹤</h2>
-            <p class="watch-section-sub">距離「可免費取消日」剩餘 3 天內或報價達標時，將自動高亮並觸發每日 LINE 提醒</p>
+            <p class="watch-section-sub">預設依免費取消日由急到緩排序，支援退房晚數試算與多平台比價連結，倒數 3 天內或達標自動 LINE 提醒</p>
           </div>
           <button type="button" id="btn-add-booking" class="watch-btn sm primary">＋ 新增追蹤項目</button>
         </div>
+
+        <div id="booking-sort-toolbar" class="booking-toolbar"></div>
 
         <div class="watch-table-wrap">
           <table class="watch-table booking-watch-table">
@@ -255,6 +259,6 @@
 
   <!-- 圖表套件與核心腳本 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="./watch.js?v=20261201"></script>
+  <script src="./watch.js?v=20261201b"></script>
 </body>
 </html>
