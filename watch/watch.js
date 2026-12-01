@@ -171,29 +171,50 @@ function renderFxCards() {
 
   const isAuthed = Boolean(watchState.password);
   grid.innerHTML = watchState.fxWatch.map(item => {
-    const isHit = item.status === '達標' || (item.currentRate > 0 && item.targetRate > 0 && item.currentRate <= item.targetRate);
+    const targetRate = Number(item.targetRate) || 0;
+    const curRate = Number(item.currentRate) || 0;
+    const prevRate = Number(item.prevRate) || 0;
+    const hasTarget = targetRate > 0;
+
+    const isHit = hasTarget && (item.status === '達標' || (curRate > 0 && curRate <= targetRate));
+    const isDrop = !hasTarget && (item.status === '下跌' || (curRate > 0 && prevRate > 0 && curRate < prevRate));
+    const cardCls = isHit ? 'hit' : (isDrop ? 'drop' : '');
+    const badgeCls = isHit ? 'hit' : (isDrop ? 'drop' : 'watch');
+    const badgeText = isHit ? '✨ 甜價達標' : (isDrop ? '📉 今日下跌' : '👀 追蹤中');
+
+    const diffVal = (curRate > 0 && prevRate > 0) ? (curRate - prevRate) : 0;
     const diff = Number(item.diffPct) || 0;
-    const diffCls = diff < 0 ? 'down' : (diff > 0 ? 'up' : '');
-    const diffText = diff === 0 ? '持平' : `${diff > 0 ? '+' : ''}${diff}%`;
-    const curDisplay = item.currentRate > 0 ? item.currentRate : '—';
-    const tgtDisplay = item.targetRate > 0 ? item.targetRate : '未設定';
+    const diffCls = (diffVal < 0 || diff < 0) ? 'down' : ((diffVal > 0 || diff > 0) ? 'up' : '');
+    let diffText = '較前次持平';
+    if (Math.abs(diffVal) >= 0.00005) {
+      const absDiff = Math.abs(diffVal).toFixed(4);
+      const signPct = diff > 0 ? `+${diff}%` : `${diff}%`;
+      diffText = diffVal < 0 ? `跌 ${absDiff} (${signPct})` : `漲 ${absDiff} (${signPct})`;
+    } else if (diff !== 0) {
+      diffText = `較前次 ${diff > 0 ? '+' : ''}${diff}%`;
+    }
+
+    const curDisplay = curRate > 0 ? curRate : '—';
     const notifyTag = item.enabled ? '🔔' : '🔕';
+    const targetFootHtml = hasTarget
+      ? `${notifyTag} 目標線：<strong>${targetRate}</strong>`
+      : `${notifyTag} <strong>📉 有跌就通知</strong>`;
 
     return `
-      <div class="fx-card ${isHit ? 'hit' : ''}">
+      <div class="fx-card ${cardCls}">
         <div class="fx-card-top">
           <div>
             <span class="fx-currency-label">${escWatch(item.name)}</span>
             <span class="fx-currency-code">${escWatch(item.code)} / TWD</span>
           </div>
-          <span class="fx-badge ${isHit ? 'hit' : 'watch'}">${isHit ? '✨ 甜價達標' : '👀 追蹤中'}</span>
+          <span class="fx-badge ${badgeCls}">${badgeText}</span>
         </div>
         <div class="fx-rate-row">
           <span class="fx-current-rate">${curDisplay}</span>
-          <span class="fx-diff ${diffCls}">較前次 ${diffText}</span>
+          <span class="fx-diff ${diffCls}">${diffText}</span>
         </div>
         <div class="fx-foot-info">
-          <span>${notifyTag} 目標線：<strong>${tgtDisplay}</strong></span>
+          <span>${targetFootHtml}</span>
           <span>${isAuthed
             ? `<button type="button" class="watch-btn sm" onclick="openFxTargetModal('${escWatch(item.code)}')">調整目標</button>`
             : (item.updatedAt ? `更新 ${escWatch(item.updatedAt.slice(5, 16))}` : '待巡邏')
@@ -543,21 +564,21 @@ async function handleWatchModalConfirm() {
 /* --- 4A. 調整目標匯率 --- */
 function openFxTargetModal(code) {
   if (!watchState.password) return unlockWatchAuth();
-  const item = watchState.fxWatch.find(x => x.code === code) || { code, name: code, targetRate: 0.21, enabled: true };
-  openWatchModal(`調整 ${item.name} (${item.code}) 目標匯率`, `
+  const item = watchState.fxWatch.find(x => x.code === code) || { code, name: code, targetRate: 0, enabled: true };
+  openWatchModal(`調整 ${item.name} (${item.code}) 通知規則`, `
     <div class="form-field">
-      <label>目標匯率（低於或等於此數值即亮燈並推播）</label>
-      <input type="number" id="m-fx-target" step="0.0001" value="${item.targetRate || ''}">
+      <label>目標匯率（留空或填 0 ＝ 📉 有跌就通知；填入數值 ＝ 低於或等於才通知）</label>
+      <input type="number" id="m-fx-target" step="0.0001" min="0" placeholder="留空或填 0 代表有跌就通知" value="${item.targetRate > 0 ? item.targetRate : ''}">
     </div>
     <div class="form-field">
-      <label><input type="checkbox" id="m-fx-enabled" ${item.enabled ? 'checked' : ''}> 啟用達標 LINE 推播通知</label>
+      <label><input type="checkbox" id="m-fx-enabled" ${item.enabled ? 'checked' : ''}> 啟用 LINE 推播通知（達標或下跌時推播）</label>
     </div>
   `, async () => {
-    const targetRate = Number($w('m-fx-target').value) || 0;
+    const targetRate = Math.max(0, Number($w('m-fx-target').value) || 0);
     const enabled = Boolean($w('m-fx-enabled').checked);
     const res = await callWatchGasPost({ action: 'saveFxWatch', data: { code: item.code, name: item.name, targetRate, enabled } });
     if (!res?.ok) throw new Error(res?.error || '儲存失敗');
-    showWatchToast(`已更新 ${item.code} 目標匯率`);
+    showWatchToast(targetRate > 0 ? `已更新 ${item.code} 目標匯率為 ${targetRate}` : `已將 ${item.code} 設為「有跌就通知」`);
     watchState.isModalSubmitting = false;
     closeWatchModal();
     await loadWatchData();
@@ -774,7 +795,7 @@ async function triggerWatchJobNow() {
   try {
     const res = await callWatchGasPost({ action: 'runWatchNow', forceNotify: false });
     if (!res?.ok) throw new Error(res?.error || '執行失敗');
-    showWatchToast(`巡邏完成：匯率達標 ${res.summary?.fxAlertsCount || 0} 筆、促銷 ${res.summary?.promoAlertsCount || 0} 則`);
+    showWatchToast(`巡邏完成：匯率提醒 ${res.summary?.fxAlertsCount || 0} 筆、促銷 ${res.summary?.promoAlertsCount || 0} 則`);
     await loadWatchData();
   } catch (err) {
     alert(err?.message || '立即巡邏失敗');
