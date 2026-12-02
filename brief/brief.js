@@ -78,7 +78,7 @@
       return `
         <div class="universal-card ${checked ? 'is-checked' : ''}" data-req-id="${escHtml(item.id)}">
           <div class="universal-top">
-            <label class="universal-check-label" onclick="event.stopPropagation();">
+            <label class="universal-check-label">
               <input type="checkbox" ${checked ? 'checked' : ''} data-req-check="${escHtml(item.id)}">
               <span>${escHtml(item.title)}</span>
             </label>
@@ -182,6 +182,16 @@
   }
 
   function bindEvents() {
+    document.addEventListener('change', e => {
+      const chk = e.target.closest('input[type="checkbox"][data-req-check]');
+      if (!chk) return;
+      const id = chk.dataset.reqCheck;
+      if (chk.checked) state.checkedIds.add(id);
+      else state.checkedIds.delete(id);
+      saveCheckedState();
+      renderAlwaysRequired();
+    });
+
     document.addEventListener('click', e => {
       const countryBtn = e.target.closest('button[data-brief-country]');
       if (countryBtn) {
@@ -191,15 +201,7 @@
         return;
       }
 
-      const chk = e.target.closest('input[type="checkbox"][data-req-check]');
-      if (chk) {
-        const id = chk.dataset.reqCheck;
-        if (chk.checked) state.checkedIds.add(id);
-        else state.checkedIds.delete(id);
-        saveCheckedState();
-        renderAlwaysRequired();
-        return;
-      }
+      if (e.target.closest('label, input, a, button')) return;
 
       const card = e.target.closest('.universal-card[data-req-id]');
       if (card) {
