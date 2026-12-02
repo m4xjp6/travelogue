@@ -14,34 +14,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./picks.css?v=20261202b">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
+  <link rel="stylesheet" href="./picks.css?v=20261202c">
 </head>
 <body>
 
-  <!-- === 1. 頂部導覽列（新版 7 顆主選單順序） === -->
-  <header class="picks-header">
-    <div class="picks-header-inner">
-      <div class="picks-brand-group">
-        <a href="../index.html" class="picks-back-btn">← 書櫃</a>
-        <div>
-          <h1 class="picks-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 隨行選物</h1>
-          <div class="picks-site-sub">實測旅伴・行囊私藏・好物清單</div>
+  <!-- === 1. 全站共用頂部導覽列 === -->
+  <header class="fl-site-header">
+    <div class="fl-header-inner">
+      <div class="fl-brand-group">
+        <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
+        <div class="fl-brand-text">
+          <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 隨行選物</h1>
+          <div class="fl-site-sub">實測旅伴・生活好物・行囊私藏</div>
         </div>
       </div>
 
-      <nav class="picks-nav-pills" aria-label="全站主選單">
-        <a href="../planner.html" class="picks-nav-link">漫遊提案</a>
-        <a href="../index.html?tab=tab-upcoming" class="picks-nav-link">未來旅程</a>
-        <a href="../index.html?tab=tab-ongoing" class="picks-nav-link">旅途連載</a>
-        <a href="../index.html?tab=tab-completed" class="picks-nav-link">歸檔風景</a>
-        <a href="../collection/index.html" class="picks-nav-link">行旅集冊</a>
-        <a href="./index.html" class="picks-nav-link active">隨行選物</a>
-        <a href="../watch/index.html" class="picks-nav-link">旅價尋蹤</a>
+      <nav class="fl-nav-pills" aria-label="全站主選單">
+        <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
+        <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
+        <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+        <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+        <a href="../collection/index.html" class="fl-nav-link">行旅集冊</a>
+        <a href="./index.html" class="fl-nav-link active">隨行選物</a>
+        <a href="../watch/index.html" class="fl-nav-link">旅價尋蹤</a>
       </nav>
-
-      <div class="picks-header-actions">
-        <a href="../admin/" class="picks-btn sm" title="前往後台新增或編輯好物">✏️ 管理選物</a>
-      </div>
     </div>
   </header>
 
@@ -54,30 +51,13 @@
         <span class="picks-hero-kicker">FLÂNEUR PACKING PICKS</span>
         <h2 class="picks-hero-title">隨行選物・實測好用的旅行日常</h2>
         <p id="picks-hero-desc" class="picks-hero-desc">
-          橫跨零下雪國與赤道南洋的實測旅伴，只留下真的好用、會一再放進行李箱的日常選物。
+          橫跨零下雪國與赤道南洋的實測旅伴，也收錄日常反覆回購的生活愛用好物。
         </p>
       </div>
       <div class="picks-hero-meta">
         <span id="picks-count-pill" class="picks-status-pill">🧳 載入選物清單中...</span>
         <span id="picks-updated-at">依實際旅程持續更新</span>
       </div>
-    </section>
-
-    <!-- 精選合作夥伴 / 分潤廠商輪播（無啟用項目時自動隱藏） -->
-    <section id="picks-partners-section" class="partners-section" aria-label="精選合作夥伴與優惠" style="display:none;">
-      <div class="partners-head">
-        <div class="partners-title-group">
-          <span class="partners-kicker">PARTNER PICKS</span>
-          <h2 class="partners-title">🏷️ 常用平台 ＆ 合作優惠</h2>
-        </div>
-        <div class="partners-controls">
-          <button type="button" id="partners-prev" class="partners-arrow" aria-label="上一則">‹</button>
-          <button type="button" id="partners-next" class="partners-arrow" aria-label="下一則">›</button>
-        </div>
-      </div>
-
-      <div id="partners-track" class="partners-track"></div>
-      <div id="partners-dots" class="partners-dots" aria-label="輪播頁碼"></div>
     </section>
 
     <!-- 雙維度篩選與搜尋工具列 -->
@@ -119,6 +99,14 @@
       </div>
     </section>
 
+    <!-- 合作廠商廣告版位（位置 B ＋ 樣式 1 莫蘭迪卡片框） -->
+    <section class="picks-adslot-wrap" aria-label="合作優惠推薦">
+      <div class="picks-adslot-label">SPONSORED ・ 合作優惠推薦</div>
+      <div class="picks-adslot-inner">
+        <script type="text/javascript" src="https://cdn.adotone.com/production/adslots/cf5a31fea5456cd58f7b9719a7eafdbfa6e57c81325dcdb84eb8885f8effaf26.js"></script>
+      </div>
+    </section>
+
     <!-- 頁尾說明 -->
     <footer class="picks-footer-note">
       ＊本頁收錄皆為實際旅行使用或行前精選備品；部分購買連結含聯盟行銷分潤，透過連結下單不會增加您的購買金額，並能支持旅行手帳持續維護。
@@ -134,8 +122,6 @@
     </figure>
   </div>
 
-  <div id="picks-toast" class="picks-toast" role="status" aria-live="polite"></div>
-
-  <script src="./picks.js?v=20261202b"></script>
+  <script src="./picks.js?v=20261202c"></script>
 </body>
 </html>
