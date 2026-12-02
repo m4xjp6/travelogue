@@ -376,6 +376,32 @@ collections:
         fields:
           - {label: "頁面頂部簡介", name: "pageSubtitle", widget: "text", required: false}
           - {label: "最後更新日期", name: "updatedAt", widget: "string", required: false, hint: "YYYY-MM-DD，如 2026-12-02"}
+          - label: "🏷️ 精選合作夥伴 / 分潤廠商輪播（可拖曳調整排序）"
+            name: "partners"
+            widget: "list"
+            required: false
+            summary: "{{fields.name}} ｜ {{fields.badge}} {{fields.promoCode}}"
+            fields:
+              - {label: "廠商 / 活動名稱", name: "name", widget: "string"}
+              - {label: "促銷 / 分類標籤", name: "badge", widget: "string", required: false, hint: "如 常用票券、專屬 9 折、限時團購"}
+              - label: "卡片莫蘭迪色系"
+                name: "theme"
+                widget: "select"
+                default: "clay"
+                required: false
+                options:
+                  - {label: "🤎 奶茶棕", value: "clay"}
+                  - {label: "🌿 鼠尾草綠", value: "sage"}
+                  - {label: "🌊 莫蘭迪藍灰", value: "slate"}
+                  - {label: "🍯 暖琥珀", value: "amber"}
+                  - {label: "🌸 乾燥玫瑰", value: "rose"}
+              - {label: "優惠亮點 / 推薦語", name: "highlight", widget: "text", required: false}
+              - {label: "專屬折扣碼（選填，有填自動顯示複製鈕）", name: "promoCode", widget: "string", required: false}
+              - {label: "活動截止日（選填，到期自動隱藏）", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD，常駐平台留空即可"}
+              - {label: "橫幅圖 / Logo（選填，R2 路徑或網址）", name: "image", widget: "string", required: false, hint: "建議寬幅圖 16:6；留空自動顯示純色質感卡片"}
+              - {label: "按鈕文字", name: "btnLabel", widget: "string", default: "前往查看優惠", required: false}
+              - {label: "分潤 / 活動網址", name: "url", widget: "string", required: false}
+              - {label: "📝 設為草稿（暫時隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
           - label: "🎒 好物選品清單（可拖曳調整排序）"
             name: "items"
             widget: "list"
