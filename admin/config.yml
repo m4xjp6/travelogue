@@ -7,7 +7,7 @@ backend:
 media_folder: "media"
 public_folder: "media"
 
-# === 3. 四模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物） ===
+# === 3. 五模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物 ＆ 行前備忘） ===
 collections:
   # =====================================================================
   # 模組 A：行程規劃、票券、花費與情報（itinerary/*.json）
@@ -414,3 +414,65 @@ collections:
                 fields:
                   - {label: "按鈕文字", name: "label", widget: "string", hint: "如 Klook 查看方案、官網購買"}
                   - {label: "購買 / 分潤網址", name: "url", widget: "string"}
+
+  # =====================================================================
+  # 模組 E：行前備忘清單（brief/brief.json）
+  # =====================================================================
+  - name: "brief"
+    label: "📋 行前備忘清單"
+    extension: "json"
+    format: "json"
+    files:
+      - name: "brief_data"
+        label: "通用必備（含保險）與各國行前準備"
+        file: "brief/brief.json"
+        fields:
+          - {label: "頁面頂部簡介", name: "pageSubtitle", widget: "text", required: false}
+          - {label: "最後更新日期", name: "updatedAt", widget: "string", required: false, hint: "YYYY-MM-DD，如 2026-12-02"}
+
+          # --- 1. 每次出國都要（常駐通用區，不因國家隱藏） ---
+          - label: "🛡️ 每次出國都要（保險 ＆ 通用必備）"
+            name: "alwaysRequired"
+            widget: "list"
+            required: false
+            summary: "[{{fields.badge}}] {{fields.title}}"
+            fields:
+              - {label: "項目 ID", name: "id", widget: "string", hint: "英文代碼供勾選記憶，如 req-insurance"}
+              - {label: "項目名稱", name: "title", widget: "string"}
+              - {label: "標籤（選填）", name: "badge", widget: "string", required: false, hint: "如 每次必保、出發必核、隨身攜帶"}
+              - {label: "說明與注意事項", name: "desc", widget: "text", required: false}
+
+          # --- 2. 各國行前準備與相關網頁 ---
+          - label: "🌐 各國行前準備 ＆ 相關網頁"
+            name: "countries"
+            widget: "list"
+            required: false
+            summary: "{{fields.country}} ｜ {{fields.tagline}}"
+            fields:
+              - {label: "國家名稱", name: "country", widget: "string", hint: "如 日本、馬來西亞、新加坡"}
+              - {label: "國旗代碼 (ISO-2 小寫)", name: "flagCode", widget: "string", required: false, hint: "如 jp、my、sg、kr、th"}
+              - {label: "一句摘要副標", name: "tagline", widget: "string", required: false}
+              - label: "✅ 該國行前準備項目"
+                name: "checklist"
+                widget: "list"
+                required: false
+                summary: "[{{fields.category}}] {{fields.detail}}"
+                fields:
+                  - {label: "分類標籤", name: "category", widget: "string", required: false, hint: "如 入境申報、交通與票券、電壓與保暖"}
+                  - {label: "準備重點說明", name: "detail", widget: "text"}
+              - label: "🔗 相關網頁連結（站內連動 / 官方網站）"
+                name: "relatedLinks"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}} ({{fields.type}})"
+                fields:
+                  - {label: "按鈕文字", name: "label", widget: "string", hint: "如 🌐 Visit Japan Web、🧭 日本漫遊提案"}
+                  - {label: "連結網址", name: "url", widget: "string", hint: "站內填 ../planner.html?planCountry=日本；外部填 https://..."}
+                  - label: "連結類型"
+                    name: "type"
+                    widget: "select"
+                    default: "internal"
+                    required: false
+                    options:
+                      - {label: "📌 站內連動（同視窗開啟）", value: "internal"}
+                      - {label: "🌐 外部網站（開新分頁）", value: "external"}
