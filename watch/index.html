@@ -14,37 +14,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./watch.css?v=20261201b">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
+  <link rel="stylesheet" href="./watch.css?v=20261202">
 </head>
 <body>
 
-  <!-- === 1. 頂部導覽列 === -->
-  <header class="watch-header">
-    <div class="watch-header-inner">
-      <div class="watch-brand-group">
-        <a href="../index.html" class="watch-back-btn">← 書櫃</a>
-        <div>
-          <h1 class="watch-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅價尋蹤</h1>
-          <div class="watch-site-sub">外幣甜價・機票旅宿・優惠雷達</div>
+  <!-- === 1. 全站共用頂部導覽列 === -->
+  <header class="fl-site-header">
+    <div class="fl-header-inner">
+      <div class="fl-brand-group">
+        <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
+        <div class="fl-brand-text">
+          <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅價尋蹤</h1>
+          <div class="fl-site-sub">外幣甜價・機票旅宿・優惠雷達</div>
         </div>
       </div>
 
-      <!-- 頂部七大導覽列 -->
-      <nav class="watch-nav-pills" aria-label="全站主選單">
-        <a href="../planner.html" class="watch-nav-link">漫遊提案</a>
-        <a href="../index.html?tab=tab-upcoming" class="watch-nav-link">未來旅程</a>
-        <a href="../index.html?tab=tab-ongoing" class="watch-nav-link">旅途連載</a>
-        <a href="../index.html?tab=tab-completed" class="watch-nav-link">歸檔風景</a>
-        <a href="../collection/index.html" class="watch-nav-link">行旅集冊</a>
-        <a href="../picks/index.html" class="watch-nav-link">隨行選物</a>
-        <a href="./index.html" class="watch-nav-link active">旅價尋蹤</a>
+      <nav class="fl-nav-pills" aria-label="全站主選單">
+        <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
+        <a href="../brief/index.html" class="fl-nav-link">行前備忘</a>
+        <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
+        <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+        <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+        <a href="../collection/index.html" class="fl-nav-link">行旅集冊</a>
+        <a href="../picks/index.html" class="fl-nav-link">隨行選物</a>
+        <a href="./index.html" class="fl-nav-link active">旅價尋蹤</a>
       </nav>
-
-      <div class="watch-header-actions">
-        <button type="button" id="btn-refresh-watch" class="watch-btn sm" title="重新讀取雲端資料">🔄 同步</button>
-        <button type="button" id="btn-run-watch-now" class="watch-btn sm sage" style="display:none;" title="手動觸發 GAS 抓今日匯率與促銷">⚡ 立即巡邏</button>
-        <button type="button" id="btn-watch-auth" class="watch-btn sm">🔑 解鎖編輯</button>
-      </div>
     </div>
   </header>
 
@@ -61,6 +56,11 @@
         </p>
       </div>
       <div class="watch-hero-meta">
+        <div class="watch-hero-actions">
+          <button type="button" id="btn-refresh-watch" class="watch-btn sm" title="重新讀取雲端資料">🔄 同步</button>
+          <button type="button" id="btn-run-watch-now" class="watch-btn sm sage" style="display:none;" title="手動觸發 GAS 抓今日匯率與促銷">⚡ 立即巡邏</button>
+          <button type="button" id="btn-watch-auth" class="watch-btn sm">🔑 解鎖編輯</button>
+        </div>
         <span id="watch-sync-status" class="watch-status-pill">⏳ 雲端同步中...</span>
         <span>每日 09:00 自動巡邏・每 2 小時轉推 Gmail 降價信</span>
       </div>
@@ -168,7 +168,7 @@
     <section id="private-locked-banner" class="private-locked-banner">
       <div>
         <strong>🔒 私人監控帳本（換匯批次紀錄・旅宿免費取消追蹤）</strong>
-        <div style="font-size:0.84rem;color:#756D66;margin-top:4px;">
+        <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:4px;">
           為保護個人訂房與換匯紀錄，須輸入編輯密碼解鎖後才從雲端載入。
         </div>
       </div>
