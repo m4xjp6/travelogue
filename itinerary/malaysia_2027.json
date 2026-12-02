@@ -300,10 +300,13 @@
           "timetableUrl": "https://www.kia.gov.tw/InstantScheduleC001110.aspx",
           "timetableLabel": "小港機場即時航班",
           "intro": "南台灣最親切的國際門戶，高捷紅線直接開到門口，最大優點是離市區極近、動線單純，報到與通關都快，幾乎不會迷路。雖然硬體偏舊、免稅店與餐飲選擇較少，加上有宵禁與航線限制，但省去拉車奔波，是一座不華麗卻最實在的起飛點。",
-          "note": "• 確認護照效期滿 6 個月、MDAC 入境卡截圖、Touch 'n Go 卡與網卡隨身攜帶。\n• 既有航廈空間較飽和且逢新航廈施工過渡期，尖峰時段報到與安檢易排隊。\n• 管制區內餐飲選擇少，建議先吃飽再入關。",
+          "note": "• 確認護照效期滿 6 個月、MDAC 入境卡截圖、Touch 'n Go 卡與網卡隨身攜帶。\n• 既有航廈空間較飽和且逢新航廈施工過渡期，尖峰時段報到與安檢易排隊。\n• 管制區內餐飲選擇少，建議先吃飽再入關。\n• 部分銀行信用卡提供機場接送可妥善利用。",
           "affiliateLinks": [
-            { "text": "kkday｜高雄小港機場專車接送", "url": "https://kkday.tpk.lu/uHxcv1ku" },
-            { "text": "klook｜高雄小港機場專車接送", "url": "https://klook.tpk.lu/YH8NQa3A" }
+            { "text": "agoda｜機場接送", "url": "https://onelink.one/s/GbnUX" },
+            { "text": "booking.com｜機場接送", "url": "https://linkgo.one/s/naGop" },
+            { "text": "trip.com｜機場接送", "url": "https://onelink.one/s/GawGr" },
+            { "text": "kkday｜機場接送", "url": "https://linkgo.one/s/4WEbd" },
+            { "text": "klook｜機場接送", "url": "https://linkgo.one/s/C7XUQ" }
           ]
         },
         {
