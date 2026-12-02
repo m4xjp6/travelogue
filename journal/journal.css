@@ -2,7 +2,7 @@
    °•* Flâneur *•° 電子旅行手帳核心樣式表（journal/journal.css）
    ===================================================================== */
 
-/* === 【🎨 顏色修改】全站主色調變數 === */
+/* === 【🎨 顏色修改】全站主色調變數（對齊溫潤奶茶可可色票） === */
 :root {
     --bg-color: #FDFBF7;          /* 手帳米白底色 */
     --accent-yellow: #FFE599;     /* 標題底線亮黃 */
@@ -11,9 +11,9 @@
     --accent-pink: #E5D1C7;       /* 柔和藕粉 */
     --accent-sage-dark: #5B7A67;  /* 深鼠尾草綠（行前清單進度） */
     --star-gold: #E5A93B;         /* 星級評價暖金 */
-    --text-dark: #4A4A4A;         /* 主要深灰字 */
-    --text-light: #7A7A7A;        /* 次要淺灰字 */
-    --border-soft: rgba(196, 169, 158, 0.32);
+    --text-dark: #7A6258;         /* 主要溫潤可可字 */
+    --text-light: #9E887E;        /* 次要柔霧奶茶字 */
+    --border-soft: rgba(196, 169, 158, 0.35);
 }
 
 body, html {
@@ -61,10 +61,18 @@ body, html {
 .top-nav {
     position: sticky; top: 0; z-index: 100;
     background: rgba(253, 251, 247, 0.96); backdrop-filter: blur(8px);
-    padding: 14px 36px 12px; border-bottom: 1px solid rgba(196, 169, 158, 0.25);
+    padding: 14px 36px 12px; border-bottom: 1px solid var(--border-soft);
 }
 .nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
-.back-link { text-decoration: none; color: var(--accent-brown-dark); font-size: 0.9rem; font-weight: 700; white-space: nowrap; flex-shrink: 0; }
+.back-link {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 5px 12px; border-radius: 999px;
+    background: #F5EFE6; border: 1px solid var(--border-soft);
+    text-decoration: none; color: var(--text-dark);
+    font-size: 0.84rem; font-weight: 600; line-height: 1.2;
+    white-space: nowrap; flex-shrink: 0; transition: all 0.2s ease;
+}
+.back-link:hover { background: var(--accent-brown); border-color: var(--accent-brown); color: #fff; }
 .nav-right-group { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; justify-content: flex-end; }
 .trip-main-title { margin: 0; font-size: 1.08rem; color: var(--accent-brown-dark); text-align: right; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .booklet-trigger-btn {
@@ -124,7 +132,7 @@ body, html {
 }
 .chapter.active { opacity: 1; }
 .chapter h2 { color: var(--accent-brown); font-size: 1.3rem; margin-top: 0; border-bottom: 2px solid var(--accent-yellow); padding-bottom: 10px; display: inline-block; }
-.chapter-body { line-height: 1.8; color: var(--text-light); font-size: 1rem; letter-spacing: 0.04em; white-space: pre-line; }
+.chapter-body { line-height: 1.8; color: var(--text-dark); font-size: 1rem; letter-spacing: 0.04em; white-space: pre-line; }
 .photo-placeholder { width: 100%; min-height: 220px; background: var(--accent-pink); border-radius: 8px; margin: 20px 0; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.9rem; letter-spacing: 0.1em; }
 
 /* === 4. 多媒體畫廊與燈箱 === */
@@ -185,7 +193,7 @@ body, html {
 
 .itinerary-day-block { margin-bottom: 38px; }
 .itin-day-header { margin-bottom: 14px; }
-.itin-day-title { font-family: 'Noto Serif TC', serif; font-size: 1.32rem; font-weight: 700; color: var(--text-dark); margin: 0 0 6px; }
+.itin-day-title { font-family: 'Noto Serif TC', serif; font-size: 1.32rem; font-weight: 700; color: var(--accent-brown-dark); margin: 0 0 6px; }
 .itin-day-sub { font-size: 0.88rem; color: var(--text-light); line-height: 1.5; }
 .itin-summary-box { display: grid; grid-template-columns: 1fr 1fr; background: #F4EFE6; border: 1.5px solid #D8C8B8; border-radius: 14px; padding: 14px 10px; margin: 14px 0 18px; text-align: center; }
 .itin-sum-col:first-child { border-right: 1px solid #DFD3C5; }
@@ -554,8 +562,8 @@ body, html {
 .fox-wrapper.walking { animation: foxWalkBounce 0.32s infinite alternate ease-in-out; }
 @keyframes foxWalkBounce { from { margin-top: 0; } to { margin-top: -6px; } }
 
-.marker-tooltip { background: rgba(74, 74, 74, 0.92); color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
-.marker-tooltip::before { border-top-color: rgba(74, 74, 74, 0.92) !important; }
+.marker-tooltip { background: rgba(74, 58, 50, 0.92); color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-size: 0.8rem; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); }
+.marker-tooltip::before { border-top-color: rgba(74, 58, 50, 0.92) !important; }
 
 /* === 10. 旅遊小冊匯出彈窗 === */
 #booklet-modal-overlay {
@@ -763,6 +771,7 @@ body, html {
 
     /* 頂部標題與四大分頁均分 */
     .nav-header { margin-bottom: 8px; }
+    .back-link { padding: 4px 10px; font-size: 0.78rem; }
     .trip-main-title { font-size: 0.94rem; }
     .booklet-trigger-btn { padding: 4px 8px; font-size: 0.72rem; }
     .view-mode-bar { gap: 4px; margin-bottom: 8px; }
