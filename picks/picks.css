@@ -472,6 +472,7 @@ button, input, select { font-family: inherit; }
 .pick-media-placeholder.cat-care { background: linear-gradient(135deg, #EEF5F1 0%, #DFECE5 100%); }
 .pick-media-placeholder.cat-pack { background: linear-gradient(135deg, #F7F1E5 0%, #EFE2CE 100%); }
 .pick-media-placeholder.cat-gear { background: linear-gradient(135deg, #F4EFF4 0%, #E8DFEA 100%); }
+.pick-media-placeholder.cat-life { background: linear-gradient(135deg, #F8EFEF 0%, #ECDADA 100%); }
 
 .pick-placeholder-icon {
   font-size: 2.2rem;
