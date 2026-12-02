@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【✏️ 文字修改】瀏覽器分頁標題 -->
+  <title>行前備忘 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
+
+  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+  <script src="../assets/affiliate.js"></script>
+
+  <!-- 字體與樣式 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
+  <link rel="stylesheet" href="./brief.css?v=20261202">
+</head>
+<body>
+
+  <!-- === 1. 全站共用頂部導覽列 === -->
+  <header class="fl-site-header">
+    <div class="fl-header-inner">
+      <div class="fl-brand-group">
+        <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
+        <div class="fl-brand-text">
+          <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行前備忘</h1>
+          <div class="fl-site-sub">每次必備・各國準備・相關連結</div>
+        </div>
+      </div>
+
+      <nav class="fl-nav-pills" aria-label="全站主選單">
+        <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
+        <a href="./index.html" class="fl-nav-link active">行前備忘</a>
+        <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
+        <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+        <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+        <a href="../collection/index.html" class="fl-nav-link">行旅集冊</a>
+        <a href="../picks/" class="fl-nav-link">隨行選物</a>
+        <a href="../watch/index.html" class="fl-nav-link">旅價尋蹤</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- === 2. 主內容容器 === -->
+  <main class="brief-container">
+
+    <!-- 頂部橫幅 Hero -->
+    <section class="brief-hero">
+      <div>
+        <span class="brief-kicker">FLÂNEUR PRE-TRIP BRIEF</span>
+        <h2 class="brief-hero-title">行前備忘・出發前必核與各國準備</h2>
+        <p id="brief-hero-desc" class="brief-hero-desc">
+          每次出國都要核對的通用清單（含旅遊保險），搭配各國入境申報、交通票券與相關網頁連動。
+        </p>
+      </div>
+      <div class="brief-hero-meta">
+        <span id="brief-count-pill" class="brief-status-pill">🌍 載入行前清單中...</span>
+        <span id="brief-updated-at">依實際旅程持續更新</span>
+      </div>
+    </section>
+
+    <!-- 區塊一：每次出國都要（常駐通用區，含保險） -->
+    <section class="brief-section" aria-labelledby="sec-universal-title">
+      <div class="brief-section-head">
+        <h2 id="sec-universal-title" class="brief-section-title">🛡️ 每次出國都要（保險 ＆ 通用必備）</h2>
+        <span id="brief-universal-progress" class="brief-section-sub">已核對 0 / 0 項</span>
+      </div>
+      <div id="brief-universal-list" class="universal-grid">
+        <div class="brief-empty">讀取通用必備清單中...</div>
+      </div>
+    </section>
+
+    <!-- 區塊二：分國家出國準備與相關網頁 -->
+    <section class="brief-section" aria-labelledby="sec-country-title">
+      <div class="brief-section-head">
+        <h2 id="sec-country-title" class="brief-section-title">🌐 各國行前準備 ＆ 相關網頁</h2>
+        <span class="brief-section-sub">點擊國家切換，或從其他頁面帶入 ?country=國家名稱 連動</span>
+      </div>
+
+      <div id="brief-country-pills" class="country-filter-bar" role="tablist" aria-label="國家切換"></div>
+      <div id="brief-country-blocks" class="country-blocks">
+        <div class="brief-empty">讀取各國行前準備中...</div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="./brief.js?v=20261202"></script>
+</body>
+</html>
