@@ -1,6 +1,6 @@
 /* =====================================================================
    °•* Flâneur *•° 全站共用頂部導覽列與基礎暖奶茶色票（assets/site-header.css）
-   架構：黏性全寬三段式頁首（左：返回/品牌 ｜ 中：七大選單 ｜ 右：頁面工具）
+   架構：黏性全寬三段式頁首（左：返回/品牌 ｜ 中：八大選單 ｜ 右：頁面工具）
    色票：對齊主首頁溫潤奶茶可可系
    ===================================================================== */
 
@@ -114,11 +114,11 @@
   white-space: nowrap;
 }
 
-/* === 3. 中央七大主選單（同時支援 <a> 與 <button>） === */
+/* === 3. 中央八大主選單（同時支援 <a> 與 <button>） === */
 .fl-nav-pills {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   flex-wrap: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -138,12 +138,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 7px 14px;
+  padding: 7px 12px;
   border-radius: 999px;
   border: 1.5px solid transparent;
   background: transparent;
   color: var(--fl-text);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   line-height: 1.25;
   cursor: pointer;
@@ -234,7 +234,7 @@
 }
 
 /* === 6. 平板與手機版響應式 === */
-@media (max-width: 1060px) {
+@media (max-width: 1220px) {
   .fl-header-inner.has-actions .fl-nav-pills {
     width: 100%;
     order: 3;
@@ -243,7 +243,7 @@
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1040px) {
   .fl-nav-pills {
     width: 100%;
     order: 3;
