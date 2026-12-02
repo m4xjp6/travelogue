@@ -13,23 +13,31 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./pilgrimage.css?v=20261129">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
+  <link rel="stylesheet" href="./pilgrimage.css?v=20261202">
 </head>
 <body data-book="jp_goshuin">
 
-  <!-- === 1. 頂部導覽列 === -->
-  <header class="site-header">
-    <div class="site-header-inner">
-      <a class="brand-logo" href="../index.html">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•°</a>
-    <!-- 頂部七大導覽列 -->
-      <nav class="site-nav" aria-label="全站主選單">
-        <a class="site-nav-link" href="../planner.html">漫遊提案</a>
-        <a class="site-nav-link" href="../index.html?tab=tab-upcoming">未來旅程</a>
-        <a class="site-nav-link" href="../index.html?tab=tab-ongoing">旅途連載</a>
-        <a class="site-nav-link" href="../index.html?tab=tab-completed">歸檔風景</a>
-        <a class="site-nav-link active" href="./index.html">行旅集冊</a>
-        <a class="site-nav-link" href="../picks/">隨行選物</a>
-        <a class="site-nav-link" href="../watch/">旅價尋蹤</a>
+  <!-- === 1. 全站共用頂部導覽列 === -->
+  <header class="fl-site-header">
+    <div class="fl-header-inner">
+      <div class="fl-brand-group">
+        <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
+        <div class="fl-brand-text">
+          <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</h1>
+          <div class="fl-site-sub">日本御朱印・世界朝聖・巡禮圖鑑</div>
+        </div>
+      </div>
+
+      <nav class="fl-nav-pills" aria-label="全站主選單">
+        <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
+        <a href="../brief/" class="fl-nav-link">行前備忘</a>
+        <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
+        <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+        <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+        <a href="./index.html" class="fl-nav-link active">行旅集冊</a>
+        <a href="../picks/" class="fl-nav-link">隨行選物</a>
+        <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
       </nav>
     </div>
   </header>
@@ -56,7 +64,7 @@
       <div class="plg-hero-top">
         <div class="plg-title-group">
           <div id="plgHeroEyebrow" class="plg-eyebrow">JAPAN GOSHUIN BOOK</div>
-          <h1 id="plgHeroTitle" class="plg-hero-title">⛩️ 日本・御朱印帳</h1>
+          <h2 id="plgHeroTitle" class="plg-hero-title">⛩️ 日本・御朱印帳</h2>
           <p id="plgHeroSubtitle" class="plg-hero-subtitle">47 都道府縣社寺墨寶與主題巡禮</p>
           <div id="bookSwitcher" class="book-switcher" role="tablist" aria-label="巡禮分冊切換"></div>
         </div>
