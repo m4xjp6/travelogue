@@ -1,33 +1,36 @@
 /* =====================================================================
    °•* Flâneur *•° 隨行選物（Packing Picks）樣式表
+   搭配全站共用頁首：../assets/site-header.css
+   色票：對齊主首頁溫潤奶茶可可系
    ===================================================================== */
 
-/* 【🎨 顏色修改】全站莫蘭迪與暖紙色票 */
+/* 【🎨 顏色修改】溫潤奶茶可可色票 */
 :root {
   --bg-cream: #FDFBF7;
   --bg-card: #FFFFFF;
-  --bg-soft: #F6F2EC;
-  --ink-main: #3A3532;
-  --ink-muted: #756D66;
-  --border-warm: #E8E0D5;
+  --bg-soft: #F5EFE6;
+  --ink-main: #7A6258;
+  --ink-muted: #9E887E;
+  --border-warm: rgba(196, 169, 158, 0.38);
 
   --accent-clay: #C4A99E;
-  --accent-clay-dark: #9E7F72;
-  --accent-clay-soft: #F4ECE7;
+  --accent-clay-dark: #a6897c;
+  --accent-clay-soft: #F5EFE6;
+  --accent-pink: #E5D1C7;
   --accent-sage: #7A9A8B;
-  --accent-sage-soft: #E5EFEA;
-  --accent-slate: #5E747F;
-  --accent-slate-soft: #E6EEF2;
+  --accent-sage-soft: #E8F0E6;
+  --accent-slate: #6D828C;
+  --accent-slate-soft: #EDF2F4;
   --accent-amber: #B88B5A;
-  --accent-amber-soft: #F7EFE3;
+  --accent-amber-soft: #F8F0E3;
   --accent-rose: #B46B6B;
   --accent-rose-soft: #F8E8E8;
 
   --radius-lg: 18px;
   --radius-md: 13px;
   --radius-pill: 999px;
-  --shadow-soft: 0 8px 24px rgba(58, 53, 50, 0.05);
-  --shadow-hover: 0 14px 30px rgba(58, 53, 50, 0.09);
+  --shadow-soft: 0 6px 20px rgba(196, 169, 158, 0.14);
+  --shadow-hover: 0 12px 26px rgba(166, 137, 124, 0.2);
 }
 
 * { box-sizing: border-box; }
@@ -37,7 +40,7 @@ html, body {
   padding: 0;
   background-color: var(--bg-cream);
   color: var(--ink-main);
-  font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
@@ -45,139 +48,16 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; }
 
-/* === 1. 頂部導覽與頁首 === */
-.picks-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
-  background: rgba(253, 251, 247, 0.94);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border-warm);
-}
-
-.picks-header-inner {
-  max-width: 1220px;
-  margin: 0 auto;
-  padding: 12px 20px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.picks-brand-group {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.picks-back-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  background: var(--bg-soft);
-  border: 1px solid var(--border-warm);
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--ink-main);
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.picks-back-btn:hover {
-  background: var(--accent-clay);
-  border-color: var(--accent-clay);
-  color: #FFFFFF;
-}
-
-.picks-site-title {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.12rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-}
-
-.picks-site-sub {
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
-
-.picks-nav-pills {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  flex-wrap: wrap;
-}
-
-.picks-nav-link {
-  padding: 6px 12px;
-  border-radius: var(--radius-pill);
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--ink-muted);
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.picks-nav-link:hover {
-  background: var(--bg-soft);
-  color: var(--ink-main);
-}
-
-.picks-nav-link.active {
-  background: var(--accent-clay-dark);
-  color: #FFFFFF;
-  font-weight: 600;
-}
-
-.picks-header-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.picks-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
-  background: var(--bg-card);
-  color: var(--ink-main);
-  font-size: 0.84rem;
-  font-weight: 600;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.2s ease;
-}
-
-.picks-btn:hover {
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-soft);
-  border-color: var(--accent-clay);
-}
-
-.picks-btn.sm {
-  padding: 5px 12px;
-  font-size: 0.8rem;
-}
-
-/* === 2. 主容器與 Hero === */
+/* === 1. 主容器與 Hero === */
 .picks-container {
-  max-width: 1220px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 24px 20px 64px;
+  padding: 24px 22px 64px;
 }
 
 .picks-hero {
-  background: linear-gradient(135deg, #FFFFFF 0%, #F7F1E9 100%);
-  border: 1px solid var(--border-warm);
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F0E8 100%);
+  border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-lg);
   padding: 24px 26px;
   box-shadow: var(--shadow-soft);
@@ -194,8 +74,9 @@ button, input, select { font-family: inherit; }
   padding: 3px 10px;
   border-radius: var(--radius-pill);
   background: var(--accent-clay-soft);
+  border: 1px solid var(--border-warm);
   color: var(--accent-clay-dark);
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   margin-bottom: 8px;
@@ -204,8 +85,9 @@ button, input, select { font-family: inherit; }
 .picks-hero-title {
   margin: 0 0 6px;
   font-family: 'Noto Serif TC', serif;
-  font-size: 1.52rem;
+  font-size: 1.5rem;
   font-weight: 700;
+  color: var(--accent-clay-dark);
 }
 
 .picks-hero-desc {
@@ -230,13 +112,13 @@ button, input, select { font-family: inherit; }
   background: var(--bg-soft);
   border: 1px solid var(--border-warm);
   font-weight: 600;
-  color: var(--ink-main);
+  color: var(--accent-clay-dark);
 }
 
-/* === 3. 篩選與搜尋工具列 === */
+/* === 2. 篩選與搜尋工具列 === */
 .picks-toolbar {
   background: var(--bg-card);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-lg);
   padding: 16px 20px;
   box-shadow: var(--shadow-soft);
@@ -284,11 +166,11 @@ button, input, select { font-family: inherit; }
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 5px 12px;
+  padding: 5px 13px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   background: var(--bg-cream);
-  color: var(--ink-muted);
+  color: var(--ink-main);
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
@@ -296,25 +178,28 @@ button, input, select { font-family: inherit; }
 }
 
 .filter-pill:hover {
-  color: var(--ink-main);
+  color: var(--accent-clay-dark);
+  border-color: var(--accent-clay);
   background: var(--bg-soft);
 }
 
 .filter-pill.active {
-  background: var(--accent-clay-dark);
-  border-color: var(--accent-clay-dark);
+  background: var(--accent-clay);
+  border-color: var(--accent-clay);
   color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(196, 169, 158, 0.36);
 }
 
 .filter-pill.climate.active {
   background: var(--accent-sage);
   border-color: var(--accent-sage);
   color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(122, 154, 139, 0.32);
 }
 
 .pill-count {
   font-size: 0.72rem;
-  opacity: 0.8;
+  opacity: 0.82;
 }
 
 .picks-search-controls {
@@ -330,7 +215,7 @@ button, input, select { font-family: inherit; }
   display: flex;
   align-items: center;
   background: var(--bg-cream);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-pill);
   padding: 0 12px;
   min-width: 230px;
@@ -338,7 +223,7 @@ button, input, select { font-family: inherit; }
 }
 
 .picks-search-box:focus-within {
-  border-color: var(--accent-clay-dark);
+  border-color: var(--accent-clay);
   background: #FFFFFF;
 }
 
@@ -358,6 +243,11 @@ button, input, select { font-family: inherit; }
   color: var(--ink-main);
 }
 
+.picks-search-box input::placeholder {
+  color: var(--ink-muted);
+  opacity: 0.8;
+}
+
 .picks-search-clear {
   border: none;
   background: transparent;
@@ -370,7 +260,7 @@ button, input, select { font-family: inherit; }
 .picks-select {
   padding: 7px 12px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   background: var(--bg-cream);
   color: var(--ink-main);
   font-size: 0.82rem;
@@ -402,7 +292,7 @@ button, input, select { font-family: inherit; }
   padding: 0;
 }
 
-/* === 4. 選物卡片牆 === */
+/* === 3. 選物卡片牆 === */
 .picks-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -411,7 +301,7 @@ button, input, select { font-family: inherit; }
 
 .pick-card {
   background: var(--bg-card);
-  border: 1px solid var(--border-warm);
+  border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-soft);
@@ -427,7 +317,7 @@ button, input, select { font-family: inherit; }
 }
 
 .pick-card.is-featured {
-  border-color: #D7C1B5;
+  border-color: var(--accent-clay);
 }
 
 /* 卡片主圖 / 莫蘭迪預設封面 */
@@ -467,7 +357,7 @@ button, input, select { font-family: inherit; }
   text-align: center;
 }
 
-.pick-media-placeholder.cat-net { background: linear-gradient(135deg, #EEF3F6 0%, #E1EBF0 100%); }
+.pick-media-placeholder.cat-net  { background: linear-gradient(135deg, #EEF3F6 0%, #E1EBF0 100%); }
 .pick-media-placeholder.cat-wear { background: linear-gradient(135deg, #F6EFEA 0%, #EBDDD3 100%); }
 .pick-media-placeholder.cat-care { background: linear-gradient(135deg, #EEF5F1 0%, #DFECE5 100%); }
 .pick-media-placeholder.cat-pack { background: linear-gradient(135deg, #F7F1E5 0%, #EFE2CE 100%); }
@@ -483,7 +373,7 @@ button, input, select { font-family: inherit; }
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.05em;
-  opacity: 0.8;
+  opacity: 0.85;
 }
 
 .pick-badges-overlay {
@@ -504,11 +394,11 @@ button, input, select { font-family: inherit; }
   gap: 4px;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(158, 127, 114, 0.94);
+  background: rgba(166, 137, 124, 0.94);
   color: #FFFFFF;
   font-size: 0.73rem;
   font-weight: 700;
-  box-shadow: 0 3px 10px rgba(58, 53, 50, 0.16);
+  box-shadow: 0 3px 10px rgba(122, 98, 88, 0.2);
 }
 
 .pick-draft-badge {
@@ -526,8 +416,8 @@ button, input, select { font-family: inherit; }
   margin-left: auto;
   padding: 3px 10px;
   border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(232, 224, 213, 0.9);
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--border-warm);
   color: var(--ink-main);
   font-size: 0.74rem;
   font-weight: 700;
@@ -566,12 +456,12 @@ button, input, select { font-family: inherit; }
 
 .pick-tag.climate {
   background: var(--accent-sage-soft);
-  color: #3B6452;
+  color: #4E6D5B;
 }
 
 .pick-tag.trip {
   background: var(--accent-amber-soft);
-  color: #875F30;
+  color: #8F6434;
 }
 
 a.pick-tag.trip:hover {
@@ -592,7 +482,7 @@ a.pick-tag.trip:hover {
   font-size: 1.08rem;
   font-weight: 700;
   line-height: 1.4;
-  color: var(--ink-main);
+  color: var(--accent-clay-dark);
 }
 
 .pick-brand {
@@ -602,7 +492,7 @@ a.pick-tag.trip:hover {
 }
 
 .pick-stars {
-  color: #C79244;
+  color: #D4A14C;
   font-size: 0.82rem;
   letter-spacing: 0.04em;
   white-space: nowrap;
@@ -619,12 +509,12 @@ a.pick-tag.trip:hover {
 }
 
 .pick-tips-box {
-  background: var(--bg-cream);
+  background: var(--bg-soft);
   border: 1px dashed var(--border-warm);
   border-radius: var(--radius-md);
   padding: 10px 12px;
   font-size: 0.81rem;
-  color: var(--ink-muted);
+  color: var(--ink-main);
   line-height: 1.6;
 }
 
@@ -655,16 +545,16 @@ a.pick-tag.trip:hover {
   border-radius: var(--radius-pill);
   font-size: 0.81rem;
   font-weight: 600;
-  background: var(--accent-clay-dark);
+  background: var(--accent-clay);
   color: #FFFFFF;
-  border: 1px solid var(--accent-clay-dark);
+  border: 1.5px solid var(--accent-clay);
   transition: all 0.2s ease;
   flex: 1 1 auto;
 }
 
 .pick-link-btn:hover {
-  background: #84675B;
-  border-color: #84675B;
+  background: var(--accent-clay-dark);
+  border-color: var(--accent-clay-dark);
   transform: translateY(-1px);
 }
 
@@ -675,8 +565,9 @@ a.pick-tag.trip:hover {
 }
 
 .pick-link-btn.secondary:hover {
-  background: var(--accent-clay-soft);
+  background: var(--accent-pink);
   border-color: var(--accent-clay);
+  color: #FFFFFF;
 }
 
 .picks-empty {
@@ -684,15 +575,43 @@ a.pick-tag.trip:hover {
   text-align: center;
   padding: 36px 20px;
   background: var(--bg-card);
-  border: 1px dashed var(--border-warm);
+  border: 1.5px dashed var(--accent-clay);
   border-radius: var(--radius-lg);
   color: var(--ink-muted);
   font-size: 0.92rem;
 }
 
-/* === 5. 頁尾與燈箱 === */
+/* === 4. 合作廠商廣告版位（位置 B ＋ 樣式 1 莫蘭迪卡片框） === */
+.picks-adslot-wrap {
+  margin-top: 26px;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-warm);
+  border-radius: var(--radius-lg);
+  padding: 14px 18px 18px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+  overflow: hidden;
+}
+
+.picks-adslot-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 10px;
+}
+
+.picks-adslot-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* === 5. 頁尾與大圖燈箱 === */
 .picks-footer-note {
-  margin-top: 28px;
+  margin-top: 24px;
   text-align: center;
   font-size: 0.79rem;
   color: var(--ink-muted);
@@ -702,8 +621,8 @@ a.pick-tag.trip:hover {
 .picks-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 100;
-  background: rgba(34, 30, 27, 0.84);
+  z-index: 300;
+  background: rgba(58, 46, 40, 0.82);
   backdrop-filter: blur(4px);
   display: none;
   align-items: center;
@@ -722,8 +641,8 @@ a.pick-tag.trip:hover {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  background: rgba(255, 255, 255, 0.14);
   color: #FFFFFF;
   font-size: 1.1rem;
   cursor: pointer;
@@ -748,43 +667,27 @@ a.pick-tag.trip:hover {
 }
 
 .picks-lightbox-caption {
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(255, 255, 255, 0.92);
   font-size: 0.86rem;
   text-align: center;
 }
 
-/* === 6. 手機版與平板 RWD === */
+/* === 6. 平板與手機版 RWD === */
 @media (max-width: 980px) {
   .picks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 720px) {
-  .picks-header-inner {
-    padding: 10px 14px;
-  }
-
-  .picks-nav-pills {
-    width: 100%;
-    order: 3;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-
-  .picks-nav-pills::-webkit-scrollbar {
-    display: none;
-  }
-
+@media (max-width: 640px) {
   .picks-container {
     padding: 16px 14px 48px;
   }
 
   .picks-hero,
-  .picks-toolbar {
-    padding: 16px;
+  .picks-toolbar,
+  .picks-adslot-wrap {
+    padding: 16px 14px;
   }
 
   .picks-hero-meta {
@@ -803,290 +706,5 @@ a.pick-tag.trip:hover {
 
   .picks-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-/* === 7. 精選合作夥伴卡片輪播 === */
-.partners-section {
-  background: var(--bg-card);
-  border: 1px solid var(--border-warm);
-  border-radius: var(--radius-lg);
-  padding: 18px 20px 16px;
-  box-shadow: var(--shadow-soft);
-  margin-bottom: 20px;
-}
-
-.partners-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.partners-title-group {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-
-.partners-kicker {
-  padding: 2px 9px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-amber-soft);
-  color: #8A5E2B;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-}
-
-.partners-title {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1.08rem;
-  font-weight: 700;
-  color: var(--ink-main);
-}
-
-.partners-controls {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.partners-arrow {
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  border: 1px solid var(--border-warm);
-  background: var(--bg-cream);
-  color: var(--ink-main);
-  font-size: 1.15rem;
-  line-height: 1;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.partners-arrow:hover {
-  background: var(--accent-clay-dark);
-  border-color: var(--accent-clay-dark);
-  color: #FFFFFF;
-}
-
-.partners-track {
-  display: flex;
-  gap: 14px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  scrollbar-width: none;
-  padding-bottom: 4px;
-}
-
-.partners-track::-webkit-scrollbar {
-  display: none;
-}
-
-.partner-card {
-  flex: 0 0 calc((100% - 28px) / 3);
-  scroll-snap-align: start;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-warm);
-  background: linear-gradient(145deg, #FFFFFF 0%, #F8F3EC 100%);
-  padding: 15px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.partner-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-hover);
-  border-color: var(--accent-clay);
-}
-
-.partner-card.theme-clay  { background: linear-gradient(145deg, #FFFFFF 0%, #F7EFEA 100%); }
-.partner-card.theme-sage  { background: linear-gradient(145deg, #FFFFFF 0%, #EFF6F2 100%); }
-.partner-card.theme-slate { background: linear-gradient(145deg, #FFFFFF 0%, #EEF3F6 100%); }
-.partner-card.theme-amber { background: linear-gradient(145deg, #FFFFFF 0%, #FAF3E7 100%); }
-.partner-card.theme-rose  { background: linear-gradient(145deg, #FFFFFF 0%, #F9EFEF 100%); }
-
-.partner-banner {
-  width: 100%;
-  aspect-ratio: 16 / 6;
-  border-radius: 9px;
-  overflow: hidden;
-  border: 1px solid rgba(232, 224, 213, 0.8);
-  background: #FFFFFF;
-}
-
-.partner-banner img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.partner-top-meta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.partner-badge {
-  display: inline-flex;
-  align-items: center;
-  padding: 2px 9px;
-  border-radius: var(--radius-pill);
-  font-size: 0.72rem;
-  font-weight: 700;
-  background: var(--accent-clay-soft);
-  color: var(--accent-clay-dark);
-}
-
-.partner-card.theme-sage .partner-badge  { background: var(--accent-sage-soft); color: #365D4C; }
-.partner-card.theme-slate .partner-badge { background: var(--accent-slate-soft); color: var(--accent-slate); }
-.partner-card.theme-amber .partner-badge { background: var(--accent-amber-soft); color: #875F30; }
-.partner-card.theme-rose .partner-badge  { background: var(--accent-rose-soft); color: #8F4747; }
-
-.partner-deadline {
-  font-size: 0.72rem;
-  color: var(--ink-muted);
-}
-
-.partner-name {
-  margin: 0;
-  font-family: 'Noto Serif TC', serif;
-  font-size: 1rem;
-  font-weight: 700;
-  color: var(--ink-main);
-  line-height: 1.4;
-}
-
-.partner-highlight {
-  margin: 0;
-  font-size: 0.82rem;
-  color: var(--ink-muted);
-  line-height: 1.6;
-}
-
-.partner-foot {
-  margin-top: auto;
-  padding-top: 6px;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  flex-wrap: wrap;
-}
-
-.partner-code-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
-  border-radius: var(--radius-pill);
-  border: 1px dashed var(--accent-clay-dark);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--accent-clay-dark);
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.18s ease;
-}
-
-.partner-code-btn:hover {
-  background: var(--accent-clay-soft);
-}
-
-.partner-cta-btn {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  padding: 6px 13px;
-  border-radius: var(--radius-pill);
-  background: var(--accent-clay-dark);
-  color: #FFFFFF;
-  font-size: 0.78rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: all 0.18s ease;
-}
-
-.partner-cta-btn:hover {
-  background: #84675B;
-  transform: translateY(-1px);
-}
-
-.partner-card.theme-sage .partner-cta-btn  { background: var(--accent-sage); }
-.partner-card.theme-slate .partner-cta-btn { background: var(--accent-slate); }
-.partner-card.theme-amber .partner-cta-btn { background: var(--accent-amber); }
-.partner-card.theme-rose .partner-cta-btn  { background: var(--accent-rose); }
-
-.partners-dots {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.partners-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  border: none;
-  padding: 0;
-  background: var(--border-warm);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.partners-dot.active {
-  width: 20px;
-  background: var(--accent-clay-dark);
-}
-
-.picks-toast {
-  position: fixed;
-  bottom: 22px;
-  right: 22px;
-  z-index: 120;
-  background: var(--ink-main);
-  color: #FFFFFF;
-  padding: 9px 16px;
-  border-radius: var(--radius-pill);
-  font-size: 0.84rem;
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
-  opacity: 0;
-  transform: translateY(8px);
-  transition: all 0.22s ease;
-  pointer-events: none;
-}
-
-.picks-toast.show {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-@media (max-width: 980px) {
-  .partner-card {
-    flex: 0 0 calc((100% - 14px) / 2);
-  }
-}
-
-@media (max-width: 640px) {
-  .partners-section {
-    padding: 15px 14px 13px;
-  }
-  .partner-card {
-    flex: 0 0 88%;
   }
 }
