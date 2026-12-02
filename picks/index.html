@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./picks.css?v=20261202">
+  <link rel="stylesheet" href="./picks.css?v=20261202b">
 </head>
 <body>
 
@@ -61,6 +61,23 @@
         <span id="picks-count-pill" class="picks-status-pill">🧳 載入選物清單中...</span>
         <span id="picks-updated-at">依實際旅程持續更新</span>
       </div>
+    </section>
+
+    <!-- 精選合作夥伴 / 分潤廠商輪播（無啟用項目時自動隱藏） -->
+    <section id="picks-partners-section" class="partners-section" aria-label="精選合作夥伴與優惠" style="display:none;">
+      <div class="partners-head">
+        <div class="partners-title-group">
+          <span class="partners-kicker">PARTNER PICKS</span>
+          <h2 class="partners-title">🏷️ 常用平台 ＆ 合作優惠</h2>
+        </div>
+        <div class="partners-controls">
+          <button type="button" id="partners-prev" class="partners-arrow" aria-label="上一則">‹</button>
+          <button type="button" id="partners-next" class="partners-arrow" aria-label="下一則">›</button>
+        </div>
+      </div>
+
+      <div id="partners-track" class="partners-track"></div>
+      <div id="partners-dots" class="partners-dots" aria-label="輪播頁碼"></div>
     </section>
 
     <!-- 雙維度篩選與搜尋工具列 -->
@@ -117,6 +134,8 @@
     </figure>
   </div>
 
-  <script src="./picks.js?v=20261202"></script>
+  <div id="picks-toast" class="picks-toast" role="status" aria-live="polite"></div>
+
+  <script src="./picks.js?v=20261202b"></script>
 </body>
 </html>
