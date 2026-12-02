@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/site-header.css?v=20261202">
 
     <style>
         /* === 【🎨 顏色修改】全站共用溫潤奶茶色調 === */
@@ -29,28 +30,11 @@
         }
 
         body {
-            margin: 0 auto; padding: 32px 24px 104px; max-width: 1060px; box-sizing: border-box;
+            margin: 0; padding: 0 0 88px; box-sizing: border-box;
             font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
             background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased;
         }
-        h1, .section-title, .gen-day-title { font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark); }
-        h1 { text-align: center; font-size: 1.85rem; font-weight: 700; letter-spacing: 0.06em; margin: 0 0 18px; }
-
-        /* === 頂部七大導覽列 === */
-        .main-nav-tabs {
-            display: flex; justify-content: center; align-items: center; flex-wrap: nowrap;
-            gap: 10px; margin-bottom: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; padding: 2px 4px 6px;
-        }
-        .main-nav-tabs::-webkit-scrollbar { display: none; }
-        .main-tab-btn {
-            font-family: inherit; flex: 0 0 auto; background: transparent; color: var(--text-main);
-            border: 1.5px solid transparent; padding: 9px 18px; border-radius: 24px;
-            font-size: 0.94rem; font-weight: 600; cursor: pointer; text-decoration: none;
-            white-space: nowrap; transition: all 0.2s ease;
-        }
-        .main-tab-btn:hover { color: var(--accent-brown-dark); border-color: var(--border-soft); background: rgba(245, 239, 230, 0.5); }
-        .main-tab-btn.active { background: var(--accent-brown); color: #fff; border-color: var(--accent-brown); box-shadow: 0 4px 12px rgba(196, 169, 158, 0.42); font-weight: 700; }
+        .section-title, .gen-day-title { font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark); }
 
         /* === 規劃器主卡片與表單 === */
         .planner-box {
@@ -119,94 +103,93 @@
         }
         .planner-secondary-btn:hover { background: var(--accent-pink); color: #fff; }
 
-        .admin-fab {
-            position: fixed; bottom: 24px; right: 24px; z-index: 1000;
-            background: rgba(196, 169, 158, 0.94); backdrop-filter: blur(6px); color: #fff; text-decoration: none;
-            padding: 11px 18px; border-radius: 30px; font-size: 0.88rem; font-weight: 600;
-            box-shadow: 0 4px 14px rgba(196, 169, 158, 0.45); transition: transform 0.2s, background 0.2s;
-        }
-        .admin-fab:hover { background: var(--accent-brown-dark); transform: translateY(-2px); }
-
         @media (max-width: 768px) {
-            body { padding: 18px 14px 116px; }
-            h1 { font-size: 1.42rem; }
-            .main-nav-tabs { justify-content: flex-start; gap: 6px; margin: 0 -14px 20px; padding: 2px 14px 6px; }
-            .main-tab-btn { padding: 8px 14px; font-size: 0.86rem; text-align: center; }
+            body { padding: 0 0 72px; }
             .planner-controls { grid-template-columns: 1fr; }
             .planner-box { padding: 18px 16px; }
-            .admin-fab { bottom: 16px; right: 14px; padding: 9px 15px; font-size: 0.82rem; }
         }
     </style>
 </head>
 <body>
 
-    <h1>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</h1>
-
-    <!-- 頂部七大導覽列 -->
-    <nav class="main-nav-tabs" aria-label="手帳主選單">
-        <a href="planner.html" class="main-tab-btn active">漫遊提案</a>
-        <a href="index.html?tab=tab-upcoming" class="main-tab-btn">未來旅程</a>
-        <a href="index.html?tab=tab-ongoing" class="main-tab-btn">旅途連載</a>
-        <a href="index.html?tab=tab-completed" class="main-tab-btn">歸檔風景</a>
-        <a href="collection/" class="main-tab-btn">行旅集冊</a>
-        <a href="picks/" class="main-tab-btn">隨行選物</a>
-        <a href="watch/" class="main-tab-btn">旅價尋蹤</a>
-    </nav>
-
-    <section class="planner-box">
-        <div class="section-header-bar">
-            <h2 class="section-title">🧭 智能行程規劃器</h2>
-            <span style="font-size:0.82rem;color:var(--text-light);">★ 連動各國 1～12 月氣候、營業時間與合理餐期</span>
-        </div>
-        <p class="planner-desc">
-            選擇國家、地區、天數與出發月份，系統會切換該國專屬的<strong>1～12 月氣候與節慶特徵</strong>，並從實測景點池中依<strong>「戶外排白天、正餐不連吃、住宿排夜晚」</strong>編排順路行程。
-        </p>
-
-        <div class="planner-controls">
-            <div class="planner-field">
-                <label for="plan-country">1. 目的地國家</label>
-                <select id="plan-country" class="planner-select"></select>
-            </div>
-
-            <div class="planner-field">
-                <label for="plan-region">2. 地區（可不選）</label>
-                <select id="plan-region" class="planner-select">
-                    <option value="ALL">不限地區（全區經典串聯）</option>
-                </select>
-            </div>
-
-            <div class="planner-field">
-                <label for="plan-days">3. 旅遊天數</label>
-                <div class="days-input-wrap">
-                    <input type="number" id="plan-days" class="planner-input" min="1" max="14" value="4">
-                    <span class="days-input-suffix">天</span>
+    <!-- === 全站共用頂部導覽列 === -->
+    <header class="fl-site-header">
+        <div class="fl-header-inner">
+            <div class="fl-brand-group">
+                <a href="index.html" class="fl-back-btn">&lt; 首頁</a>
+                <div class="fl-brand-text">
+                    <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 漫遊提案</h1>
+                    <div class="fl-site-sub">智能行程・季節氣候・順路規劃</div>
                 </div>
             </div>
 
-            <div class="planner-field">
-                <label for="plan-month">4. 出發月份（自動切換氣候與節慶）</label>
-                <select id="plan-month" class="planner-select"></select>
-            </div>
+            <nav class="fl-nav-pills" aria-label="手帳主選單">
+                <a href="planner.html" class="fl-nav-link active">漫遊提案</a>
+                <a href="brief/" class="fl-nav-link">行前備忘</a>
+                <a href="index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
+                <a href="index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+                <a href="index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+                <a href="collection/" class="fl-nav-link">行旅集冊</a>
+                <a href="picks/" class="fl-nav-link">隨行選物</a>
+                <a href="watch/" class="fl-nav-link">旅價尋蹤</a>
+            </nav>
         </div>
+    </header>
 
-        <button type="button" class="planner-submit-btn" id="generate-plan-btn">✨ 產生專屬漫遊行程</button>
-
-        <div id="planner-result">
-            <div id="season-alert-container"></div>
-            <div id="festival-alert-container"></div>
-            <div class="generated-days-list" id="generated-days-list"></div>
-            <div class="planner-footer-actions">
-                <button type="button" class="planner-secondary-btn" id="copy-plan-link-btn">📤 複製行程連結</button>
-                <a href="journal/?trip=tohoku_2026&view=itinerary" id="planner-journal-link" class="planner-secondary-btn">📅 查看完整行程與地圖</a>
+    <main class="fl-page-main">
+        <section class="planner-box">
+            <div class="section-header-bar">
+                <h2 class="section-title">🧭 智能行程規劃器</h2>
+                <span style="font-size:0.82rem;color:var(--text-light);">★ 連動各國 1 / 12 月氣候、營業時間與合理餐期</span>
             </div>
-        </div>
-    </section>
+            <p class="planner-desc">
+                選擇國家、地區、天數與出發月份，系統會切換該國專屬的<strong>1 / 12 月氣候與節慶特徵</strong>，並從實測景點池中依<strong>「戶外排白天、正餐不連吃、住宿排夜晚」</strong>編排順路行程。
+            </p>
 
-    <a href="admin/" class="admin-fab">✏️ 管理手帳</a>
+            <div class="planner-controls">
+                <div class="planner-field">
+                    <label for="plan-country">1. 目的地國家</label>
+                    <select id="plan-country" class="planner-select"></select>
+                </div>
+
+                <div class="planner-field">
+                    <label for="plan-region">2. 地區（可不選）</label>
+                    <select id="plan-region" class="planner-select">
+                        <option value="ALL">不限地區（全區經典串聯）</option>
+                    </select>
+                </div>
+
+                <div class="planner-field">
+                    <label for="plan-days">3. 旅遊天數</label>
+                    <div class="days-input-wrap">
+                        <input type="number" id="plan-days" class="planner-input" min="1" max="14" value="4">
+                        <span class="days-input-suffix">天</span>
+                    </div>
+                </div>
+
+                <div class="planner-field">
+                    <label for="plan-month">4. 出發月份（自動切換氣候與節慶）</label>
+                    <select id="plan-month" class="planner-select"></select>
+                </div>
+            </div>
+
+            <button type="button" class="planner-submit-btn" id="generate-plan-btn">✨ 產生專屬漫遊行程</button>
+
+            <div id="planner-result">
+                <div id="season-alert-container"></div>
+                <div id="festival-alert-container"></div>
+                <div class="generated-days-list" id="generated-days-list"></div>
+                <div class="planner-footer-actions">
+                    <button type="button" class="planner-secondary-btn" id="copy-plan-link-btn">📤 複製行程連結</button>
+                    <a href="journal/?trip=tohoku_2026&view=itinerary" id="planner-journal-link" class="planner-secondary-btn">📅 查看完整行程與地圖</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <script>
         /* =====================================================================
-           【⚙️ 新增國家修改區】各國 1～12 月氣候、季節防踩雷與節慶資料庫
+           【⚙️ 新增國家修改區】各國 1 / 12 月氣候、季節防踩雷與節慶資料庫
            新增國家時，複製其中一個國家區塊並填入對應 itinerary/*.json 的 tripId
            ===================================================================== */
         const $ = id => document.getElementById(id);
@@ -249,7 +232,7 @@
                 },
                 precautions: {
                     winter: {
-                        title: '❄️ 日本冬季（12～2 月）防踩雷重點',
+                        title: '❄️ 日本冬季（12 / 2 月）防踩雷重點',
                         tips: [
                             '<strong>藏王樹冰交通：</strong>冬季山交巴士套票常因暴雪停售，直接刷 Suica 上車再到藏王山麓站買纜車票最順暢。',
                             '<strong>雪地防滑與防凍：</strong>山寺石階與山頂極滑，務必帶「簡易冰爪」；低溫手機易掉電，備妥暖暖包與行動電源。',
@@ -257,23 +240,23 @@
                         ]
                     },
                     spring: {
-                        title: '🌸 日本春季（3～5 月）換季提醒',
+                        title: '🌸 日本春季（3 / 5 月）換季提醒',
                         tips: [
                             '<strong>景觀轉換：</strong>藏王樹冰約於 3 月上旬結束，春季建議以松島遊船、山寺新綠與仙台古剎為主。',
-                            '<strong>早晚溫差大：</strong>東北 3～4 月仍可能有春雪或強風，採洋蔥式穿法並備防風外套。'
+                            '<strong>早晚溫差大：</strong>東北 3 / 4 月仍可能有春雪或強風，採洋蔥式穿法並備防風外套。'
                         ]
                     },
                     summer: {
-                        title: '🌿 日本夏季（6～8 月）防曬與祭典提醒',
+                        title: '🌿 日本夏季（6 / 8 月）防曬與祭典提醒',
                         tips: [
                             '<strong>避暑與防蚊：</strong>松島與山寺爬階梯請備飲水與防蚊液；藏王山岳為涼爽避暑地。',
-                            '<strong>大祭訂房：</strong>8 月上旬適逢仙台七夕祭（8/6～8/8），市區飯店建議提早 4～6 個月預訂。'
+                            '<strong>大祭訂房：</strong>8 月上旬適逢仙台七夕祭（8/6 / 8/8），市區飯店建議提早 4 / 6 個月預訂。'
                         ]
                     },
                     autumn: {
-                        title: '🍁 日本秋季（9～11 月）賞楓與日照提醒',
+                        title: '🍁 日本秋季（9 / 11 月）賞楓與日照提醒',
                         tips: [
-                            '<strong>日落提早：</strong>10～11 月東北約 16:30 天黑，狐狸村、山寺與銀山溫泉請排於上午。',
+                            '<strong>日落提早：</strong>10 / 11 月東北約 16:30 天黑，狐狸村、山寺與銀山溫泉請排於上午。',
                             '<strong>楓期差異：</strong>藏王紅葉約在 10 月中旬，松島與仙台市區落在 10 月下旬至 11 月中旬。'
                         ]
                     },
@@ -281,15 +264,15 @@
                         title: '💡 日本通用防踩雷提醒',
                         tips: [
                             '<strong>營業時間最佳化：</strong>已將狐狸村（16:00 閉園）、藏王纜車與銀山溫泉排於日間，正餐以景點隔開不連吃。',
-                            '<strong>四季差異：</strong>1～2 月賞藏王樹冰與銀山雪景；春秋適合松島遊船、瑞巖寺與東京谷中銀座。'
+                            '<strong>四季差異：</strong>1 / 2 月賞藏王樹冰與銀山雪景；春秋適合松島遊船、瑞巖寺與東京谷中銀座。'
                         ]
                     }
                 },
                 festivals: [
                     { months: [1], keywords: ['大崎八幡宮', '松焚祭', '仙台'], badge: '🔥 1/14 限定・千年國寶祭典', note: '<strong>大崎八幡宮「松焚祭」：</strong>每年 1 月 14 日晚間舉行，燃起御神火並有傳統「裸參拜」隊伍。' },
-                    { months: [12, 1, 2, 3], keywords: ['藏王', '樹冰'], badge: '❄️ 12 月底～2 月底・藏王樹冰', note: '<strong>藏王樹冰：</strong>全盛期為 1 月下旬至 2 月中旬，特定夜晚另設「樹冰幻想迴廊」點燈。' },
-                    { months: [10, 11], keywords: ['松島', '瑞巖寺', '円通院'], badge: '🍁 10 月底～11 月底・松島夜楓', note: '<strong>松島円通院夜楓：</strong>每年 10 月下旬至 11 月下旬舉辦夜間點燈，心字池倒影如鏡。' },
-                    { months: [8], keywords: ['仙台', '一番町'], badge: '🎋 8/6～8/8・仙台七夕祭', note: '<strong>仙台七夕祭：</strong>拱廊街掛滿巨型和紙吹流，瑞鳳殿同步舉辦竹燈夜。' }
+                    { months: [12, 1, 2, 3], keywords: ['藏王', '樹冰'], badge: '❄️ 12 月底 / 2 月底・藏王樹冰', note: '<strong>藏王樹冰：</strong>全盛期為 1 月下旬至 2 月中旬，特定夜晚另設「樹冰幻想迴廊」點燈。' },
+                    { months: [10, 11], keywords: ['松島', '瑞巖寺', '円通院'], badge: '🍁 10 月底 / 11 月底・松島夜楓', note: '<strong>松島円通院夜楓：</strong>每年 10 月下旬至 11 月下旬舉辦夜間點燈，心字池倒影如鏡。' },
+                    { months: [8], keywords: ['仙台', '一番町'], badge: '🎋 8/6 / 8/8・仙台七夕祭', note: '<strong>仙台七夕祭：</strong>拱廊街掛滿巨型和紙吹流，瑞鳳殿同步舉辦竹燈夜。' }
                 ]
             },
 
@@ -322,10 +305,10 @@
                     }
                 },
                 festivals: [
-                    { months: [3, 4], keywords: ['吉隆坡', '馬六甲', '清真寺', '獨立廣場'], badge: '🌙 3～4 月・齋戒月與開齋節', note: '<strong>開齋節：</strong>傍晚可逛齋戒月美食市集（Bazaar Ramadan），商場與清真寺周邊皆有節慶佈置。' },
-                    { months: [1, 2], keywords: ['黑風洞', '茨廠街', '鬼仔巷', '雞場街', '馬六甲', '怡保'], badge: '🏮 1～2 月・春節與大寶森節', note: '<strong>春節＆大寶森節：</strong>茨廠街、怡保與雞場街年味濃；黑風洞於大寶森節有盛大印度教遊行。' },
+                    { months: [3, 4], keywords: ['吉隆坡', '馬六甲', '清真寺', '獨立廣場'], badge: '🌙 3 / 4 月・齋戒月與開齋節', note: '<strong>開齋節：</strong>傍晚可逛齋戒月美食市集（Bazaar Ramadan），商場與清真寺周邊皆有節慶佈置。' },
+                    { months: [1, 2], keywords: ['黑風洞', '茨廠街', '鬼仔巷', '雞場街', '馬六甲', '怡保'], badge: '🏮 1 / 2 月・春節與大寶森節', note: '<strong>春節＆大寶森節：</strong>茨廠街、怡保與雞場街年味濃；黑風洞於大寶森節有盛大印度教遊行。' },
                     { months: [8], keywords: ['獨立廣場', '吉隆坡', '蘇丹阿都沙末'], badge: '🎆 8/31・馬來西亞國慶日', note: '<strong>大馬國慶：</strong>獨立廣場周邊舉行閱兵與煙火，留意交管。' },
-                    { months: [10, 11], keywords: ['黑風洞', '馬里安曼', '興都廟'], badge: '🪔 10～11 月・屠妖節', note: '<strong>屠妖節：</strong>興都廟與十五碑小印度滿街彩米繪畫（Kolam）與燈飾。' }
+                    { months: [10, 11], keywords: ['黑風洞', '馬里安曼', '興都廟'], badge: '🪔 10 / 11 月・屠妖節', note: '<strong>屠妖節：</strong>興都廟與十五碑小印度滿街彩米繪畫（Kolam）與燈飾。' }
                 ]
             },
 
@@ -359,10 +342,10 @@
                     }
                 },
                 festivals: [
-                    { months: [1, 2], keywords: ['牛車水', '史密斯街', '魚尾獅', '濱海灣'], badge: '🏮 1～2 月・牛車水燈海＆春到河畔', note: '<strong>春節慶典：</strong>牛車水掛滿巨型燈飾，濱海灣花園同步舉辦「春到河畔」花燈展。' },
+                    { months: [1, 2], keywords: ['牛車水', '史密斯街', '魚尾獅', '濱海灣'], badge: '🏮 1 / 2 月・牛車水燈海＆春到河畔', note: '<strong>春節慶典：</strong>牛車水掛滿巨型燈飾，濱海灣花園同步舉辦「春到河畔」花燈展。' },
                     { months: [8], keywords: ['魚尾獅', '濱海灣', '鴨子船', '新達城'], badge: '🎆 8/9・新加坡國慶煙火', note: '<strong>國慶月：</strong>7 月底至 8/9 週末皆有預演與濱海灣煙火，魚尾獅公園周邊極熱門。' },
                     { months: [9], keywords: ['濱海灣', '新達城', '魚尾獅', '牛車水'], badge: '🏎️ 9 月・F1 大獎賽＆中秋燈會', note: '<strong>F1 夜間賽事：</strong>濱海灣周邊實施封路改道，建議改搭地鐵；同期牛車水點亮中秋彩燈。' },
-                    { months: [11, 12], keywords: ['濱海灣', '星耀樟宜'], badge: '🎄 11～12 月・聖誕仙境＆跨年', note: '<strong>聖誕仙境：</strong>濱海灣花園巨型燈光城堡與星耀樟宜冬季主題佈置。' }
+                    { months: [11, 12], keywords: ['濱海灣', '星耀樟宜'], badge: '🎄 11 / 12 月・聖誕仙境＆跨年', note: '<strong>聖誕仙境：</strong>濱海灣花園巨型燈光城堡與星耀樟宜冬季主題佈置。' }
                 ]
             }
         };
