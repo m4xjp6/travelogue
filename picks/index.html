@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- 【✏️ 文字修改】瀏覽器分頁標題 -->
+  <title>隨行選物 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
+
+  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+  <script src="../assets/affiliate.js"></script>
+
+  <!-- 字體與樣式 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./picks.css?v=20261202">
+</head>
+<body>
+
+  <!-- === 1. 頂部導覽列（新版 7 顆主選單順序） === -->
+  <header class="picks-header">
+    <div class="picks-header-inner">
+      <div class="picks-brand-group">
+        <a href="../index.html" class="picks-back-btn">← 書櫃</a>
+        <div>
+          <h1 class="picks-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 隨行選物</h1>
+          <div class="picks-site-sub">實測旅伴・行囊私藏・好物清單</div>
+        </div>
+      </div>
+
+      <nav class="picks-nav-pills" aria-label="全站主選單">
+        <a href="../planner.html" class="picks-nav-link">漫遊提案</a>
+        <a href="../index.html?tab=tab-upcoming" class="picks-nav-link">未來旅程</a>
+        <a href="../index.html?tab=tab-ongoing" class="picks-nav-link">旅途連載</a>
+        <a href="../index.html?tab=tab-completed" class="picks-nav-link">歸檔風景</a>
+        <a href="../collection/index.html" class="picks-nav-link">行旅集冊</a>
+        <a href="./index.html" class="picks-nav-link active">隨行選物</a>
+        <a href="../watch/index.html" class="picks-nav-link">旅價尋蹤</a>
+      </nav>
+
+      <div class="picks-header-actions">
+        <a href="../admin/" class="picks-btn sm" title="前往後台新增或編輯好物">✏️ 管理選物</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- === 2. 主內容容器 === -->
+  <main class="picks-container">
+
+    <!-- 頂部橫幅 Hero -->
+    <section class="picks-hero">
+      <div>
+        <span class="picks-hero-kicker">FLÂNEUR PACKING PICKS</span>
+        <h2 class="picks-hero-title">隨行選物・實測好用的旅行日常</h2>
+        <p id="picks-hero-desc" class="picks-hero-desc">
+          橫跨零下雪國與赤道南洋的實測旅伴，只留下真的好用、會一再放進行李箱的日常選物。
+        </p>
+      </div>
+      <div class="picks-hero-meta">
+        <span id="picks-count-pill" class="picks-status-pill">🧳 載入選物清單中...</span>
+        <span id="picks-updated-at">依實際旅程持續更新</span>
+      </div>
+    </section>
+
+    <!-- 雙維度篩選與搜尋工具列 -->
+    <section class="picks-toolbar" aria-label="選物篩選與搜尋">
+      <div class="picks-toolbar-row">
+        <div class="picks-filter-group">
+          <span class="picks-filter-label">品項分類</span>
+          <div id="picks-cat-pills" class="filter-pill-group" role="tablist" aria-label="品項分類篩選"></div>
+        </div>
+      </div>
+
+      <div class="picks-toolbar-row secondary">
+        <div class="picks-filter-group">
+          <span class="picks-filter-label">氣候情境</span>
+          <div id="picks-climate-pills" class="filter-pill-group" role="tablist" aria-label="氣候情境篩選"></div>
+        </div>
+
+        <div class="picks-search-controls">
+          <label class="picks-search-box" aria-label="搜尋選物">
+            <span class="picks-search-icon">🔍</span>
+            <input type="text" id="picks-search-input" autocomplete="off" placeholder="搜尋 eSIM、外套、保濕、品牌...">
+            <button type="button" id="picks-search-clear" class="picks-search-clear" aria-label="清除搜尋" style="display:none;">✕</button>
+          </label>
+          <select id="picks-sort-select" class="picks-select" aria-label="排序方式">
+            <option value="featured">精選優先</option>
+            <option value="rating">推薦星等高 ➔ 低</option>
+            <option value="name">名稱排序</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="picks-active-summary" class="picks-active-summary" style="display:none;"></div>
+    </section>
+
+    <!-- 選物卡片牆 -->
+    <section aria-label="好物推薦列表">
+      <div id="picks-grid" class="picks-grid">
+        <div class="picks-empty">讀取隨行選物清單中...</div>
+      </div>
+    </section>
+
+    <!-- 頁尾說明 -->
+    <footer class="picks-footer-note">
+      ＊本頁收錄皆為實際旅行使用或行前精選備品；部分購買連結含聯盟行銷分潤，透過連結下單不會增加您的購買金額，並能支持旅行手帳持續維護。
+    </footer>
+  </main>
+
+  <!-- === 3. 圖片放大預覽燈箱 === -->
+  <div id="picks-lightbox" class="picks-lightbox" role="dialog" aria-modal="true" aria-label="圖片放大預覽">
+    <button type="button" id="picks-lightbox-close" class="picks-lightbox-close" aria-label="關閉預覽">✕</button>
+    <figure class="picks-lightbox-figure">
+      <img id="picks-lightbox-img" src="" alt="選物實拍大圖">
+      <figcaption id="picks-lightbox-caption" class="picks-lightbox-caption"></figcaption>
+    </figure>
+  </div>
+
+  <script src="./picks.js?v=20261202"></script>
+</body>
+</html>
