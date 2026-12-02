@@ -1,0 +1,77 @@
+{
+  "pageSubtitle": "橫跨零下雪國與赤道南洋的實測旅伴，只留下真的好用、會一再放進行李箱的日常選物。",
+  "updatedAt": "2026-12-02",
+  "items": [
+    {
+      "id": "pick-esim-asia",
+      "name": "日本・星馬跨國旅遊 eSIM",
+      "brand": "免換卡・落地即連",
+      "category": "網路通訊",
+      "climates": ["四季通用", "寒冬雪國", "熱帶南洋"],
+      "featured": true,
+      "isDraft": false,
+      "rating": 5,
+      "priceRange": "NT$ 250 – 650",
+      "image": "",
+      "testedTrip": "日本東北實測",
+      "testedTripId": "tohoku_2026",
+      "summary": "不用拔原本的實體 SIM 卡，收台灣銀行簡訊驗證碼非常方便。在雪地與跨城移動時訊號穩定，下飛機開啟漫遊不到一分鐘就能查車班與導航。",
+      "tips": "建議出發前一天在台灣連 Wi-Fi 先掃 QR Code 安裝好，先把該門號關閉，等飛機落地再開啟數據漫遊才開始計算天數。",
+      "links": [
+        { "label": "Klook 查看方案", "url": "https://www.klook.com/zh-TW/" },
+        { "label": "KKday 方案比價", "url": "https://www.kkday.com/zh-tw" }
+      ]
+    },
+    {
+      "id": "pick-winter-coat",
+      "name": "防風防潑水羽絨長版外套",
+      "brand": "零下雪國實戰外層",
+      "category": "穿搭保暖",
+      "climates": ["寒冬雪國"],
+      "featured": true,
+      "isDraft": false,
+      "rating": 5,
+      "priceRange": "NT$ 3,500 – 6,500",
+      "image": "",
+      "testedTrip": "日本東北實測",
+      "testedTripId": "tohoku_2026",
+      "summary": "雪國移動最重要其實是「防風」和「進室內好穿脫」。外層防潑水拍一拍雪就掉，不會融化滲進去變濕冷，內搭洋蔥式發熱衣就很夠力。",
+      "tips": "日本電車與商場暖氣很強，建議挑拉鍊滑順、重量輕且好收進托特包的款式，避免中層穿太厚重的毛衣。",
+      "links": []
+    },
+    {
+      "id": "pick-skincare-barrier",
+      "name": "高保濕修護霜 ＆ 清爽防曬乳",
+      "brand": "乾冷與豔陽雙氣候對策",
+      "category": "保養防護",
+      "climates": ["四季通用", "寒冬雪國", "熱帶南洋", "長途飛行"],
+      "featured": false,
+      "isDraft": false,
+      "rating": 5,
+      "priceRange": "NT$ 450 – 1,200",
+      "image": "",
+      "testedTrip": "雪國・星馬常備",
+      "testedTripId": "",
+      "summary": "機艙與雪地飯店暖氣極乾，晚上厚敷一層修護霜隔天底妝才不會起屑；去南洋則換成不黏膩的海洋友善防曬，流汗補擦也不泛白。",
+      "tips": "搭機隨身保養記得單瓶不超過 100ml，裝進透明夾鏈袋過安檢最省時；護唇膏與指緣油強烈建議放隨身小包。",
+      "links": []
+    },
+    {
+      "id": "pick-packing-cubes",
+      "name": "雙層壓縮旅行收納袋組",
+      "brand": "輕裝打包必備",
+      "category": "行李收納",
+      "climates": ["四季通用", "長途飛行"],
+      "featured": false,
+      "isDraft": false,
+      "rating": 4,
+      "priceRange": "NT$ 390 – 890",
+      "image": "",
+      "testedTrip": "全旅程通用",
+      "testedTripId": "",
+      "summary": "外圈多一條壓縮拉鍊，能直接把厚發熱衣與毛衣壓扁三分之一空間，換飯店時整袋拿出來放衣櫃，行李箱不會越住越亂。",
+      "tips": "選擇不同色系區分「乾淨衣物」與「待洗衣物」，回程打包時就不用一袋袋翻找。",
+      "links": []
+    }
+  ]
+}
