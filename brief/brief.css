@@ -1,0 +1,405 @@
+/* =====================================================================
+   °•* Flâneur *•° 行前備忘（Brief）樣式表
+   搭配全站共用頁首：../assets/site-header.css
+   ===================================================================== */
+
+:root {
+  --br-bg: #FDFBF7;
+  --br-card: #FFFFFF;
+  --br-soft: #F5EFE6;
+  --br-brown: #C4A99E;
+  --br-brown-dark: #a6897c;
+  --br-pink: #E5D1C7;
+  --br-sage: #D8E2D5;
+  --br-sage-dark: #5B7A67;
+  --br-text: #7A6258;
+  --br-text-light: #9E887E;
+  --br-border: rgba(196, 169, 158, 0.36);
+  --br-shadow: 0 6px 20px rgba(196, 169, 158, 0.14);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--br-bg);
+  color: var(--br-text);
+  font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+.brief-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 24px 22px 68px;
+}
+
+/* === Hero 橫幅 === */
+.brief-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #F7F0E8 100%);
+  border: 1.5px solid var(--br-border);
+  border-radius: 18px;
+  padding: 22px 26px;
+  box-shadow: var(--br-shadow);
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.brief-kicker {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--br-soft);
+  border: 1px solid var(--br-border);
+  color: var(--br-brown-dark);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.brief-hero-title {
+  margin: 0 0 6px;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.48rem;
+  font-weight: 700;
+  color: var(--br-brown-dark);
+}
+
+.brief-hero-desc {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--br-text-light);
+  max-width: 720px;
+}
+
+.brief-hero-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--br-text-light);
+}
+
+.brief-status-pill {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: var(--br-soft);
+  border: 1px solid var(--br-border);
+  color: var(--br-brown-dark);
+  font-weight: 600;
+}
+
+/* === 每次出國都要（常駐通用區，含保險） === */
+.brief-section {
+  background: var(--br-card);
+  border: 1.5px solid var(--br-border);
+  border-radius: 18px;
+  padding: 20px 22px;
+  box-shadow: var(--br-shadow);
+  margin-bottom: 22px;
+}
+
+.brief-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  margin-bottom: 16px;
+  border-bottom: 1.5px solid var(--br-border);
+}
+
+.brief-section-title {
+  margin: 0;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--br-brown-dark);
+}
+
+.brief-section-sub {
+  font-size: 0.8rem;
+  color: var(--br-text-light);
+}
+
+.universal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.universal-card {
+  background: var(--br-bg);
+  border: 1.5px solid var(--br-border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.universal-card:hover {
+  border-color: var(--br-brown);
+  transform: translateY(-2px);
+}
+
+.universal-card.is-checked {
+  background: #F7FAF5;
+  border-color: #A7BFA2;
+}
+
+.universal-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.universal-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--br-brown-dark);
+  cursor: pointer;
+}
+
+.universal-card.is-checked .universal-check-label span {
+  text-decoration: line-through;
+  color: var(--br-sage-dark);
+}
+
+.universal-check-label input[type="checkbox"] {
+  accent-color: var(--br-sage-dark);
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+.universal-badge {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--br-soft);
+  border: 1px solid var(--br-border);
+  color: var(--br-brown-dark);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.universal-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--br-text);
+  line-height: 1.6;
+}
+
+/* === 分國家切換與內容 === */
+.country-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.country-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1.5px solid var(--br-border);
+  background: var(--br-bg);
+  color: var(--br-text);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.country-pill:hover {
+  border-color: var(--br-brown);
+  background: var(--br-soft);
+  color: var(--br-brown-dark);
+}
+
+.country-pill.active {
+  background: var(--br-brown);
+  border-color: var(--br-brown);
+  color: #FFFFFF;
+  box-shadow: 0 3px 10px rgba(196, 169, 158, 0.36);
+}
+
+.country-flag-mini {
+  width: 18px;
+  height: 13px;
+  object-fit: cover;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+.country-blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.country-block {
+  background: var(--br-bg);
+  border: 1.5px solid var(--br-border);
+  border-radius: 16px;
+  padding: 18px 20px;
+}
+
+.country-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px dashed var(--br-border);
+}
+
+.country-block-title {
+  margin: 0;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--br-brown-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.country-block-tagline {
+  font-size: 0.82rem;
+  color: var(--br-text-light);
+}
+
+.country-items-list {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.country-item-row {
+  background: #FFFFFF;
+  border: 1px solid var(--br-border);
+  border-radius: 11px;
+  padding: 10px 14px;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.country-item-cat {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--br-soft);
+  color: var(--br-brown-dark);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-top: 1px;
+}
+
+/* 相關網頁連動區 */
+.country-links-wrap {
+  padding-top: 10px;
+  border-top: 1px solid rgba(196, 169, 158, 0.25);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.country-links-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--br-text-light);
+  margin-right: 2px;
+}
+
+.brief-link-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: #FFFFFF;
+  border: 1.5px solid var(--br-brown);
+  color: var(--br-brown-dark);
+  transition: all 0.18s ease;
+}
+
+.brief-link-chip:hover {
+  background: var(--br-brown);
+  color: #FFFFFF;
+}
+
+.brief-link-chip.secondary {
+  background: var(--br-soft);
+  border-color: var(--br-border);
+  color: var(--br-text);
+}
+
+.brief-link-chip.secondary:hover {
+  background: var(--br-pink);
+  border-color: var(--br-brown);
+  color: #FFFFFF;
+}
+
+.brief-empty {
+  text-align: center;
+  padding: 28px 16px;
+  border: 1.5px dashed var(--br-brown);
+  border-radius: 14px;
+  color: var(--br-text-light);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .brief-container {
+    padding: 16px 14px 56px;
+  }
+  .brief-hero,
+  .brief-section,
+  .country-block {
+    padding: 16px 14px;
+  }
+  .brief-hero-meta {
+    align-items: flex-start;
+  }
+  .universal-grid {
+    grid-template-columns: 1fr;
+  }
+  .country-item-row {
+    flex-direction: column;
+    gap: 5px;
+  }
+}
