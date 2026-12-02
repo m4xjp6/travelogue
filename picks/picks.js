@@ -28,16 +28,12 @@
 
   const state = {
     allItems: [],
-    partners: [],
     category: 'ALL',
     climate: 'ALL',
     keyword: '',
     sortBy: 'featured',
     previewDrafts: false
   };
-
-  let carouselTimer = null;
-  let toastTimer = null;
 
   const $ = id => document.getElementById(id);
 
@@ -53,8 +49,7 @@
   function safeUrl(raw) {
     const s = String(raw || '').trim();
     if (!s) return '';
-    if (/^https?:\/\//i.test(s)) return s;
-    return '';
+    return /^https?:\/\//i.test(s) ? s : '';
   }
 
   function resolvePickImage(raw) {
@@ -64,28 +59,6 @@
     const clean = s.replace(/^\/+/, '');
     if (clean.startsWith('media/')) return `../${clean}`;
     return `${R2_MEDIA_BASE}/${clean}`;
-  }
-
-  function getTodayStrTW() {
-    try {
-      const parts = new Intl.DateTimeFormat('en-CA', {
-        timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
-      }).formatToParts(new Date());
-      const y = parts.find(p => p.type === 'year')?.value;
-      const m = parts.find(p => p.type === 'month')?.value;
-      const d = parts.find(p => p.type === 'day')?.value;
-      if (y && m && d) return `${y}-${m}-${d}`;
-    } catch (e) {}
-    return new Date().toISOString().slice(0, 10);
-  }
-
-  function showToast(msg) {
-    const el = $('picks-toast');
-    if (!el) return;
-    el.textContent = msg;
-    el.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => el.classList.remove('show'), 2200);
   }
 
   function getCategoryMeta(catName) {
@@ -110,154 +83,6 @@
       if (input) input.value = state.keyword;
     }
     state.previewDrafts = params.get('preview') === '1';
-  }
-
-  /* === 合作夥伴卡片輪播 === */
-  function getActivePartners() {
-    const today = getTodayStrTW();
-    return state.partners.filter(p => {
-      if (!p || !p.name) return false;
-      if (!state.previewDrafts && p.isDraft) return false;
-      const end = String(p.endDate || '').trim();
-      if (!state.previewDrafts && /^\d{4}-\d{2}-\d{2}$/.test(end) && end < today) return false;
-      return true;
-    });
-  }
-
-  function renderPartnersCarousel() {
-    const section = $('picks-partners-section');
-    const track = $('partners-track');
-    const dotsWrap = $('partners-dots');
-    const controls = section ? section.querySelector('.partners-controls') : null;
-    if (!section || !track) return;
-
-    const list = getActivePartners();
-    if (!list.length) {
-      section.style.display = 'none';
-      return;
-    }
-
-    section.style.display = 'block';
-    const allowedThemes = new Set(['clay', 'sage', 'slate', 'amber', 'rose']);
-
-    track.innerHTML = list.map(p => {
-      const theme = allowedThemes.has(p.theme) ? p.theme : 'clay';
-      const imgUrl = resolvePickImage(p.image);
-      const linkUrl = safeUrl(p.url);
-      const code = String(p.promoCode || '').trim();
-      const end = String(p.endDate || '').trim();
-
-      const bannerHtml = imgUrl
-        ? `<div class="partner-banner">
-             <img src="${escHtml(imgUrl)}" alt="${escHtml(p.name)}" loading="lazy" onerror="this.parentElement.style.display='none'">
-           </div>`
-        : '';
-
-      const metaHtml = (p.badge || end || p.isDraft)
-        ? `<div class="partner-top-meta">
-             <div style="display:flex;gap:5px;align-items:center;">
-               ${p.badge ? `<span class="partner-badge">${escHtml(p.badge)}</span>` : ''}
-               ${p.isDraft ? `<span class="pick-draft-badge">草稿</span>` : ''}
-             </div>
-             ${end ? `<span class="partner-deadline">至 ${escHtml(end)}</span>` : ''}
-           </div>`
-        : '';
-
-      const codeBtnHtml = code
-        ? `<button type="button" class="partner-code-btn" data-copy-code="${escHtml(code)}" title="點擊複製折扣碼">📋 ${escHtml(code)}</button>`
-        : '';
-
-      const ctaHtml = linkUrl
-        ? `<a href="${escHtml(linkUrl)}" target="_blank" rel="noopener noreferrer sponsored" class="partner-cta-btn">${escHtml(p.btnLabel || '前往查看優惠')} ↗</a>`
-        : '';
-
-      return `
-        <article class="partner-card theme-${theme}">
-          ${bannerHtml}
-          ${metaHtml}
-          <h3 class="partner-name">${escHtml(p.name)}</h3>
-          ${p.highlight ? `<p class="partner-highlight">${escHtml(p.highlight)}</p>` : ''}
-          ${(codeBtnHtml || ctaHtml) ? `<div class="partner-foot">${codeBtnHtml}${ctaHtml}</div>` : ''}
-        </article>
-      `;
-    }).join('');
-
-    if (dotsWrap) {
-      dotsWrap.innerHTML = list.map((_, idx) =>
-        `<button type="button" class="partners-dot ${idx === 0 ? 'active' : ''}" data-partner-idx="${idx}" aria-label="切換至第 ${idx + 1} 張"></button>`
-      ).join('');
-    }
-
-    const updateControlsVisibility = () => {
-      const scrollable = track.scrollWidth - track.clientWidth > 12;
-      if (controls) controls.style.display = scrollable ? 'flex' : 'none';
-      if (dotsWrap) dotsWrap.style.display = scrollable ? 'flex' : 'none';
-      updateActiveDot();
-    };
-
-    const getStepWidth = () => {
-      const firstCard = track.querySelector('.partner-card');
-      return firstCard ? firstCard.getBoundingClientRect().width + 14 : 320;
-    };
-
-    const updateActiveDot = () => {
-      if (!dotsWrap) return;
-      const step = getStepWidth();
-      const idx = Math.max(0, Math.min(list.length - 1, Math.round(track.scrollLeft / step)));
-      dotsWrap.querySelectorAll('.partners-dot').forEach((d, i) => d.classList.toggle('active', i === idx));
-    };
-
-    const scrollStep = dir => {
-      const maxScroll = track.scrollWidth - track.clientWidth;
-      if (maxScroll <= 8) return;
-      const step = getStepWidth();
-      if (dir > 0 && track.scrollLeft >= maxScroll - 10) {
-        track.scrollTo({ left: 0, behavior: 'smooth' });
-      } else if (dir < 0 && track.scrollLeft <= 10) {
-        track.scrollTo({ left: maxScroll, behavior: 'smooth' });
-      } else {
-        track.scrollBy({ left: dir * step, behavior: 'smooth' });
-      }
-    };
-
-    const startAutoPlay = () => {
-      stopAutoPlay();
-      if (track.scrollWidth - track.clientWidth <= 12) return;
-      carouselTimer = setInterval(() => scrollStep(1), 5000);
-    };
-
-    const stopAutoPlay = () => {
-      if (carouselTimer) {
-        clearInterval(carouselTimer);
-        carouselTimer = null;
-      }
-    };
-
-    const prevBtn = $('partners-prev');
-    const nextBtn = $('partners-next');
-    if (prevBtn) prevBtn.onclick = () => { scrollStep(-1); startAutoPlay(); };
-    if (nextBtn) nextBtn.onclick = () => { scrollStep(1); startAutoPlay(); };
-
-    if (dotsWrap) {
-      dotsWrap.onclick = e => {
-        const dot = e.target.closest('.partners-dot');
-        if (!dot) return;
-        const idx = Number(dot.dataset.partnerIdx) || 0;
-        track.scrollTo({ left: idx * getStepWidth(), behavior: 'smooth' });
-        startAutoPlay();
-      };
-    }
-
-    track.addEventListener('scroll', updateActiveDot, { passive: true });
-    section.addEventListener('mouseenter', stopAutoPlay);
-    section.addEventListener('mouseleave', startAutoPlay);
-    section.addEventListener('touchstart', stopAutoPlay, { passive: true });
-    window.addEventListener('resize', updateControlsVisibility);
-
-    requestAnimationFrame(() => {
-      updateControlsVisibility();
-      startAutoPlay();
-    });
   }
 
   /* === 好物清單篩選與渲染 === */
@@ -339,7 +164,7 @@
 
     const tripTagHtml = item.testedTrip
       ? (item.testedTripId
-          ? `<a class="pick-tag trip" href="../journal/index.html?trip=${encodeURIComponent(item.testedTripId)}" title="查看對應旅程手帳">📍 ${escHtml(item.testedTrip)} ↗</a>`
+          ? `<a class="pick-tag trip" href="../journal/?trip=${encodeURIComponent(item.testedTripId)}" title="查看對應旅程手帳">📍 ${escHtml(item.testedTrip)} ↗</a>`
           : `<span class="pick-tag trip">📍 ${escHtml(item.testedTrip)}</span>`)
       : '';
 
@@ -454,28 +279,8 @@
     if (box) box.classList.remove('open');
   }
 
-  async function copyPromoCode(code) {
-    try {
-      await navigator.clipboard.writeText(code);
-    } catch (e) {
-      const ta = document.createElement('textarea');
-      ta.value = code;
-      document.body.appendChild(ta);
-      ta.select();
-      document.execCommand('copy');
-      document.body.removeChild(ta);
-    }
-    showToast(`✔ 已複製折扣碼：${code}`);
-  }
-
   function bindEvents() {
     document.addEventListener('click', e => {
-      const copyBtn = e.target.closest('button[data-copy-code]');
-      if (copyBtn) {
-        copyPromoCode(copyBtn.dataset.copyCode);
-        return;
-      }
-
       const catBtn = e.target.closest('#picks-cat-pills .filter-pill');
       if (catBtn) {
         state.category = catBtn.dataset.cat || 'ALL';
@@ -560,15 +365,12 @@
         $('picks-updated-at').textContent = `最後更新：${data.updatedAt}`;
       }
 
-      state.partners = Array.isArray(data.partners) ? data.partners : [];
       state.allItems = Array.isArray(data.items) ? data.items : [];
-
       const visibleCount = getVisibleBaseItems().length;
       if ($('picks-count-pill')) {
         $('picks-count-pill').textContent = `🧳 已收錄 ${visibleCount} 件實測好物`;
       }
 
-      renderPartnersCarousel();
       renderFilterPills();
       renderGrid();
     } catch (err) {
