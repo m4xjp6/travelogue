@@ -1,283 +1,1291 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- 【✏️ 文字修改】瀏覽器分頁標題 -->
-  <title>朱印巡禮 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
+/* =====================================================================
+   °•* Flâneur *•° 朱印巡禮核心引擎（collection/pilgrimage.js）
+   功能：雙冊切換、47 縣制霸、巡禮圖鑑、OSM 搜尋、R2 圖床與雲端同步
+   ===================================================================== */
 
-  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
-  <script src="../assets/affiliate.js"></script>
+/* === 1. 雲端同步與圖床設定 === */
+// 【⚙️ 功能設定】Google Apps Script 網頁應用程式網址（結尾 /exec）
+const GAS_API_URL = window.GAS_API_URL || 'https://script.google.com/macros/s/AKfycbyRbstjJeBCcJaO4hfQxovl46GEmA_l0YrY9UkhglvVA1zRG7RVazHrbHcIau8gl2c4/exec';
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
-  <link rel="stylesheet" href="./pilgrimage.css?v=20261202">
-</head>
-<body data-book="jp_goshuin">
+// Cloudflare R2 圖床網址（朱印實拍存於 _pilgrimage/）
+const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
+const R2_PILGRIMAGE_BASE = `${R2_MEDIA_BASE}/_pilgrimage`;
 
-  <!-- === 1. 全站共用頂部導覽列 === -->
-  <header class="fl-site-header">
-    <div class="fl-header-inner">
-      <div class="fl-brand-group">
-        <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
-        <div class="fl-brand-text">
-          <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</h1>
-          <div class="fl-site-sub">日本御朱印・世界朝聖・巡禮圖鑑</div>
-        </div>
+// 編輯密碼快取鍵（與 journal/cloud.js、行旅集冊共用）
+const AUTH_STORAGE_KEY = 'flaneur_gas_pwd';
+
+/* === 2. 狀態管理 === */
+let catalogData = null;
+let allRecords = [];
+let cloudEditPassword = '';
+let cloudSyncState = 'loading'; // loading | ready | error | unconfigured
+
+let activeBookId = 'jp_goshuin';
+let activeView = 'gallery'; // gallery | regions | catalog
+let activeCollectionId = 'pref47';
+
+const filterState = {
+  search: '',
+  regionOrCountry: 'ALL',
+  siteType: 'ALL',
+  artifactType: 'ALL',
+  sort: 'date_desc'
+};
+
+let lastOsmResults = [];
+
+/* === 3. 基礎工具 === */
+const $ = id => document.getElementById(id);
+const escHtml = str => String(str ?? '').replace(/[&<>"']/g, m => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+}[m]));
+
+const normalizeNameKey = str => String(str || '')
+  .toLowerCase()
+  .replace(/[（(][^）)]*[）)]/g, '')
+  .replace(/[\s・·\-—–_\/／「」『』【】]/g, '')
+  .trim();
+
+function normalizeImagePath(raw) {
+  const s = String(raw || '').trim();
+  if (!s) return '';
+  if (/^(https?:)?\/\//i.test(s) || s.startsWith('data:')) return s;
+
+  const clean = s.replace(/^\/+/, '');
+  if (/^(media\/passport\/goshuin\/|media\/pilgrimage\/|_pilgrimage\/|_goshuin\/)/i.test(clean)) {
+    return `${R2_PILGRIMAGE_BASE}/${clean.replace(/^(media\/passport\/goshuin\/|media\/pilgrimage\/|_pilgrimage\/|_goshuin\/)/i, '')}`;
+  }
+  return clean.includes('/') ? `${R2_MEDIA_BASE}/${clean}` : `${R2_PILGRIMAGE_BASE}/${clean}`;
+}
+
+function buildTripUrl(item) {
+  if (!item?.tripId) return '';
+  let url = `../journal/?trip=${encodeURIComponent(item.tripId)}`;
+  if (item.spotId) url += `&spot=${encodeURIComponent(item.spotId)}`;
+  else if (item.day) url += `&day=${encodeURIComponent(item.day)}`;
+  return url;
+}
+
+function showToast(msg, isError = false) {
+  const el = $('plgToast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle('error', Boolean(isError));
+  el.classList.add('show');
+  clearTimeout(showToast._timer);
+  showToast._timer = setTimeout(() => el.classList.remove('show'), 2800);
+}
+
+const isGasConfigured = () => /^https:\/\/script\.google\.com\/macros\/s\//i.test(GAS_API_URL);
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+}
+
+/* === 4. 圖鑑查詢輔助 === */
+const getBookDef = bookId => (catalogData?.books || []).find(b => b.id === bookId) || catalogData?.books?.[0];
+const getSiteTypeDef = key => (catalogData?.siteTypes || []).find(t => t.key === key) || { key: 'shrine', label: '⛩️ 神社', short: '神社', color: '#A84438' };
+const getArtifactDef = key => (catalogData?.artifactTypes || []).find(t => t.key === key) || { key, label: key, short: key, color: '#6E5A4F' };
+
+function getCountryDef(code) {
+  const c = String(code || '').toUpperCase();
+  return (catalogData?.countries || []).find(x => x.code === c) || { code: c || 'OTHER', name: c || '其他', flag: '🌐', en: c };
+}
+
+function getPrefDef(prefCode) {
+  const code = /^\d{1,2}$/.test(String(prefCode || '')) ? String(prefCode).padStart(2, '0') : '';
+  return (catalogData?.japan?.prefectures || []).find(p => p.code === code) || null;
+}
+
+const getBookRecords = (bookId = activeBookId) =>
+  allRecords.filter(r => (r.bookId || (r.country === 'JP' ? 'jp_goshuin' : 'world_pilgrimage')) === bookId);
+
+// 比對圖鑑社寺是否已收錄（支援 catalogId 與名稱 / 別名比對）
+function findRecordsForCatalogItem(catItem, records = allRecords) {
+  const candidateKeys = new Set();
+  const addKey = v => {
+    const raw = String(v || '').trim().toLowerCase();
+    const norm = normalizeNameKey(v);
+    if (raw) candidateKeys.add(raw);
+    if (norm) candidateKeys.add(norm);
+  };
+  addKey(catItem.name);
+  addKey(catItem.localName);
+  (catItem.aliases || []).forEach(addKey);
+
+  return records.filter(rec => {
+    if (rec.catalogId && rec.catalogId === catItem.id) return true;
+    if (catItem.country && rec.country && rec.country !== catItem.country) return false;
+    const rNameRaw = String(rec.name || '').trim().toLowerCase();
+    const rNameNorm = normalizeNameKey(rec.name);
+    const rLocalNorm = normalizeNameKey(rec.localName);
+    return (rNameRaw && candidateKeys.has(rNameRaw)) || (rNameNorm && candidateKeys.has(rNameNorm)) || (rLocalNorm && candidateKeys.has(rLocalNorm));
+  });
+}
+
+// 由地址文字自動辨識日本都道府縣
+function detectJapanPrefecture(text) {
+  const hay = String(text || '').toLowerCase();
+  if (!hay || !catalogData?.japan?.prefectures) return null;
+  for (const p of catalogData.japan.prefectures) {
+    const baseJa = p.ja.replace(/[都府県]$/, '');
+    const baseZh = p.name.replace(/[都府縣]$/, '');
+    if (
+      hay.includes(p.ja.toLowerCase()) ||
+      hay.includes(p.name.toLowerCase()) ||
+      hay.includes(p.en.toLowerCase()) ||
+      (baseJa.length >= 2 && hay.includes(baseJa.toLowerCase())) ||
+      (baseZh.length >= 2 && hay.includes(baseZh.toLowerCase()))
+    ) return p;
+  }
+  return null;
+}
+
+/* === 5. 雲端 API 與權限驗證 === */
+async function callGasPost(payload, pwdOverride = null) {
+  if (!isGasConfigured()) return { ok: false, error: '尚未設定 GAS_API_URL' };
+  const res = await fetch(GAS_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({ ...payload, password: pwdOverride ?? cloudEditPassword })
+  });
+  return res.json();
+}
+
+async function loadCloudRecords(showFeedback = false) {
+  if (!isGasConfigured()) {
+    cloudSyncState = 'unconfigured';
+    allRecords = [];
+    renderAll();
+    return;
+  }
+
+  cloudSyncState = 'loading';
+  renderAll();
+  try {
+    const res = await fetch(`${GAS_API_URL}?action=getPilgrimage`).then(r => r.json());
+    if (res?.ok && Array.isArray(res.items)) {
+      allRecords = res.items.map(item => ({
+        ...item,
+        bookId: item.bookId || (item.country === 'JP' ? 'jp_goshuin' : 'world_pilgrimage'),
+        country: String(item.country || 'JP').toUpperCase(),
+        prefCode: /^\d{1,2}$/.test(String(item.prefCode || '')) ? String(item.prefCode).padStart(2, '0') : String(item.prefCode || ''),
+        artifactTypes: Array.isArray(item.artifactTypes) ? item.artifactTypes : []
+      }));
+      cloudSyncState = 'ready';
+      if (showFeedback) showToast(`已同步最新紀錄（共 ${allRecords.length} 筆）`);
+    } else {
+      cloudSyncState = 'error';
+      if (showFeedback) showToast(res?.error || '讀取雲端資料失敗', true);
+    }
+  } catch {
+    cloudSyncState = 'error';
+    if (showFeedback) showToast('連線雲端失敗，請稍後重試', true);
+  }
+  renderAll();
+}
+
+async function ensureUnlocked() {
+  if (cloudEditPassword) return true;
+  if (!isGasConfigured()) {
+    showToast('請先設定 GAS_API_URL', true);
+    return false;
+  }
+  const pwd = prompt('請輸入雲端編輯密碼：');
+  if (!pwd) return false;
+  try {
+    const res = await callGasPost({ action: 'verifyPassword' }, pwd);
+    if (res?.ok) {
+      cloudEditPassword = pwd;
+      try { localStorage.setItem(AUTH_STORAGE_KEY, pwd); } catch {}
+      updateAuthUI();
+      showToast('已解鎖編輯模式');
+      return true;
+    }
+    showToast(res?.error || '密碼錯誤，請重新確認', true);
+    return false;
+  } catch {
+    showToast('驗證密碼時連線失敗', true);
+    return false;
+  }
+}
+
+function handleAuthButtonClick() {
+  if (cloudEditPassword) {
+    if (confirm('要鎖定編輯權限並清除此裝置記憶的密碼嗎？')) {
+      cloudEditPassword = '';
+      try { localStorage.removeItem(AUTH_STORAGE_KEY); } catch {}
+      updateAuthUI();
+      showToast('已切回公開檢視模式');
+    }
+  } else {
+    ensureUnlocked();
+  }
+}
+
+function updateAuthUI() {
+  const btn = $('plgAuthBtn');
+  if (!btn) return;
+  btn.classList.toggle('unlocked', Boolean(cloudEditPassword));
+  btn.textContent = cloudEditPassword ? '🔓 編輯已解鎖' : '🔒 編輯解鎖';
+}
+
+/* === 6. 切換分冊與檢視模式 === */
+function switchBook(bookId) {
+  if (!catalogData?.books?.some(b => b.id === bookId)) return;
+  activeBookId = bookId;
+  document.body.dataset.book = bookId;
+
+  filterState.search = '';
+  filterState.regionOrCountry = 'ALL';
+  filterState.siteType = 'ALL';
+  filterState.artifactType = 'ALL';
+  if ($('plgSearchInput')) $('plgSearchInput').value = '';
+
+  const bookCols = (catalogData.collections || []).filter(c => c.bookId === bookId);
+  activeCollectionId = bookCols[0]?.id || '';
+  renderAll();
+}
+
+function switchView(viewKey) {
+  activeView = viewKey;
+  document.querySelectorAll('.plg-view-tab').forEach(btn => {
+    const isAct = btn.dataset.view === viewKey;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-selected', isAct ? 'true' : 'false');
+  });
+
+  if ($('plgViewGallery')) $('plgViewGallery').style.display = viewKey === 'gallery' ? '' : 'none';
+  if ($('plgViewRegions')) $('plgViewRegions').style.display = viewKey === 'regions' ? '' : 'none';
+  if ($('plgViewCatalog')) $('plgViewCatalog').style.display = viewKey === 'catalog' ? '' : 'none';
+
+  renderCurrentView();
+}
+
+/* === 7. 主渲染流程 === */
+function renderAll() {
+  if (!catalogData) return;
+  updateAuthUI();
+  renderHeroAndBookSwitcher();
+  renderKpiStrip();
+  renderFilterControls();
+  renderCurrentView();
+}
+
+function renderCurrentView() {
+  if (!catalogData) return;
+  if (activeView === 'gallery') renderGallery();
+  else if (activeView === 'regions') renderRegionsView();
+  else if (activeView === 'catalog') renderCatalogView();
+}
+
+function renderHeroAndBookSwitcher() {
+  const book = getBookDef(activeBookId);
+  if (!book) return;
+
+  if ($('plgHeroEyebrow')) {
+    $('plgHeroEyebrow').textContent = activeBookId === 'jp_goshuin' ? 'JAPAN GOSHUIN BOOK' : 'WORLD PILGRIMAGE ARCHIVE';
+  }
+  if ($('plgHeroTitle')) $('plgHeroTitle').textContent = `${book.icon} ${book.name}`;
+  if ($('plgHeroSubtitle')) $('plgHeroSubtitle').textContent = book.subtitle;
+
+  const regTab = document.querySelector('.plg-view-tab[data-view="regions"]');
+  if (regTab) regTab.textContent = activeBookId === 'jp_goshuin' ? '🗾 47 縣制霸' : '🗺️ 世界版圖';
+
+  const switcher = $('bookSwitcher');
+  if (switcher) {
+    switcher.innerHTML = catalogData.books.map(b => `
+      <button type="button" class="book-switch-btn${b.id === activeBookId ? ' active' : ''}" onclick="PlgApp.switchBook('${escHtml(b.id)}')">
+        <span>${escHtml(b.icon)} ${escHtml(b.shortName)}</span>
+        <span class="book-switch-count">${getBookRecords(b.id).length}</span>
+      </button>`).join('');
+  }
+}
+
+function renderKpiStrip() {
+  const strip = $('plgKpiStrip');
+  if (!strip) return;
+
+  const records = getBookRecords(activeBookId);
+  const uniqueSpots = new Set(records.map(r => normalizeNameKey(r.name) || r.name)).size;
+
+  if (activeBookId === 'jp_goshuin') {
+    const unlockedPrefs = new Set(records.map(r => r.prefCode).filter(Boolean)).size;
+    const shrineCount = records.filter(r => r.siteType === 'shrine').length;
+    const templeCount = records.filter(r => r.siteType === 'temple').length;
+    const jpCatalog = (catalogData.catalog || []).filter(c => c.bookId === 'jp_goshuin');
+    const unlockedCatalog = jpCatalog.filter(c => findRecordsForCatalogItem(c, records).length > 0).length;
+
+    strip.innerHTML = `
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">收錄御朱印</div>
+        <div class="plg-kpi-value">${records.length} <span style="font-size:0.85rem;font-weight:500;">枚</span></div>
+        <div class="plg-kpi-sub">跨 ${uniqueSpots} 座社寺</div>
       </div>
-
-      <nav class="fl-nav-pills" aria-label="全站主選單">
-        <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
-        <a href="../brief/" class="fl-nav-link">行前備忘</a>
-        <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
-        <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
-        <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
-        <a href="./index.html" class="fl-nav-link active">行旅集冊</a>
-        <a href="../picks/" class="fl-nav-link">隨行選物</a>
-        <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
-      </nav>
-    </div>
-  </header>
-
-  <!-- === 2. 行旅集冊三分頁列 === -->
-  <div class="collection-subbar">
-    <div class="collection-subbar-inner">
-      <nav class="collection-tabs" aria-label="行旅集冊分頁">
-        <a class="collection-tab" href="./index.html?tab=border">🛂 國境足跡</a>
-        <a class="collection-tab" href="./index.html?tab=stamps">📍 景點印記</a>
-        <a class="collection-tab active" href="./pilgrimage.html">⛩️ 朱印巡禮</a>
-      </nav>
-      <div class="collection-subbar-tools">
-        <button type="button" id="plgAuthBtn" class="auth-pill" title="解鎖編輯權限">🔒 編輯解鎖</button>
-        <button type="button" id="plgRefreshBtn" class="plg-btn plg-btn-ghost plg-btn-sm" title="重新同步雲端資料">🔄 同步</button>
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">47 縣制霸</div>
+        <div class="plg-kpi-value">${unlockedPrefs} / 47</div>
+        <div class="plg-kpi-sub">達成率 ${Math.round((unlockedPrefs / 47) * 100)}%</div>
       </div>
-    </div>
-  </div>
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">神社 / 寺院</div>
+        <div class="plg-kpi-value">${shrineCount} / ${templeCount}</div>
+        <div class="plg-kpi-sub">⛩️ 神社與 🪷 古剎</div>
+      </div>
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">巡禮圖鑑點亮</div>
+        <div class="plg-kpi-value">${unlockedCatalog} / ${jpCatalog.length}</div>
+        <div class="plg-kpi-sub">47 縣代表・十社・東北</div>
+      </div>`;
+  } else {
+    const unlockedCountries = new Set(records.map(r => r.country).filter(Boolean)).size;
+    const siteTypesUsed = new Set(records.map(r => r.siteType).filter(Boolean)).size;
+    const worldCatalog = (catalogData.catalog || []).filter(c => c.bookId === 'world_pilgrimage');
+    const unlockedCatalog = worldCatalog.filter(c => findRecordsForCatalogItem(c, records).length > 0).length;
 
-  <!-- === 3. 主內容區 === -->
-  <main class="plg-main">
-    <!-- 冊頁橫幅與雙冊切換 -->
-    <section class="plg-hero">
-      <div class="plg-hero-top">
-        <div class="plg-title-group">
-          <div id="plgHeroEyebrow" class="plg-eyebrow">JAPAN GOSHUIN BOOK</div>
-          <h2 id="plgHeroTitle" class="plg-hero-title">⛩️ 日本・御朱印帳</h2>
-          <p id="plgHeroSubtitle" class="plg-hero-subtitle">47 都道府縣社寺墨寶與主題巡禮</p>
-          <div id="bookSwitcher" class="book-switcher" role="tablist" aria-label="巡禮分冊切換"></div>
+    strip.innerHTML = `
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">世界巡禮典藏</div>
+        <div class="plg-kpi-value">${records.length} <span style="font-size:0.85rem;font-weight:500;">枚</span></div>
+        <div class="plg-kpi-sub">跨 ${uniqueSpots} 處信仰地標</div>
+      </div>
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">探索國家 / 地區</div>
+        <div class="plg-kpi-value">${unlockedCountries}</div>
+        <div class="plg-kpi-sub">海外神社・古剎・教堂</div>
+      </div>
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">場域類型</div>
+        <div class="plg-kpi-value">${siteTypesUsed} / ${catalogData.siteTypes.length}</div>
+        <div class="plg-kpi-sub">多元宗教與古道印記</div>
+      </div>
+      <div class="plg-kpi-card">
+        <div class="plg-kpi-label">世界巡禮圖鑑</div>
+        <div class="plg-kpi-value">${unlockedCatalog} / ${worldCatalog.length}</div>
+        <div class="plg-kpi-sub">星馬・台灣・朝聖之路</div>
+      </div>`;
+  }
+}
+
+/* === 8. 檢視一：我的集冊（篩選與卡片牆） === */
+function renderFilterControls() {
+  const regSelect = $('plgRegionFilter');
+  const siteSelect = $('plgSiteTypeFilter');
+  const chipRow = $('plgArtifactChips');
+
+  if (regSelect) {
+    if (activeBookId === 'jp_goshuin') {
+      const opts = ['<option value="ALL">全部都道府縣</option>'];
+      (catalogData.japan.regions || []).forEach(reg => {
+        opts.push(`<optgroup label="${escHtml(reg.name)}">`);
+        catalogData.japan.prefectures.filter(p => p.region === reg.id).forEach(p => {
+          opts.push(`<option value="${escHtml(p.code)}"${filterState.regionOrCountry === p.code ? ' selected' : ''}>${escHtml(p.name)}</option>`);
+        });
+        opts.push('</optgroup>');
+      });
+      regSelect.innerHTML = opts.join('');
+    } else {
+      const opts = ['<option value="ALL">全部國家 / 地區</option>'];
+      (catalogData.countries || []).filter(c => c.code !== 'JP').forEach(c => {
+        opts.push(`<option value="${escHtml(c.code)}"${filterState.regionOrCountry === c.code ? ' selected' : ''}>${escHtml(c.flag)} ${escHtml(c.name)}</option>`);
+      });
+      regSelect.innerHTML = opts.join('');
+    }
+  }
+
+  if (siteSelect) {
+    siteSelect.innerHTML = ['<option value="ALL">全部場域類型</option>',
+      ...(catalogData.siteTypes || []).map(st =>
+        `<option value="${escHtml(st.key)}"${filterState.siteType === st.key ? ' selected' : ''}>${escHtml(st.label)}</option>`
+      )].join('');
+  }
+
+  if (chipRow) {
+    const scoped = (catalogData.artifactTypes || []).filter(a => !a.scope || a.scope.includes(activeBookId));
+    chipRow.innerHTML = [
+      `<button type="button" class="plg-chip${filterState.artifactType === 'ALL' ? ' active' : ''}" onclick="PlgApp.setArtifactFilter('ALL')">全部形式</button>`,
+      ...scoped.map(a => `<button type="button" class="plg-chip${filterState.artifactType === a.key ? ' active' : ''}" onclick="PlgApp.setArtifactFilter('${escHtml(a.key)}')">${escHtml(a.label)}</button>`)
+    ].join('');
+  }
+}
+
+function getFilteredRecords() {
+  const list = getBookRecords(activeBookId).filter(item => {
+    if (filterState.regionOrCountry !== 'ALL') {
+      const val = activeBookId === 'jp_goshuin' ? item.prefCode : item.country;
+      if (val !== filterState.regionOrCountry) return false;
+    }
+    if (filterState.siteType !== 'ALL' && item.siteType !== filterState.siteType) return false;
+    if (filterState.artifactType !== 'ALL' && !(item.artifactTypes || []).includes(filterState.artifactType)) return false;
+
+    if (filterState.search) {
+      const q = filterState.search.toLowerCase();
+      if (!`${item.name} ${item.localName} ${item.region} ${item.city} ${item.note} ${item.tripId}`.toLowerCase().includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (filterState.sort === 'date_asc') list.sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')));
+  else if (filterState.sort === 'name_asc') list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hant'));
+  else list.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  return list;
+}
+
+function buildPlaceholderVisual(item) {
+  const pref = item.country === 'JP' ? getPrefDef(item.prefCode) : null;
+  const cornerText = pref ? pref.name : (item.region || getCountryDef(item.country).name);
+  const sealText = item.siteType === 'temple' ? '奉拜<br>佛寶' : (item.siteType === 'shrine' ? '奉拜<br>朱印' : '巡禮<br>印記');
+  const dateVertical = item.date ? item.date.replace(/-/g, '・') : '旅途典藏';
+
+  return `
+    <div class="plg-card-placeholder">
+      <div class="plg-placeholder-corner">${escHtml(cornerText)}</div>
+      <div class="plg-placeholder-seal">${sealText}</div>
+      <div class="plg-placeholder-title">${escHtml(item.name)}</div>
+      <div class="plg-placeholder-date">${escHtml(dateVertical)}</div>
+    </div>`;
+}
+
+function renderGallery() {
+  const grid = $('plgGalleryGrid');
+  const banner = $('plgActiveFilterBanner');
+  if (!grid) return;
+
+  if (banner) {
+    const activeLabels = [];
+    if (filterState.regionOrCountry !== 'ALL') {
+      if (activeBookId === 'jp_goshuin') {
+        const p = getPrefDef(filterState.regionOrCountry);
+        if (p) activeLabels.push(`地區：${p.name}`);
+      } else {
+        const c = getCountryDef(filterState.regionOrCountry);
+        activeLabels.push(`國家：${c.flag} ${c.name}`);
+      }
+    }
+    if (filterState.siteType !== 'ALL') activeLabels.push(`場域：${getSiteTypeDef(filterState.siteType).short}`);
+    if (filterState.artifactType !== 'ALL') activeLabels.push(`形式：${getArtifactDef(filterState.artifactType).short}`);
+    if (filterState.search) activeLabels.push(`關鍵字：「${filterState.search}」`);
+
+    if (activeLabels.length) {
+      banner.style.display = 'flex';
+      banner.innerHTML = `
+        <span>目前篩選：<strong>${escHtml(activeLabels.join(' ｜ '))}</strong></span>
+        <button type="button" class="plg-btn plg-btn-ghost plg-btn-sm" onclick="PlgApp.resetFilters()">清除篩選</button>`;
+    } else {
+      banner.style.display = 'none';
+    }
+  }
+
+  if (cloudSyncState === 'loading') {
+    grid.innerHTML = `<div class="plg-empty"><div class="plg-empty-icon">⏳</div><h3>正在翻開雲端巡禮冊…</h3><p>同步御朱印與朝聖紀錄中</p></div>`;
+    return;
+  }
+  if (cloudSyncState === 'unconfigured') {
+    grid.innerHTML = `<div class="plg-empty"><div class="plg-empty-icon">⚙️</div><h3>尚未設定 GAS 同步網址</h3><p>請於 <code>collection/pilgrimage.js</code> 填入 <code>GAS_API_URL</code>。</p></div>`;
+    return;
+  }
+  if (cloudSyncState === 'error') {
+    grid.innerHTML = `
+      <div class="plg-empty">
+        <div class="plg-empty-icon">📡</div>
+        <h3>無法連線至雲端集冊</h3>
+        <p>請確認網路狀態或 Apps Script 部署後重試。</p>
+        <button type="button" class="plg-btn plg-btn-primary" onclick="PlgApp.reload()">🔄 重新同步</button>
+      </div>`;
+    return;
+  }
+
+  const list = getFilteredRecords();
+  if (!list.length) {
+    const hasAnyInBook = getBookRecords(activeBookId).length > 0;
+    grid.innerHTML = hasAnyInBook
+      ? `<div class="plg-empty"><div class="plg-empty-icon">🔍</div><h3>沒有符合篩選條件的收藏</h3><p>可清除篩選或切換其他地區與形式。</p><button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.resetFilters()">清除篩選</button></div>`
+      : `<div class="plg-empty"><div class="plg-empty-icon">${activeBookId === 'jp_goshuin' ? '⛩️' : '🌍'}</div><h3>這本巡禮冊還是全新第一頁</h3><p>點右上「＋ 登錄新頁」寫下第一筆收藏，或至「巡禮圖鑑」挑選想點亮的名所。</p><button type="button" class="plg-btn plg-btn-primary" onclick="PlgApp.openAddModal()">＋ 寫下第一頁</button></div>`;
+    return;
+  }
+
+  grid.innerHTML = list.map(item => {
+    const siteDef = getSiteTypeDef(item.siteType);
+    const imgUrl = normalizeImagePath(item.imageFile);
+    const locParts = [];
+    if (item.country === 'JP') {
+      const pref = getPrefDef(item.prefCode);
+      if (pref) locParts.push(pref.name);
+      else if (item.region) locParts.push(item.region);
+    } else {
+      const c = getCountryDef(item.country);
+      locParts.push(`${c.flag} ${c.name}`);
+      if (item.region) locParts.push(item.region);
+    }
+    if (item.city) locParts.push(item.city);
+
+    const tagsHtml = (item.artifactTypes || []).slice(0, 3).map(k => {
+      const def = getArtifactDef(k);
+      return `<span class="plg-tag" style="color:${escHtml(def.color)};">${escHtml(def.short)}</span>`;
+    }).join('');
+
+    const tripUrl = buildTripUrl(item);
+    const tripHtml = tripUrl
+      ? `<a class="plg-trip-pill" href="${tripUrl}" onclick="event.stopPropagation();" title="前往對應遊記">📖 ${escHtml(item.day || '遊記')}</a>`
+      : `<span>${escHtml(item.offering || '')}</span>`;
+
+    const mediaHtml = imgUrl
+      ? `<img src="${escHtml(imgUrl)}" alt="${escHtml(item.name)}" loading="lazy"
+              onerror="this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='flex';">
+         <div class="plg-card-placeholder" style="display:none;"><div class="plg-placeholder-title">${escHtml(item.name)}</div></div>`
+      : buildPlaceholderVisual(item);
+
+    return `
+      <article class="plg-card" onclick="PlgApp.openDetailModal('${escHtml(item.id)}')">
+        <div class="plg-card-media">
+          ${mediaHtml}
+          <span class="plg-site-badge" style="background:${escHtml(siteDef.color)};">${escHtml(siteDef.short)}</span>
+          ${item.date ? `<span class="plg-date-badge">${escHtml(item.date.replace(/-/g, '.'))}</span>` : ''}
         </div>
-        <div class="plg-hero-actions">
-          <div class="plg-action-row">
-            <button type="button" id="plgAddBtn" class="plg-btn plg-btn-primary">＋ 登錄新頁</button>
+        <div class="plg-card-body">
+          <h3 class="plg-card-title">${escHtml(item.name)}</h3>
+          <div class="plg-card-meta">📍 ${escHtml(locParts.join(' ・ ') || '未填寫地點')}</div>
+          ${tagsHtml ? `<div class="plg-tag-list">${tagsHtml}</div>` : ''}
+          <div class="plg-card-footer">
+            <span>${item.note ? escHtml(item.note.slice(0, 18) + (item.note.length > 18 ? '…' : '')) : '檢視詳情'}</span>
+            ${tripHtml}
           </div>
         </div>
-      </div>
-      <!-- KPI 統計條 -->
-      <div id="plgKpiStrip" class="plg-kpi-strip"></div>
-    </section>
+      </article>`;
+  }).join('');
+}
 
-    <!-- 冊內檢視切換 -->
-    <div class="plg-view-bar">
-      <div class="plg-view-tabs" role="tablist" aria-label="冊內檢視模式">
-        <button type="button" class="plg-view-tab active" role="tab" data-view="gallery">📖 我的集冊</button>
-        <button type="button" class="plg-view-tab" role="tab" data-view="regions">🗾 47 縣制霸</button>
-        <button type="button" class="plg-view-tab" role="tab" data-view="catalog">✨ 巡禮圖鑑</button>
-      </div>
-    </div>
+/* === 9. 檢視二：47 縣制霸 / 世界版圖 === */
+function renderRegionsView() {
+  const container = $('plgRegionsContainer');
+  if (!container) return;
 
-    <!-- 檢視一：我的集冊 -->
-    <section id="plgViewGallery">
-      <div class="plg-filter-bar">
-        <div class="plg-filter-row">
-          <div class="plg-search-box">
-            <span class="plg-search-icon">🔍</span>
-            <input type="text" id="plgSearchInput" class="plg-search-input" autocomplete="off" placeholder="搜尋名稱、地點、心得或旅程 ID…">
+  const records = getBookRecords(activeBookId);
+
+  if (activeBookId === 'jp_goshuin') {
+    const prefCounts = {};
+    records.forEach(r => { if (r.prefCode) prefCounts[r.prefCode] = (prefCounts[r.prefCode] || 0) + 1; });
+    const unlockedTotal = Object.keys(prefCounts).length;
+    const pct = Math.round((unlockedTotal / 47) * 100);
+
+    const blocksHtml = catalogData.japan.regions.map(reg => {
+      const prefs = catalogData.japan.prefectures.filter(p => p.region === reg.id);
+      const regUnlocked = prefs.filter(p => prefCounts[p.code] > 0).length;
+
+      const tilesHtml = prefs.map(p => {
+        const cnt = prefCounts[p.code] || 0;
+        const isDone = cnt > 0;
+        return `
+          <button type="button" class="pref-tile${isDone ? ' unlocked' : ''}"
+                  onclick="PlgApp.handlePrefTileClick('${escHtml(p.code)}', ${isDone})"
+                  title="${isDone ? `檢視 ${escHtml(p.name)}（${cnt} 枚）` : `登錄 ${escHtml(p.name)} 御朱印`}">
+            <span>${escHtml(p.name.replace(/[都府縣]$/, ''))}</span>
+            <span class="pref-tile-count">${isDone ? `${cnt} 枚` : '未點亮'}</span>
+          </button>`;
+      }).join('');
+
+      return `
+        <section class="region-block">
+          <div class="region-header">
+            <div class="region-name-wrap">
+              <span class="region-dot" style="background:${escHtml(reg.color)};"></span>
+              <span class="region-name">${escHtml(reg.name)}</span>
+              <span class="region-en">${escHtml(reg.en)}</span>
+            </div>
+            <span class="region-stat">${regUnlocked} / ${prefs.length}</span>
           </div>
-          <select id="plgRegionFilter" class="plg-select" aria-label="地區篩選"></select>
-          <select id="plgSiteTypeFilter" class="plg-select" aria-label="場域類型篩選"></select>
-          <select id="plgSortSelect" class="plg-select" aria-label="排序方式">
-            <option value="date_desc">日期：新 ➔ 舊</option>
-            <option value="date_asc">日期：舊 ➔ 新</option>
-            <option value="name_asc">名稱排序</option>
-          </select>
+          <div class="pref-tiles">${tilesHtml}</div>
+        </section>`;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="pref-summary-card">
+        <div class="pref-progress-header">
+          <h2 class="pref-progress-title">🗾 日本 47 都道府縣制霸進度</h2>
+          <strong style="color:var(--plg-primary);font-size:1.05rem;">${unlockedTotal} / 47（${pct}%）</strong>
         </div>
-        <div id="plgArtifactChips" class="plg-chip-row"></div>
+        <div class="pref-progress-track"><div class="pref-progress-fill" style="width:${pct}%;"></div></div>
+        <p style="margin:10px 0 0;font-size:0.82rem;color:var(--text-light);">點擊已點亮縣市可篩選收藏，點擊未點亮可立即登錄。</p>
       </div>
-      <div id="plgActiveFilterBanner" class="plg-active-filter-banner" style="display:none;"></div>
-      <div id="plgGalleryGrid" class="plg-gallery"></div>
-    </section>
+      <div class="region-grid">${blocksHtml}</div>`;
+  } else {
+    const countryCounts = {};
+    records.forEach(r => { const c = r.country || 'OTHER'; countryCounts[c] = (countryCounts[c] || 0) + 1; });
+    const worldCountries = (catalogData.countries || []).filter(c => c.code !== 'JP');
 
-    <!-- 檢視二：47 縣制霸 / 世界版圖 -->
-    <section id="plgViewRegions" style="display:none;">
-      <div id="plgRegionsContainer"></div>
-    </section>
+    const tilesHtml = worldCountries.map(c => {
+      const cnt = countryCounts[c.code] || 0;
+      const isDone = cnt > 0;
+      return `
+        <button type="button" class="world-country-tile${isDone ? ' unlocked' : ''}"
+                onclick="PlgApp.handleWorldCountryClick('${escHtml(c.code)}', ${isDone})">
+          <span style="font-weight:700;color:var(--text-dark);">${escHtml(c.flag)} ${escHtml(c.name)}</span>
+          <span class="pref-tile-count">${isDone ? `${cnt} 枚` : '未探索'}</span>
+        </button>`;
+    }).join('');
 
-    <!-- 檢視三：主題巡禮圖鑑 -->
-    <section id="plgViewCatalog" style="display:none;">
-      <div id="plgCatalogTabs" class="catalog-tabs"></div>
-      <div id="plgCatalogBanner" class="catalog-banner"></div>
-      <div id="plgCatalogGrid" class="catalog-grid"></div>
-    </section>
-  </main>
-
-  <!-- === 4. 詳情彈窗 === -->
-  <div id="plgDetailModal" class="plg-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="plgDetailTitle">
-    <div class="plg-modal plg-modal-wide">
-      <div class="plg-modal-header">
-        <h2 id="plgDetailTitle" class="plg-modal-title">巡禮詳情</h2>
-        <button type="button" class="plg-modal-close" onclick="PlgApp.closeDetailModal()" aria-label="關閉">×</button>
+    container.innerHTML = `
+      <div class="pref-summary-card">
+        <div class="pref-progress-header">
+          <h2 class="pref-progress-title">🌍 世界朝聖與信仰版圖</h2>
+          <strong style="color:var(--plg-primary);font-size:1.05rem;">已探索 ${Object.keys(countryCounts).length} 個國家 / 地區</strong>
+        </div>
+        <p style="margin:0;font-size:0.84rem;color:var(--text-light);">收錄世界各地古廟、教堂朝聖印章、清真寺與海外分社；點擊國家篩選或新增。</p>
       </div>
-      <div id="plgDetailBody" class="plg-modal-body"></div>
-      <div id="plgDetailFooter" class="plg-modal-footer"></div>
+      <div class="world-country-grid">${tilesHtml}</div>`;
+  }
+}
+
+function handlePrefTileClick(prefCode, isUnlocked) {
+  if (isUnlocked) {
+    filterState.regionOrCountry = prefCode;
+    renderFilterControls();
+    switchView('gallery');
+  } else {
+    const pref = getPrefDef(prefCode);
+    openAddModal({ bookId: 'jp_goshuin', country: 'JP', prefCode, region: pref?.name || '' });
+  }
+}
+
+function handleWorldCountryClick(countryCode, isUnlocked) {
+  if (isUnlocked) {
+    filterState.regionOrCountry = countryCode;
+    renderFilterControls();
+    switchView('gallery');
+  } else {
+    openAddModal({ bookId: 'world_pilgrimage', country: countryCode });
+  }
+}
+
+/* === 10. 檢視三：主題巡禮圖鑑 === */
+function renderCatalogView() {
+  const tabsEl = $('plgCatalogTabs');
+  const bannerEl = $('plgCatalogBanner');
+  const gridEl = $('plgCatalogGrid');
+  if (!tabsEl || !bannerEl || !gridEl) return;
+
+  const bookCols = (catalogData.collections || []).filter(c => c.bookId === activeBookId);
+  if (!bookCols.some(c => c.id === activeCollectionId)) activeCollectionId = bookCols[0]?.id || '';
+  const records = getBookRecords(activeBookId);
+
+  tabsEl.innerHTML = bookCols.map(col => {
+    const items = catalogData.catalog.filter(x => (x.collections || []).includes(col.id));
+    const done = items.filter(x => findRecordsForCatalogItem(x, records).length > 0).length;
+    return `
+      <button type="button" class="catalog-tab-btn${col.id === activeCollectionId ? ' active' : ''}"
+              onclick="PlgApp.selectCollection('${escHtml(col.id)}')">
+        <span>${escHtml(col.icon)} ${escHtml(col.shortName)}</span>
+        <span style="opacity:0.82;font-size:0.76rem;">(${done}/${items.length})</span>
+      </button>`;
+  }).join('');
+
+  const curCol = bookCols.find(c => c.id === activeCollectionId);
+  if (!curCol) { bannerEl.innerHTML = ''; gridEl.innerHTML = ''; return; }
+
+  const items = catalogData.catalog.filter(x => (x.collections || []).includes(curCol.id));
+  const doneCount = items.filter(x => findRecordsForCatalogItem(x, records).length > 0).length;
+  const pct = items.length ? Math.round((doneCount / items.length) * 100) : 0;
+
+  bannerEl.innerHTML = `
+    <div style="flex:1;min-width:220px;">
+      <div style="font-family:'Noto Serif TC',serif;font-weight:700;font-size:1.05rem;color:var(--text-dark);margin-bottom:4px;">${escHtml(curCol.icon)} ${escHtml(curCol.name)}</div>
+      <div style="font-size:0.84rem;color:var(--text-light);">${escHtml(curCol.desc)}</div>
     </div>
-  </div>
+    <div style="min-width:160px;text-align:right;">
+      <div style="font-size:0.82rem;font-weight:700;color:var(--plg-primary);margin-bottom:6px;">已點亮 ${doneCount} / ${items.length}（${pct}%）</div>
+      <div class="pref-progress-track" style="height:8px;"><div class="pref-progress-fill" style="width:${pct}%;"></div></div>
+    </div>`;
 
-  <!-- === 5. 新增 / 編輯表單彈窗 === -->
-  <div id="plgFormModal" class="plg-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="plgFormModalTitle">
-    <div class="plg-modal">
-      <div class="plg-modal-header">
-        <h2 id="plgFormModalTitle" class="plg-modal-title">✨ 登錄新頁</h2>
-        <button type="button" class="plg-modal-close" onclick="PlgApp.closeFormModal()" aria-label="關閉">×</button>
-      </div>
+  gridEl.innerHTML = items.map(spot => {
+    const matched = findRecordsForCatalogItem(spot, records);
+    const isUnlocked = matched.length > 0;
+    const latest = matched[0] || null;
+    const siteDef = getSiteTypeDef(spot.siteType);
+    const thumbImg = latest ? normalizeImagePath(latest.imageFile) : '';
+    const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(spot.localName || spot.name)}`;
 
-      <form id="plgForm" style="display:flex;flex-direction:column;overflow:hidden;flex:1;">
-        <div class="plg-modal-body">
-          <input type="hidden" id="fId">
-          <input type="hidden" id="fCatalogId">
+    const thumbHtml = thumbImg
+      ? `<img src="${escHtml(thumbImg)}" alt="${escHtml(spot.name)}" loading="lazy" onerror="this.remove();">`
+      : `<span>${escHtml(siteDef.label.split(' ')[0])}</span>`;
+    const locText = spot.country === 'JP'
+      ? `${spot.region} ${spot.city || ''}`.trim()
+      : `${getCountryDef(spot.country).flag} ${spot.region || getCountryDef(spot.country).name}`;
+    const actionBtn = isUnlocked
+      ? `<button type="button" class="plg-btn plg-btn-ghost plg-btn-sm" onclick="PlgApp.openDetailModal('${escHtml(latest.id)}')">檢視 (${matched.length})</button>`
+      : `<button type="button" class="plg-btn plg-btn-primary plg-btn-sm" onclick="PlgApp.openAddFromCatalog('${escHtml(spot.id)}')">＋ 登錄點亮</button>`;
 
-          <!-- 智慧搜尋：內建圖鑑 ＋ OpenStreetMap -->
-          <div class="osm-search-panel">
-            <div class="osm-search-label"><span>🔎 智慧搜尋地標</span></div>
-            <div id="plgOsmHint" class="plg-field-hint" style="margin-bottom:8px;">比對內建圖鑑與 OpenStreetMap</div>
-            <div class="osm-search-row">
-              <input type="text" id="plgOsmInput" class="plg-input" autocomplete="off" placeholder="輸入社寺、古廟或教堂名稱…">
-              <button type="button" id="plgOsmBtn" class="plg-btn plg-btn-primary plg-btn-sm">搜尋帶入</button>
-            </div>
-            <div id="plgOsmResults" class="osm-results"></div>
+    return `
+      <div class="catalog-card ${isUnlocked ? 'unlocked' : 'locked'}">
+        <div class="catalog-card-top">
+          <div style="flex:1;min-width:0;">
+            <span class="catalog-status-badge ${isUnlocked ? 'done' : 'todo'}">${isUnlocked ? `✓ 已參拜・${escHtml(latest.date || '已收錄')}` : '未造訪'}</span>
+            <h4 style="margin:6px 0 2px;font-family:'Noto Serif TC',serif;font-size:0.98rem;color:var(--text-dark);">${escHtml(spot.name)}</h4>
+            <div style="font-size:0.76rem;color:var(--text-light);">📍 ${escHtml(locText)}</div>
           </div>
+          <div class="catalog-thumb">${thumbHtml}</div>
+        </div>
+        <p class="catalog-highlight">${escHtml(spot.highlight || '')}</p>
+        <div class="catalog-card-actions">
+          <a href="${mapUrl}" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--text-light);font-weight:600;">🗺️ 地圖</a>
+          ${actionBtn}
+        </div>
+      </div>`;
+  }).join('');
+}
 
-          <div class="plg-form-grid">
-            <div class="plg-field">
-              <label for="fBookId">收錄分冊</label>
-              <select id="fBookId" class="plg-input"></select>
-            </div>
+function selectCollection(colId) {
+  activeCollectionId = colId;
+  renderCatalogView();
+}
 
-            <div class="plg-field">
-              <label for="fCountry">國家 / 地區</label>
-              <select id="fCountry" class="plg-input"></select>
-            </div>
+/* === 11. 詳情彈窗與全螢幕燈箱 === */
+function openDetailModal(id) {
+  const item = allRecords.find(r => r.id === id);
+  if (!item) return;
 
-            <div class="plg-field" id="fPrefWrap">
-              <label for="fPrefCode">都道府縣</label>
-              <select id="fPrefCode" class="plg-input"></select>
-            </div>
+  const modal = $('plgDetailModal');
+  const titleEl = $('plgDetailTitle');
+  const bodyEl = $('plgDetailBody');
+  const footerEl = $('plgDetailFooter');
+  if (!modal || !bodyEl) return;
 
-            <div class="plg-field" id="fRegionWrap" style="display:none;">
-              <label for="fRegion">州省 / 地區</label>
-              <input type="text" id="fRegion" class="plg-input" placeholder="如：檳城、台北市、加利西亞">
-            </div>
+  const siteDef = getSiteTypeDef(item.siteType);
+  const countryDef = getCountryDef(item.country);
+  const prefDef = item.country === 'JP' ? getPrefDef(item.prefCode) : null;
+  const imgUrl = normalizeImagePath(item.imageFile);
 
-            <div class="plg-field">
-              <label for="fCity">城市 / 區域</label>
-              <input type="text" id="fCity" class="plg-input" placeholder="如：仙台市、文京區">
-            </div>
+  const locationStr = item.country === 'JP'
+    ? [prefDef?.name || item.region, item.city].filter(Boolean).join(' ・ ')
+    : [`${countryDef.flag} ${countryDef.name}`, item.region, item.city].filter(Boolean).join(' ・ ');
 
-            <div class="plg-field">
-              <label for="fName">地標名稱 *</label>
-              <input type="text" id="fName" class="plg-input" required placeholder="如：根津神社">
-            </div>
+  const tagsHtml = (item.artifactTypes || []).length
+    ? item.artifactTypes.map(k => {
+        const def = getArtifactDef(k);
+        return `<span class="plg-tag" style="color:${escHtml(def.color)};">${escHtml(def.label)}</span>`;
+      }).join('')
+    : '<span style="font-size:0.8rem;color:var(--text-light);">未標記授與形式</span>';
 
-            <div class="plg-field">
-              <label for="fLocalName">當地原名</label>
-              <input type="text" id="fLocalName" class="plg-input" placeholder="如：根津神社 / Kek Lok Si">
-            </div>
+  const searchKeyword = item.localName || item.name;
+  const mapsQuery = [searchKeyword, prefDef?.name || item.region || (item.country !== 'JP' ? countryDef.name : '')].filter(Boolean).join(' ');
+  const extLinks = [
+    `<a class="ext-link-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener">🗺️ Google Maps</a>`
+  ];
+  if (item.website) {
+    const safeUrl = /^https?:\/\//i.test(item.website) ? item.website : `https://${item.website}`;
+    extLinks.push(`<a class="ext-link-btn" href="${escHtml(safeUrl)}" target="_blank" rel="noopener">🌐 官方網站</a>`);
+  }
+  if (item.country === 'JP') {
+    extLinks.push(
+      `<a class="ext-link-btn" href="https://hotokami.jp/search/?keyword=${encodeURIComponent(searchKeyword)}" target="_blank" rel="noopener">⛩️ ホトカミ</a>`,
+      `<a class="ext-link-btn" href="https://omairi.club/search?q=${encodeURIComponent(searchKeyword)}" target="_blank" rel="noopener">📕 Omairi</a>`
+    );
+  }
+  const tripUrl = buildTripUrl(item);
+  if (tripUrl) {
+    extLinks.push(`<a class="ext-link-btn" href="${tripUrl}" style="border-color:var(--plg-primary);color:var(--plg-primary);">📖 對應遊記${item.day ? `（${escHtml(item.day)}）` : ''}</a>`);
+  }
+  if (item.country && item.country !== 'TW' && item.country !== 'OTHER' && countryDef.name) {
+    extLinks.push(`<a class="ext-link-btn" href="../brief/?country=${encodeURIComponent(countryDef.name)}">📋 行前備忘</a>`);
+  }
 
-            <div class="plg-field">
-              <label for="fSiteType">場域類型</label>
-              <select id="fSiteType" class="plg-input"></select>
-            </div>
+  const photoBlock = imgUrl
+    ? `<div class="detail-photo-frame" onclick="PlgApp.openLightbox('${escHtml(imgUrl)}')" title="點擊放大"><img src="${escHtml(imgUrl)}" alt="${escHtml(item.name)}"></div>`
+    : `<div class="detail-photo-frame" style="cursor:default;">${buildPlaceholderVisual(item)}</div>`;
 
-            <div class="plg-field">
-              <label for="fDate">參拜日期</label>
-              <input type="date" id="fDate" class="plg-input">
-            </div>
+  if (titleEl) titleEl.textContent = item.name;
 
-            <div class="plg-field full">
-              <label>授與形式（可多選）</label>
-              <div id="fArtifactGroup" class="artifact-check-group"></div>
-            </div>
-
-            <div class="plg-field">
-              <label for="fOffering">初穗料 / 奉納</label>
-              <input type="text" id="fOffering" class="plg-input" placeholder="如：初穗料 ¥500">
-            </div>
-
-            <div class="plg-field">
-              <label for="fWebsite">官方網站</label>
-              <input type="text" id="fWebsite" class="plg-input" placeholder="https://…">
-            </div>
-
-            <div class="plg-field full">
-              <label for="fImageFile">實拍照片（檔名或網址）</label>
-              <input type="text" id="fImageFile" class="plg-input" placeholder="如：jp_tokyo_nezu.jpg">
-              <div class="photo-preview-row">
-                <div id="fPhotoPreview" class="photo-preview-thumb">無圖</div>
-                <div class="plg-field-hint">圖檔傳至 R2 <code>_pilgrimage/</code> 後填檔名，留空自動生成和紙卡面。</div>
-              </div>
-            </div>
-
-            <div class="plg-field">
-              <label for="fLat">緯度 (Lat)</label>
-              <input type="text" id="fLat" class="plg-input" inputmode="decimal" placeholder="35.7202">
-            </div>
-
-            <div class="plg-field">
-              <label for="fLng">經度 (Lng)</label>
-              <input type="text" id="fLng" class="plg-input" inputmode="decimal" placeholder="139.7607">
-            </div>
-
-            <div class="plg-field">
-              <label for="fTripId">連動旅程 ID</label>
-              <input type="text" id="fTripId" class="plg-input" placeholder="如：tohoku_2026">
-            </div>
-
-            <div class="plg-field">
-              <label for="fDay">天數 / 站點 ID</label>
-              <div style="display:flex;gap:8px;">
-                <input type="text" id="fDay" class="plg-input" placeholder="如：Day 03" style="flex:1;">
-                <input type="text" id="fSpotId" class="plg-input" aria-label="站點 ID" placeholder="站點 ID" style="flex:1;">
-              </div>
-            </div>
-
-            <div class="plg-field full">
-              <label for="fNote">參拜心得</label>
-              <textarea id="fNote" class="plg-textarea" placeholder="記錄季節景色、筆跡特色或參拜小故事…"></textarea>
-            </div>
-          </div>
+  bodyEl.innerHTML = `
+    <div class="detail-layout">
+      ${photoBlock}
+      <div class="detail-info-list">
+        <div>
+          <span class="plg-tag" style="color:${escHtml(siteDef.color)};margin-bottom:6px;">${escHtml(siteDef.label)}</span>
+          <h3 style="margin:6px 0 4px;font-family:'Noto Serif TC',serif;font-size:1.35rem;color:var(--text-dark);">${escHtml(item.name)}</h3>
+          ${item.localName && item.localName !== item.name ? `<div class="detail-local-name">${escHtml(item.localName)}</div>` : ''}
         </div>
 
-        <div class="plg-modal-footer">
-          <button type="button" id="fDeleteBtn" class="plg-btn plg-btn-danger plg-btn-sm" style="display:none;">🗑️ 刪除</button>
-          <div style="display:flex;gap:8px;margin-left:auto;">
-            <button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.closeFormModal()">取消</button>
-            <button type="submit" id="fSubmitBtn" class="plg-btn plg-btn-primary">💾 儲存至巡禮冊</button>
-          </div>
+        <div class="detail-meta-grid">
+          <div class="detail-meta-item"><label>參拜地點</label><span>${escHtml(locationStr || '未填寫')}</span></div>
+          <div class="detail-meta-item"><label>參拜日期</label><span>${escHtml(item.date || '未填寫')}</span></div>
+          <div class="detail-meta-item"><label>初穗料 / 奉納</label><span>${escHtml(item.offering || '—')}</span></div>
+          <div class="detail-meta-item"><label>所屬分冊</label><span>${escHtml(getBookDef(item.bookId)?.shortName || item.bookId)}</span></div>
         </div>
-      </form>
-    </div>
-  </div>
 
-  <!-- === 6. 全螢幕實拍燈箱 === -->
-  <div id="plgLightbox" class="plg-lightbox" title="點擊任意處關閉">
-    <img id="plgLightboxImg" alt="實拍大圖">
-  </div>
+        <div>
+          <div style="font-size:0.76rem;color:var(--text-light);font-weight:700;margin-bottom:6px;">授與形式</div>
+          <div class="plg-tag-list">${tagsHtml}</div>
+        </div>
 
-  <!-- === 7. 浮動提示 Toast === -->
-  <div id="plgToast" class="plg-toast" role="status" aria-live="polite"></div>
+        ${item.note ? `<div class="detail-note-box">${escHtml(item.note)}</div>` : ''}
 
-  <!-- 【⚙️ 功能設定】載入巡禮冊核心腳本 -->
-  <script src="./pilgrimage.js?v=20261202"></script>
-</body>
-</html>
+        <div>
+          <div style="font-size:0.76rem;color:var(--text-light);font-weight:700;margin-bottom:6px;">外部情報與遊記</div>
+          <div class="ext-links-group">${extLinks.join('')}</div>
+        </div>
+      </div>
+    </div>`;
+
+  if (footerEl) {
+    footerEl.innerHTML = `
+      <button type="button" class="plg-btn plg-btn-danger plg-btn-sm" onclick="PlgApp.deleteRecord('${escHtml(item.id)}')">🗑️ 刪除</button>
+      <div style="display:flex;gap:8px;">
+        <button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.closeDetailModal()">關閉</button>
+        <button type="button" class="plg-btn plg-btn-primary" onclick="PlgApp.openEditModal('${escHtml(item.id)}')">✏️ 編輯這頁</button>
+      </div>`;
+  }
+
+  modal.classList.add('open');
+}
+
+function closeDetailModal() { $('plgDetailModal')?.classList.remove('open'); }
+
+function openLightbox(url) {
+  const lb = $('plgLightbox'), img = $('plgLightboxImg');
+  if (!lb || !img || !url) return;
+  img.src = url;
+  lb.classList.add('open');
+}
+
+function closeLightbox() { $('plgLightbox')?.classList.remove('open'); }
+
+/* === 12. 新增 / 編輯表單與聯動 === */
+function populateFormSelects() {
+  if (!catalogData) return;
+
+  if ($('fBookId')) {
+    $('fBookId').innerHTML = catalogData.books.map(b => `<option value="${escHtml(b.id)}">${escHtml(b.icon)} ${escHtml(b.name)}</option>`).join('');
+  }
+  if ($('fCountry')) {
+    $('fCountry').innerHTML = catalogData.countries.map(c => `<option value="${escHtml(c.code)}">${escHtml(c.flag)} ${escHtml(c.name)}</option>`).join('');
+  }
+  if ($('fPrefCode')) {
+    const opts = ['<option value="">請選擇都道府縣</option>'];
+    catalogData.japan.regions.forEach(reg => {
+      opts.push(`<optgroup label="${escHtml(reg.name)}">`);
+      catalogData.japan.prefectures.filter(p => p.region === reg.id).forEach(p => {
+        opts.push(`<option value="${escHtml(p.code)}">${escHtml(p.name)}（${escHtml(p.ja)}）</option>`);
+      });
+      opts.push('</optgroup>');
+    });
+    $('fPrefCode').innerHTML = opts.join('');
+  }
+  if ($('fSiteType')) {
+    $('fSiteType').innerHTML = catalogData.siteTypes.map(t => `<option value="${escHtml(t.key)}">${escHtml(t.label)}</option>`).join('');
+  }
+}
+
+function renderFormArtifactPills(bookId, selectedKeys = []) {
+  const wrap = $('fArtifactGroup');
+  if (!wrap || !catalogData) return;
+  const set = new Set(selectedKeys);
+  const scoped = catalogData.artifactTypes.filter(a => !a.scope || a.scope.includes(bookId));
+
+  wrap.innerHTML = scoped.map(a => {
+    const isChecked = set.has(a.key);
+    return `
+      <label class="artifact-check-pill${isChecked ? ' checked' : ''}">
+        <input type="checkbox" name="artifactTypes" value="${escHtml(a.key)}"${isChecked ? ' checked' : ''}
+               onchange="this.parentElement.classList.toggle('checked', this.checked)">
+        <span>${escHtml(a.label)}</span>
+      </label>`;
+  }).join('');
+}
+
+function syncFormBookAndCountryUI(preserveArtifacts = true) {
+  const bookId = $('fBookId')?.value || 'jp_goshuin';
+  const isJapan = ($('fCountry')?.value || 'JP') === 'JP';
+
+  if ($('fPrefWrap')) $('fPrefWrap').style.display = isJapan ? '' : 'none';
+  if ($('fRegionWrap')) $('fRegionWrap').style.display = isJapan ? 'none' : '';
+  if ($('plgOsmHint')) {
+    $('plgOsmHint').textContent = bookId === 'jp_goshuin'
+      ? '比對內建圖鑑與全日本社寺（OpenStreetMap）'
+      : '比對世界圖鑑與全球廟宇 / 教堂 / 朝聖地標';
+  }
+
+  const currentSelected = preserveArtifacts
+    ? Array.from(document.querySelectorAll('#fArtifactGroup input:checked')).map(el => el.value)
+    : [];
+  renderFormArtifactPills(bookId, currentSelected);
+}
+
+function updatePhotoPreview() {
+  const thumb = $('fPhotoPreview');
+  if (!thumb) return;
+  const url = normalizeImagePath($('fImageFile')?.value || '');
+  thumb.innerHTML = url ? `<img src="${escHtml(url)}" alt="預覽" onerror="this.parentElement.textContent='載入失敗'">` : '無圖';
+}
+
+function openAddModal(preset = {}) {
+  const form = $('plgForm');
+  if (!form) return;
+  form.reset();
+
+  const bookId = preset.bookId || activeBookId;
+  const country = preset.country || (bookId === 'jp_goshuin' ? 'JP' : 'MY');
+
+  $('plgFormModalTitle').textContent = '✨ 登錄新頁';
+  $('fId').value = '';
+  $('fCatalogId').value = preset.catalogId || '';
+  $('fBookId').value = bookId;
+  $('fCountry').value = country;
+  $('fPrefCode').value = preset.prefCode || '';
+  $('fRegion').value = preset.region || '';
+  $('fCity').value = preset.city || '';
+  $('fName').value = preset.name || '';
+  $('fLocalName').value = preset.localName || '';
+  $('fSiteType').value = preset.siteType || (bookId === 'jp_goshuin' ? 'shrine' : 'temple');
+  $('fDate').value = preset.date || getTodayStr();
+  $('fOffering').value = preset.offering || (bookId === 'jp_goshuin' ? '初穗料 ¥500' : '');
+  $('fImageFile').value = preset.imageFile || '';
+  $('fLat').value = preset.lat ?? '';
+  $('fLng').value = preset.lng ?? '';
+  $('fWebsite').value = preset.website || '';
+  $('fTripId').value = preset.tripId || '';
+  $('fDay').value = preset.day || '';
+  $('fSpotId').value = preset.spotId || '';
+  $('fNote').value = preset.note || '';
+
+  if ($('fDeleteBtn')) $('fDeleteBtn').style.display = 'none';
+  if ($('plgOsmInput')) $('plgOsmInput').value = '';
+  if ($('plgOsmResults')) $('plgOsmResults').innerHTML = '';
+
+  syncFormBookAndCountryUI(false);
+  renderFormArtifactPills(bookId, preset.artifactTypes || (bookId === 'jp_goshuin' ? ['direct'] : ['sello']));
+  updatePhotoPreview();
+  $('plgFormModal').classList.add('open');
+}
+
+function openAddFromCatalog(catalogId) {
+  const spot = (catalogData?.catalog || []).find(c => c.id === catalogId);
+  if (!spot) return;
+  openAddModal({
+    bookId: spot.bookId, catalogId: spot.id, name: spot.name, localName: spot.localName,
+    country: spot.country, prefCode: spot.prefCode || '', region: spot.region || '',
+    city: spot.city || '', siteType: spot.siteType, lat: spot.lat, lng: spot.lng
+  });
+}
+
+function openEditModal(id) {
+  const item = allRecords.find(r => r.id === id);
+  if (!item) return;
+  closeDetailModal();
+
+  $('plgFormModalTitle').textContent = `✏️ 編輯：${item.name}`;
+  $('fId').value = item.id;
+  $('fCatalogId').value = item.catalogId || '';
+  $('fBookId').value = item.bookId || 'jp_goshuin';
+  $('fCountry').value = item.country || 'JP';
+  $('fPrefCode').value = item.prefCode || '';
+  $('fRegion').value = item.region || '';
+  $('fCity').value = item.city || '';
+  $('fName').value = item.name || '';
+  $('fLocalName').value = item.localName || '';
+  $('fSiteType').value = item.siteType || 'shrine';
+  $('fDate').value = item.date || '';
+  $('fOffering').value = item.offering || '';
+  $('fImageFile').value = item.imageFile || '';
+  $('fLat').value = item.lat ?? '';
+  $('fLng').value = item.lng ?? '';
+  $('fWebsite').value = item.website || '';
+  $('fTripId').value = item.tripId || '';
+  $('fDay').value = item.day || '';
+  $('fSpotId').value = item.spotId || '';
+  $('fNote').value = item.note || '';
+
+  if ($('fDeleteBtn')) $('fDeleteBtn').style.display = 'inline-flex';
+  if ($('plgOsmInput')) $('plgOsmInput').value = '';
+  if ($('plgOsmResults')) $('plgOsmResults').innerHTML = '';
+
+  syncFormBookAndCountryUI(false);
+  renderFormArtifactPills(item.bookId || 'jp_goshuin', item.artifactTypes || []);
+  updatePhotoPreview();
+  $('plgFormModal').classList.add('open');
+}
+
+function closeFormModal() { $('plgFormModal')?.classList.remove('open'); }
+
+/* === 13. 本地圖鑑 ＋ OpenStreetMap 全球即時搜尋 === */
+function inferSiteTypeFromOsm(osm) {
+  const religion = String(osm.extratags?.religion || '').toLowerCase();
+  const hay = `${osm.name || ''} ${osm.display_name || ''} ${osm.type || ''}`.toLowerCase();
+
+  if (religion === 'shinto' || /神社|神宮|大社|八幡宮|天満宮|天滿宮|稲荷|稻荷|shrine/i.test(hay)) return 'shrine';
+  if (religion === 'buddhist' || /寺|院|堂|大佛|temple|pagoda/i.test(hay)) return 'temple';
+  if (religion === 'christian' || /教堂|修道院|church|cathedral|basilica|chapel|abbey/i.test(hay)) return 'church';
+  if (religion === 'muslim' || /清真寺|mosque|masjid/i.test(hay)) return 'mosque';
+  if (religion === 'hindu' || religion === 'taoist' || /宮|廟|亭|興都|kuil|tokong/i.test(hay)) return 'folk_temple';
+  return $('fBookId')?.value === 'jp_goshuin' ? 'shrine' : 'temple';
+}
+
+async function searchPlacesOnline() {
+  const input = $('plgOsmInput'), resultsEl = $('plgOsmResults'), btn = $('plgOsmBtn');
+  if (!input || !resultsEl) return;
+
+  const query = input.value.trim();
+  if (!query) return showToast('請輸入地標名稱再搜尋', true);
+
+  const bookId = $('fBookId')?.value || activeBookId;
+  const qLower = query.toLowerCase();
+
+  // 1. 優先比對內建圖鑑
+  const localMatches = (catalogData?.catalog || [])
+    .filter(c => `${c.name} ${c.localName || ''} ${(c.aliases || []).join(' ')} ${c.region || ''} ${c.city || ''}`.toLowerCase().includes(qLower))
+    .slice(0, 4)
+    .map(c => ({
+      source: 'catalog', catalogId: c.id, bookId: c.bookId, name: c.name, localName: c.localName || c.name,
+      country: c.country, prefCode: c.prefCode || '', region: c.region || '', city: c.city || '',
+      siteType: c.siteType, lat: c.lat, lng: c.lng, website: '',
+      subtitle: `⭐ 內建圖鑑・${c.region || ''} ${c.city || ''}`.trim()
+    }));
+
+  resultsEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-light);padding:6px;">🔎 查詢 OpenStreetMap 中…</div>';
+  if (btn) btn.disabled = true;
+
+  let osmMatches = [];
+  try {
+    const params = new URLSearchParams({
+      format: 'jsonv2', addressdetails: '1', extratags: '1', namedetails: '1',
+      'accept-language': 'zh-TW,ja,en', limit: '7', q: query
+    });
+    if (bookId === 'jp_goshuin') params.set('countrycodes', 'jp');
+
+    const res = await fetch(`https://nominatim.openstreetmap.org/search?${params.toString()}`, { headers: { Accept: 'application/json' } });
+    if (res.ok) {
+      const data = await res.json();
+      osmMatches = (Array.isArray(data) ? data : []).map(item => {
+        const addr = item.address || {}, nd = item.namedetails || {};
+        const cc = String(addr.country_code || (bookId === 'jp_goshuin' ? 'jp' : '')).toUpperCase();
+        const pref = cc === 'JP' ? detectJapanPrefecture(`${addr.province || ''} ${addr.state || ''} ${addr.region || ''} ${item.display_name || ''}`) : null;
+        const city = addr.city || addr.town || addr.village || addr.city_district || addr.suburb || addr.county || '';
+        const region = pref ? pref.name : (addr.state || addr.province || addr.region || city || '');
+        const bestName = nd['name:zh-Hant'] || nd['name:zh'] || item.name || query;
+        const localName = nd['name:ja'] || nd.name || item.name || bestName;
+
+        return {
+          source: 'osm', catalogId: '', bookId: cc === 'JP' ? 'jp_goshuin' : 'world_pilgrimage',
+          name: bestName, localName,
+          country: catalogData.countries.some(c => c.code === cc) ? cc : 'OTHER',
+          prefCode: pref ? pref.code : '', region, city,
+          siteType: inferSiteTypeFromOsm(item),
+          lat: item.lat ? Number(Number(item.lat).toFixed(5)) : '',
+          lng: item.lon ? Number(Number(item.lon).toFixed(5)) : '',
+          website: item.extratags?.website || item.extratags?.['contact:website'] || '',
+          subtitle: `🗺️ OSM・${item.display_name || ''}`
+        };
+      });
+    }
+  } catch {
+    // OSM 暫時無回應時仍保留本地圖鑑結果
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+
+  lastOsmResults = [...localMatches, ...osmMatches];
+  if (!lastOsmResults.length) {
+    resultsEl.innerHTML = '<div style="font-size:0.82rem;color:var(--text-light);padding:6px;">找不到相符地標，可嘗試原名搜尋或直接手動填寫。</div>';
+    return;
+  }
+
+  resultsEl.innerHTML = lastOsmResults.map((r, idx) => `
+    <button type="button" class="osm-result-item" onclick="PlgApp.applySearchResult(${idx})">
+      <div style="min-width:0;flex:1;">
+        <div class="osm-result-name">${escHtml(r.name)}${r.localName && r.localName !== r.name ? ` <span style="font-weight:400;color:var(--text-light);">(${escHtml(r.localName)})</span>` : ''}</div>
+        <div class="osm-result-sub">${escHtml(r.subtitle.slice(0, 68))}${r.subtitle.length > 68 ? '…' : ''}</div>
+      </div>
+      <span style="font-size:0.75rem;font-weight:700;color:var(--plg-primary);white-space:nowrap;">套用 ➔</span>
+    </button>`).join('');
+}
+
+function applySearchResult(idx) {
+  const r = lastOsmResults[idx];
+  if (!r) return;
+
+  $('fCatalogId').value = r.catalogId || '';
+  $('fBookId').value = r.bookId || activeBookId;
+  $('fCountry').value = r.country || 'JP';
+  syncFormBookAndCountryUI(true);
+
+  if (r.country === 'JP') $('fPrefCode').value = r.prefCode || '';
+  $('fRegion').value = r.region || '';
+  $('fCity').value = r.city || '';
+  $('fName').value = r.name || '';
+  $('fLocalName').value = r.localName || '';
+  $('fSiteType').value = r.siteType || 'shrine';
+  $('fLat').value = r.lat ?? '';
+  $('fLng').value = r.lng ?? '';
+  if (r.website) $('fWebsite').value = r.website;
+
+  $('plgOsmResults').innerHTML = '';
+  showToast(`已帶入「${r.name}」`);
+}
+
+/* === 14. 儲存與刪除 === */
+async function handleFormSubmit(ev) {
+  ev.preventDefault();
+  if (!(await ensureUnlocked())) return;
+
+  const bookId = $('fBookId').value || 'jp_goshuin';
+  const country = $('fCountry').value || 'JP';
+  const prefCode = country === 'JP' ? ($('fPrefCode').value || '') : '';
+  const prefDef = country === 'JP' ? getPrefDef(prefCode) : null;
+  const region = country === 'JP' ? (prefDef ? prefDef.name : $('fRegion').value.trim()) : $('fRegion').value.trim();
+
+  const payloadData = {
+    id: $('fId').value.trim(),
+    bookId,
+    catalogId: $('fCatalogId').value.trim(),
+    name: $('fName').value.trim(),
+    localName: $('fLocalName').value.trim(),
+    country,
+    prefCode,
+    region,
+    city: $('fCity').value.trim(),
+    siteType: $('fSiteType').value || 'shrine',
+    artifactTypes: Array.from(document.querySelectorAll('#fArtifactGroup input:checked')).map(el => el.value),
+    date: $('fDate').value.trim(),
+    offering: $('fOffering').value.trim(),
+    imageFile: $('fImageFile').value.trim(),
+    lat: $('fLat').value.trim(),
+    lng: $('fLng').value.trim(),
+    website: $('fWebsite').value.trim(),
+    tripId: $('fTripId').value.trim(),
+    day: $('fDay').value.trim(),
+    spotId: $('fSpotId').value.trim(),
+    note: $('fNote').value.trim()
+  };
+
+  if (!payloadData.name) return showToast('請輸入地標名稱', true);
+
+  const submitBtn = $('fSubmitBtn');
+  if (submitBtn) { submitBtn.disabled = true; submitBtn.textContent = '同步中…'; }
+
+  try {
+    const res = await callGasPost({ action: 'savePilgrimage', data: payloadData });
+    if (res?.ok) {
+      closeFormModal();
+      showToast(`已收藏「${payloadData.name}」`);
+      if (bookId !== activeBookId) switchBook(bookId);
+      await loadCloudRecords(false);
+    } else {
+      showToast(res?.error || '儲存失敗', true);
+    }
+  } catch {
+    showToast('儲存時連線異常，請重試', true);
+  } finally {
+    if (submitBtn) { submitBtn.disabled = false; submitBtn.textContent = '💾 儲存至巡禮冊'; }
+  }
+}
+
+async function deleteRecord(id) {
+  const targetId = id || $('fId')?.value;
+  if (!targetId) return;
+  const item = allRecords.find(r => r.id === targetId);
+  if (!confirm(`確定要刪除「${item?.name || '這筆紀錄'}」嗎？`)) return;
+  if (!(await ensureUnlocked())) return;
+
+  try {
+    const res = await callGasPost({ action: 'deletePilgrimage', id: targetId });
+    if (res?.ok) {
+      closeDetailModal();
+      closeFormModal();
+      showToast('已刪除該筆紀錄');
+      await loadCloudRecords(false);
+    } else {
+      showToast(res?.error || '刪除失敗', true);
+    }
+  } catch {
+    showToast('刪除時連線異常', true);
+  }
+}
+
+/* === 15. 事件綁定與初始化 === */
+function setArtifactFilter(key) {
+  filterState.artifactType = key;
+  renderFilterControls();
+  renderGallery();
+}
+
+function resetFilters() {
+  Object.assign(filterState, { search: '', regionOrCountry: 'ALL', siteType: 'ALL', artifactType: 'ALL', sort: 'date_desc' });
+  if ($('plgSearchInput')) $('plgSearchInput').value = '';
+  if ($('plgSortSelect')) $('plgSortSelect').value = 'date_desc';
+  renderFilterControls();
+  renderGallery();
+}
+
+function bindEvents() {
+  $('plgAuthBtn')?.addEventListener('click', handleAuthButtonClick);
+  $('plgAddBtn')?.addEventListener('click', () => openAddModal());
+  $('plgRefreshBtn')?.addEventListener('click', () => loadCloudRecords(true));
+
+  document.querySelectorAll('.plg-view-tab').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+  $('plgSearchInput')?.addEventListener('input', e => { filterState.search = e.target.value.trim(); renderGallery(); });
+  $('plgRegionFilter')?.addEventListener('change', e => { filterState.regionOrCountry = e.target.value; renderGallery(); });
+  $('plgSiteTypeFilter')?.addEventListener('change', e => { filterState.siteType = e.target.value; renderGallery(); });
+  $('plgSortSelect')?.addEventListener('change', e => { filterState.sort = e.target.value; renderGallery(); });
+
+  $('fBookId')?.addEventListener('change', () => {
+    const book = getBookDef($('fBookId').value);
+    if (book?.defaultCountry) $('fCountry').value = book.defaultCountry;
+    else if ($('fCountry').value === 'JP') $('fCountry').value = 'MY';
+    syncFormBookAndCountryUI(false);
+  });
+
+  $('fCountry')?.addEventListener('change', () => syncFormBookAndCountryUI(true));
+  $('fImageFile')?.addEventListener('input', updatePhotoPreview);
+  $('plgOsmBtn')?.addEventListener('click', searchPlacesOnline);
+  $('plgOsmInput')?.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchPlacesOnline(); } });
+  $('plgForm')?.addEventListener('submit', handleFormSubmit);
+  $('fDeleteBtn')?.addEventListener('click', () => deleteRecord($('fId').value));
+
+  ['plgDetailModal', 'plgFormModal'].forEach(id => {
+    $(id)?.addEventListener('click', e => {
+      if (e.target.id === id) (id === 'plgDetailModal' ? closeDetailModal : closeFormModal)();
+    });
+  });
+
+  $('plgLightbox')?.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if ($('plgLightbox')?.classList.contains('open')) closeLightbox();
+    else if ($('plgFormModal')?.classList.contains('open')) closeFormModal();
+    else if ($('plgDetailModal')?.classList.contains('open')) closeDetailModal();
+  });
+}
+
+async function initPilgrimageApp() {
+  try { cloudEditPassword = localStorage.getItem(AUTH_STORAGE_KEY) || ''; } catch { cloudEditPassword = ''; }
+
+  const params = new URLSearchParams(window.location.search);
+  const qBook = params.get('book');
+  const qView = params.get('view');
+  const qPref = params.get('pref');
+
+  try {
+    catalogData = await fetch('./pilgrimage-catalog.json?v=20261129').then(r => r.json());
+  } catch {
+    showToast('載入巡禮圖鑑檔失敗', true);
+    return;
+  }
+
+  if (qBook && catalogData.books.some(b => b.id === qBook)) activeBookId = qBook;
+  document.body.dataset.book = activeBookId;
+  activeCollectionId = (catalogData.collections || []).find(c => c.bookId === activeBookId)?.id || '';
+  if (qPref && activeBookId === 'jp_goshuin') filterState.regionOrCountry = qPref.padStart(2, '0');
+
+  populateFormSelects();
+  bindEvents();
+  switchView(['gallery', 'regions', 'catalog'].includes(qView) ? qView : 'gallery');
+  await loadCloudRecords(false);
+}
+
+window.PlgApp = {
+  switchBook, switchView, selectCollection, setArtifactFilter, resetFilters,
+  handlePrefTileClick, handleWorldCountryClick, openDetailModal, closeDetailModal,
+  openLightbox, closeLightbox, openAddModal, openAddFromCatalog, openEditModal,
+  closeFormModal, applySearchResult, deleteRecord, reload: () => loadCloudRecords(true)
+};
+
+document.addEventListener('DOMContentLoaded', initPilgrimageApp);
