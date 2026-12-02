@@ -327,10 +327,11 @@
           "intro": "馬來西亞最主要的國際門戶，分為傳統航空的第一航廈（T1）與廉航大本營的第二航廈（T2）。最大優點是商場共構、機能成熟，且台灣護照可直接走自動通關；但機場離市區遠，加上航廈動線極長，進出都得多留緩衝時間。",
           "note": "• 持晶片護照並於入境前 3 天內填妥免費 MDAC 數位入境卡，在 T1 與 T2 皆可使用自動通關（Autogate）。\n• 兩座航廈不相通，跨航廈須搭機場鐵路或免費接駁車；T2 內部步行距離極長，移動需預留 10–20 分鐘腳程。\n• 進市區可搭 KLIA Ekspres（約 28–30 分鐘直達吉隆坡中央車站），搭巴士或叫 Grab 則須留意尖峰塞車與接送區人潮。",
           "affiliateLinks": [
-            { "text": "官方網站｜馬來西亞 MDAC 電子入境卡", "url": "" },
-            { "text": "trip.com｜吉隆坡機場快線 KLIA Ekspres", "url": "" },
-            { "text": "kkday｜吉隆坡機場快線 KLIA Ekspres", "url": "" },
-            { "text": "klook｜吉隆坡機場快線 KLIA Ekspres", "url": "" }
+            { "text": "官方網站｜吉隆坡機場快線 KLIA Ekspres", "url": "https://www.kliaekspres.com/" },
+            { "text": "agoda｜KLIA Ekspres", "url": "https://afflink.one/s/AnorF" },
+            { "text": "trip.com｜KLIA Ekspres", "url": "https://afflink.one/s/BbnY7" },
+            { "text": "kkday｜KLIA Ekspres", "url": "https://afflink.one/s/IeJFA" },
+            { "text": "klook｜KLIA Ekspres", "url": "https://onelink.one/s/0vaLA" }
           ]
         },
         {
@@ -353,7 +354,10 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點「海南白咖啡 / 摻（咖啡加茶）」配酥脆咖椰牛油烤吐司、海南雞飯或咖哩叻沙麵。",
           "foodPolicy": "• 提供中英文圖文菜單，支援現金與信用卡。\n• 連鎖茶室另收服務費與稅金。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜家鄉海南咖啡", "url": "https://www.instagram.com/hometownhainancoffee/" },
+            { "text": "facebook｜家鄉海南咖啡", "url": "https://www.facebook.com/hometownhainancoffee" }
+          ]
         },
         {
           "id": "d1-ch4",
@@ -409,9 +413,7 @@
           "intro": "馬來西亞西海岸最實用的跨城電動列車，串聯吉隆坡中央車站與怡保等主要城市，車程約 2 至 2.5 小時，免去高速公路塞車與拉車奔波。雖然速度不像高鐵那樣飛快、普通座空間也偏精巧，但車廂乾淨準點，出站就在市中心，是跨城移動最輕鬆穩妥的選擇。",
           "note": "• 購票與進站：熱門時段與週末車票極易售罄，建議提前線上預訂並將電子車票 QR Code 截圖備用；剪票閘口於發車前 5 分鐘準時關閉，務必提早 20–30 分鐘抵達車站候車。\n• 搭乘體感：車廂冷氣出了名地強，隨身一定要帶薄外套；普通座採固定方向排列，部分座位背對行進方向，容易暈車者選位時可多留意。\n• 行李與餐飲：大型行李箱須放於車廂前後的置物區，滿載班次空間有限，建議提早排隊上車；列車中段設有簡餐吧檯可購買咖啡與簡易熱食。",
           "affiliateLinks": [
-            { "text": "官方網站｜KTMB ETS 線上訂票", "url": "https://online.ktmb.com.my/" },
-            { "text": "kkday｜KTMB ETS 電動列車", "url": "" },
-            { "text": "klook｜KTMB ETS 電動列車", "url": "" }
+            { "text": "官方網站｜馬來亞鐵道電動列車服務 Electric Train Service（ETS）", "url": "https://www.ktmb.com.my/ets.html" }
           ]
         },
         {
@@ -463,7 +465,9 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】招牌冰白咖啡奶香滑順不焦苦，必搭現烤千層酥皮蛋撻、雞絲河粉與豬腸粉。",
           "foodPolicy": "• 傳統茶室規則：先找桌記桌號，飲品找茶室店員點，熟食直接向各檔口點餐並於上桌時付現（備馬幣零錢）。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜南香茶餐室", "url": "https://www.instagram.com/namheongipoh/?locale=bz-hans&hl=am-et" }
+          ]
         },
         {
           "id": "d2-ch4",
@@ -584,9 +588,15 @@
           "intro": "名字本身就是一封寫給怡保的情書——馬來文「Sarang」是鳥巢，「Paloh」則是怡保的古稱「壩羅」。旅宿巧妙串起兩棟橫跨近百年的歷史老屋：大廳前身是百年金舖與當舖，主建築則是昔日霹靂州具代表性的老銀行，外牆至今仍保留四種語言的歷史招牌。團隊以當地回收舊木料、老屋瓦與古董家具細膩修復，並在中庭藏進一方鬧中取靜的水景花園，加上櫃檯親切如家的接待氛圍，讓老建築多了溫度；但老屋歲月感與各房型格局落差大，隔音與冷熱水等硬體表現仍無法與新穎連鎖飯店相比。",
           "note": "• 訂房平台：Booking.com。\n• 地址：16, Jalan Sultan Iskandar, 30000 Ipoh, Perak。\n• 房型挑選重點：每間房以在地鳥類命名且格局完全不同，大致分為「臨休羅街（部分帶閣樓閱讀角）」與「面向內院花園」兩類；大馬路車流聲明顯，淺眠者訂房時建議優先選擇面花園房型。\n• 報到與入住提醒：櫃檯接待表定至傍晚 18:00 左右（入住多為 14:00–18:00、退房 12:00 前），若晚於傍晚抵達務必提前通知旅宿安排。\n• 隱藏加分項：在出了名難停車的舊街場中，旅宿對面竟附設住客專屬免費車位（對包車或自駕極友善）；出門轉角就是老街咖啡館與壁畫區，入住時也可詢問櫃檯是否仍有鄰近合作咖啡店的餐飲折扣。",
           "affiliateLinks": [
-            { "text": "agoda｜薩朗柏羅傳承飯店", "url": "" },
-            { "text": "booking.com｜薩朗柏羅傳承飯店", "url": "" },
-            { "text": "trip.com｜薩朗柏羅傳承飯店", "url": "" }
+            { "text": "官方網站｜薩朗柏羅傳承飯店", "url": "https://sarangpaloh.com/" },
+            { "text": "agoda｜薩朗柏羅傳承飯店", "url": "https://afflink.one/s/A77Nb" },
+            { "text": "booking.com｜薩朗柏羅傳承飯店", "url": "https://onelink.one/s/notj5" },
+            { "text": "trip.com｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/o3LsU" },
+            { "text": "Hotels.com｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/ezvGZ" },
+            { "text": "Expedia｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/OifPP" },
+            { "text": "ezTravel｜薩朗柏羅傳承飯店", "url": "https://hotel.eztravel.com.tw/detail-ipoh-1375-3396912/sarang-paloh-heritage-stay/" },
+            { "text": "klook｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/JwIWN" },
+            { "text": "kkday｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/rsP44" }
           ]
         }
       ]
@@ -673,9 +683,10 @@
           "timetableUrl": "https://www.ipohworld.org/reservation/",
           "timetableLabel": "閒真別墅官方預約",
           "intro": "創立於 1893 年的百年客家錫礦家私人俱樂部，如今轉型為馬來西亞首座客家錫礦歷史博物館，是整個舊街場最有料、也最不流於觀光套路的文化景點。館內透過老物件與實景重現昔日富商名流在俱樂部內的娛樂日常（甚至直白還原當年的鴉片、賭博與風月文化），搭配生動幽默的專人導覽，一小時就能讀懂這座錫礦山城的起落。每天場次極少且導覽以英文為主，加上老建築樓梯陡峭無電梯，對行程彈性與長輩腿腳都有一定考驗。",
-          "note": "• 預約與場次：不接受隨性入內自由參觀，須事先至 IpohWorld 官網線上預約導覽時段；週一公休，週二至週日每日僅有 11:00、14:00、15:30 三個梯次（每場約 1 小時、限額約 25 人），行程務必先卡好時間並提早報到。\n• 費用與語言：散客免費參觀，導覽結束後可自由樂捐支持非營利館方維護（多數旅客會投入約 MYR10，商業旅行團則另計固定費用）；導覽以英文為主，部分時段或志工亦可能提供中文／粵語解說，建議預約時留意語言說明。\n• 動線與體感：室內有冷氣，排在正午或午後剛好能避開街區烈日；但百年老屋僅有陡峭木梯、無電梯與無障礙設施，同行若有長輩或行動不便者須斟酌評估。",
+          "note": "• 預約：不接受隨性入內自由參觀，須事先至 IpohWorld 官網線上預約導覽時段（活動日前一個月開放預約）。\n• 場次：週一公休，週二至週日每日僅有 11:00、14:00、15:30 三個梯次（每場約 1 小時、限額約 25 人），行程務必先卡好時間並提早報到。\n• 費用：散客免費參觀，導覽結束後可自由樂捐支持非營利館方維護（多數旅客會投入約 MYR10，商業旅行團則另計固定費用）。\n• 導覽語言：導覽以英文為主，部分時段或志工亦可能提供中文 / 粵語解說，建議預約時留意語言說明。\n• 動線與體感：室內有冷氣，排在正午或午後剛好能避開街區烈日；但百年老屋僅有陡峭木梯、無電梯與無障礙設施，同行若有長輩或行動不便者須斟酌評估。",
           "affiliateLinks": [
-            { "text": "官方網站｜閒真別墅線上預約", "url": "https://www.ipohworld.org/reservation/" }
+            { "text": "官方網站｜閒真別墅線上預約", "url": "https://www.ipohworld.org/reservation/" },
+            { "text": "facebook｜閒真別墅", "url": "https://www.facebook.com/IwHCPS/" }
           ]
         },
         {
@@ -698,7 +709,10 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】推薦蝶豆花椰漿飯配仁當雞、亞參叻沙與冰涼煎蕊（Cendol）。",
           "foodPolicy": "• 室內冷氣雅座，支援現金與信用卡 / 電子錢包。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜舊街場回憶餐廳", "url": "https://www.instagram.com/memoriesipoh/" },
+            { "text": "facebook｜舊街場回憶餐廳", "url": "https://www.facebook.com/p/Memories-Ipoh-by-Morel-Restaurant-100083185959683/" }
+          ]
         },
         {
           "id": "d3-ch6",
@@ -718,7 +732,9 @@
           "intro": "緊鄰閒真別墅旁的復古老宅，是馬來西亞家喻戶曉的「何人可涼茶」創辦人何繼昌博士於 1940 年代起家的故居。館內重現昔日炒茶廚房、草本配方與南洋華人白手起家的創業故事，不僅免費參觀、有冷氣可吹，工作人員解說親切，逛完還能免費試喝多款涼茶，且完全沒有強迫推銷感。本質屬單一品牌的企業故事館、展區不大，加上採人數控管、關門時間偏早且老宅須上下樓梯，適合當作舊街場散步時輕鬆納涼補水的 40 分鐘順遊小站。",
           "note": "• 預約與開放時間：免費入場但管制人流，強烈建議提前至官網線上預約（平日現場偶有餘額可登記，但週末與尖峰時段易滿）；週一公休，週二至週日僅開放 10:00–16:00，建議預留 30–45 分鐘。\n• 試飲與限定伴手禮：導覽尾聲可在樓下免費試喝數款經典草本涼茶，一樓另售博物館限定的復古老屋造型禮盒，不買也不會有壓力。\n• 動線與設施提醒：就位在閒真別墅正隔壁，兩處同樣週一公休且皆需預約，排在一起串聯最順路；老建築沒有電梯與無障礙入口，同行若有行動不便長輩需斟酌樓梯動線。",
           "affiliateLinks": [
-            { "text": "官方網站｜何人可博物館", "url": "https://hoyanhor.com/museum/" }
+            { "text": "官方網站｜何人可博物館", "url": "https://hyhmuseum.com/" },
+            { "text": "instagram｜何人可博物館", "url": "https://www.instagram.com/hyhmuseum/" },
+            { "text": "facebook｜何人可博物館", "url": "https://www.facebook.com/HYHMuseum" }
           ]
         },
         {
@@ -757,7 +773,10 @@
           "timetableLabel": "Pos Malaysia 官方網站",
           "intro": "位在怡保火車站旁的霹靂州總郵局，對旅人來說最大價值就是順路買郵票、寄一張蓋上怡保郵戳的明信片回家，同時能在冷氣房裡稍作喘息。別把它和一旁百年的白色殖民風舊郵局搞混——這棟是純粹服務在地日常的現代機能型郵局，外觀平實、沒有觀光看點；加上現場同時處理繳費、路稅與包裹等業務，尖峰時段抽號排隊速度與櫃檯節奏都偏隨緣，屬於務實解任務的一站。",
           "note": "• 寄明信片實務：寄往台灣的標準尺寸國際明信片郵資相當親民（Pos Malaysia 表定每張 MYR0.90，若為異形或超大尺寸須以現場計費為準）；地址加上「TAIWAN」與「AIR MAIL」最保險，一般航空明信片寄達時間較難捉摸，多需 2–4 週不等。\n• 營業時間與排隊：週一至週五 08:30–17:30、週六僅營業至 13:00，週日與國定假日公休；平日午間或月底辦理在地業務人潮較多，抽號碼牌辦理建議預留 20–30 分鐘緩衝。\n• 順遊與設施：距離怡保火車站僅幾分鐘步程，非常適合排在舊街場散步尾聲或搭 ETS 列車前順路前往；館內有冷氣與洗手間，亦支援刷卡與感應支付，郵局建築旁還有連鎖咖啡店可順便買杯飲料等車。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜怡保總郵局", "url": "https://www.instagram.com/pos4you/" },
+            { "text": "facebook｜怡保總郵局", "url": "https://www.facebook.com/posmalaysia" }
+          ]
         },
         {
           "id": "d3-ch9",
@@ -777,9 +796,7 @@
           "intro": "怡保火車站素有「怡保泰姬瑪哈陵」美稱的百年英式殖民建築，建於 1917 年，純白拱門與圓頂外觀極具氣勢，至今仍是串聯吉隆坡與怡保的現役火車站，出站步行幾分鐘就能直達舊街場核心區，兼具地標顏值與交通實用性。外觀華麗但站內空間意外樸素精巧，不像大型樞紐站有商場可逛，僅有基本候車區與簡易餐飲小舖，樓上歷史悠久的大華酒店（Majestic Hotel）目前亦未對外開放，候車機能相對陽春。",
           "note": "• 搭車與動線：驗票閘門於發車前 5 分鐘準時關閉，建議至少提早 20–30 分鐘抵達候車；站內售票機與櫃檯採無現金支付（刷卡／電子支付），且熱門 ETS 班次易售罄，建議提前線上購票並截圖 QR Code。\n• 置物與設施：候車大廳左側靠近祈禱室的走廊設有行李置物櫃（小型 MYR5、大型 MYR10，須以現金兌換代幣且不找零）；站內備有洗手間、ATM、簡易咖啡小舖與無障礙動線，但尖峰時段候車座位易滿。\n• 拍照提醒：站前廣場開闊幾乎無遮蔭，正午極為曝曬且易逆光，建議趁早晨順光或夜晚點燈後拍建築全景；站門口可讓 Grab 直接停靠上下車，拉行李轉乘相當省力。",
           "affiliateLinks": [
-            { "text": "官方網站｜KTMB ETS 線上訂票", "url": "https://online.ktmb.com.my/" },
-            { "text": "kkday｜KTMB ETS 電動列車", "url": "" },
-            { "text": "klook｜KTMB ETS 電動列車", "url": "" }
+            { "text": "官方網站｜馬來亞鐵道電動列車服務 Electric Train Service（ETS）", "url": "https://www.ktmb.com.my/ets.html" }
           ]
         },
         {
