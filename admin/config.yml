@@ -389,14 +389,14 @@ collections:
                 name: "category"
                 widget: "select"
                 default: "網路通訊"
-                options: ["網路通訊", "穿搭保暖", "保養防護", "行李收納", "旅途小物"]
-              - label: "適用氣候 / 情境（可複選）"
+                options: ["網路通訊", "穿搭保暖", "保養防護", "行李收納", "旅途小物", "生活好物"]
+              - label: "使用情境（可複選）"
                 name: "climates"
                 widget: "select"
                 multiple: true
                 required: false
                 default: ["四季通用"]
-                options: ["四季通用", "寒冬雪國", "熱帶南洋", "長途飛行"]
+                options: ["四季通用", "寒冬雪國", "熱帶南洋", "長途飛行", "日常生活"]
               - {label: "⭐ 置頂精選（必帶推薦）", name: "featured", widget: "boolean", default: false, required: false}
               - {label: "📝 設為草稿（暫時隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
               - {label: "推薦星等 (1–5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 5, required: false}
