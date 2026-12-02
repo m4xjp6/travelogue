@@ -14,9 +14,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link rel="stylesheet" href="assets/site-header.css?v=20261202">
 
     <style>
-        /* === 【🎨 顏色修改】全站主色調 === */
+        /* === 【🎨 顏色修改】全站主色調（對齊 assets/site-header.css 暖奶茶色票） === */
         :root {
             --bg-color: #FDFBF7;          /* 手帳米白底色 */
             --accent-brown: #C4A99E;      /* 主題奶茶棕 */
@@ -32,28 +33,13 @@
 
         /* === 基礎版面與標題 === */
         body {
-            margin: 0 auto; padding: 32px 24px 104px; max-width: 1060px; box-sizing: border-box;
+            margin: 0; padding: 0 0 88px; box-sizing: border-box;
             font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
             background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased;
         }
-        h1, .section-title, .upcoming-title, .card-content h3 { font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark); }
-        h1 { text-align: center; font-size: 1.85rem; letter-spacing: 0.06em; margin: 0 0 18px; }
-
-        /* === 頂部七大導覽列 === */
-        .main-nav-tabs {
-            display: flex; justify-content: center; align-items: center; flex-wrap: nowrap;
-            gap: 10px; margin-bottom: 28px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; padding: 2px 4px 6px;
+        .section-title, .upcoming-title, .card-content h3 {
+            font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark);
         }
-        .main-nav-tabs::-webkit-scrollbar { display: none; }
-        .main-tab-btn {
-            font-family: inherit; flex: 0 0 auto; background: transparent; color: var(--text-main);
-            border: 1.5px solid transparent; padding: 9px 18px; border-radius: 24px;
-            font-size: 0.94rem; font-weight: 600; cursor: pointer; text-decoration: none;
-            white-space: nowrap; transition: all 0.2s ease;
-        }
-        .main-tab-btn:hover { color: var(--accent-brown-dark); border-color: var(--border-soft); background: rgba(245, 239, 230, 0.5); }
-        .main-tab-btn.active { background: var(--accent-brown); color: #fff; border-color: var(--accent-brown); box-shadow: 0 4px 12px rgba(196, 169, 158, 0.42); font-weight: 700; }
 
         .tab-view-panel { display: none; animation: fadeIn 0.25s ease; }
         .tab-view-panel.active { display: block; }
@@ -65,7 +51,10 @@
         }
         .section-title { font-size: 1.3rem; margin: 0; }
         .header-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-        .trip-switcher { display: none; padding: 4px 10px; border-radius: 10px; border: 1px solid var(--accent-brown); font-size: 0.82rem; color: var(--text-main); background: #fff; }
+        .trip-switcher {
+            display: none; padding: 4px 10px; border-radius: 10px;
+            border: 1px solid var(--accent-brown); font-size: 0.82rem; color: var(--text-main); background: #fff;
+        }
         .dest-clock-pill {
             background: var(--callout-bg); border: 1px solid var(--border-soft); color: var(--accent-brown-dark);
             padding: 5px 14px; border-radius: 20px; font-size: 0.85rem; font-weight: 600;
@@ -73,9 +62,15 @@
 
         /* === 未來旅程倒數與動態天氣插畫 === */
         .upcoming-container { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-        .upcoming-main-card { background: #fff; border: 2px solid var(--accent-brown); border-radius: 18px; overflow: hidden; box-shadow: 0 6px 22px rgba(196, 169, 158, 0.18); }
+        .upcoming-main-card {
+            background: #fff; border: 2px solid var(--accent-brown); border-radius: 18px;
+            overflow: hidden; box-shadow: 0 6px 22px rgba(196, 169, 158, 0.18);
+        }
 
-        .upcoming-illustration { position: relative; width: 100%; height: 165px; border-bottom: 1.5px solid var(--border-soft); overflow: hidden; transition: background 0.6s ease; }
+        .upcoming-illustration {
+            position: relative; width: 100%; height: 165px;
+            border-bottom: 1.5px solid var(--border-soft); overflow: hidden; transition: background 0.6s ease;
+        }
         .upcoming-illustration.weather-sunny  { background: linear-gradient(180deg, #EDE2D5 0%, #FDFBF7 100%); }
         .upcoming-illustration.weather-cloudy { background: linear-gradient(180deg, #E2DFDB 0%, #F7F4F0 100%); }
         .upcoming-illustration.weather-rainy  { background: linear-gradient(180deg, #CED6DC 0%, #ECEAE6 100%); }
@@ -83,8 +78,14 @@
         .upcoming-illustration.weather-night  { background: linear-gradient(180deg, #3E4A59 0%, #6E7B8B 100%); }
         .upcoming-illustration svg { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
 
-        .illustration-badges { position: absolute; top: 10px; left: 12px; right: 12px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-        .upcoming-status-badge { background: rgba(166, 137, 124, 0.92); color: #fff; padding: 4px 12px; border-radius: 20px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+        .illustration-badges {
+            position: absolute; top: 10px; left: 12px; right: 12px; z-index: 5;
+            display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        }
+        .upcoming-status-badge {
+            background: rgba(166, 137, 124, 0.92); color: #fff; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.78rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+        }
         .live-weather-pill {
             background: rgba(255, 255, 255, 0.92); color: var(--text-main);
             border: 1px solid var(--border-soft); padding: 4px 12px; border-radius: 20px;
@@ -108,7 +109,10 @@
         /* 倒數卡片內容 */
         .upcoming-body { padding: 18px 22px 20px; }
         .upcoming-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-        .up-tag { padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600; border: 1.5px solid var(--accent-brown); background: #F9EBE6; color: var(--accent-brown-dark); }
+        .up-tag {
+            padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+            border: 1.5px solid var(--accent-brown); background: #F9EBE6; color: var(--accent-brown-dark);
+        }
         .up-tag.members { background: var(--accent-sage); color: var(--text-main); border-color: #B8C9B4; }
         .upcoming-title { font-size: 1.45rem; margin: 0 0 4px; }
         .upcoming-subtitle { font-size: 0.88rem; color: var(--text-light); margin: 0 0 14px; line-height: 1.5; }
@@ -120,16 +124,26 @@
         .countdown-note { font-size: 0.82rem; color: var(--text-light); margin: 0; }
 
         /* 行前備忘卡與按鈕 */
-        .memo-card { background: linear-gradient(135deg, #F9EFEA 0%, #F5EFE6 100%); border: 1.5px solid var(--accent-brown); border-radius: 16px; padding: 16px 20px; }
-        .memo-card-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
-        .memo-badge { background: var(--accent-brown); color: #fff; padding: 3px 12px; border-radius: 16px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; flex-shrink: 0; }
+        .memo-card {
+            background: linear-gradient(135deg, #F9EFEA 0%, #F5EFE6 100%);
+            border: 1.5px solid var(--accent-brown); border-radius: 16px; padding: 16px 20px;
+        }
+        .memo-card-header {
+            display: flex; justify-content: space-between; align-items: center;
+            flex-wrap: wrap; gap: 8px; margin-bottom: 10px;
+        }
+        .memo-badge {
+            background: var(--accent-brown); color: #fff; padding: 3px 12px;
+            border-radius: 16px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; flex-shrink: 0;
+        }
         .memo-vehicle { font-size: 0.85rem; font-weight: 600; color: var(--text-main); }
         .memo-list { font-size: 0.88rem; line-height: 1.7; }
 
         .upcoming-action-btn {
             display: inline-flex; align-items: center; justify-content: center; gap: 6px;
             background: #fff; color: var(--accent-brown-dark); border: 1.5px solid var(--accent-brown);
-            padding: 12px 18px; border-radius: 14px; text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: all 0.2s;
+            padding: 12px 18px; border-radius: 14px; text-decoration: none;
+            font-size: 0.92rem; font-weight: 600; transition: all 0.2s;
         }
         .upcoming-action-btn:hover { background: var(--accent-brown); color: #fff; }
         .secondary-pill-btn {
@@ -140,7 +154,10 @@
         .secondary-pill-btn:hover { background: var(--accent-pink); color: #fff; }
 
         /* === 歸檔書櫃與地區篩選器 === */
-        .filter-section { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-soft); }
+        .filter-section {
+            display: flex; flex-direction: column; align-items: center; gap: 12px;
+            margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-soft);
+        }
         .filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
         #country-filters { display: none; padding-top: 4px; }
         .filter-btn, .country-btn {
@@ -151,15 +168,25 @@
         .country-btn { padding: 5px 14px; font-size: 0.85rem; }
         .filter-btn.active, .country-btn.active { background: var(--accent-brown); color: #fff; }
 
-        .callout { padding: 14px 20px; border-radius: 10px; margin-bottom: 28px; font-size: 0.92rem; background: var(--callout-bg); border-left: 4px solid var(--accent-brown); line-height: 1.6; }
+        .callout {
+            padding: 14px 20px; border-radius: 10px; margin-bottom: 28px;
+            font-size: 0.92rem; background: var(--callout-bg); border-left: 4px solid var(--accent-brown); line-height: 1.6;
+        }
         .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
         .grid-container.single-card { grid-template-columns: minmax(0, 560px); justify-content: center; }
 
-        .trip-card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 18px rgba(196, 169, 158, 0.18); transition: transform 0.3s; text-decoration: none; color: var(--text-main); display: block; }
+        .trip-card {
+            background: #fff; border-radius: 14px; overflow: hidden;
+            box-shadow: 0 4px 18px rgba(196, 169, 158, 0.18); transition: transform 0.3s;
+            text-decoration: none; color: var(--text-main); display: block;
+        }
         .trip-card[data-status="draft"] { display: none !important; }
         .trip-card:hover { transform: translateY(-5px); }
         .cover-collage { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; aspect-ratio: 9 / 4; }
-        .cover-collage div { border-right: 2px solid #fff; background: var(--accent-brown); overflow: hidden; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem; }
+        .cover-collage div {
+            border-right: 2px solid #fff; background: var(--accent-brown); overflow: hidden;
+            display: flex; align-items: center; justify-content: center; color: #fff; font-size: 0.85rem;
+        }
         .cover-collage div:last-child { border-right: none; }
         .cover-collage img { width: 100%; height: 100%; object-fit: cover; display: block; }
         .card-content { padding: 20px 24px; }
@@ -169,271 +196,270 @@
         tr:last-child th, tr:last-child td { border-bottom: none; }
         th { color: var(--text-light); width: 22%; font-weight: 500; }
 
-        /* 空狀態框與懸浮管理鈕 */
-        .status-empty-box { text-align: center; padding: 48px 24px; background: #fff; border: 1.5px dashed var(--accent-brown); border-radius: 18px; color: var(--text-light); max-width: 620px; margin: 12px auto; }
+        .status-empty-box {
+            text-align: center; padding: 48px 24px; background: #fff;
+            border: 1.5px dashed var(--accent-brown); border-radius: 18px;
+            color: var(--text-light); max-width: 620px; margin: 12px auto;
+        }
         .empty-title { font-weight: 700; color: var(--accent-brown-dark); font-size: 1.05rem; margin: 8px 0 6px; }
         .empty-desc { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.6; }
         .empty-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 
-        .admin-fab {
-            position: fixed; bottom: 24px; right: 24px; z-index: 1000;
-            background: rgba(196, 169, 158, 0.94); backdrop-filter: blur(6px);
-            color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 30px;
-            font-size: 0.88rem; font-weight: 600; box-shadow: 0 4px 14px rgba(196, 169, 158, 0.45);
-            transition: transform 0.2s, background 0.2s;
-        }
-        .admin-fab:hover { background: var(--accent-brown-dark); transform: translateY(-2px); }
-
         /* === 手機版響應式優化 === */
         @media (max-width: 768px) {
-            body { padding: 18px 14px 116px; }
-            h1 { font-size: 1.42rem; }
-            .main-nav-tabs { justify-content: flex-start; gap: 6px; margin: 0 -14px 20px; padding: 2px 14px 6px; }
-            .main-tab-btn { padding: 8px 14px; font-size: 0.86rem; text-align: center; }
+            body { padding: 0 0 72px; }
             .illustration-badges { top: 8px; left: 8px; right: 8px; gap: 6px; }
             .upcoming-status-badge, .live-weather-pill { font-size: 0.72rem; padding: 3px 8px; }
             .memo-card { padding: 14px 16px; }
             .memo-card-header { flex-direction: column; align-items: flex-start; gap: 6px; }
             .upcoming-body { padding: 16px; }
             .grid-container { grid-template-columns: 1fr; }
-            .admin-fab { bottom: 16px; right: 14px; padding: 9px 15px; font-size: 0.82rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 【✏️ 文字修改】網站主標題 -->
-    <h1>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</h1>
-
-    <!-- 頂部七大導覽列 -->
-    <nav class="main-nav-tabs" aria-label="手帳主選單">
-        <a href="planner.html" class="main-tab-btn">漫遊提案</a>
-        <button type="button" class="main-tab-btn active" data-target="tab-upcoming">未來旅程</button>
-        <button type="button" class="main-tab-btn" data-target="tab-ongoing">旅途連載</button>
-        <button type="button" class="main-tab-btn" data-target="tab-completed">歸檔風景</button>
-        <a href="collection/" class="main-tab-btn">行旅集冊</a>
-        <a href="picks/" class="main-tab-btn">隨行選物</a>
-        <a href="watch/" class="main-tab-btn">旅價尋蹤</a>
-    </nav>
-
-    <!-- === 分頁 1：未來旅程 === -->
-    <section class="tab-view-panel active" id="tab-upcoming">
-        <div class="section-header-bar">
-            <h2 class="section-title">✈️ 未來旅程・期待倒數</h2>
-            <div class="header-tools">
-                <select id="upcoming-trip-switcher" class="trip-switcher"></select>
-                <div class="dest-clock-pill" id="dest-clock">當地時間讀取中…</div>
+    <!-- === 全站共用頂部導覽列（首頁本身不顯示 < 首頁） === -->
+    <header class="fl-site-header">
+        <div class="fl-header-inner">
+            <div class="fl-brand-group">
+                <div class="fl-brand-text">
+                    <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</h1>
+                    <div class="fl-site-sub">行旅足跡・倒數備忘・珍藏遊記</div>
+                </div>
             </div>
-        </div>
 
-        <div class="upcoming-container" id="upcoming-content-wrap">
-            <div class="upcoming-main-card">
-                <div class="upcoming-illustration weather-sunny" id="up-weather-stage">
-                    <div class="illustration-badges">
-                        <span class="upcoming-status-badge" id="up-status-badge">籌備倒數中</span>
-                        <span class="live-weather-pill" id="live-weather-pill" title="點擊切換天氣預覽">🌤️ 當地天氣連線中…</span>
+            <nav class="fl-nav-pills" aria-label="手帳主選單">
+                <a href="planner.html" class="fl-nav-link">漫遊提案</a>
+                <a href="brief/" class="fl-nav-link">行前備忘</a>
+                <button type="button" class="fl-nav-link active" data-target="tab-upcoming">未來旅程</button>
+                <button type="button" class="fl-nav-link" data-target="tab-ongoing">旅途連載</button>
+                <button type="button" class="fl-nav-link" data-target="tab-completed">歸檔風景</button>
+                <a href="collection/" class="fl-nav-link">行旅集冊</a>
+                <a href="picks/" class="fl-nav-link">隨行選物</a>
+                <a href="watch/" class="fl-nav-link">旅價尋蹤</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fl-page-main">
+        <!-- === 分頁 1：未來旅程 === -->
+        <section class="tab-view-panel active" id="tab-upcoming">
+            <div class="section-header-bar">
+                <h2 class="section-title">✈️ 未來旅程・期待倒數</h2>
+                <div class="header-tools">
+                    <select id="upcoming-trip-switcher" class="trip-switcher"></select>
+                    <div class="dest-clock-pill" id="dest-clock">當地時間讀取中…</div>
+                </div>
+            </div>
+
+            <div class="upcoming-container" id="upcoming-content-wrap">
+                <div class="upcoming-main-card">
+                    <div class="upcoming-illustration weather-sunny" id="up-weather-stage">
+                        <div class="illustration-badges">
+                            <span class="upcoming-status-badge" id="up-status-badge">籌備倒數中</span>
+                            <span class="live-weather-pill" id="live-weather-pill" title="點擊切換天氣預覽">🌤️ 當地天氣連線中…</span>
+                        </div>
+                        <div class="weather-particles" id="weather-particles"></div>
+
+                        <!-- 繪本風動態天氣 SVG -->
+                        <svg viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="svg-sun-group" class="svg-sun-anim">
+                                <circle cx="95" cy="52" r="26" fill="#F3D999" opacity="0.35"/>
+                                <circle cx="95" cy="52" r="20" fill="#F3D999" opacity="0.95"/>
+                            </g>
+                            <g id="svg-moon-group" style="display:none;">
+                                <path d="M105 36 A20 20 0 1 0 122 65 A16 16 0 1 1 105 36 Z" fill="#F3D999" opacity="0.95"/>
+                            </g>
+                            <g id="svg-clouds-group" class="svg-cloud-anim" opacity="0.55">
+                                <path id="cloud-path-1" d="M68 68 C68 58 78 52 88 55 C94 46 110 46 116 55 C125 54 132 61 132 70 C132 78 124 82 115 82 L78 82 C71 82 68 76 68 68 Z" fill="#FFFFFF"/>
+                                <path id="cloud-path-2" d="M270 52 C270 43 279 38 288 41 C294 33 308 33 314 41 C322 40 328 46 328 54 C328 61 321 65 312 65 L280 65 C273 65 270 59 270 52 Z" fill="#FFFFFF" opacity="0.85"/>
+                            </g>
+                            <path id="svg-hill" d="M0 155 Q150 120 320 150 T600 135 L600 180 L0 180 Z" fill="#D8E2D5" opacity="0.78"/>
+                            <path d="M180 155 L250 65 L320 155 Z" fill="#C4A99E" opacity="0.48"/>
+                            <path d="M225 97 L250 65 L275 97 L262 103 L250 93 L238 103 Z" fill="#FDFBF7"/>
+                            <g id="svg-rain-extras" style="display:none;">
+                                <ellipse cx="145" cy="166" rx="22" ry="3.5" fill="#9BB0C1" opacity="0.65"/>
+                                <ellipse cx="295" cy="168" rx="18" ry="3" fill="#9BB0C1" opacity="0.55"/>
+                                <path d="M286 144 C286 131 310 131 310 144 Z" fill="#D98A82" stroke="#7A6258" stroke-width="1.8"/>
+                                <line x1="298" y1="144" x2="298" y2="157" stroke="#7A6258" stroke-width="1.8"/>
+                            </g>
+                            <g id="svg-snow-extras" style="display:none;">
+                                <circle cx="150" cy="154" r="9" fill="#FFFFFF" stroke="#7A6258" stroke-width="1.8"/>
+                                <circle cx="150" cy="140" r="6.5" fill="#FFFFFF" stroke="#7A6258" stroke-width="1.8"/>
+                            </g>
+                            <rect x="420" y="75" width="38" height="80" rx="4" fill="#E5D1C7" stroke="#7A6258" stroke-width="2"/>
+                            <rect x="428" y="60" width="22" height="15" rx="2" fill="#F3D999" stroke="#7A6258" stroke-width="2"/>
+                            <line x1="439" y1="42" x2="439" y2="60" stroke="#7A6258" stroke-width="2.5"/>
+                            <g id="svg-tower-lights" opacity="0.35">
+                                <rect x="428" y="86" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                                <rect x="442" y="86" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                                <rect x="428" y="104" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                                <rect x="442" y="104" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                            </g>
+                            <path id="svg-headlight" d="M330 144 L292 135 L292 155 Z" fill="#FFF3B0" opacity="0"/>
+                            <rect x="330" y="132" width="68" height="24" rx="8" fill="#F3D999" stroke="#7A6258" stroke-width="2"/>
+                            <rect x="340" y="137" width="18" height="9" rx="2" fill="#FDFBF7" stroke="#7A6258" stroke-width="1.5"/>
+                            <rect x="364" y="137" width="18" height="9" rx="2" fill="#FDFBF7" stroke="#7A6258" stroke-width="1.5"/>
+                            <circle cx="346" cy="158" r="6" fill="#7A6258"/>
+                            <circle cx="382" cy="158" r="6" fill="#7A6258"/>
+                            <g transform="translate(145, 28)">
+                                <path d="M10 18 L52 12 C58 11 62 15 56 19 L14 25 Z" fill="#FDFBF7" stroke="#7A6258" stroke-width="2"/>
+                                <path d="M26 15 L18 4 L26 3 L38 14 Z" fill="#E5D1C7" stroke="#7A6258" stroke-width="1.8"/>
+                                <path d="M12 18 L6 9 L13 8 L18 17 Z" fill="#C4A99E" stroke="#7A6258" stroke-width="1.8"/>
+                            </g>
+                        </svg>
                     </div>
-                    <div class="weather-particles" id="weather-particles"></div>
 
-                    <!-- 繪本風動態天氣 SVG -->
-                    <svg viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g id="svg-sun-group" class="svg-sun-anim">
-                            <circle cx="95" cy="52" r="26" fill="#F3D999" opacity="0.35"/>
-                            <circle cx="95" cy="52" r="20" fill="#F3D999" opacity="0.95"/>
-                        </g>
-                        <g id="svg-moon-group" style="display:none;">
-                            <path d="M105 36 A20 20 0 1 0 122 65 A16 16 0 1 1 105 36 Z" fill="#F3D999" opacity="0.95"/>
-                        </g>
-                        <g id="svg-clouds-group" class="svg-cloud-anim" opacity="0.55">
-                            <path id="cloud-path-1" d="M68 68 C68 58 78 52 88 55 C94 46 110 46 116 55 C125 54 132 61 132 70 C132 78 124 82 115 82 L78 82 C71 82 68 76 68 68 Z" fill="#FFFFFF"/>
-                            <path id="cloud-path-2" d="M270 52 C270 43 279 38 288 41 C294 33 308 33 314 41 C322 40 328 46 328 54 C328 61 321 65 312 65 L280 65 C273 65 270 59 270 52 Z" fill="#FFFFFF" opacity="0.85"/>
-                        </g>
-                        <path id="svg-hill" d="M0 155 Q150 120 320 150 T600 135 L600 180 L0 180 Z" fill="#D8E2D5" opacity="0.78"/>
-                        <path d="M180 155 L250 65 L320 155 Z" fill="#C4A99E" opacity="0.48"/>
-                        <path d="M225 97 L250 65 L275 97 L262 103 L250 93 L238 103 Z" fill="#FDFBF7"/>
-                        <g id="svg-rain-extras" style="display:none;">
-                            <ellipse cx="145" cy="166" rx="22" ry="3.5" fill="#9BB0C1" opacity="0.65"/>
-                            <ellipse cx="295" cy="168" rx="18" ry="3" fill="#9BB0C1" opacity="0.55"/>
-                            <path d="M286 144 C286 131 310 131 310 144 Z" fill="#D98A82" stroke="#7A6258" stroke-width="1.8"/>
-                            <line x1="298" y1="144" x2="298" y2="157" stroke="#7A6258" stroke-width="1.8"/>
-                        </g>
-                        <g id="svg-snow-extras" style="display:none;">
-                            <circle cx="150" cy="154" r="9" fill="#FFFFFF" stroke="#7A6258" stroke-width="1.8"/>
-                            <circle cx="150" cy="140" r="6.5" fill="#FFFFFF" stroke="#7A6258" stroke-width="1.8"/>
-                        </g>
-                        <rect x="420" y="75" width="38" height="80" rx="4" fill="#E5D1C7" stroke="#7A6258" stroke-width="2"/>
-                        <rect x="428" y="60" width="22" height="15" rx="2" fill="#F3D999" stroke="#7A6258" stroke-width="2"/>
-                        <line x1="439" y1="42" x2="439" y2="60" stroke="#7A6258" stroke-width="2.5"/>
-                        <g id="svg-tower-lights" opacity="0.35">
-                            <rect x="428" y="86" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
-                            <rect x="442" y="86" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
-                            <rect x="428" y="104" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
-                            <rect x="442" y="104" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
-                        </g>
-                        <path id="svg-headlight" d="M330 144 L292 135 L292 155 Z" fill="#FFF3B0" opacity="0"/>
-                        <rect x="330" y="132" width="68" height="24" rx="8" fill="#F3D999" stroke="#7A6258" stroke-width="2"/>
-                        <rect x="340" y="137" width="18" height="9" rx="2" fill="#FDFBF7" stroke="#7A6258" stroke-width="1.5"/>
-                        <rect x="364" y="137" width="18" height="9" rx="2" fill="#FDFBF7" stroke="#7A6258" stroke-width="1.5"/>
-                        <circle cx="346" cy="158" r="6" fill="#7A6258"/>
-                        <circle cx="382" cy="158" r="6" fill="#7A6258"/>
-                        <g transform="translate(145, 28)">
-                            <path d="M10 18 L52 12 C58 11 62 15 56 19 L14 25 Z" fill="#FDFBF7" stroke="#7A6258" stroke-width="2"/>
-                            <path d="M26 15 L18 4 L26 3 L38 14 Z" fill="#E5D1C7" stroke="#7A6258" stroke-width="1.8"/>
-                            <path d="M12 18 L6 9 L13 8 L18 17 Z" fill="#C4A99E" stroke="#7A6258" stroke-width="1.8"/>
-                        </g>
-                    </svg>
-                </div>
+                    <div class="upcoming-body">
+                        <div class="upcoming-tags">
+                            <span class="up-tag" id="up-route-tag">吉隆坡・怡保・馬六甲・新加坡</span>
+                            <span class="up-tag members" id="up-member-tag">春季漫旅・11天10夜</span>
+                        </div>
+                        <h3 class="upcoming-title" id="up-title">南洋雙星春季漫旅</h3>
+                        <p class="upcoming-subtitle" id="up-date-text">2027.04.07 (三) — 2027.04.17 (六) ・ 怡保舊街場、又見馬六甲、星耀樟宜</p>
 
-                <div class="upcoming-body">
-                    <div class="upcoming-tags">
-                        <span class="up-tag" id="up-route-tag">吉隆坡・怡保・馬六甲・新加坡</span>
-                        <span class="up-tag members" id="up-member-tag">春季漫旅・11天10夜</span>
+                        <div class="countdown-boxes">
+                            <div class="cd-box highlight"><span class="cd-num" id="cd-days">00</span><span class="cd-label">天</span></div>
+                            <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">時</span></div>
+                            <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">分</span></div>
+                            <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">秒</span></div>
+                        </div>
+                        <p class="countdown-note" id="up-note-text">距離展開 南洋雙星春季漫旅 倒數中</p>
                     </div>
-                    <h3 class="upcoming-title" id="up-title">南洋雙星春季漫旅</h3>
-                    <p class="upcoming-subtitle" id="up-date-text">2027.04.07 (三) — 2027.04.17 (六) ・ 怡保舊街場、又見馬六甲、星耀樟宜</p>
+                </div>
 
-                    <div class="countdown-boxes">
-                        <div class="cd-box highlight"><span class="cd-num" id="cd-days">00</span><span class="cd-label">天</span></div>
-                        <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">時</span></div>
-                        <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">分</span></div>
-                        <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">秒</span></div>
+                <div class="memo-card">
+                    <div class="memo-card-header">
+                        <span class="memo-badge">🧳 行前備忘</span>
+                        <span class="memo-vehicle" id="up-vehicle-tag">ETS 電動列車・跨國包車慢旅</span>
                     </div>
-                    <p class="countdown-note" id="up-note-text">距離展開 南洋雙星春季漫旅 倒數中</p>
+                    <div class="memo-list" id="up-memo-list">
+- <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內線上申報）。<br>
+- <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。
+                    </div>
+                </div>
+
+                <a href="journal/?trip=malaysia_2027&view=itinerary" class="upcoming-action-btn" id="up-link-btn">
+                    📅 查看行程安排 ➔
+                </a>
+            </div>
+        </section>
+
+        <!-- === 分頁 2：旅途連載 === -->
+        <section class="tab-view-panel" id="tab-ongoing">
+            <div class="section-header-bar">
+                <h2 class="section-title">🚃 旅途連載・即時手帳</h2>
+            </div>
+            <div id="ongoing-container">
+                <div class="status-empty-box" id="ongoing-empty">
+                    <div style="font-size:2rem;">🍵</div>
+                    <div class="empty-title">目前沒有進行中的旅程</div>
+                    <p class="empty-desc">
+                        下一趟「<span id="ongoing-next-name">南洋雙星春季漫旅</span>」將於 <span id="ongoing-next-date">2027/04/07</span> 出發，屆時自動切換為旅途實戰模式。
+                    </p>
+                    <div class="empty-actions">
+                        <button type="button" class="secondary-pill-btn" onclick="switchMainTab('tab-upcoming')">查看出發倒數</button>
+                        <button type="button" class="secondary-pill-btn" onclick="switchMainTab('tab-completed')">瀏覽歸檔手帳</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === 分頁 3：歸檔風景（依 data/*.json 的 isDraft 控制顯示） === -->
+        <section class="tab-view-panel" id="tab-completed">
+            <div class="section-header-bar">
+                <h2 class="section-title">🎞️ 歸檔風景・珍藏回憶</h2>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-row" id="continent-filters">
+                    <button type="button" class="filter-btn active" data-continent="ALL">全部</button>
+                    <button type="button" class="filter-btn" data-continent="亞洲">亞洲</button>
+                    <button type="button" class="filter-btn" data-continent="歐洲">歐洲</button>
+                    <button type="button" class="filter-btn" data-continent="北美洲">北美洲</button>
+                    <button type="button" class="filter-btn" data-continent="非洲">非洲</button>
+                    <button type="button" class="filter-btn" data-continent="南美洲">南美洲</button>
+                    <button type="button" class="filter-btn" data-continent="大洋洲">大洋洲</button>
+                    <button type="button" class="filter-btn" data-continent="南極洲">南極洲</button>
+                </div>
+                <div class="filter-row" id="country-filters">
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="台灣">台灣</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="日本">日本</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="韓國">韓國</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="香港">香港</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="中國">中國</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="馬來西亞">馬來西亞</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="新加坡">新加坡</button>
                 </div>
             </div>
 
-            <div class="memo-card">
-                <div class="memo-card-header">
-                    <span class="memo-badge">🧳 行前備忘</span>
-                    <span class="memo-vehicle" id="up-vehicle-tag">ETS 電動列車・跨國包車慢旅</span>
-                </div>
-                <div class="memo-list" id="up-memo-list">
-                    • <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內線上申報）。<br>
-                    • <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。
-                </div>
+            <div class="callout">
+                <strong>📚 總覽：</strong>點擊上方洲別可展開國家篩選，點選卡片即可開啟互動地圖手帳。
             </div>
 
-            <a href="journal/?trip=malaysia_2027&view=itinerary" class="upcoming-action-btn" id="up-link-btn">
-                📅 查看行程安排 ➔
-            </a>
-        </div>
-    </section>
+            <!-- 【✏️ 文字修改】歸檔旅程卡片（封面照存於 Cloudflare R2 各旅程 cover/） -->
+            <div class="grid-container" id="cards-grid">
+                <a href="journal/?trip=malaysia_2027" class="trip-card"
+                   data-trip-id="malaysia_2027" data-continent="亞洲" data-country="馬來西亞,新加坡"
+                   data-start="2027-04-07" data-end="2027-04-17">
+                    <div class="cover-collage">
+                        <div><img data-r2-src="my-malaysia-2027/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
+                        <div><img data-r2-src="my-malaysia-2027/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
+                        <div><img data-r2-src="my-malaysia-2027/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>南洋雙星春季漫旅</h3>
+                        <table>
+                            <tr><th>日期</th><td>2027/04/07 — 04/17 (11天10夜)</td></tr>
+                            <tr><th>重點</th><td>怡保舊街場、又見馬六甲、星耀樟宜</td></tr>
+                            <tr><th>季節</th><td>2027 春季</td></tr>
+                        </table>
+                    </div>
+                </a>
 
-    <!-- === 分頁 2：旅途連載 === -->
-    <section class="tab-view-panel" id="tab-ongoing">
-        <div class="section-header-bar">
-            <h2 class="section-title">🚃 旅途連載・即時手帳</h2>
-        </div>
-        <div id="ongoing-container">
-            <div class="status-empty-box" id="ongoing-empty">
-                <div style="font-size:2rem;">🍵</div>
-                <div class="empty-title">目前沒有進行中的旅程</div>
-                <p class="empty-desc">
-                    下一趟「<span id="ongoing-next-name">南洋雙星春季漫旅</span>」將於 <span id="ongoing-next-date">2027/04/07</span> 出發，屆時自動切換為旅途實戰模式。
-                </p>
-                <div class="empty-actions">
-                    <button type="button" class="secondary-pill-btn" onclick="switchMainTab('tab-upcoming')">查看出發倒數</button>
-                    <button type="button" class="secondary-pill-btn" onclick="switchMainTab('tab-completed')">瀏覽歸檔手帳</button>
-                </div>
+                <a href="journal/?trip=yilan_2026" class="trip-card"
+                   data-trip-id="yilan_2026" data-continent="亞洲" data-country="台灣"
+                   data-start="2026-09-25" data-end="2026-09-28">
+                    <div class="cover-collage">
+                        <div><img data-r2-src="tw-yilan-2026/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
+                        <div><img data-r2-src="tw-yilan-2026/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
+                        <div><img data-r2-src="tw-yilan-2026/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>台灣宜蘭秋季漫旅</h3>
+                        <table>
+                            <tr><th>天數</th><td>4 天 3 夜</td></tr>
+                            <tr><th>重點</th><td>蘭陽博物館、張美阿嬤農場、國立傳統藝術中心</td></tr>
+                            <tr><th>季節</th><td>2026 秋季</td></tr>
+                        </table>
+                    </div>
+                </a>
+
+                <a href="journal/?trip=tohoku_2026" class="trip-card"
+                   data-trip-id="tohoku_2026" data-continent="亞洲" data-country="日本"
+                   data-start="2026-01-09" data-end="2026-01-17">
+                    <div class="cover-collage">
+                        <div><img data-r2-src="jp-tohoku-2026/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
+                        <div><img data-r2-src="jp-tohoku-2026/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
+                        <div><img data-r2-src="jp-tohoku-2026/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>日本東北冬季漫旅</h3>
+                        <table>
+                            <tr><th>天數</th><td>9 天 8 夜</td></tr>
+                            <tr><th>重點</th><td>藏王樹冰、銀山溫泉、狐狸村</td></tr>
+                            <tr><th>季節</th><td>2026 冬季</td></tr>
+                        </table>
+                    </div>
+                </a>
             </div>
-        </div>
-    </section>
 
-    <!-- === 分頁 3：歸檔風景（依 data/*.json 的 isDraft 控制顯示） === -->
-    <section class="tab-view-panel" id="tab-completed">
-        <div class="section-header-bar">
-            <h2 class="section-title">🎞️ 歸檔風景・珍藏回憶</h2>
-        </div>
-
-        <div class="filter-section">
-            <div class="filter-row" id="continent-filters">
-                <button type="button" class="filter-btn active" data-continent="ALL">全部</button>
-                <button type="button" class="filter-btn" data-continent="亞洲">亞洲</button>
-                <button type="button" class="filter-btn" data-continent="歐洲">歐洲</button>
-                <button type="button" class="filter-btn" data-continent="北美洲">北美洲</button>
-                <button type="button" class="filter-btn" data-continent="非洲">非洲</button>
-                <button type="button" class="filter-btn" data-continent="南美洲">南美洲</button>
-                <button type="button" class="filter-btn" data-continent="大洋洲">大洋洲</button>
-                <button type="button" class="filter-btn" data-continent="南極洲">南極洲</button>
+            <div id="empty-state" class="status-empty-box" style="display:none;">
+                ✨ 這個地區的手帳正在醞釀中，敬請期待下一段旅程！
             </div>
-            <div class="filter-row" id="country-filters">
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="台灣">台灣</button>
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="日本">日本</button>
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="韓國">韓國</button>
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="香港">香港</button>
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="中國">中國</button>
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="馬來西亞">馬來西亞</button>
-                <button type="button" class="country-btn" data-continent="亞洲" data-country="新加坡">新加坡</button>
-            </div>
-        </div>
-
-        <div class="callout">
-            <strong>📚 總覽：</strong>點擊上方洲別可展開國家篩選，點選卡片即可開啟互動地圖手帳。
-        </div>
-
-        <!-- 【✏️ 文字修改】歸檔旅程卡片（封面照存於 Cloudflare R2 各旅程 cover/） -->
-        <div class="grid-container" id="cards-grid">
-            <a href="journal/?trip=malaysia_2027" class="trip-card"
-               data-trip-id="malaysia_2027" data-continent="亞洲" data-country="馬來西亞,新加坡"
-               data-start="2027-04-07" data-end="2027-04-17">
-                <div class="cover-collage">
-                    <div><img data-r2-src="my-malaysia-2027/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
-                    <div><img data-r2-src="my-malaysia-2027/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
-                    <div><img data-r2-src="my-malaysia-2027/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
-                </div>
-                <div class="card-content">
-                    <h3>南洋雙星春季漫旅</h3>
-                    <table>
-                        <tr><th>日期</th><td>2027/04/07 — 04/17 (11天10夜)</td></tr>
-                        <tr><th>重點</th><td>怡保舊街場、又見馬六甲、星耀樟宜</td></tr>
-                        <tr><th>季節</th><td>2027 春季</td></tr>
-                    </table>
-                </div>
-            </a>
-
-            <a href="journal/?trip=yilan_2026" class="trip-card"
-               data-trip-id="yilan_2026" data-continent="亞洲" data-country="台灣"
-               data-start="2026-09-25" data-end="2026-09-28">
-                <div class="cover-collage">
-                    <div><img data-r2-src="tw-yilan-2026/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
-                    <div><img data-r2-src="tw-yilan-2026/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
-                    <div><img data-r2-src="tw-yilan-2026/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
-                </div>
-                <div class="card-content">
-                    <h3>台灣宜蘭秋季漫旅</h3>
-                    <table>
-                        <tr><th>天數</th><td>4 天 3 夜</td></tr>
-                        <tr><th>重點</th><td>蘭陽博物館、張美阿嬤農場、國立傳統藝術中心</td></tr>
-                        <tr><th>季節</th><td>2026 秋季</td></tr>
-                    </table>
-                </div>
-            </a>
-
-            <a href="journal/?trip=tohoku_2026" class="trip-card"
-               data-trip-id="tohoku_2026" data-continent="亞洲" data-country="日本"
-               data-start="2026-01-09" data-end="2026-01-17">
-                <div class="cover-collage">
-                    <div><img data-r2-src="jp-tohoku-2026/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
-                    <div><img data-r2-src="jp-tohoku-2026/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
-                    <div><img data-r2-src="jp-tohoku-2026/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
-                </div>
-                <div class="card-content">
-                    <h3>日本東北冬季漫旅</h3>
-                    <table>
-                        <tr><th>天數</th><td>9 天 8 夜</td></tr>
-                        <tr><th>重點</th><td>藏王樹冰、銀山溫泉、狐狸村</td></tr>
-                        <tr><th>季節</th><td>2026 冬季</td></tr>
-                    </table>
-                </div>
-            </a>
-        </div>
-
-        <div id="empty-state" class="status-empty-box" style="display:none;">
-            ✨ 這個地區的手帳正在醞釀中，敬請期待下一段旅程！
-        </div>
-    </section>
-
-    <a href="admin/" class="admin-fab">✏️ 管理手帳</a>
+        </section>
+    </main>
 
     <script>
         /* === 【⚙️ 功能設定】0. Cloudflare R2 媒體公開網址（結尾不加斜線） === */
@@ -450,11 +476,11 @@
 
         /* === 1. 頂部分頁切換與網址參數 === */
         function switchMainTab(targetId, shouldScroll = true) {
-            document.querySelectorAll('.main-tab-btn[data-target]').forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
+            document.querySelectorAll('.fl-nav-link[data-target]').forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
             document.querySelectorAll('.tab-view-panel').forEach(p => p.classList.toggle('active', p.id === targetId));
             if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        document.querySelectorAll('.main-tab-btn[data-target]').forEach(b => b.addEventListener('click', () => switchMainTab(b.dataset.target)));
+        document.querySelectorAll('.fl-nav-link[data-target]').forEach(b => b.addEventListener('click', () => switchMainTab(b.dataset.target)));
 
         const initTab = new URLSearchParams(location.search).get('tab');
         if (initTab && $(initTab)) switchMainTab(initTab, false);
@@ -492,7 +518,6 @@
             { key: 'night', label: '🌙 夜空預覽', temp: 25 }
         ];
 
-        // 自動探索 itinerary/ 內的未出發旅程
         async function discoverAllItineraryTrips() {
             const tripIds = new Set(['malaysia_2027', 'tohoku_2026']);
             document.querySelectorAll('.trip-card[data-trip-id]').forEach(el => tripIds.add(el.dataset.tripId));
@@ -524,7 +549,6 @@
                 const endDate = itin?.endDate || card?.dataset.end || fb.endDate || startDate;
                 if (!startDate || now > new Date(`${endDate}T23:59:59+08:00`)) continue;
 
-                // 跳過台灣出發點與航班站，抓取目的地首站座標
                 const allSpots = (itin?.days || []).flatMap(d => d.spots || []).filter(s => s.lat && s.lng);
                 const isTaiwan = s => s.lat >= 21.5 && s.lat <= 25.5 && s.lng >= 119.5 && s.lng <= 122.5;
                 const destSpot = allSpots.find(s => !isTaiwan(s) && s.transport !== 'flight') || allSpots.find(s => !isTaiwan(s)) || allSpots[0];
@@ -563,7 +587,6 @@
             renderActiveUpcomingTrip();
         }
 
-        // 套用天氣插畫與粒子動態
         function applyIllustrationWeather(mode, city, temp, desc, isPreview = false) {
             $('up-weather-stage').className = `upcoming-illustration weather-${mode}`;
             $('svg-sun-group').style.display = (mode === 'sunny' || mode === 'cloudy') ? 'block' : 'none';
@@ -606,7 +629,6 @@
             $('live-weather-pill').textContent = isPreview ? `${desc}（點擊切換）` : `${icons[mode] || '☀️'} ${city}：${temp}°C ${desc}`;
         }
 
-        // 抓取目的地即時天氣（Open-Meteo）
         async function fetchDestinationLiveWeather() {
             const { lat, lng, weatherCity } = activeUpcomingTrip;
             try {
@@ -642,7 +664,6 @@
             updateClockAndCountdown();
         }
 
-        // 即時時鐘、倒數計時與「旅途連載」自動切換
         function updateClockAndCountdown() {
             const now = new Date();
             const t = activeUpcomingTrip;
@@ -711,7 +732,6 @@
         const allCards = Array.from(document.querySelectorAll('.trip-card'));
         let currentContinent = 'ALL', currentCountry = null;
 
-        // 尚未出發的卡片先暫時隱藏
         const today = new Date();
         allCards.forEach(c => {
             if (c.dataset.start && new Date(`${c.dataset.start}T00:00:00`) > today) c.dataset.status = 'draft';
@@ -748,7 +768,6 @@
             $('empty-state').style.display = count === 0 ? 'block' : 'none';
         }
 
-        // 讀取 data/*.json 的 isDraft 欄位同步歸檔狀態
         async function syncCardsWithDataJson() {
             const now = new Date();
             await Promise.all(allCards.map(async card => {
@@ -789,7 +808,6 @@
             applyFilter();
         }));
 
-        /* === 4. Netlify 後台驗證自動跳轉 === */
         if (window.netlifyIdentity) {
             window.netlifyIdentity.on('init', user => {
                 if (!user) window.netlifyIdentity.on('login', () => { location.href = 'admin/'; });
@@ -800,7 +818,6 @@
             });
         }
 
-        /* === 啟動初始化 === */
         hydrateR2CoverImages();
         rebuildPublishedState();
         syncCardsWithDataJson();
