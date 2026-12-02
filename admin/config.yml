@@ -7,7 +7,7 @@ backend:
 media_folder: "media"
 public_folder: "media"
 
-# === 3. 三模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊） ===
+# === 3. 四模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物） ===
 collections:
   # =====================================================================
   # 模組 A：行程規劃、票券、花費與情報（itinerary/*.json）
@@ -361,3 +361,56 @@ collections:
               - {label: "手動點亮解鎖", name: "unlocked", widget: "boolean", default: true, required: false}
               - {label: "自訂徽章圖片", name: "badgeImage", widget: "string", required: false, hint: "填 R2 路徑（如 _stamps/JP-badge.png），留空自動生成國旗圓章"}
               - {label: "旅遊小語 / 備註", name: "note", widget: "text", required: false}
+
+  # =====================================================================
+  # 模組 D：隨行選物清單（picks/picks.json）
+  # =====================================================================
+  - name: "picks"
+    label: "🧳 隨行選物清單"
+    extension: "json"
+    format: "json"
+    files:
+      - name: "picks_data"
+        label: "隨行選物好物清單"
+        file: "picks/picks.json"
+        fields:
+          - {label: "頁面頂部簡介", name: "pageSubtitle", widget: "text", required: false}
+          - {label: "最後更新日期", name: "updatedAt", widget: "string", required: false, hint: "YYYY-MM-DD，如 2026-12-02"}
+          - label: "🎒 好物選品清單（可拖曳調整排序）"
+            name: "items"
+            widget: "list"
+            required: false
+            summary: "[{{fields.category}}] {{fields.name}} ｜ {{fields.brand}}"
+            fields:
+              - {label: "品項 ID（選填）", name: "id", widget: "string", required: false, hint: "英文代碼，如 pick-esim-jp"}
+              - {label: "品名", name: "name", widget: "string"}
+              - {label: "品牌 / 副標", name: "brand", widget: "string", required: false}
+              - label: "品項分類"
+                name: "category"
+                widget: "select"
+                default: "網路通訊"
+                options: ["網路通訊", "穿搭保暖", "保養防護", "行李收納", "旅途小物"]
+              - label: "適用氣候 / 情境（可複選）"
+                name: "climates"
+                widget: "select"
+                multiple: true
+                required: false
+                default: ["四季通用"]
+                options: ["四季通用", "寒冬雪國", "熱帶南洋", "長途飛行"]
+              - {label: "⭐ 置頂精選（必帶推薦）", name: "featured", widget: "boolean", default: false, required: false}
+              - {label: "📝 設為草稿（暫時隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
+              - {label: "推薦星等 (1–5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 5, required: false}
+              - {label: "參考價位帶", name: "priceRange", widget: "string", required: false, hint: "如 NT$ 250 – 650"}
+              - {label: "實拍圖片（R2 路徑或網址）", name: "image", widget: "string", required: false, hint: "填 R2 相對路徑（如 picks/esim.jpg）或完整網址，留空顯示分類圖卡"}
+              - {label: "實測旅程標籤", name: "testedTrip", widget: "string", required: false, hint: "如 日本東北實測、星馬常備"}
+              - {label: "對應遊記 tripId（選填）", name: "testedTripId", widget: "string", required: false, hint: "填入如 tohoku_2026 會自動變成可點擊跳轉的標籤"}
+              - {label: "實測心得", name: "summary", widget: "text", required: false}
+              - {label: "💡 使用小撇步 / 避雷提醒", name: "tips", widget: "text", required: false}
+              - label: "🔗 購買 / 分潤連結（可放多平台比價）"
+                name: "links"
+                widget: "list"
+                required: false
+                summary: "{{fields.label}}"
+                fields:
+                  - {label: "按鈕文字", name: "label", widget: "string", hint: "如 Klook 查看方案、官網購買"}
+                  - {label: "購買 / 分潤網址", name: "url", widget: "string"}
