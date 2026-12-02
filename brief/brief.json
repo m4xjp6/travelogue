@@ -1,0 +1,105 @@
+{
+  "pageSubtitle": "每次出國都要核對的通用清單（含旅遊保險），搭配各國入境申報、交通票券與相關網頁連動。",
+  "updatedAt": "2026-12-02",
+  "alwaysRequired": [
+    {
+      "id": "req-insurance",
+      "title": "旅遊平安險 ＆ 旅遊不便險",
+      "badge": "每次必保",
+      "desc": "出國前務必完成投保並留存保單號碼與海外急難救助專線；留意班機延誤、行李延誤/遺失與海外突發疾病醫療保障額度。"
+    },
+    {
+      "id": "req-passport",
+      "title": "護照效期 ＆ 證件備份",
+      "badge": "出發必核",
+      "desc": "多數國家要求護照效期須在入境日起算 6 個月以上；建議拍攝護照首頁、簽證/申報截圖與機票憑證存於雲端並印出紙本備查。"
+    },
+    {
+      "id": "req-payment",
+      "title": "外幣現金 ＆ 海外高回饋信用卡",
+      "badge": "每次必備",
+      "desc": "事先通知發卡銀行海外刷卡或設定預借現金密碼；隨身分散存放適量當地現鈔與備用卡，並留存掛失電話。"
+    },
+    {
+      "id": "req-power-meds",
+      "title": "行動電源 ＆ 個人常備藥品",
+      "badge": "隨身攜帶",
+      "desc": "行動電源須隨身攜帶不可託運，並確認容量標示清楚；備妥感冒/腸胃/止痛/暈車藥與個人處方藥，留意各國藥品攜帶規定。"
+    }
+  ],
+  "countries": [
+    {
+      "country": "日本",
+      "flagCode": "jp",
+      "tagline": "入境申報、交通 IC 卡、冬季雪地與賞楓提醒",
+      "checklist": [
+        {
+          "category": "入境申報",
+          "detail": "可提前填寫 Visit Japan Web 登錄入境審查與海關申報，產生 QR Code 截圖離線備用。"
+        },
+        {
+          "category": "交通與票券",
+          "detail": "iPhone 可預先於 Apple 錢包加入 Suica / PASMO / ICOCA 儲值；長途新幹線或指定席、熱門纜車建議提早預約。"
+        },
+        {
+          "category": "電壓與保暖",
+          "detail": "日本電壓 100V、雙孔扁插頭（A型）；冬春赴雪國或山區請備防風防水外套、冰爪與暖暖包。"
+        }
+      ],
+      "relatedLinks": [
+        { "label": "🧭 日本漫遊提案", "url": "../planner.html?planCountry=日本", "type": "internal" },
+        { "label": "🧳 日本實測選物", "url": "../picks/?q=日本", "type": "internal" },
+        { "label": "📖 日本東北手帳", "url": "../journal/?trip=tohoku_2026&view=itinerary", "type": "internal" },
+        { "label": "🌐 Visit Japan Web", "url": "https://www.vjw.digital.go.jp/", "type": "external" }
+      ]
+    },
+    {
+      "country": "馬來西亞",
+      "flagCode": "my",
+      "tagline": "MDAC 電子入境卡、宗教服裝規範與午後雷雨",
+      "checklist": [
+        {
+          "category": "入境申報",
+          "detail": "抵達馬來西亞前 3 天內（含抵達當日）須線上填寫 MDAC（Malaysia Digital Arrival Card），完成後留存確認畫面。"
+        },
+        {
+          "category": "服裝與預約",
+          "detail": "參觀清真寺、興都廟或黑風洞時衣著需端莊，避免無袖、短褲或短裙；特色館舍與體驗工坊建議提前預約。"
+        },
+        {
+          "category": "氣候與移動",
+          "detail": "全年炎熱、午後易有陣雨，建議安排室內景點於午後；跨城或長途列車請留意關閘時間並隨身帶薄外套防冷氣。"
+        }
+      ],
+      "relatedLinks": [
+        { "label": "🧭 馬來西亞漫遊提案", "url": "../planner.html?planCountry=馬來西亞", "type": "internal" },
+        { "label": "📖 南洋雙星行程", "url": "../journal/?trip=malaysia_2027&view=itinerary", "type": "internal" },
+        { "label": "🌐 馬來西亞 MDAC 官方", "url": "https://imigresen-online.imi.gov.my/mdac/main", "type": "external" }
+      ]
+    },
+    {
+      "country": "新加坡",
+      "flagCode": "sg",
+      "tagline": "SG Arrival Card、禁帶物品規範與冷氣/雨具",
+      "checklist": [
+        {
+          "category": "入境申報",
+          "detail": "抵達前 3 天內須線上填寫 SG Arrival Card（新加坡電子入境卡），並確認護照效期符合規定。"
+        },
+        {
+          "category": "禁帶與規範",
+          "detail": "嚴禁攜帶口香糖、電子菸及相關器具入境；熟食中心用餐後請配合歸還餐盤，搭車與地鐵可感應信用卡或交通卡。"
+        },
+        {
+          "category": "隨身物品",
+          "detail": "室內冷氣與戶外日照反差大，隨身攜帶折疊傘與薄外套；樟宜機場部分航廈採登機門前獨立安檢，請預留候機時間。"
+        }
+      ],
+      "relatedLinks": [
+        { "label": "🧭 新加坡漫遊提案", "url": "../planner.html?planCountry=新加坡", "type": "internal" },
+        { "label": "📖 南洋雙星行程", "url": "../journal/?trip=malaysia_2027&view=itinerary", "type": "internal" },
+        { "label": "🌐 SG Arrival Card 官方", "url": "https://eservices.ica.gov.sg/sgarrivalcard/", "type": "external" }
+      ]
+    }
+  ]
+}
