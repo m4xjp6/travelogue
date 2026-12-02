@@ -13,7 +13,8 @@
     { key: '穿搭保暖', label: '穿搭保暖', icon: '🧥', cls: 'cat-wear' },
     { key: '保養防護', label: '保養防護', icon: '🧴', cls: 'cat-care' },
     { key: '行李收納', label: '行李收納', icon: '🧳', cls: 'cat-pack' },
-    { key: '旅途小物', label: '旅途小物', icon: '🔌', cls: 'cat-gear' }
+    { key: '旅途小物', label: '旅途小物', icon: '🔌', cls: 'cat-gear' },
+    { key: '生活好物', label: '生活好物', icon: '🏡', cls: 'cat-life' }
   ];
 
   const CLIMATES = [
@@ -21,7 +22,8 @@
     { key: '四季通用', label: '🌿 四季通用' },
     { key: '寒冬雪國', label: '❄️ 寒冬雪國' },
     { key: '熱帶南洋', label: '☀️ 熱帶南洋' },
-    { key: '長途飛行', label: '✈️ 長途飛行' }
+    { key: '長途飛行', label: '✈️ 長途飛行' },
+    { key: '日常生活', label: '🏡 日常生活' }
   ];
 
   const state = {
