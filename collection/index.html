@@ -13,6 +13,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
 
     <style>
         /* === 【🎨 顏色修改】全站共用溫潤奶茶色調 === */
@@ -30,28 +31,11 @@
         }
 
         body {
-            margin: 0 auto; padding: 32px 24px 104px; max-width: 1060px; box-sizing: border-box;
+            margin: 0; padding: 0 0 72px; box-sizing: border-box;
             font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
             background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased;
         }
-        h1, .section-title, .passport-cover-title, .modal-title { font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark); }
-        h1 { text-align: center; font-size: 1.85rem; font-weight: 700; letter-spacing: 0.06em; margin: 0 0 18px; }
-
-        /* === 頂部七大導覽列 === */
-        .main-nav-tabs {
-            display: flex; justify-content: center; align-items: center; flex-wrap: nowrap;
-            gap: 10px; margin-bottom: 18px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            scrollbar-width: none; padding: 2px 4px 6px;
-        }
-        .main-nav-tabs::-webkit-scrollbar { display: none; }
-        .main-tab-btn {
-            font-family: inherit; flex: 0 0 auto; background: transparent; color: var(--text-main);
-            border: 1.5px solid transparent; padding: 9px 18px; border-radius: 24px;
-            font-size: 0.94rem; font-weight: 600; cursor: pointer; text-decoration: none;
-            white-space: nowrap; transition: all 0.2s ease;
-        }
-        .main-tab-btn:hover { color: var(--accent-brown-dark); border-color: var(--border-soft); background: rgba(245, 239, 230, 0.5); }
-        .main-tab-btn.active { background: var(--accent-brown); color: #fff; border-color: var(--accent-brown); box-shadow: 0 4px 12px rgba(196, 169, 158, 0.42); font-weight: 700; }
+        .section-title, .passport-cover-title, .modal-title { font-family: 'Noto Serif TC', serif; color: var(--accent-brown-dark); }
 
         /* === 行旅集冊三大分頁（國境足跡 ｜ 景點印記 ｜ 朱印巡禮） === */
         .collection-subnav-wrap { display: flex; justify-content: center; margin-bottom: 24px; }
@@ -317,20 +301,8 @@
         .similar-chip:hover { background: #D97724; color: #fff; border-color: #D97724; }
         .edit-footer { display: flex; justify-content: flex-end; gap: 8px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed #E5D9CC; flex-wrap: wrap; }
 
-        .admin-fab {
-            position: fixed; bottom: 24px; right: 24px; z-index: 1000;
-            background: rgba(196, 169, 158, 0.94); backdrop-filter: blur(6px);
-            color: #fff; text-decoration: none; padding: 11px 18px; border-radius: 30px;
-            font-size: 0.88rem; font-weight: 600; box-shadow: 0 4px 14px rgba(196, 169, 158, 0.45);
-            transition: transform 0.2s, background 0.2s;
-        }
-        .admin-fab:hover { background: var(--accent-brown-dark); transform: translateY(-2px); }
-
         @media (max-width: 768px) {
-            body { padding: 18px 14px 116px; }
-            h1 { font-size: 1.42rem; }
-            .main-nav-tabs { justify-content: flex-start; gap: 6px; margin: 0 -14px 14px; padding: 2px 14px 6px; }
-            .main-tab-btn { padding: 8px 14px; font-size: 0.86rem; text-align: center; }
+            body { padding: 0 0 60px; }
             .collection-tabs { width: 100%; justify-content: space-between; }
             .collection-tab { flex: 1; padding: 8px 8px; font-size: 0.83rem; letter-spacing: 0.03em; }
             .passport-hero-card { padding: 18px 16px; }
@@ -344,7 +316,6 @@
             .spot-svg-wrap { max-width: 138px; }
             .edit-form-grid { grid-template-columns: 1fr; }
             .edit-preview-row { flex-direction: column; text-align: center; }
-            .admin-fab { bottom: 16px; right: 14px; padding: 9px 15px; font-size: 0.82rem; }
         }
     </style>
 </head>
@@ -360,108 +331,121 @@
         </defs>
     </svg>
 
-    <h1>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</h1>
+    <!-- === 全站共用頂部導覽列 === -->
+    <header class="fl-site-header">
+        <div class="fl-header-inner">
+            <div class="fl-brand-group">
+                <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
+                <div class="fl-brand-text">
+                    <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</h1>
+                    <div class="fl-site-sub">國境足跡・景點印記・朱印巡禮</div>
+                </div>
+            </div>
 
-    <!-- 頂部七大導覽列 -->
-    <nav class="main-nav-tabs" aria-label="手帳主選單">
-        <a href="../planner.html" class="main-tab-btn">漫遊提案</a>
-        <a href="../index.html?tab=tab-upcoming" class="main-tab-btn">未來旅程</a>
-        <a href="../index.html?tab=tab-ongoing" class="main-tab-btn">旅途連載</a>
-        <a href="../index.html?tab=tab-completed" class="main-tab-btn">歸檔風景</a>
-        <a href="./index.html" class="main-tab-btn active">行旅集冊</a>
-        <a href="../picks/" class="main-tab-btn">隨行選物</a>
-        <a href="../watch/" class="main-tab-btn">旅價尋蹤</a>
-    </nav>
+            <nav class="fl-nav-pills" aria-label="全站主選單">
+                <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
+                <a href="../brief/" class="fl-nav-link">行前備忘</a>
+                <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
+                <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+                <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+                <a href="./index.html" class="fl-nav-link active">行旅集冊</a>
+                <a href="../picks/" class="fl-nav-link">隨行選物</a>
+                <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
+            </nav>
+        </div>
+    </header>
 
-    <!-- 行旅集冊三大分頁 -->
-    <div class="collection-subnav-wrap">
-        <nav class="collection-tabs" role="tablist" aria-label="行旅集冊分類分頁">
-            <button type="button" id="tab-btn-border" class="collection-tab active" role="tab" aria-selected="true" onclick="switchCollectionTab('border')">🛂 國境足跡</button>
-            <button type="button" id="tab-btn-stamps" class="collection-tab" role="tab" aria-selected="false" onclick="switchCollectionTab('stamps')">📍 景點印記</button>
-            <a href="./pilgrimage.html" class="collection-tab pilgrimage-link">⛩️ 朱印巡禮</a>
-        </nav>
-    </div>
+    <main class="fl-page-main">
+        <!-- 行旅集冊三大分頁 -->
+        <div class="collection-subnav-wrap">
+            <nav class="collection-tabs" role="tablist" aria-label="行旅集冊分類分頁">
+                <button type="button" id="tab-btn-border" class="collection-tab active" role="tab" aria-selected="true" onclick="switchCollectionTab('border')">🛂 國境足跡</button>
+                <button type="button" id="tab-btn-stamps" class="collection-tab" role="tab" aria-selected="false" onclick="switchCollectionTab('stamps')">📍 景點印記</button>
+                <a href="./pilgrimage.html" class="collection-tab pilgrimage-link">⛩️ 朱印巡禮</a>
+            </nav>
+        </div>
 
-    <div id="preview-banner" class="preview-banner">
-        📝 預覽模式：顯示未出發旅程通關章（一般瀏覽依出發日自動解鎖）
-    </div>
+        <div id="preview-banner" class="preview-banner">
+            📝 預覽模式：顯示未出發旅程通關章（一般瀏覽依出發日自動解鎖）
+        </div>
 
-    <!-- === 分頁一：國境足跡 === -->
-    <div id="panel-border" class="collection-tab-panel active">
-        <a href="./countries.html" id="countries-hero-link" class="passport-hero-link" aria-label="前往世界地圖與國家蒐集冊">
-            <section class="passport-hero-card">
-                <div class="passport-hero-top">
-                    <div class="passport-emblem-row">
-                        <div class="passport-emblem">🛂</div>
-                        <div>
-                            <div class="passport-kicker">FLÂNEUR TRAVEL COLLECTION</div>
-                            <h2 class="passport-cover-title">我的國境足跡與行旅版圖</h2>
+        <!-- === 分頁一：國境足跡 === -->
+        <div id="panel-border" class="collection-tab-panel active">
+            <a href="./countries.html" id="countries-hero-link" class="passport-hero-link" aria-label="前往世界地圖與國家蒐集冊">
+                <section class="passport-hero-card">
+                    <div class="passport-hero-top">
+                        <div class="passport-emblem-row">
+                            <div class="passport-emblem">🛂</div>
+                            <div>
+                                <div class="passport-kicker">FLÂNEUR TRAVEL COLLECTION</div>
+                                <h2 class="passport-cover-title">我的國境足跡與行旅版圖</h2>
+                            </div>
+                        </div>
+                        <span class="hero-cta-pill">🌍 世界地圖與國家蒐集冊 ➔</span>
+                    </div>
+
+                    <div class="progress-meta-row">
+                        <span>已解鎖國家 / 地區：<span class="progress-count-big" id="unlocked-count-num">0</span> <span style="opacity:0.8;">/ 197</span></span>
+                        <span id="unlocked-pct-label" style="font-weight:600;color:#FFE599;">讀取中…</span>
+                    </div>
+                    <div class="progress-track">
+                        <div class="progress-fill" id="unlocked-progress-fill" style="width:2%;"></div>
+                    </div>
+
+                    <div class="unlocked-pills-row">
+                        <div class="unlocked-flags-wrap" id="unlocked-flags-wrap"></div>
+                        <div class="hero-mini-stats">
+                            <span>海關通關章 <strong id="stat-crossing-count">0</strong> 枚</span>
+                            <span>景點紀念章 <strong id="stat-spot-count">0</strong> 枚</span>
+                            <span>限定典藏 <strong id="stat-limited-count">0</strong> 枚</span>
                         </div>
                     </div>
-                    <span class="hero-cta-pill">🌍 世界地圖與國家蒐集冊 ➔</span>
+                </section>
+            </a>
+
+            <section class="passport-page-panel paper-bg">
+                <div class="section-header-bar">
+                    <h2 class="section-title">✈️ 出入境 / 陸路通關印章牆</h2>
+                    <span class="section-sub-note">由新到舊自動蓋印・點擊查看航班與遊記</span>
                 </div>
 
-                <div class="progress-meta-row">
-                    <span>已解鎖國家 / 地區：<span class="progress-count-big" id="unlocked-count-num">0</span> <span style="opacity:0.8;">/ 197</span></span>
-                    <span id="unlocked-pct-label" style="font-weight:600;color:#FFE599;">讀取中…</span>
-                </div>
-                <div class="progress-track">
-                    <div class="progress-fill" id="unlocked-progress-fill" style="width:2%;"></div>
+                <div class="filter-toolbar">
+                    <div class="capsule-row" id="crossing-country-filters"></div>
                 </div>
 
-                <div class="unlocked-pills-row">
-                    <div class="unlocked-flags-wrap" id="unlocked-flags-wrap"></div>
-                    <div class="hero-mini-stats">
-                        <span>海關通關章 <strong id="stat-crossing-count">0</strong> 枚</span>
-                        <span>景點紀念章 <strong id="stat-spot-count">0</strong> 枚</span>
-                        <span>限定典藏 <strong id="stat-limited-count">0</strong> 枚</span>
-                    </div>
+                <div class="crossing-grid" id="crossing-stamps-grid">
+                    <div class="empty-state-box" style="grid-column:1 / -1;">讀取通關紀錄中…</div>
                 </div>
             </section>
-        </a>
+        </div>
 
-        <section class="passport-page-panel paper-bg">
-            <div class="section-header-bar">
-                <h2 class="section-title">✈️ 出入境 / 陸路通關印章牆</h2>
-                <span class="section-sub-note">由新到舊自動蓋印・點擊查看航班與遊記</span>
-            </div>
-
-            <div class="filter-toolbar">
-                <div class="capsule-row" id="crossing-country-filters"></div>
-            </div>
-
-            <div class="crossing-grid" id="crossing-stamps-grid">
-                <div class="empty-state-box" style="grid-column:1 / -1;">讀取通關紀錄中…</div>
-            </div>
-        </section>
-    </div>
-
-    <!-- === 分頁二：景點印記 === -->
-    <div id="panel-stamps" class="collection-tab-panel">
-        <section class="passport-page-panel paper-bg">
-            <div class="section-header-bar">
-                <h2 class="section-title">🏮 景點紀念印章牆</h2>
-                <div class="section-header-right">
-                    <span class="section-sub-note">同名不同日自動合併計次・點擊直達遊記</span>
-                    <span id="spot-manager-actions"></span>
+        <!-- === 分頁二：景點印記 === -->
+        <div id="panel-stamps" class="collection-tab-panel">
+            <section class="passport-page-panel paper-bg">
+                <div class="section-header-bar">
+                    <h2 class="section-title">🏮 景點紀念印章牆</h2>
+                    <div class="section-header-right">
+                        <span class="section-sub-note">同名不同日自動合併計次・點擊直達遊記</span>
+                        <span id="spot-manager-actions"></span>
+                    </div>
                 </div>
-            </div>
 
-            <div class="filter-toolbar">
-                <div class="capsule-row" id="spot-country-filters"></div>
-                <div class="search-input-wrap">
-                    <span class="search-icon">🔍</span>
-                    <input type="text" id="spot-search-input" class="search-input" autocomplete="off" placeholder="搜尋景點、車站、分類或限定章…">
+                <div class="filter-toolbar">
+                    <div class="capsule-row" id="spot-country-filters"></div>
+                    <div class="search-input-wrap">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="spot-search-input" class="search-input" autocomplete="off" placeholder="搜尋景點、車站、分類或限定章…">
+                    </div>
                 </div>
-            </div>
 
-            <div class="category-filter-bar" id="spot-category-filters" aria-label="11 大景點分類與限定印章篩選"></div>
+                <div class="category-filter-bar" id="spot-category-filters" aria-label="11 大景點分類與限定印章篩選"></div>
 
-            <div class="spot-stamp-grid" id="spot-stamps-grid">
-                <div class="empty-state-box" style="grid-column:1 / -1;">讀取雲端景點印章中…</div>
-            </div>
-        </section>
-    </div>
+                <div class="spot-stamp-grid" id="spot-stamps-grid">
+                    <div class="empty-state-box" style="grid-column:1 / -1;">讀取雲端景點印章中…</div>
+                </div>
+            </section>
+        </div>
+    </main>
 
     <!-- 印章放大詳情彈窗 -->
     <div class="stamp-modal-overlay" id="stamp-modal" onclick="closeStampModal()">
@@ -540,8 +524,6 @@
             </div>
         </div>
     </div>
-
-    <a href="../admin/" class="admin-fab">✏️ 管理手帳</a>
 
     <script src="../assets/stamp-engine.js?v=20261129"></script>
     <script>
@@ -1208,6 +1190,9 @@
             const dirLabel = item.direction === 'departure' ? '🛫 出境 (DEPARTURE)' : '🛬 入境 (ARRIVAL)';
             const modeLabel = item.mode === 'land' ? '🚗 陸路關卡' : (item.mode === 'sea' ? '⛴️ 水路 / 郵輪' : '✈️ 航空通關');
             const hasJournal = item.tripId && publishedJournalMap.get(item.tripId);
+            const briefBtnHtml = (item.country && item.country !== '台灣')
+                ? `<a href="../brief/?country=${encodeURIComponent(item.country)}" class="modal-link-btn">📋 行前備忘</a>`
+                : '';
 
             $('stamp-modal-body').innerHTML = `
                 <div class="modal-stamp-preview">${buildCrossingSVG(item)}</div>
@@ -1224,12 +1209,14 @@
                     ${item.tripName ? `<tr><th>所屬旅程</th><td>${escHtml(item.tripName)}</td></tr>` : ''}
                     ${item.note ? `<tr><th>備註紀錄</th><td>${escHtml(item.note)}</td></tr>` : ''}
                 </table>
-                ${item.tripId ? `
+                ${(item.tripId || briefBtnHtml) ? `
                     <div class="modal-action-row">
-                        ${hasJournal ? `<a href="../journal/?trip=${encodeURIComponent(item.tripId)}&view=journal" class="modal-link-btn primary">📖 看實拍遊記</a>` : ''}
-                        <a href="../journal/?trip=${encodeURIComponent(item.tripId)}&view=itinerary" class="modal-link-btn">📅 看行程攻略</a>
+                        ${item.tripId && hasJournal ? `<a href="../journal/?trip=${encodeURIComponent(item.tripId)}&view=journal" class="modal-link-btn primary">📖 看實拍遊記</a>` : ''}
+                        ${item.tripId ? `<a href="../journal/?trip=${encodeURIComponent(item.tripId)}&view=itinerary" class="modal-link-btn">📅 看行程攻略</a>` : ''}
+                        ${briefBtnHtml}
                     </div>
-                ` : `<div style="font-size:0.8rem;color:var(--text-light);">✨ 歷史補登紀錄（補寫遊記後可於後台填入 tripId 自動串聯）。</div>`}
+                ` : ''}
+                ${!item.tripId ? `<div style="font-size:0.8rem;color:var(--text-light);margin-top:8px;">✨ 歷史補登紀錄（補寫遊記後可於後台填入 tripId 自動串聯）。</div>` : ''}
             `;
             $('stamp-modal').classList.add('open');
         }
