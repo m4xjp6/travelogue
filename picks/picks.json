@@ -1,6 +1,45 @@
 {
   "pageSubtitle": "橫跨零下雪國與赤道南洋的實測旅伴，只留下真的好用、會一再放進行李箱的日常選物。",
   "updatedAt": "2026-12-02",
+  "partners": [
+    {
+      "name": "Klook 旅遊體驗 ＆ eSIM",
+      "badge": "常用票券・交通",
+      "theme": "clay",
+      "highlight": "日本新幹線、機場接送、門票與多國 eSIM 一站訂齊，搭配刷卡與不定期折抵更省。",
+      "promoCode": "",
+      "endDate": "",
+      "image": "",
+      "btnLabel": "前往 Klook 找優惠",
+      "url": "https://www.klook.com/zh-TW/",
+      "isDraft": false
+    },
+    {
+      "name": "KKday 行程票券 ＆ 專車",
+      "badge": "日韓星馬必備",
+      "theme": "sage",
+      "highlight": "包車接送、一日遊與當地網卡選擇多，出發前先查當月專屬折扣碼。",
+      "promoCode": "",
+      "endDate": "",
+      "image": "",
+      "btnLabel": "查看 KKday 活動",
+      "url": "https://www.kkday.com/zh-tw",
+      "isDraft": false
+    },
+    {
+      "name": "Agoda / Trip.com 旅宿比價",
+      "badge": "免費取消訂房",
+      "theme": "slate",
+      "highlight": "先訂可免費取消房型卡位，搭配 Google Hotels 降價追蹤，有降價再重訂最安心。",
+      "promoCode": "",
+      "endDate": "",
+      "image": "",
+      "btnLabel": "立即查房價",
+      "url": "https://www.agoda.com/zh-tw/",
+      "isDraft": false
+    }
+  ],
+  "items": [
   "items": [
     {
       "id": "pick-esim-asia",
