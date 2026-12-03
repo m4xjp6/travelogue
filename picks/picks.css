@@ -23,8 +23,6 @@
   --accent-slate-soft: #EDF2F4;
   --accent-amber: #B88B5A;
   --accent-amber-soft: #F8F0E3;
-  --accent-rose: #B46B6B;
-  --accent-rose-soft: #F8E8E8;
 
   --radius-lg: 18px;
   --radius-md: 13px;
@@ -33,7 +31,7 @@
   --shadow-hover: 0 12px 26px rgba(166, 137, 124, 0.2);
 }
 
-* { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }
 
 html, body {
   margin: 0;
@@ -257,6 +255,10 @@ button, input, select { font-family: inherit; }
   padding: 2px 4px;
 }
 
+.picks-search-clear:hover {
+  color: var(--ink-main);
+}
+
 .picks-select {
   padding: 7px 12px;
   border-radius: var(--radius-pill);
@@ -266,6 +268,13 @@ button, input, select { font-family: inherit; }
   font-size: 0.82rem;
   font-weight: 600;
   cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.picks-select:focus {
+  border-color: var(--accent-clay);
+  background: #FFFFFF;
 }
 
 .picks-active-summary {
@@ -581,7 +590,7 @@ a.pick-tag.trip:hover {
   font-size: 0.92rem;
 }
 
-/* === 4. 合作廠商廣告版位（位置 A ＋ 樣式 1 莫蘭迪卡片框） === */
+/* === 4. 合作廠商廣告版位（位置 A ＋ 莫蘭迪卡片框） === */
 .picks-adslot-wrap {
   margin: 0 0 22px;
   background: var(--bg-card);
@@ -603,8 +612,10 @@ a.pick-tag.trip:hover {
 
 .picks-adslot-inner {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   align-items: center;
+  gap: 12px;
   max-width: 100%;
   overflow-x: auto;
 }
@@ -621,9 +632,10 @@ a.pick-tag.trip:hover {
 .picks-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 300;
+  z-index: 2000;
   background: rgba(58, 46, 40, 0.82);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -646,6 +658,11 @@ a.pick-tag.trip:hover {
   color: #FFFFFF;
   font-size: 1.1rem;
   cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.picks-lightbox-close:hover {
+  background: rgba(255, 255, 255, 0.28);
 }
 
 .picks-lightbox-figure {
