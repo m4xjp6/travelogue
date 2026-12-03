@@ -570,8 +570,9 @@
             '台灣': { code: 'TW', en: 'TAIWAN' }, '日本': { code: 'JP', en: 'JAPAN' }, '韓國': { code: 'KR', en: 'KOREA' },
             '香港': { code: 'HK', en: 'HONG KONG' }, '澳門': { code: 'MO', en: 'MACAU' }, '中國': { code: 'CN', en: 'CHINA' },
             '馬來西亞': { code: 'MY', en: 'MALAYSIA' }, '新加坡': { code: 'SG', en: 'SINGAPORE' }, '泰國': { code: 'TH', en: 'THAILAND' },
-            '越南': { code: 'VN', en: 'VIETNAM' }, '印尼': { code: 'ID', en: 'INDONESIA' }, '菲律賓': { code: 'PH', en: 'PHILIPPINES' },
-            '印度': { code: 'IN', en: 'INDIA' }, '土耳其': { code: 'TR', en: 'TURKEY' }, '阿聯酋': { code: 'AE', en: 'UAE' },
+            '越南': { code: 'VN', en: 'VIETNAM' }, '柬埔寨': { code: 'KH', en: 'CAMBODIA' }, '印尼': { code: 'ID', en: 'INDONESIA' },
+            '菲律賓': { code: 'PH', en: 'PHILIPPINES' }, '印度': { code: 'IN', en: 'INDIA' }, '尼泊爾': { code: 'NP', en: 'NEPAL' },
+            '土耳其': { code: 'TR', en: 'TURKEY' }, '阿聯酋': { code: 'AE', en: 'UAE' },
             '英國': { code: 'GB', en: 'UNITED KINGDOM' }, '法國': { code: 'FR', en: 'FRANCE' }, '德國': { code: 'DE', en: 'GERMANY' },
             '義大利': { code: 'IT', en: 'ITALY' }, '瑞士': { code: 'CH', en: 'SWITZERLAND' }, '西班牙': { code: 'ES', en: 'SPAIN' },
             '葡萄牙': { code: 'PT', en: 'PORTUGAL' }, '荷蘭': { code: 'NL', en: 'NETHERLANDS' }, '奧地利': { code: 'AT', en: 'AUSTRIA' },
@@ -583,7 +584,7 @@
             '摩洛哥': { code: 'MA', en: 'MOROCCO' }, '南非': { code: 'ZA', en: 'SOUTH AFRICA' }, '肯亞': { code: 'KE', en: 'KENYA' }
         };
 
-        // 向下相容舊版 Google Sheets / passport.json 的框型與圖樣鍵值
+        // 向下相容舊版 Google Sheets 的框型與圖樣鍵值
         const LEGACY_SHAPE_MAP = { flower: 'badge', shrine: 'goshuin', shuin: 'goshuin', perforations: 'ticket' };
         const LEGACY_MOTIF_MAP = {
             torii: 'shrine', mountain: 'nature', snow_ice: 'nature', boat: 'nature',
@@ -640,7 +641,6 @@
         const todayStr = getTodayStrTW();
         let allCrossings = [];
         let cloudStampsRaw = [];
-        let legacyManualStampsRaw = [];
         let groupedSpotStamps = [];
         let baseUnlockedCountries = new Set();
         const publishedJournalMap = new Map();
@@ -797,7 +797,7 @@
         }
 
         async function initPassportPage() {
-            let passportCfg = { trackedTrips: ['tohoku_2026', 'malaysia_2027'], manualCrossings: [], manualSpotStamps: [], countries: [] };
+            let passportCfg = { trackedTrips: ['tohoku_2026', 'malaysia_2027'], manualCrossings: [], countries: [] };
 
             const [cfgRes, cloudRes] = await Promise.all([
                 fetch(`./passport.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
@@ -806,7 +806,7 @@
             if (cfgRes) passportCfg = { ...passportCfg, ...cfgRes };
 
             cloudStampsRaw = (cloudRes?.ok && Array.isArray(cloudRes.stamps))
-                ? cloudRes.stamps.map(s => ({ ...s, shape: normalizeShapeKey(s.shape), motif: normalizeMotifKey(s.motif), isCloud: true }))
+                ? cloudRes.stamps.map(s => ({ ...s, shape: normalizeShapeKey(s.shape), motif: normalizeMotifKey(s.motif) }))
                 : [];
 
             const trackedList = Array.isArray(passportCfg.trackedTrips) ? passportCfg.trackedTrips.filter(Boolean) : [];
@@ -814,7 +814,6 @@
             const tripIdSet = new Set(trackedList);
             cloudStampsRaw.forEach(s => s.tripId && tripIdSet.add(s.tripId));
             (passportCfg.manualCrossings || []).forEach(mc => mc.tripId && tripIdSet.add(mc.tripId));
-            (passportCfg.manualSpotStamps || []).forEach(ms => ms.tripId && tripIdSet.add(ms.tripId));
 
             const tripResults = await Promise.all([...tripIdSet].map(async id => {
                 const [itin, data] = await Promise.all([
@@ -847,7 +846,7 @@
                     uid: `mc-${idx}`, date: mc.date, direction: mc.direction || 'arrival', mode: mc.mode || 'flight',
                     country, portCode: mc.portCode || '', portName: mc.portName || '', flightNo: mc.flightNo || '',
                     route: mc.route || '', tripName: mc.tripName || tripTitleMap.get(mc.tripId) || '', tripId: mc.tripId || '',
-                    note: mc.note || '', isManual: true
+                    note: mc.note || ''
                 });
             });
 
@@ -864,7 +863,7 @@
                         crossings.push({
                             uid: `${id}-bc-${idx}`, date: bc.date, direction: bc.direction || 'arrival', mode: bc.mode || 'flight',
                             country, portCode: bc.portCode || '', portName: bc.portName || '', flightNo: bc.flightNo || '',
-                            route: bc.route || '', tripName: tripCleanTitle, tripId: id, note: bc.note || '', isManual: false
+                            route: bc.route || '', tripName: tripCleanTitle, tripId: id, note: bc.note || ''
                         });
                     });
                 }
@@ -874,29 +873,6 @@
                 if (a.date !== b.date) return b.date.localeCompare(a.date);
                 return (b.direction === 'departure' ? 1 : 0) - (a.direction === 'departure' ? 1 : 0);
             });
-
-            // 向下相容舊版 passport.json 中的 manualSpotStamps
-            legacyManualStampsRaw = (passportCfg.manualSpotStamps || [])
-                .filter(ms => ms?.spotName)
-                .map((ms, idx) => {
-                    const preset = FlaneurStampEngine.inferStampPreset({
-                        name: ms.spotName, categoryLabel: ms.categoryLabel, category: ms.category,
-                        country: ms.country, region: ms.region
-                    });
-                    return {
-                        id: `legacy_${idx}`, name: String(ms.spotName).trim(),
-                        country: normalizeCountry(ms.country || preset.country),
-                        region: String(ms.region || preset.region || '').trim(),
-                        date: String(ms.date || '').trim(), tripId: String(ms.tripId || '').trim(),
-                        day: '', spotId: '',
-                        category: FlaneurStampEngine.STAMP_CATEGORIES.some(c => c.key === ms.category) ? ms.category : preset.category,
-                        shape: ms.shape ? normalizeShapeKey(ms.shape) : preset.shape,
-                        motif: ms.motif ? normalizeMotifKey(ms.motif) : preset.motif,
-                        color: ms.color || preset.color, customImage: ms.customImage || '',
-                        note: ms.note || '', tripName: ms.tripName || tripTitleMap.get(ms.tripId) || '歷史補登紀錄',
-                        isCloud: false
-                    };
-                });
 
             renderCrossingFilters();
             renderCrossingsWall();
@@ -910,7 +886,7 @@
             const spotMap = new Map();
             const unlockedSet = new Set(baseUnlockedCountries);
 
-            [...cloudStampsRaw, ...legacyManualStampsRaw].forEach(item => {
+            cloudStampsRaw.forEach(item => {
                 const name = String(item.name || '').trim();
                 if (!name) return;
                 const country = normalizeCountry(item.country) || '其他';
@@ -922,16 +898,14 @@
                         key, name, country, region: item.region || '', category: item.category || '',
                         shape: normalizeShapeKey(item.shape), motif: normalizeMotifKey(item.motif),
                         color: item.color || '#1B5AA6', customImage: item.customImage || '',
-                        datesSet: new Set(), visits: [], latestDate: item.date || '', hasCloud: false
+                        datesSet: new Set(), visits: [], latestDate: item.date || ''
                     });
                 }
 
                 const entry = spotMap.get(key);
-                if (item.isCloud) {
-                    entry.hasCloud = true;
-                    if (!entry.customImage && item.customImage) entry.customImage = item.customImage;
-                    if (!entry.category && item.category) entry.category = item.category;
-                }
+                if (!entry.customImage && item.customImage) entry.customImage = item.customImage;
+                if (!entry.category && item.category) entry.category = item.category;
+
                 if (item.date) {
                     entry.datesSet.add(item.date);
                     if (!entry.latestDate || item.date > entry.latestDate) {
@@ -1254,10 +1228,10 @@
                             </div>
                             <div class="modal-visit-ops">
                                 ${v.tripName ? `<span class="modal-visit-trip">${escHtml(v.tripName)}</span>` : ''}
-                                ${(cloudEditPassword && v.isCloud) ? `
+                                ${cloudEditPassword ? `
                                     <button type="button" class="mini-op-btn" data-edit-visit="${escHtml(v.id)}" title="編輯">✏️</button>
                                     <button type="button" class="mini-op-btn del" data-delete-visit="${escHtml(v.id)}" data-group-uid="${escHtml(stamp.uid)}" title="刪除">🗑️</button>
-                                ` : (!v.isCloud ? '<span class="modal-visit-trip">(JSON)</span>' : '')}
+                                ` : ''}
                             </div>
                         </div>
                         ${v.note ? `<div class="modal-visit-note">📝 ${escHtml(v.note)}</div>` : ''}
@@ -1281,7 +1255,7 @@
                 </div>
                 <div class="modal-visits-head">
                     <div class="modal-visits-title">造訪足跡（共 ${stamp.visits.length} 筆）</div>
-                    ${(cloudEditPassword && stamp.hasCloud) ? `<button type="button" class="mgr-btn" data-edit-group="${escHtml(stamp.uid)}">✏️ 改名 / 換樣式</button>` : ''}
+                    ${cloudEditPassword ? `<button type="button" class="mgr-btn" data-edit-group="${escHtml(stamp.uid)}">✏️ 改名 / 換樣式</button>` : ''}
                 </div>
                 <div>${visitsHtml}</div>
             `;
@@ -1369,7 +1343,7 @@
 
             editorMode = 'editGroup';
             editorTargetOldName = stamp.name;
-            editorTargetVisit = stamp;
+            editorTargetVisit = null;
 
             $('editor-modal-title').textContent = '✏️ 編輯名稱與外觀樣式';
             $('editor-preview-hint').textContent = '儲存後將同步更新此景點的所有造訪紀錄。';
@@ -1546,10 +1520,9 @@
                     };
                     const res = await callGasPost({ action: 'saveStamp', data: stampData });
                     if (res?.ok) {
-                        const nextObj = { ...stampData, isCloud: true };
-                        const idx = cloudStampsRaw.findIndex(s => s.id === nextObj.id);
-                        if (idx >= 0) cloudStampsRaw[idx] = nextObj;
-                        else cloudStampsRaw.unshift(nextObj);
+                        const idx = cloudStampsRaw.findIndex(s => s.id === stampData.id);
+                        if (idx >= 0) cloudStampsRaw[idx] = stampData;
+                        else cloudStampsRaw.unshift(stampData);
                         rebuildGroupedSpotsAndRender();
                         closeEditorModal();
                     } else {
