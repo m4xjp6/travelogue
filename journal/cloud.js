@@ -158,8 +158,10 @@ function lockCloudEdit() {
     cloudEditPassword = '';
     editingExpenseId = null;
     editingNoteId = null;
+    libraryFormRating = 0;
     activeInlineSpotIndex = null;
     editingInlineNoteId = null;
+    inlineFormRating = 0;
     showLibraryNoteForm = false;
     activeFxLotFormCur = null;
     activeFxTargetFormCur = null;
@@ -183,8 +185,8 @@ function buildCloudAuthBarHTML() {
             <div class="cloud-auth-actions">
                 <button type="button" class="cloud-btn" onclick="loadCloudData()">↻ 同步</button>
                 ${cloudEditPassword
-                    ? `<button type="button" class="cloud-btn" onclick="lockCloudEdit()">🔒 鎖定</button>`
-                    : `<button type="button" class="cloud-btn primary" onclick="unlockCloudEdit()">🔑 解鎖編輯</button>`}
+                    ? '<button type="button" class="cloud-btn" onclick="lockCloudEdit()">🔒 鎖定</button>'
+                    : '<button type="button" class="cloud-btn primary" onclick="unlockCloudEdit()">🔑 解鎖編輯</button>'}
             </div>
         </div>`;
 }
@@ -281,7 +283,7 @@ function renderBudgetPanel() {
             <div class="expense-form-panel" id="expense-form-panel">
                 <div style="display:flex;justify-content:space-between;align-items:center;">
                     <strong style="font-size:0.94rem;color:var(--accent-brown-dark);">${editingItem ? '✏️ 編輯花費' : '➕ 新增花費'}</strong>
-                    ${editingItem ? `<button type="button" class="cloud-btn" onclick="cancelEditExpense()">取消編輯</button>` : ''}
+                    ${editingItem ? '<button type="button" class="cloud-btn" onclick="cancelEditExpense()">取消編輯</button>' : ''}
                 </div>
                 <div class="exp-form-grid">
                     <div class="exp-field">
@@ -387,7 +389,7 @@ function renderBudgetPanel() {
                                     </div>` : ''}
                             </div>
                         </div>`;
-                }).join('') : `<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">尚無符合條件的花費紀錄</div>`}
+                }).join('') : '<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">尚無符合條件的花費紀錄</div>'}
             </div>
         </div>`;
 
@@ -425,10 +427,14 @@ function onCurrencyChange() {
 }
 
 function recalcFormTWD() {
-    const orig = parseFloat($('exp-orig')?.value);
+    const twdEl = $('exp-twd');
+    if (!twdEl) return;
+    const rawOrig = ($('exp-orig')?.value || '').trim();
+    if (!rawOrig) { twdEl.value = ''; return; }
+    const orig = parseFloat(rawOrig);
     const rate = parseFloat($('exp-rate')?.value) || 1;
     const hasFee = Boolean($('exp-fee')?.checked);
-    if (!isNaN(orig)) $('exp-twd').value = Math.round(orig * rate * (hasFee ? 1.015 : 1));
+    if (!isNaN(orig)) twdEl.value = Math.round(orig * rate * (hasFee ? 1.015 : 1));
 }
 
 async function fetchRateForForm(showFeedback = false) {
@@ -477,6 +483,7 @@ async function submitExpenseForm() {
     if (!twdAmount) return alert('請輸入金額');
 
     const btn = $('btn-save-exp');
+    const origText = btn.textContent;
     btn.disabled = true; btn.textContent = '⏳ 同步中…';
 
     const itemData = {
@@ -505,11 +512,11 @@ async function submitExpenseForm() {
             renderBudgetPanel();
         } else {
             alert(res?.error || '儲存失敗，請確認密碼');
-            btn.disabled = false; btn.textContent = '💾 儲存至雲端';
+            btn.disabled = false; btn.textContent = origText;
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
-        btn.disabled = false; btn.textContent = '💾 儲存至雲端';
+        btn.disabled = false; btn.textContent = origText;
     }
 }
 
@@ -670,7 +677,7 @@ function buildFxExchangePlanCardHTML() {
                     <div class="fx-cur-title">
                         <span>${escHtml(prof.name)} (${code})</span>
                         <span class="fx-cur-days-tag">約 ${days} 天</span>
-                        ${hasCustom ? `<span class="fx-cur-days-tag">自訂目標</span>` : ''}
+                        ${hasCustom ? '<span class="fx-cur-days-tag">自訂目標</span>' : ''}
                     </div>
                     <span class="fx-cur-pct">${pct}%${pct >= 100 ? ' ✓' : ''}</span>
                 </div>
@@ -745,9 +752,7 @@ function buildFxExchangePlanCardHTML() {
                             </div>
                         </div>
                     ` : ''}
-                ` : `
-                    <div class="fx-cur-tip" style="margin-top:8px;">🔒 解鎖編輯後可顯示個人已換匯進度、調整目標與直接記錄換匯批次。</div>
-                `}
+                ` : '<div class="fx-cur-tip" style="margin-top:8px;">🔒 解鎖編輯後可顯示個人已換匯進度、調整目標與直接記錄換匯批次。</div>'}
             </div>`;
     }).join('');
 
@@ -758,7 +763,7 @@ function buildFxExchangePlanCardHTML() {
                     <div class="fx-plan-title">💱 建議換匯進度</div>
                     <div class="fx-plan-sub">依本趟 ${normalizedDays.length} 天行程地點估算現鈔需求，連動旅價尋蹤最新匯率</div>
                 </div>
-                <div class="fx-style-pills" role="tablist" aria-label="換匯寬鬆度">
+                <div class="fx-style-pills" role="group" aria-label="換匯寬鬆度">
                     ${Object.entries(FX_STYLE_MULTIPLIERS).map(([k, v]) => `
                         <button type="button" class="fx-style-btn ${activeStyle === k ? 'active' : ''}" onclick="setTripFxStyle('${k}')">${v.label.split('（')[0]}</button>
                     `).join('')}
@@ -792,11 +797,14 @@ function toggleTripFxLotForm(code) {
 }
 
 function recalcInlineFxLotTwd(code) {
-    const amt = parseFloat($(`fx-lot-amt-${code}`)?.value);
+    const twdEl = $(`fx-lot-twd-${code}`);
+    if (!twdEl) return;
+    const rawAmt = ($(`fx-lot-amt-${code}`)?.value || '').trim();
+    if (!rawAmt) { twdEl.value = ''; return; }
+    const amt = parseFloat(rawAmt);
     const rate = parseFloat($(`fx-lot-rate-${code}`)?.value);
     if (!isNaN(amt) && !isNaN(rate) && amt > 0 && rate > 0) {
-        const twdEl = $(`fx-lot-twd-${code}`);
-        if (twdEl) twdEl.value = Math.round(amt * rate);
+        twdEl.value = Math.round(amt * rate);
     }
 }
 
@@ -1071,7 +1079,7 @@ function buildStarPickerHTML(mode, rating, chIndex = 0) {
             ${cur > 0
                 ? `<span style="font-size:0.75rem;color:#B7791F;font-weight:700;margin-left:4px;">${cur}.0 ★</span>
                    <button type="button" class="star-clear-btn" onclick="${handler(0)}">清除</button>`
-                : `<span style="font-size:0.74rem;color:var(--text-light);margin-left:4px;">未評分</span>`}
+                : '<span style="font-size:0.74rem;color:var(--text-light);margin-left:4px;">未評分</span>'}
         </div>`;
 }
 
@@ -1237,6 +1245,7 @@ async function submitInlineSpotNote(chIndex) {
     if (!content && !inlineFormRating) return alert('請輸入內容或點選星級');
 
     const btn = $(`btn-save-inline-${chIndex}`);
+    const origText = btn?.textContent || '💾 儲存';
     if (btn) { btn.disabled = true; btn.textContent = '⏳ 同步中…'; }
 
     const oldItem = editingInlineNoteId ? cloudNotes.find(n => n.id === editingInlineNoteId) : null;
@@ -1266,11 +1275,11 @@ async function submitInlineSpotNote(chIndex) {
             renderNotesPanel();
         } else {
             alert(res?.error || '儲存失敗');
-            if (btn) { btn.disabled = false; btn.textContent = '💾 儲存'; }
+            if (btn) { btn.disabled = false; btn.textContent = origText; }
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
-        if (btn) { btn.disabled = false; btn.textContent = '💾 儲存'; }
+        if (btn) { btn.disabled = false; btn.textContent = origText; }
     }
 }
 
@@ -1283,7 +1292,7 @@ function getSpotOptionsForDay(dayKey) {
         : normalizedDays.filter(d => d.day === dayKey);
     const names = [];
     targetDays.forEach(d => (d.chapters || []).forEach(ch => {
-        const n = ch.spotName?.trim() || (ch.title || '').replace(/^\d+\.\s*/, '').replace(/^[^｜|]+[｜|]\s*/, '').trim();
+        const n = extractPureSpotName(ch);
         if (n && !names.includes(n)) names.push(n);
     }));
     return names;
@@ -1390,7 +1399,7 @@ function renderNotesPanel() {
                     </div>
                     <div class="exp-field full">
                         <label>記事內容</label>
-                        <textarea id="note-content" class="note-textarea" placeholder="記下搭車心情、行前備忘或遊記靈感…">${escHtml(fContent)}</textarea>
+                        <textarea id="note-content" class="note-textarea" placeholder="記下搭車心情、行前錦囊或遊記靈感…">${escHtml(fContent)}</textarea>
                     </div>
                 </div>
                 <div class="exp-form-footer">
@@ -1448,7 +1457,7 @@ function renderNotesPanel() {
                             </div>
                             <div class="note-content">${escHtml(n.content)}</div>
                         </div>`;
-                }).join('') : `<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">尚無符合條件的素材筆記</div>`}
+                }).join('') : '<div style="text-align:center;padding:24px;color:var(--text-light);font-size:0.86rem;">尚無符合條件的素材筆記</div>'}
             </div>
         </div>`;
 
@@ -1476,6 +1485,7 @@ async function submitNoteForm() {
     if (!content && !libraryFormRating) return alert('請輸入記事內容或選擇星級');
 
     const btn = $('btn-save-note');
+    const origText = btn.textContent;
     btn.disabled = true; btn.textContent = '⏳ 同步中…';
 
     const oldItem = editingNoteId ? cloudNotes.find(n => n.id === editingNoteId) : null;
@@ -1504,11 +1514,11 @@ async function submitNoteForm() {
             refreshItinerarySpotNotes();
         } else {
             alert(res?.error || '儲存失敗');
-            btn.disabled = false; btn.textContent = '💾 儲存素材';
+            btn.disabled = false; btn.textContent = origText;
         }
     } catch {
         alert('雲端連線失敗，請稍後再試');
-        btn.disabled = false; btn.textContent = '💾 儲存素材';
+        btn.disabled = false; btn.textContent = origText;
     }
 }
 
@@ -1518,8 +1528,8 @@ async function deleteCloudNote(id) {
         const res = await callGasPost({ action: 'deleteNote', id });
         if (res?.ok) {
             cloudNotes = cloudNotes.filter(n => n.id !== id);
-            if (editingNoteId === id) { editingNoteId = null; showLibraryNoteForm = false; }
-            if (editingInlineNoteId === id) { editingInlineNoteId = null; activeInlineSpotIndex = null; }
+            if (editingNoteId === id) { editingNoteId = null; showLibraryNoteForm = false; libraryFormRating = 0; }
+            if (editingInlineNoteId === id) { editingInlineNoteId = null; activeInlineSpotIndex = null; inlineFormRating = 0; }
             renderNotesPanel();
             refreshItinerarySpotNotes();
         } else {
@@ -1695,9 +1705,9 @@ function generateAndPrintBooklet() {
     }
 
     if ((incVouchers && cachedMergedHotels.length) || (incTransit && cachedTransits.length)) {
-        let secHtml = `<section class="pb-section-page">`;
+        let secHtml = '<section class="pb-section-page">';
         if (incVouchers && cachedMergedHotels.length) {
-            secHtml += `<h2 class="pb-section-title">🏨 住宿憑證與地址速查</h2>`;
+            secHtml += '<h2 class="pb-section-title">🏨 住宿憑證與地址速查</h2>';
             secHtml += cachedMergedHotels.map(h => `
                 <div class="pb-hotel-card">
                     <div class="pb-hotel-head">
@@ -1727,7 +1737,7 @@ function generateAndPrintBooklet() {
                     </tbody>
                 </table>`;
         }
-        secHtml += `</section>`;
+        secHtml += '</section>';
         htmlParts.push(secHtml);
     }
 
@@ -1779,7 +1789,7 @@ function generateAndPrintBooklet() {
                         <div class="pb-day-banner-meta">📍 ${escHtml(dayObj.region || '')} ｜ 當日移動約 ${moveSummary} ｜ 預估交通 NT$${dayCost.toLocaleString()}</div>
                     </div>
                     ${spotCards.join('')}
-                    ${incMemo ? `<div class="pb-memo-box"><span class="pb-memo-title">✍️ 旅途隨筆 / 紀念章留白區</span></div>` : ''}
+                    ${incMemo ? '<div class="pb-memo-box"><span class="pb-memo-title">✍️ 旅途隨筆 / 紀念章留白區</span></div>' : ''}
                 </section>`);
         });
     }
@@ -2115,7 +2125,7 @@ async function submitStampModal() {
     const stampData = {
         id: editingStampId || `stp_${Date.now()}`,
         name,
-        country: ($('stp-country')?.value || '').trim(),
+        country: ($('stp-country')?.value || '').trim().replace(/^臺灣$/, '台灣'),
         region: ($('stp-region')?.value || '').trim(),
         date: dateVal,
         tripId,
