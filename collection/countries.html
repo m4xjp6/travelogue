@@ -7,13 +7,14 @@
     <title>世界地圖＆國家蒐集冊 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
 
-    <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+    <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
     <script src="../assets/affiliate.js"></script>
+    <script src="../assets/site-header.js?v=20261203" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
+    <link rel="stylesheet" href="../assets/site-header.css?v=20261203">
 
     <!-- 互動世界地圖引擎（D3 + TopoJSON） -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -38,7 +39,7 @@
         }
 
         body {
-            margin: 0; padding: 0 0 72px; box-sizing: border-box;
+            margin: 0; padding: 0; box-sizing: border-box;
             font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
             background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased;
         }
@@ -96,6 +97,10 @@
         }
         #world-map-svg { width: 100%; height: 100%; display: block; cursor: grab; }
         #world-map-svg:active { cursor: grabbing; }
+        .map-fallback-msg {
+            display: flex; align-items: center; justify-content: center; height: 100%;
+            color: var(--text-light); padding: 20px; text-align: center; box-sizing: border-box;
+        }
         .land-path { fill: var(--map-land); stroke: var(--map-land-stroke); stroke-width: 0.65; transition: fill 0.2s ease; cursor: pointer; }
         .land-path:hover { fill: #D9CCC0; }
         .land-path.unlocked { fill: var(--map-unlocked); stroke: #FDFBF7; stroke-width: 0.8; }
@@ -127,6 +132,8 @@
         .legend-items { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
         .legend-item { display: inline-flex; align-items: center; gap: 6px; }
         .legend-swatch { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+        .legend-swatch.is-unlocked { background: var(--map-unlocked); }
+        .legend-swatch.is-locked { background: var(--map-land); border: 1px solid #D5C8BC; }
         .legend-dot { width: 11px; height: 11px; border-radius: 50%; background: #C66B4F; box-shadow: 0 0 0 3px rgba(232, 168, 92, 0.35); display: inline-block; }
 
         /* === 區塊二：各洲國家蒐集冊（國旗 × 郵戳圓章） === */
@@ -148,6 +155,12 @@
             color: var(--text-main); font-size: 0.86rem; outline: none;
         }
         .search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 0.86rem; pointer-events: none; opacity: 0.7; }
+
+        .collection-loading { text-align: center; padding: 30px; color: var(--text-light); }
+        .collection-empty {
+            text-align: center; padding: 34px; color: var(--text-light);
+            border: 1.5px dashed var(--accent-brown); border-radius: 14px;
+        }
 
         .continent-block { margin-bottom: 24px; }
         .continent-block:last-child { margin-bottom: 0; }
@@ -240,9 +253,10 @@
         .modal-link-btn:hover { background: var(--accent-brown); color: #fff; }
         .modal-link-btn.primary { background: var(--accent-brown); color: #fff; }
         .modal-link-btn.primary:hover { background: var(--accent-brown-dark); }
+        .modal-hint { margin-top: 10px; font-size: 0.78rem; color: var(--text-light); }
 
+        /* === 手機版響應式優化 === */
         @media (max-width: 768px) {
-            body { padding: 0 0 60px; }
             .panel-card { padding: 18px 14px 20px; }
             .world-map-stage { aspect-ratio: 4 / 3; min-height: 240px; }
             .search-input-wrap { max-width: none; width: 100%; }
@@ -267,11 +281,11 @@
 
             <nav class="fl-nav-pills" aria-label="全站主選單">
                 <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
-                <a href="../brief/" class="fl-nav-link">行前備忘</a>
+                <a href="../brief/" class="fl-nav-link">行前錦囊</a>
                 <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
                 <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
                 <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
-                <a href="./index.html" class="fl-nav-link active">行旅集冊</a>
+                <a href="./" class="fl-nav-link active">行旅集冊</a>
                 <a href="../picks/" class="fl-nav-link">隨行選物</a>
                 <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
             </nav>
@@ -280,7 +294,7 @@
 
     <main class="fl-page-main">
         <div class="subpage-bar">
-            <a href="./index.html?tab=border" id="back-collection-btn" class="back-passport-btn">← 返回行旅集冊</a>
+            <a href="./?tab=border" id="back-collection-btn" class="back-passport-btn">← 返回行旅集冊</a>
             <span class="summary-stat-badge" id="top-progress-badge">🌍 已點亮 0 / 197 國</span>
         </div>
 
@@ -310,9 +324,9 @@
 
             <div class="map-legend-bar">
                 <div class="legend-items">
-                    <span class="legend-item"><span class="legend-swatch" style="background:var(--map-unlocked);"></span>已點亮</span>
+                    <span class="legend-item"><span class="legend-swatch is-unlocked"></span>已點亮</span>
                     <span class="legend-item"><span class="legend-dot"></span>香港 / 新加坡等袖珍地區</span>
-                    <span class="legend-item"><span class="legend-swatch" style="background:var(--map-land);border:1px solid #D5C8BC;"></span>待探索</span>
+                    <span class="legend-item"><span class="legend-swatch is-locked"></span>待探索</span>
                 </div>
                 <span>雙指或滾輪可縮放</span>
             </div>
@@ -334,15 +348,15 @@
             </div>
 
             <div id="countries-collection-wrap">
-                <div style="text-align:center;padding:30px;color:var(--text-light);">讀取國家資料中…</div>
+                <div class="collection-loading">讀取國家資料中…</div>
             </div>
         </section>
     </main>
 
     <!-- 國家詳情彈窗 -->
-    <div class="modal-overlay" id="country-modal" onclick="closeCountryModal()">
-        <div class="modal-card" onclick="event.stopPropagation()">
-            <button type="button" class="modal-close-btn" onclick="closeCountryModal()" aria-label="關閉">✕</button>
+    <div class="modal-overlay" id="country-modal">
+        <div class="modal-card">
+            <button type="button" class="modal-close-btn" id="modal-close-btn" aria-label="關閉">✕</button>
             <div id="country-modal-body"></div>
         </div>
     </div>
@@ -354,7 +368,7 @@
         const $ = id => document.getElementById(id);
         const urlParams = new URLSearchParams(location.search);
         const isPreviewMode = ['1', 'true'].includes(urlParams.get('preview'));
-        const backCollectionHref = `./index.html?tab=border${isPreviewMode ? '&preview=1' : ''}`;
+        const backCollectionHref = `./?tab=border${isPreviewMode ? '&preview=1' : ''}`;
         if (isPreviewMode) {
             $('preview-banner').style.display = 'block';
             $('back-collection-btn').href = backCollectionHref;
@@ -362,8 +376,8 @@
 
         /* 【⚙️ 功能設定】Cloudflare R2 公開網址（解析自訂國家徽章） */
         const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
-
         const TOTAL_WORLD_TARGETS = 197;
+
         const escHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
         const normalizeCountry = name => String(name || '').trim().replace(/^臺灣$/, '台灣');
 
@@ -409,13 +423,13 @@
 
         const WORLD_CATALOG = [
             // 亞洲
-            { code: 'TW', num: '158', name: '台灣',     en: 'Taiwan',         continent: '亞洲', micro: false, coords: [120.96, 23.70] },
+            { code: 'TW', num: '158', name: '台灣',     en: 'Taiwan',         continent: '亞洲', micro: false },
             { code: 'JP', num: '392', name: '日本',     en: 'Japan',          continent: '亞洲', micro: false },
             { code: 'KR', num: '410', name: '韓國',     en: 'South Korea',    continent: '亞洲', micro: false },
-            { code: 'HK', num: '344', name: '香港',     en: 'Hong Kong',      continent: '亞洲', micro: true,  coords: [114.17, 22.32] },
-            { code: 'MO', num: '446', name: '澳門',     en: 'Macau',          continent: '亞洲', micro: true,  coords: [113.54, 22.20] },
+            { code: 'HK', num: '344', name: '香港',     en: 'Hong Kong',      continent: '亞洲', micro: true, coords: [114.17, 22.32] },
+            { code: 'MO', num: '446', name: '澳門',     en: 'Macau',          continent: '亞洲', micro: true, coords: [113.54, 22.20] },
             { code: 'MY', num: '458', name: '馬來西亞', en: 'Malaysia',       continent: '亞洲', micro: false },
-            { code: 'SG', num: '702', name: '新加坡',   en: 'Singapore',      continent: '亞洲', micro: true,  coords: [103.82, 1.35] },
+            { code: 'SG', num: '702', name: '新加坡',   en: 'Singapore',      continent: '亞洲', micro: true, coords: [103.82, 1.35] },
             { code: 'CN', num: '156', name: '中國',     en: 'China',          continent: '亞洲', micro: false },
             { code: 'TH', num: '764', name: '泰國',     en: 'Thailand',       continent: '亞洲', micro: false },
             { code: 'VN', num: '704', name: '越南',     en: 'Vietnam',        continent: '亞洲', micro: false },
@@ -464,7 +478,7 @@
             '南美洲': '#9E6843', '大洋洲': '#4E7D8B', '非洲': '#8F6A4A', '其他': '#8C756A'
         };
 
-        let countryRecords = new Map();
+        const countryRecords = new Map();
         let currentContinentFilter = 'ALL';
         let currentSearch = '';
 
@@ -561,7 +575,6 @@
             let passportCfg = {
                 trackedTrips: ['tohoku_2026', 'malaysia_2027'],
                 manualCrossings: [],
-                manualSpotStamps: [],
                 countries: []
             };
             try {
@@ -588,14 +601,6 @@
                 if (mc.tripId) {
                     rec.trips.set(mc.tripId, { tripId: mc.tripId, tripName: mc.tripName || mc.tripId, hasPublishedJournal: false });
                 }
-            });
-
-            (passportCfg.manualSpotStamps || []).forEach(ms => {
-                if (!ms?.country || (!isPreviewMode && ms.date && ms.date > todayStr)) return;
-                const rec = ensureRecord(ms.country);
-                if (!rec) return;
-                rec.unlocked = true;
-                if (ms.date) rec.dates.add(ms.date);
             });
 
             const trackedTrips = Array.isArray(passportCfg.trackedTrips) ? passportCfg.trackedTrips.filter(Boolean) : [];
@@ -652,7 +657,7 @@
             const stage = $('world-map-stage');
 
             if (!window.d3 || !window.topojson) {
-                stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-light);padding:20px;text-align:center;">地圖暫時無法連線，下方國家蒐集冊仍可瀏覽。</div>`;
+                stage.innerHTML = '<div class="map-fallback-msg">地圖暫時無法連線，下方國家蒐集冊仍可瀏覽。</div>';
                 return;
             }
 
@@ -756,7 +761,7 @@
                     };
                 });
             } catch {
-                stage.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:var(--text-light);padding:20px;text-align:center;">地圖資料暫時無法載入，請直接瀏覽下方國家蒐集冊。</div>`;
+                stage.innerHTML = '<div class="map-fallback-msg">地圖資料暫時無法載入，請直接瀏覽下方國家蒐集冊。</div>';
             }
         }
 
@@ -773,8 +778,7 @@
             ];
 
             $('continent-filter-row').innerHTML = tabs.map(t => `
-                <button type="button" class="capsule-btn ${currentContinentFilter === t.key ? 'active' : ''}"
-                    onclick="currentContinentFilter='${escHtml(t.key)}';renderContinentFilters();renderCountriesCollection();">
+                <button type="button" class="capsule-btn ${currentContinentFilter === t.key ? 'active' : ''}" data-continent="${escHtml(t.key)}">
                     ${escHtml(t.label)}<span class="capsule-count">(${t.count})</span>
                 </button>`).join('');
         }
@@ -788,7 +792,7 @@
             });
 
             if (!all.length) {
-                $('countries-collection-wrap').innerHTML = `<div style="text-align:center;padding:34px;color:var(--text-light);border:1.5px dashed var(--accent-brown);border-radius:14px;">找不到符合條件的國家 / 地區。</div>`;
+                $('countries-collection-wrap').innerHTML = '<div class="collection-empty">找不到符合條件的國家 / 地區。</div>';
                 return;
             }
 
@@ -816,8 +820,8 @@
                                     ? (r.crossingCount > 0 ? `${r.crossingCount} 枚通關章` : (latestYear ? `${latestYear} 足跡` : '已解鎖'))
                                     : '待探索';
                                 return `
-                                    <button type="button" class="country-badge-card ${r.unlocked ? 'unlocked' : 'locked'}" onclick="openCountryModal('${escHtml(r.name)}')">
-                                        ${r.unlocked ? `<span class="unlocked-check-dot" title="已解鎖">✓</span>` : ''}
+                                    <button type="button" class="country-badge-card ${r.unlocked ? 'unlocked' : 'locked'}" data-country="${escHtml(r.name)}">
+                                        ${r.unlocked ? '<span class="unlocked-check-dot" title="已解鎖">✓</span>' : ''}
                                         ${buildFlagSealHtml(r, uid, false)}
                                         <h3 class="country-card-name">${escHtml(r.name)}</h3>
                                         <div class="country-card-sub">${escHtml(subText)}</div>
@@ -829,7 +833,7 @@
         }
 
         /* =====================================================================
-           6. 國家詳情彈窗
+           6. 國家詳情彈窗與互動事件
            ===================================================================== */
         function openCountryModal(countryName) {
             const rec = countryRecords.get(normalizeCountry(countryName));
@@ -843,7 +847,7 @@
                     ${t.hasPublishedJournal ? '📖' : '📅'} ${escHtml(t.tripName)}
                 </a>`).join('');
             const briefHtml = rec.name !== '台灣'
-                ? `<a href="../brief/?country=${encodeURIComponent(rec.name)}" class="modal-link-btn">📋 行前備忘</a>`
+                ? `<a href="../brief/?country=${encodeURIComponent(rec.name)}" class="modal-link-btn">📋 行前錦囊</a>`
                 : '';
 
             $('country-modal-body').innerHTML = `
@@ -870,12 +874,30 @@
                     ${briefHtml}
                     ${tripsHtml}
                 </div>
-                ${!rec.unlocked ? `<div style="margin-top:10px;font-size:0.78rem;color:var(--text-light);">💡 新增行程檔或於後台解鎖後，地圖與圓章即自動點亮。</div>` : ''}
+                ${!rec.unlocked ? '<div class="modal-hint">💡 新增行程檔或於後台解鎖後，地圖與圓章即自動點亮。</div>' : ''}
             `;
             $('country-modal').classList.add('open');
         }
 
         function closeCountryModal() { $('country-modal').classList.remove('open'); }
+
+        $('continent-filter-row').addEventListener('click', e => {
+            const btn = e.target.closest('button[data-continent]');
+            if (!btn) return;
+            currentContinentFilter = btn.dataset.continent;
+            renderContinentFilters();
+            renderCountriesCollection();
+        });
+
+        $('countries-collection-wrap').addEventListener('click', e => {
+            const card = e.target.closest('button[data-country]');
+            if (card) openCountryModal(card.dataset.country);
+        });
+
+        $('country-modal').addEventListener('click', e => {
+            if (e.target === e.currentTarget) closeCountryModal();
+        });
+        $('modal-close-btn').addEventListener('click', closeCountryModal);
         document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCountryModal(); });
         $('country-search-input').addEventListener('input', e => {
             currentSearch = e.target.value || '';
