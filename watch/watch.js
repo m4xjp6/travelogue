@@ -15,6 +15,7 @@ const CALC_DEFAULTS = {
   KRW: { amount: 300000, rate: 0.0230 },
   MYR: { amount: 1000, rate: 7.2000 },
   SGD: { amount: 500, rate: 24.0000 },
+  HKD: { amount: 2000, rate: 4.1800 },
   USD: { amount: 300, rate: 32.0000 },
   EUR: { amount: 300, rate: 34.5000 }
 };
@@ -45,7 +46,7 @@ const watchState = {
 const $w = id => document.getElementById(id);
 
 function escWatch(str) {
-  return String(str || '').replace(/[&<>"']/g, m => ({
+  return String(str ?? '').replace(/[&<>"']/g, m => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
   }[m]));
 }
@@ -59,7 +60,17 @@ function showWatchToast(msg) {
   showWatchToast._timer = setTimeout(() => el.classList.remove('show'), 2600);
 }
 
+/* 依台灣時區取得今日日期（確保跨國旅遊時免費取消倒數一致） */
 function todayWatchISO() {
+  try {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const y = parts.find(p => p.type === 'year')?.value;
+    const m = parts.find(p => p.type === 'month')?.value;
+    const d = parts.find(p => p.type === 'day')?.value;
+    if (y && m && d) return `${y}-${m}-${d}`;
+  } catch {}
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 }
@@ -120,9 +131,8 @@ function inferPlatformLabelFromUrl(urlStr) {
 
 function normalizeHttpUrl(raw) {
   const s = String(raw || '').trim();
-  if (!s) return '';
-  if (/^https?:\/\//i.test(s)) return s;
-  return `https://${s}`;
+  if (!s || /^(javascript|data|vbscript):/i.test(s)) return '';
+  return /^https?:\/\//i.test(s) ? s : `https://${s}`;
 }
 
 function parseBookingLinks(rawUrlField, fallbackPlatform = '') {
@@ -177,18 +187,19 @@ async function callWatchGasPost(payload, pwdOverride = null) {
 
 async function loadWatchData() {
   const statusEl = $w('watch-sync-status');
-  if (statusEl) statusEl.textContent = '⏳ 雲端同步中...';
+  if (statusEl) statusEl.textContent = '⏳ 雲端同步中…';
 
   try {
     const qs = new URLSearchParams({
       action: 'getWatch',
       days: String(watchState.selectedDays),
-      password: watchState.password || '',
       t: String(Date.now())
     });
+    if (watchState.password) qs.set('password', watchState.password);
+
     const res = await fetch(`${GAS_API_URL}?${qs.toString()}`, { cache: 'no-store' });
     const data = await res.json();
-    if (!data || !data.ok) throw new Error(data?.error || '讀取失敗');
+    if (!data?.ok) throw new Error(data?.error || '讀取失敗');
 
     // 若快取的密碼已失效，自動恢復鎖定狀態避免畫面顯示空白私人區
     if (watchState.password && data.privateLocked) {
@@ -210,9 +221,10 @@ async function loadWatchData() {
     if (!watchState.calcRateSyncedOnce && watchState.fxWatch.length) {
       const liveRate = getLatestRateForCode(watchState.calcCurrency);
       if (liveRate > 0) {
+        const defAmt = String(CALC_DEFAULTS[watchState.calcCurrency]?.amount || 50000);
         watchState.calcRows = [
-          { amount: String(CALC_DEFAULTS[watchState.calcCurrency]?.amount || 50000), rate: liveRate.toFixed(4) },
-          { amount: String(CALC_DEFAULTS[watchState.calcCurrency]?.amount || 50000), rate: Math.max(0.0001, liveRate * 0.985).toFixed(4) }
+          { amount: defAmt, rate: liveRate.toFixed(4) },
+          { amount: defAmt, rate: Math.max(0.0001, liveRate * 0.985).toFixed(4) }
         ];
         watchState.calcRateSyncedOnce = true;
       }
@@ -292,7 +304,7 @@ function renderFxCards() {
   if (!grid) return;
 
   if (!watchState.fxWatch.length) {
-    grid.innerHTML = `<div class="watch-empty">尚未取得匯率監控資料，請先在 Apps Script 執行一次 <code>runDailyWatchJob</code>。</div>`;
+    grid.innerHTML = '<div class="watch-empty">尚未取得匯率監控資料，請先在 Apps Script 執行一次 <code>runDailyWatchJob</code>。</div>';
     return;
   }
 
@@ -358,14 +370,17 @@ function renderFxChartPills() {
 
   const codes = watchState.fxWatch.length
     ? watchState.fxWatch.map(x => x.code)
-    : ['JPY', 'KRW', 'MYR', 'USD', 'EUR', 'SGD'];
+    : Object.keys(CALC_DEFAULTS);
 
-  wrap.innerHTML = codes.map(code => `
-    <button type="button" class="filter-pill ${watchState.selectedFxCode === code ? 'active' : ''}" onclick="selectFxChartCode('${escWatch(code)}')">${escWatch(code)}</button>
-  `).join('');
+  wrap.innerHTML = codes.map(code => {
+    const isAct = watchState.selectedFxCode === code;
+    return `<button type="button" class="filter-pill ${isAct ? 'active' : ''}" aria-pressed="${isAct}" onclick="selectFxChartCode('${escWatch(code)}')">${escWatch(code)}</button>`;
+  }).join('');
 
   document.querySelectorAll('[data-fx-days]').forEach(btn => {
-    btn.classList.toggle('active', Number(btn.dataset.fxDays) === watchState.selectedDays);
+    const isAct = Number(btn.dataset.fxDays) === watchState.selectedDays;
+    btn.classList.toggle('active', isAct);
+    btn.setAttribute('aria-pressed', String(isAct));
   });
 }
 
@@ -396,7 +411,7 @@ function renderFxChart() {
   if (!labels.length) {
     const ctx = canvas.getContext('2d');
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    ctx.fillStyle = '#756D66';
+    ctx.fillStyle = '#9E887E';
     ctx.font = '14px "Noto Sans TC", sans-serif';
     ctx.fillText(`尚無 ${watchState.selectedFxCode} 近 ${watchState.selectedDays} 日歷史資料，執行每日巡邏後會自動累積。`, 18, 42);
     return;
@@ -439,22 +454,8 @@ function renderFxChart() {
 }
 
 /* --- 3C. 分批換匯均價試算器（幣別切換＋即時流暢輸入） --- */
-function ensureCalcToolbarEl() {
-  let el = $w('fx-calc-toolbar');
-  if (!el) {
-    const strip = document.querySelector('.calc-summary-strip');
-    if (strip && strip.parentNode) {
-      el = document.createElement('div');
-      el.id = 'fx-calc-toolbar';
-      el.className = 'calc-toolbar';
-      strip.parentNode.insertBefore(el, strip);
-    }
-  }
-  return el;
-}
-
 function renderCalcToolbar() {
-  const wrap = ensureCalcToolbarEl();
+  const wrap = $w('fx-calc-toolbar');
   if (!wrap) return;
 
   const codes = watchState.fxWatch.length
@@ -466,10 +467,11 @@ function renderCalcToolbar() {
 
   const liveRate = getLatestRateForCode(watchState.calcCurrency);
   wrap.innerHTML = `
-    <div class="filter-pill-group" role="tablist" aria-label="試算幣別選擇">
-      ${codes.map(code => `
-        <button type="button" class="filter-pill ${watchState.calcCurrency === code ? 'active' : ''}" onclick="selectCalcCurrency('${escWatch(code)}')">${escWatch(code)}</button>
-      `).join('')}
+    <div class="filter-pill-group" role="group" aria-label="試算幣別選擇">
+      ${codes.map(code => {
+        const isAct = watchState.calcCurrency === code;
+        return `<button type="button" class="filter-pill ${isAct ? 'active' : ''}" aria-pressed="${isAct}" onclick="selectCalcCurrency('${escWatch(code)}')">${escWatch(code)}</button>`;
+      }).join('')}
     </div>
     <div class="calc-toolbar-actions">
       <span class="calc-rate-hint">今日參考匯率：<strong>${liveRate}</strong></span>
@@ -481,10 +483,10 @@ function selectCalcCurrency(code) {
   if (!code) return;
   watchState.calcCurrency = code;
   const liveRate = getLatestRateForCode(code);
-  const defAmt = CALC_DEFAULTS[code]?.amount || 1000;
+  const defAmt = String(CALC_DEFAULTS[code]?.amount || 1000);
 
-  watchState.calcRows = watchState.calcRows.map((row, idx) => ({
-    amount: String(defAmt),
+  watchState.calcRows = watchState.calcRows.map((_, idx) => ({
+    amount: defAmt,
     rate: (idx === 0 ? liveRate : Math.max(0.0001, liveRate * (1 - idx * 0.015))).toFixed(4)
   }));
   renderCalcToolbar();
@@ -593,9 +595,10 @@ function renderDealsSection() {
   }
 
   if (pillsWrap) {
-    pillsWrap.innerHTML = categories.map(cat => `
-      <button type="button" class="filter-pill ${watchState.selectedDealCategory === cat ? 'active' : ''}" onclick="selectDealCategory('${escWatch(cat)}')">${cat === 'ALL' ? '全部情報' : escWatch(cat)}</button>
-    `).join('');
+    pillsWrap.innerHTML = categories.map(cat => {
+      const isAct = watchState.selectedDealCategory === cat;
+      return `<button type="button" class="filter-pill ${isAct ? 'active' : ''}" aria-pressed="${isAct}" onclick="selectDealCategory('${escWatch(cat)}')">${cat === 'ALL' ? '全部情報' : escWatch(cat)}</button>`;
+    }).join('');
   }
 
   const today = todayWatchISO();
@@ -607,13 +610,14 @@ function renderDealsSection() {
   });
 
   if (!visibleDeals.length) {
-    grid.innerHTML = `<div class="watch-empty">目前沒有進行中的促銷或折扣碼，稍後再來逛逛或解鎖新增精選優惠。</div>`;
+    grid.innerHTML = '<div class="watch-empty">目前沒有進行中的促銷或折扣碼，稍後再來逛逛或解鎖新增精選優惠。</div>';
     return;
   }
 
   const isAuthed = Boolean(watchState.password);
   grid.innerHTML = visibleDeals.map(deal => {
     const periodText = [deal.startDate, deal.endDate].filter(Boolean).join(' ~ ');
+    const safeDealUrl = normalizeHttpUrl(deal.url);
     return `
       <div class="deal-card">
         <div>
@@ -635,7 +639,7 @@ function renderDealsSection() {
           <span>${escWatch(deal.platform || '')}${periodText ? ` ｜ ${escWatch(periodText)}` : ''}</span>
           <div style="display:flex;gap:6px;align-items:center;">
             ${isAuthed ? `<button type="button" class="watch-btn sm danger" onclick="deleteWatchDeal('${escWatch(deal.id)}')">刪除</button>` : ''}
-            ${deal.url ? `<a href="${escWatch(deal.url)}" target="_blank" rel="noopener sponsored" class="watch-btn sm primary">前往查看 ↗</a>` : ''}
+            ${safeDealUrl ? `<a href="${escWatch(safeDealUrl)}" target="_blank" rel="noopener noreferrer sponsored" class="watch-btn sm primary">前往查看 ↗</a>` : ''}
           </div>
         </div>
       </div>`;
@@ -647,11 +651,22 @@ function selectDealCategory(cat) {
   renderDealsSection();
 }
 
-function copyDealCode(code) {
-  if (navigator.clipboard?.writeText) {
-    navigator.clipboard.writeText(code).then(() => showWatchToast(`已複製折扣碼：${code}`));
-  } else {
-    showWatchToast(`折扣碼：${code}`);
+async function copyDealCode(code) {
+  try {
+    await navigator.clipboard.writeText(code);
+    showWatchToast(`已複製折扣碼：${code}`);
+  } catch {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showWatchToast(`已複製折扣碼：${code}`);
+    } catch {
+      showWatchToast(`折扣碼：${code}`);
+    }
   }
 }
 
@@ -667,7 +682,7 @@ function renderFxLotsTable() {
   }
 
   if (!watchState.fxLots.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#756D66;padding:18px;">尚無換匯批次紀錄，點選右上角「＋ 新增換匯批次」開始記錄。</td></tr>`;
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--ink-muted);padding:18px;">尚無換匯批次紀錄，點選右上角「＋ 新增換匯批次」開始記錄。</td></tr>';
     if (summaryEl) summaryEl.textContent = '累計換匯：尚無紀錄';
     return;
   }
@@ -707,23 +722,8 @@ function renderFxLotsTable() {
 }
 
 /* --- 3F. 私人區：旅宿 / 機票價格與免費取消追蹤（排序＋退房晚數＋多平台連結） --- */
-function ensureBookingToolbarEl() {
-  let el = $w('booking-sort-toolbar');
-  if (!el) {
-    const tbody = $w('booking-watch-tbody');
-    const tableWrap = tbody?.closest('.watch-table-wrap');
-    if (tableWrap && tableWrap.parentNode) {
-      el = document.createElement('div');
-      el.id = 'booking-sort-toolbar';
-      el.className = 'booking-toolbar';
-      tableWrap.parentNode.insertBefore(el, tableWrap);
-    }
-  }
-  return el;
-}
-
 function renderBookingToolbar() {
-  const wrap = ensureBookingToolbarEl();
+  const wrap = $w('booking-sort-toolbar');
   if (!wrap) return;
 
   if (!watchState.password) {
@@ -731,11 +731,12 @@ function renderBookingToolbar() {
     return;
   }
 
+  const byCancel = watchState.bookingSortBy === 'cancel';
   wrap.innerHTML = `
-    <div class="filter-pill-group" role="tablist" aria-label="旅宿追蹤排序方式">
+    <div class="filter-pill-group" role="group" aria-label="旅宿追蹤排序方式">
       <span class="booking-sort-label">排序方式：</span>
-      <button type="button" class="filter-pill ${watchState.bookingSortBy === 'cancel' ? 'active' : ''}" onclick="selectBookingSort('cancel')">⏳ 免費取消日（急 → 緩）</button>
-      <button type="button" class="filter-pill ${watchState.bookingSortBy === 'checkin' ? 'active' : ''}" onclick="selectBookingSort('checkin')">📅 入住日（近 → 遠）</button>
+      <button type="button" class="filter-pill ${byCancel ? 'active' : ''}" aria-pressed="${byCancel}" onclick="selectBookingSort('cancel')">⏳ 免費取消日（急 → 緩）</button>
+      <button type="button" class="filter-pill ${!byCancel ? 'active' : ''}" aria-pressed="${!byCancel}" onclick="selectBookingSort('checkin')">📅 入住日（近 → 遠）</button>
     </div>
     <span class="booking-sort-label">共 ${watchState.bookings.length} 筆追蹤</span>`;
 }
@@ -749,24 +750,16 @@ function selectBookingSort(mode) {
 function getSortedBookings() {
   const isArchived = b => b.status === '已完成' || b.status === '已取消';
   const getCancelKey = b => (/^\d{4}-\d{2}-\d{2}$/.test(b.freeCancelDate) ? b.freeCancelDate : '9999-99-99');
-  const getCheckinKey = b => {
-    const { startDate } = parseBookingDateRange(b.dateRange);
-    return startDate || '9999-99-99';
-  };
+  const getCheckinKey = b => parseBookingDateRange(b.dateRange).startDate || '9999-99-99';
 
   return watchState.bookings.slice().sort((a, b) => {
     const archDiff = Number(isArchived(a)) - Number(isArchived(b));
     if (archDiff !== 0) return archDiff;
 
     if (watchState.bookingSortBy === 'checkin') {
-      const c1 = getCheckinKey(a).localeCompare(getCheckinKey(b));
-      if (c1 !== 0) return c1;
-      return getCancelKey(a).localeCompare(getCancelKey(b));
+      return getCheckinKey(a).localeCompare(getCheckinKey(b)) || getCancelKey(a).localeCompare(getCancelKey(b));
     }
-
-    const c1 = getCancelKey(a).localeCompare(getCancelKey(b));
-    if (c1 !== 0) return c1;
-    return getCheckinKey(a).localeCompare(getCheckinKey(b));
+    return getCancelKey(a).localeCompare(getCancelKey(b)) || getCheckinKey(a).localeCompare(getCheckinKey(b));
   });
 }
 
@@ -780,7 +773,7 @@ function renderBookingsTable() {
   }
 
   if (!watchState.bookings.length) {
-    tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#756D66;padding:18px;">尚無旅宿或機票追蹤項目，點選「＋ 新增追蹤項目」加入。</td></tr>`;
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;color:var(--ink-muted);padding:18px;">尚無旅宿或機票追蹤項目，點選「＋ 新增追蹤項目」加入。</td></tr>';
     return;
   }
 
@@ -812,7 +805,7 @@ function renderBookingsTable() {
     const links = parseBookingLinks(b.url, b.platform);
     const linkCellHtml = links.length
       ? `<div class="booking-links-wrap">
-          ${links.map(lk => `<a href="${escWatch(lk.url)}" target="_blank" rel="noopener sponsored" class="booking-link-chip">${escWatch(lk.label)} ↗</a>`).join('')}
+          ${links.map(lk => `<a href="${escWatch(lk.url)}" target="_blank" rel="noopener noreferrer sponsored" class="booking-link-chip">${escWatch(lk.label)} ↗</a>`).join('')}
         </div>`
       : escWatch(b.platform || '—');
 
@@ -821,7 +814,7 @@ function renderBookingsTable() {
         <td><strong>${escWatch(b.type)}</strong></td>
         <td>
           <div><strong>${escWatch(b.title)}</strong></div>
-          <div style="font-size:0.78rem;color:#756D66;">
+          <div style="font-size:0.78rem;color:var(--ink-muted);">
             ${escWatch(displayRange)}${nightsTag}${b.condition ? ` · ${escWatch(b.condition)}` : ''}
           </div>
         </td>
@@ -841,8 +834,8 @@ function renderBookingsTable() {
 }
 
 /* === 4. 共用彈窗與雲端寫入操作 === */
-function closeWatchModal() {
-  if (watchState.isModalSubmitting) return;
+function closeWatchModal(force = false) {
+  if (watchState.isModalSubmitting && !force) return;
   watchState.activeModalSubmit = null;
   $w('watch-modal-backdrop')?.classList.remove('open');
 }
@@ -858,7 +851,7 @@ async function handleWatchModalConfirm() {
   if (watchState.isModalSubmitting || typeof watchState.activeModalSubmit !== 'function') return;
   const btn = $w('watch-modal-confirm');
   watchState.isModalSubmitting = true;
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ 儲存中...'; }
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ 儲存中…'; }
   try {
     await watchState.activeModalSubmit();
   } catch (err) {
@@ -887,8 +880,7 @@ function openFxTargetModal(code) {
     const res = await callWatchGasPost({ action: 'saveFxWatch', data: { code: item.code, name: item.name, targetRate, enabled } });
     if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast(targetRate > 0 ? `已更新 ${item.code} 目標匯率為 ${targetRate}` : `已將 ${item.code} 設為「有跌就通知」`);
-    watchState.isModalSubmitting = false;
-    closeWatchModal();
+    closeWatchModal(true);
     await loadWatchData();
   });
 }
@@ -909,7 +901,7 @@ function openFxLotModal(editId = '') {
         <select id="m-lot-cur">
           ${[
             ['JPY', 'JPY 日圓'], ['KRW', 'KRW 韓元'], ['MYR', 'MYR 馬幣'],
-            ['SGD', 'SGD 新幣'], ['USD', 'USD 美元'], ['EUR', 'EUR 歐元']
+            ['SGD', 'SGD 新幣'], ['HKD', 'HKD 港幣'], ['USD', 'USD 美元'], ['EUR', 'EUR 歐元']
           ].map(([v, lbl]) => `<option value="${v}" ${d.currency === v ? 'selected' : ''}>${lbl}</option>`).join('')}
         </select>
       </div>
@@ -943,18 +935,22 @@ function openFxLotModal(editId = '') {
     });
     if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast(existing ? '已更新換匯批次' : '已新增換匯批次');
-    watchState.isModalSubmitting = false;
-    closeWatchModal();
+    closeWatchModal(true);
     await loadWatchData();
   });
 }
 
 async function deleteWatchFxLot(id) {
+  if (!watchState.password && !(await unlockWatchAuth())) return;
   if (!confirm('確定要刪除這筆換匯紀錄嗎？')) return;
-  const res = await callWatchGasPost({ action: 'deleteFxLot', id });
-  if (!res?.ok) return alert(res?.error || '刪除失敗');
-  showWatchToast('已刪除換匯紀錄');
-  await loadWatchData();
+  try {
+    const res = await callWatchGasPost({ action: 'deleteFxLot', id });
+    if (!res?.ok) return alert(res?.error || '刪除失敗');
+    showWatchToast('已刪除換匯紀錄');
+    await loadWatchData();
+  } catch {
+    alert('雲端連線失敗，請稍後再試');
+  }
 }
 
 /* --- 4C. 新增 / 編輯 / 刪除旅宿與機票追蹤（雙日曆＋多平台連結） --- */
@@ -962,7 +958,7 @@ function buildLinkEditorRowHtml(label = '', url = '') {
   return `
     <div class="link-editor-row">
       <input type="text" class="m-bkw-link-label" value="${escWatch(label)}" placeholder="平台名（如 Agoda）">
-      <input type="url" class="m-bkw-link-url" value="${escWatch(url)}" placeholder="https://...">
+      <input type="url" class="m-bkw-link-url" value="${escWatch(url)}" placeholder="https://…">
       <button type="button" class="watch-btn sm danger" onclick="removeBookingLinkRow(this)" title="移除此連結">✕</button>
     </div>`;
 }
@@ -988,6 +984,7 @@ function removeBookingLinkRow(btn) {
 function updateModalNightsPreview() {
   const startVal = $w('m-bkw-start')?.value || '';
   const endVal = $w('m-bkw-end')?.value || '';
+  const typeVal = $w('m-bkw-type')?.value || '飯店';
   const hint = $w('m-bkw-nights-hint');
   if (!hint) return;
   if (startVal && endVal) {
@@ -996,7 +993,8 @@ function updateModalNightsPreview() {
       hint.textContent = '⚠️ 退房 / 回程日不能早於入住 / 出發日';
       hint.style.color = '#8F3B3B';
     } else if (nights > 0) {
-      hint.textContent = `✓ 自動組合：${startVal} ~ ${endVal}（共 ${nights} 晚）`;
+      const spanText = typeVal === '機票' ? `共 ${nights + 1} 天` : `共 ${nights} 晚`;
+      hint.textContent = `✓ 自動組合：${startVal} ~ ${endVal}（${spanText}）`;
       hint.style.color = '#2B624B';
     } else {
       hint.textContent = `✓ 單日行程：${startVal}`;
@@ -1006,7 +1004,7 @@ function updateModalNightsPreview() {
     hint.textContent = `單日可留空退房日（目前：${startVal}）`;
     hint.style.color = '';
   } else {
-    hint.textContent = '選擇入住與退房日後將自動計算晚數';
+    hint.textContent = '選擇入住與退房日後將自動計算晚數 / 天數';
     hint.style.color = '';
   }
 }
@@ -1029,13 +1027,13 @@ function openBookingWatchModal(editId = '') {
   openWatchModal(existing ? '編輯旅宿 / 機票追蹤' : '新增旅宿 / 機票價格追蹤', `
     <div class="form-row-2">
       <div class="form-field"><label>類型</label>
-        <select id="m-bkw-type">
+        <select id="m-bkw-type" onchange="updateModalNightsPreview()">
           ${['飯店', '機票', '票券'].map(v => `<option value="${v}" ${d.type === v ? 'selected' : ''}>${v}</option>`).join('')}
         </select>
       </div>
       <div class="form-field"><label>幣別</label>
         <select id="m-bkw-cur">
-          ${['TWD', 'JPY', 'MYR', 'KRW', 'SGD', 'USD', 'EUR'].map(v => `<option value="${v}" ${d.currency === v ? 'selected' : ''}>${v}</option>`).join('')}
+          ${['TWD', 'JPY', 'MYR', 'KRW', 'SGD', 'HKD', 'USD', 'EUR'].map(v => `<option value="${v}" ${d.currency === v ? 'selected' : ''}>${v}</option>`).join('')}
         </select>
       </div>
     </div>
@@ -1114,8 +1112,7 @@ function openBookingWatchModal(editId = '') {
     });
     if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast(existing ? '已更新追蹤項目' : '已加入價格追蹤');
-    watchState.isModalSubmitting = false;
-    closeWatchModal();
+    closeWatchModal(true);
     await loadWatchData();
   });
 
@@ -1123,11 +1120,16 @@ function openBookingWatchModal(editId = '') {
 }
 
 async function deleteWatchBooking(id) {
+  if (!watchState.password && !(await unlockWatchAuth())) return;
   if (!confirm('確定要移除這筆追蹤項目嗎？')) return;
-  const res = await callWatchGasPost({ action: 'deleteBookingWatch', id });
-  if (!res?.ok) return alert(res?.error || '刪除失敗');
-  showWatchToast('已移除追蹤項目');
-  await loadWatchData();
+  try {
+    const res = await callWatchGasPost({ action: 'deleteBookingWatch', id });
+    if (!res?.ok) return alert(res?.error || '刪除失敗');
+    showWatchToast('已移除追蹤項目');
+    await loadWatchData();
+  } catch {
+    alert('雲端連線失敗，請稍後再試');
+  }
 }
 
 /* --- 4D. 新增 / 刪除優惠雷達 --- */
@@ -1154,7 +1156,7 @@ function openDealModal() {
       <div class="form-field"><label>開始日期</label><input type="date" id="m-deal-start" value="${todayWatchISO()}"></div>
       <div class="form-field"><label>截止日期</label><input type="date" id="m-deal-end"></div>
     </div>
-    <div class="form-field"><label>前往連結（選填）</label><input type="url" id="m-deal-url" placeholder="https://..."></div>
+    <div class="form-field"><label>前往連結（選填）</label><input type="url" id="m-deal-url" placeholder="https://…"></div>
   `, async () => {
     const title = $w('m-deal-title').value.trim();
     if (!title) return alert('請輸入優惠標題');
@@ -1169,32 +1171,36 @@ function openDealModal() {
         platform: $w('m-deal-plat').value.trim(),
         startDate: $w('m-deal-start').value,
         endDate: $w('m-deal-end').value,
-        url: $w('m-deal-url').value.trim(),
+        url: normalizeHttpUrl($w('m-deal-url').value),
         sourceType: '手動精選',
         status: '有效'
       }
     });
     if (!res?.ok) throw new Error(res?.error || '儲存失敗');
     showWatchToast('已新增優惠情報');
-    watchState.isModalSubmitting = false;
-    closeWatchModal();
+    closeWatchModal(true);
     await loadWatchData();
   });
 }
 
 async function deleteWatchDeal(id) {
+  if (!watchState.password && !(await unlockWatchAuth())) return;
   if (!confirm('確定要刪除這則優惠嗎？')) return;
-  const res = await callWatchGasPost({ action: 'deleteDeal', id });
-  if (!res?.ok) return alert(res?.error || '刪除失敗');
-  showWatchToast('已刪除優惠');
-  await loadWatchData();
+  try {
+    const res = await callWatchGasPost({ action: 'deleteDeal', id });
+    if (!res?.ok) return alert(res?.error || '刪除失敗');
+    showWatchToast('已刪除優惠');
+    await loadWatchData();
+  } catch {
+    alert('雲端連線失敗，請稍後再試');
+  }
 }
 
 /* --- 4E. 手動觸發立即巡邏 --- */
 async function triggerWatchJobNow() {
   if (!watchState.password) return unlockWatchAuth();
   const btn = $w('btn-run-watch-now');
-  if (btn) { btn.disabled = true; btn.textContent = '⏳ 巡邏中...'; }
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ 巡邏中…'; }
   try {
     const res = await callWatchGasPost({ action: 'runWatchNow', forceNotify: false });
     if (!res?.ok) throw new Error(res?.error || '執行失敗');
@@ -1227,8 +1233,8 @@ function initWatchPage() {
   $w('btn-add-booking')?.addEventListener('click', () => openBookingWatchModal(''));
   $w('btn-add-deal')?.addEventListener('click', openDealModal);
 
-  $w('watch-modal-close')?.addEventListener('click', closeWatchModal);
-  $w('watch-modal-cancel')?.addEventListener('click', closeWatchModal);
+  $w('watch-modal-close')?.addEventListener('click', () => closeWatchModal());
+  $w('watch-modal-cancel')?.addEventListener('click', () => closeWatchModal());
   $w('watch-modal-backdrop')?.addEventListener('click', e => {
     if (e.target === $w('watch-modal-backdrop')) closeWatchModal();
   });
