@@ -7,14 +7,15 @@
     <title>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
 
-    <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+    <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
     <script src="assets/affiliate.js"></script>
+    <script src="assets/site-header.js?v=20261203" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-    <link rel="stylesheet" href="assets/site-header.css?v=20261202">
+    <link rel="stylesheet" href="assets/site-header.css?v=20261203">
 
     <style>
         /* === 【🎨 顏色修改】全站主色調（對齊 assets/site-header.css 暖奶茶色票） === */
@@ -31,9 +32,9 @@
             --border-soft: rgba(196, 169, 158, 0.35);
         }
 
-        /* === 基礎版面與標題 === */
+        /* === 基礎版面與分頁容器 === */
         body {
-            margin: 0; padding: 0 0 88px; box-sizing: border-box;
+            margin: 0; padding: 0 0 56px; box-sizing: border-box;
             font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
             background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased;
         }
@@ -76,7 +77,7 @@
         .upcoming-illustration.weather-rainy  { background: linear-gradient(180deg, #CED6DC 0%, #ECEAE6 100%); }
         .upcoming-illustration.weather-snowy  { background: linear-gradient(180deg, #D8E2EA 0%, #F8FAFC 100%); }
         .upcoming-illustration.weather-night  { background: linear-gradient(180deg, #3E4A59 0%, #6E7B8B 100%); }
-        .upcoming-illustration svg { width: 100%; height: 100%; object-fit: cover; position: relative; z-index: 2; }
+        .upcoming-illustration svg { width: 100%; height: 100%; position: relative; z-index: 2; display: block; }
 
         .illustration-badges {
             position: absolute; top: 10px; left: 12px; right: 12px; z-index: 5;
@@ -201,13 +202,15 @@
             border: 1.5px dashed var(--accent-brown); border-radius: 18px;
             color: var(--text-light); max-width: 620px; margin: 12px auto;
         }
+        .empty-icon { font-size: 2rem; }
         .empty-title { font-weight: 700; color: var(--accent-brown-dark); font-size: 1.05rem; margin: 8px 0 6px; }
         .empty-desc { margin: 0 0 18px; font-size: 0.9rem; line-height: 1.6; }
         .empty-actions { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        .empty-actions.is-left { justify-content: flex-start; }
 
         /* === 手機版響應式優化 === */
         @media (max-width: 768px) {
-            body { padding: 0 0 72px; }
+            body { padding: 0 0 48px; }
             .illustration-badges { top: 8px; left: 8px; right: 8px; gap: 6px; }
             .upcoming-status-badge, .live-weather-pill { font-size: 0.72rem; padding: 3px 8px; }
             .memo-card { padding: 14px 16px; }
@@ -219,10 +222,11 @@
 </head>
 <body>
 
-    <!-- === 全站共用頂部導覽列（首頁本身不顯示 < 首頁） === -->
+    <!-- === 全站共用頂部導覽列（統一附 < 首頁，點擊回到「未來旅程」） === -->
     <header class="fl-site-header">
         <div class="fl-header-inner">
             <div class="fl-brand-group">
+                <a href="index.html" class="fl-back-btn" id="home-back-btn">&lt; 首頁</a>
                 <div class="fl-brand-text">
                     <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</h1>
                     <div class="fl-site-sub">行旅足跡・倒數備忘・珍藏遊記</div>
@@ -243,7 +247,7 @@
     </header>
 
     <main class="fl-page-main">
-        <!-- === 分頁 1：未來旅程 === -->
+        <!-- === 分頁 1：未來旅程（首頁預設視角） === -->
         <section class="tab-view-panel active" id="tab-upcoming">
             <div class="section-header-bar">
                 <h2 class="section-title">✈️ 未來旅程・期待倒數</h2>
@@ -335,8 +339,8 @@
                         <span class="memo-vehicle" id="up-vehicle-tag">ETS 電動列車・跨國包車慢旅</span>
                     </div>
                     <div class="memo-list" id="up-memo-list">
-- <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內線上申報）。<br>
-- <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。
+                        • <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內線上申報）。<br>
+                        • <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。
                     </div>
                 </div>
 
@@ -353,7 +357,7 @@
             </div>
             <div id="ongoing-container">
                 <div class="status-empty-box" id="ongoing-empty">
-                    <div style="font-size:2rem;">🍵</div>
+                    <div class="empty-icon">🍵</div>
                     <div class="empty-title">目前沒有進行中的旅程</div>
                     <p class="empty-desc">
                         下一趟「<span id="ongoing-next-name">南洋雙星春季漫旅</span>」將於 <span id="ongoing-next-date">2027/04/07</span> 出發，屆時自動切換為旅途實戰模式。
@@ -474,16 +478,32 @@
             });
         }
 
-        /* === 1. 頂部分頁切換與網址參數 === */
-        function switchMainTab(targetId, shouldScroll = true) {
+        /* === 1. 頂部分頁切換、回首頁按鈕與網址參數 === */
+        function switchMainTab(targetId, shouldScroll = true, syncUrl = true) {
             document.querySelectorAll('.fl-nav-link[data-target]').forEach(b => b.classList.toggle('active', b.dataset.target === targetId));
             document.querySelectorAll('.tab-view-panel').forEach(p => p.classList.toggle('active', p.id === targetId));
+
+            if (syncUrl && history.replaceState) {
+                const url = new URL(location.href);
+                targetId === 'tab-upcoming' ? url.searchParams.delete('tab') : url.searchParams.set('tab', targetId);
+                history.replaceState(null, '', url);
+            }
             if (shouldScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.flSyncNavScroll?.(true);
         }
-        document.querySelectorAll('.fl-nav-link[data-target]').forEach(b => b.addEventListener('click', () => switchMainTab(b.dataset.target)));
+
+        document.querySelectorAll('.fl-nav-link[data-target]').forEach(b => {
+            b.addEventListener('click', () => switchMainTab(b.dataset.target));
+        });
+
+        /* 左上角 < 首頁：一律切回「未來旅程」並平滑捲回頂端 */
+        $('home-back-btn')?.addEventListener('click', e => {
+            e.preventDefault();
+            switchMainTab('tab-upcoming', true);
+        });
 
         const initTab = new URLSearchParams(location.search).get('tab');
-        if (initTab && $(initTab)) switchMainTab(initTab, false);
+        if (initTab && $(initTab)) switchMainTab(initTab, false, false);
 
         /* === 2. 未來旅程倒數、自動掃描與即時天氣 === */
         const DEFAULT_UPCOMING_META = {
@@ -519,7 +539,7 @@
         ];
 
         async function discoverAllItineraryTrips() {
-            const tripIds = new Set(['malaysia_2027', 'tohoku_2026']);
+            const tripIds = new Set(Object.keys(DEFAULT_UPCOMING_META));
             document.querySelectorAll('.trip-card[data-trip-id]').forEach(el => tripIds.add(el.dataset.tripId));
 
             if (location.hostname.endsWith('github.io')) {
@@ -651,6 +671,7 @@
 
         function renderActiveUpcomingTrip() {
             const t = activeUpcomingTrip;
+            weatherModeIdx = 0;
             $('up-title').textContent = t.tripTitle;
             $('up-route-tag').textContent = t.routeTag;
             $('up-member-tag').textContent = t.memberTag;
@@ -707,7 +728,7 @@
                                     </div>
                                     <h3 class="upcoming-title">${t.tripTitle}</h3>
                                     <p class="upcoming-subtitle">${t.dateSubTitle}</p>
-                                    <div class="empty-actions" style="justify-content:flex-start;">
+                                    <div class="empty-actions is-left">
                                         <a href="journal/?trip=${t.tripId}&view=itinerary" class="upcoming-action-btn">📅 開啟今日行程</a>
                                         <a href="journal/?trip=${t.tripId}&view=info" class="upcoming-action-btn">📡 查看即時情報</a>
                                     </div>
@@ -808,6 +829,7 @@
             applyFilter();
         }));
 
+        /* === 4. Netlify Identity 登入自動導向後台 === */
         if (window.netlifyIdentity) {
             window.netlifyIdentity.on('init', user => {
                 if (!user) window.netlifyIdentity.on('login', () => { location.href = 'admin/'; });
