@@ -1,7 +1,7 @@
 /* =====================================================================
    °•* Flâneur *•° 全站共用頂部導覽列與基礎暖奶茶色票（assets/site-header.css）
    架構：黏性全寬三段式頁首（左：返回/品牌 ｜ 中：八大選單 ｜ 右：頁面工具）
-   色票：對齊主首頁溫潤奶茶可可系
+   手機／平板版：左側固定 < 首頁，右側固定站名與副標
    ===================================================================== */
 
 :root {
@@ -56,7 +56,7 @@
   flex-wrap: wrap;
 }
 
-/* === 2. 左側品牌區（< 首頁 ＋ 站名 ＋ 副標） === */
+/* === 2. 品牌區（電腦版靠左；平板／手機版改為左 < 首頁、右標題固定） === */
 .fl-brand-group {
   display: flex;
   align-items: center;
@@ -70,6 +70,7 @@
   align-items: center;
   justify-content: center;
   gap: 4px;
+  flex-shrink: 0;
   padding: 6px 13px;
   border-radius: 999px;
   background: var(--fl-soft);
@@ -121,9 +122,10 @@
   gap: 5px;
   flex-wrap: nowrap;
   overflow-x: auto;
+  scroll-behavior: auto;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 2px 0;
+  padding: 4px 2px;
 }
 
 .fl-nav-pills::-webkit-scrollbar {
@@ -165,7 +167,7 @@
   box-shadow: 0 4px 12px rgba(196, 169, 158, 0.42);
 }
 
-/* === 4. 右側頁面專屬工具列（如 旅價尋蹤 的同步/解鎖鈕） === */
+/* === 4. 右側頁面專屬工具列（保留給含頁首操作鈕的頁面使用） === */
 .fl-header-actions {
   display: flex;
   align-items: center;
@@ -225,7 +227,7 @@
   color: #2E6347;
 }
 
-/* === 5. 搭配全寬頁首的主內容居中容器（供原 body 限寬的頁面使用） === */
+/* === 5. 搭配全寬頁首的主內容居中容器 === */
 .fl-page-main {
   max-width: 1060px;
   margin: 0 auto;
@@ -238,17 +240,42 @@
   .fl-header-inner.has-actions .fl-nav-pills {
     width: 100%;
     order: 3;
-    padding-top: 4px;
+    padding-top: 6px;
     border-top: 1px dashed rgba(196, 169, 158, 0.25);
   }
 }
 
+/* 平板／手機版：左側固定 < 首頁，標題固定在右側不再左右跳動 */
 @media (max-width: 1040px) {
+  .fl-brand-group {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fl-brand-text {
+    margin-left: auto;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .fl-site-header .fl-site-title,
+  .fl-site-sub {
+    text-align: right;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .fl-header-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
   .fl-nav-pills {
     width: 100%;
     order: 3;
     justify-content: flex-start;
-    padding-top: 4px;
+    padding-top: 6px;
     border-top: 1px dashed rgba(196, 169, 158, 0.25);
   }
 }
@@ -269,7 +296,8 @@
   }
 
   .fl-site-header .fl-site-title {
-    font-size: 1rem;
+    font-size: 0.98rem;
+    letter-spacing: 0.03em;
   }
 
   .fl-site-sub {
