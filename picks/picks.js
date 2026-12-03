@@ -1,5 +1,6 @@
 /* =====================================================================
    °•* Flâneur *•° 隨行選物（Packing Picks）前端引擎
+   支援網址參數：?cat=分類&climate=情境&q=關鍵字&preview=1
    ===================================================================== */
 (function () {
   'use strict';
@@ -37,6 +38,7 @@
 
   const $ = id => document.getElementById(id);
 
+  /* === 1. 共用工具（防 XSS、網址驗證、圖床路徑與星等） === */
   function escHtml(str) {
     return String(str == null ? '' : str)
       .replace(/&/g, '&amp;')
@@ -48,7 +50,6 @@
 
   function safeUrl(raw) {
     const s = String(raw || '').trim();
-    if (!s) return '';
     return /^https?:\/\//i.test(s) ? s : '';
   }
 
@@ -65,8 +66,11 @@
     return CATEGORIES.find(c => c.key === catName) || { key: catName, label: catName || '旅途選物', icon: '🎒', cls: '' };
   }
 
-  function renderStars(rating) {
-    const n = Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+  function clampRating(rating) {
+    return Math.max(1, Math.min(5, Math.round(Number(rating) || 5)));
+  }
+
+  function renderStars(n) {
     return '★'.repeat(n) + '☆'.repeat(5 - n);
   }
 
@@ -82,10 +86,10 @@
       const input = $('picks-search-input');
       if (input) input.value = state.keyword;
     }
-    state.previewDrafts = params.get('preview') === '1';
+    state.previewDrafts = ['1', 'true'].includes(params.get('preview'));
   }
 
-  /* === 好物清單篩選與渲染 === */
+  /* === 2. 篩選按鈕與選物清單篩選排序 === */
   function getVisibleBaseItems() {
     return state.allItems.filter(item => state.previewDrafts || !item.isDraft);
   }
@@ -99,23 +103,23 @@
         const count = c.key === 'ALL'
           ? baseItems.length
           : baseItems.filter(it => it.category === c.key).length;
-        const activeCls = state.category === c.key ? 'active' : '';
-        return `<button type="button" class="filter-pill ${activeCls}" data-cat="${escHtml(c.key)}">${c.icon} ${escHtml(c.label)} <span class="pill-count">${count}</span></button>`;
+        const isActive = state.category === c.key;
+        return `<button type="button" class="filter-pill ${isActive ? 'active' : ''}" aria-pressed="${isActive}" data-cat="${escHtml(c.key)}">${c.icon} ${escHtml(c.label)} <span class="pill-count">${count}</span></button>`;
       }).join('');
     }
 
     const climateWrap = $('picks-climate-pills');
     if (climateWrap) {
       climateWrap.innerHTML = CLIMATES.map(cl => {
-        const activeCls = state.climate === cl.key ? 'active' : '';
-        return `<button type="button" class="filter-pill climate ${activeCls}" data-climate="${escHtml(cl.key)}">${escHtml(cl.label)}</button>`;
+        const isActive = state.climate === cl.key;
+        return `<button type="button" class="filter-pill climate ${isActive ? 'active' : ''}" aria-pressed="${isActive}" data-climate="${escHtml(cl.key)}">${escHtml(cl.label)}</button>`;
       }).join('');
     }
   }
 
   function getFilteredItems() {
     const kw = state.keyword.toLowerCase();
-    let list = getVisibleBaseItems().filter(item => {
+    const list = getVisibleBaseItems().filter(item => {
       if (state.category !== 'ALL' && item.category !== state.category) return false;
       if (state.climate !== 'ALL') {
         const climates = Array.isArray(item.climates) ? item.climates : [];
@@ -132,9 +136,8 @@
       return true;
     });
 
-    list = list.slice();
     if (state.sortBy === 'rating') {
-      list.sort((a, b) => (Number(b.rating) || 0) - (Number(a.rating) || 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+      list.sort((a, b) => clampRating(b.rating) - clampRating(a.rating) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     } else if (state.sortBy === 'name') {
       list.sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'zh-Hant'));
     } else {
@@ -143,13 +146,15 @@
     return list;
   }
 
+  /* === 3. 選物卡片與卡片牆渲染 === */
   function buildCardHtml(item) {
     const catMeta = getCategoryMeta(item.category);
     const imgUrl = resolvePickImage(item.image);
     const climates = Array.isArray(item.climates) ? item.climates.filter(Boolean) : [];
     const links = Array.isArray(item.links)
-      ? item.links.filter(l => l && safeUrl(l.url))
+      ? item.links.map(l => (l ? { label: l.label, url: safeUrl(l.url) } : null)).filter(l => l && l.url)
       : [];
+    const starNum = clampRating(item.rating);
 
     const mediaInner = imgUrl
       ? `<img src="${escHtml(imgUrl)}" alt="${escHtml(item.name)}" loading="lazy" data-lightbox-src="${escHtml(imgUrl)}" data-lightbox-title="${escHtml(item.name)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
@@ -183,7 +188,7 @@
       ? `<div class="pick-links">
            ${links.map((lk, idx) => {
              const cls = idx === 0 ? 'pick-link-btn' : 'pick-link-btn secondary';
-             return `<a href="${escHtml(safeUrl(lk.url))}" target="_blank" rel="noopener noreferrer sponsored" class="${cls}">${escHtml(lk.label || '查看商品')} ↗</a>`;
+             return `<a href="${escHtml(lk.url)}" target="_blank" rel="noopener noreferrer sponsored" class="${cls}">${escHtml(lk.label || '查看商品')} ↗</a>`;
            }).join('')}
          </div>`
       : '';
@@ -213,7 +218,7 @@
               <h3 class="pick-name">${escHtml(item.name)}</h3>
               ${item.brand ? `<div class="pick-brand">${escHtml(item.brand)}</div>` : ''}
             </div>
-            <div class="pick-stars" title="推薦星等 ${Number(item.rating) || 5} / 5">${renderStars(item.rating)}</div>
+            <div class="pick-stars" title="推薦星等 ${starNum} / 5">${renderStars(starNum)}</div>
           </div>
 
           ${item.summary ? `<p class="pick-summary">${escHtml(item.summary)}</p>` : ''}
@@ -252,17 +257,14 @@
 
     if (!grid) return;
     if (!list.length) {
-      grid.innerHTML = `
-        <div class="picks-empty">
-          找不到符合條件的隨行選物，試著切換分類或清除關鍵字看看 ✨
-        </div>
-      `;
+      grid.innerHTML = '<div class="picks-empty">找不到符合條件的隨行選物，試著切換分類或清除關鍵字看看 ✨</div>';
       return;
     }
 
     grid.innerHTML = list.map(buildCardHtml).join('');
   }
 
+  /* === 4. 大圖燈箱與互動事件 === */
   function openLightbox(src, title) {
     const box = $('picks-lightbox');
     const img = $('picks-lightbox-img');
@@ -276,7 +278,9 @@
 
   function closeLightbox() {
     const box = $('picks-lightbox');
+    const img = $('picks-lightbox-img');
     if (box) box.classList.remove('open');
+    if (img) img.removeAttribute('src');
   }
 
   function bindEvents() {
@@ -345,10 +349,11 @@
     }
 
     document.addEventListener('keydown', e => {
-      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'Escape' && $('picks-lightbox')?.classList.contains('open')) closeLightbox();
     });
   }
 
+  /* === 5. 啟動初始化 === */
   async function init() {
     parseInitialQuery();
     bindEvents();
