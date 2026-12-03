@@ -16,7 +16,7 @@
     --border-soft: rgba(196, 169, 158, 0.35);
 }
 
-body, html {
+html, body {
     margin: 0; padding: 0; height: 100%;
     font-family: 'Noto Sans TC', 'Helvetica Neue', Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif;
     background: var(--bg-color); color: var(--text-dark);
@@ -37,7 +37,7 @@ body, html {
 }
 .map-stats-pill {
     pointer-events: auto;
-    background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(6px);
+    background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     padding: 6px 14px; border-radius: 20px; border: 1px solid var(--border-soft);
     font-size: 0.8rem; font-weight: 600; color: var(--accent-brown-dark);
     box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
@@ -46,7 +46,7 @@ body, html {
 .map-mode-overlay {
     pointer-events: auto; flex-shrink: 0;
     display: flex; align-items: center; gap: 4px;
-    background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(6px);
+    background: rgba(253, 251, 247, 0.92); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
     padding: 4px 6px; border-radius: 24px; border: 1.5px solid var(--border-soft);
     box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
 }
@@ -60,7 +60,7 @@ body, html {
 /* === 2. 右側常駐導覽列、四大模式與天數按鈕 === */
 .top-nav {
     position: sticky; top: 0; z-index: 100;
-    background: rgba(253, 251, 247, 0.96); backdrop-filter: blur(8px);
+    background: rgba(253, 251, 247, 0.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
     padding: 14px 36px 12px; border-bottom: 1px solid var(--border-soft);
 }
 .nav-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 10px; }
@@ -152,11 +152,11 @@ body, html {
 .media-item img, .media-item video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; transition: transform 0.3s; }
 .media-item img:hover, .media-item video:hover { transform: scale(1.02); }
 .media-caption { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0, 0, 0, 0.65)); color: #fff; font-size: 0.78rem; padding: 16px 10px 6px; pointer-events: none; }
-.replay-btn { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.55); color: #fff; border: none; border-radius: 14px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; backdrop-filter: blur(4px); z-index: 5; }
+.replay-btn { position: absolute; bottom: 8px; right: 8px; background: rgba(0, 0, 0, 0.55); color: #fff; border: none; border-radius: 14px; padding: 4px 10px; font-size: 0.75rem; cursor: pointer; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); z-index: 5; }
 
 #lightbox-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.88); z-index: 9999; align-items: center; justify-content: center; padding: 24px; cursor: zoom-out; touch-action: pan-y; }
 #lightbox-overlay img, #lightbox-overlay video { max-width: 85vw; max-height: 85vh; border-radius: 10px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5); object-fit: contain; cursor: default; user-select: none; -webkit-user-drag: none; }
-.lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 1.3rem; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10001; backdrop-filter: blur(4px); transition: all 0.2s; user-select: none; }
+.lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); color: #fff; border: 1px solid rgba(255, 255, 255, 0.35); font-size: 1.3rem; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10001; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: all 0.2s; user-select: none; }
 .lightbox-nav:hover { background: rgba(196, 169, 158, 0.85); transform: translateY(-50%) scale(1.08); }
 .lightbox-nav.prev { left: 24px; }
 .lightbox-nav.next { right: 24px; }
@@ -375,14 +375,15 @@ body, html {
     color: var(--accent-brown-dark); padding: 5px 11px; border-radius: 14px;
     font-size: 0.78rem; font-weight: 600; cursor: pointer; transition: all 0.2s;
 }
-.cloud-btn:hover { background: var(--accent-brown); color: #fff; }
+.cloud-btn:disabled { opacity: 0.58; cursor: not-allowed; }
+.cloud-btn:hover:not(:disabled) { background: var(--accent-brown); color: #fff; }
 .cloud-btn.primary { background: var(--accent-brown-dark); color: #fff; border-color: var(--accent-brown-dark); }
-.cloud-btn.primary:hover { filter: brightness(0.92); }
+.cloud-btn.primary:hover:not(:disabled) { filter: brightness(0.92); }
 .cloud-btn.sage { background: var(--accent-sage-dark); color: #fff; border-color: var(--accent-sage-dark); }
 .cloud-btn.slate { background: #3B4D54; color: #fff; border-color: #3B4D54; }
-.cloud-btn.slate:hover { filter: brightness(1.1); }
+.cloud-btn.slate:hover:not(:disabled) { filter: brightness(1.1); }
 .cloud-btn.danger { background: #FFF1F2; color: #BE123C; border-color: #FDA4AF; }
-.cloud-btn.danger:hover { background: #BE123C; color: #fff; border-color: #BE123C; }
+.cloud-btn.danger:hover:not(:disabled) { background: #BE123C; color: #fff; border-color: #BE123C; }
 
 /* 台幣記帳表單與明細 */
 .budget-card, .expense-detail-panel, .expense-form-panel, .checklist-card {
@@ -568,7 +569,7 @@ body, html {
 /* === 10. 旅遊小冊匯出彈窗 === */
 #booklet-modal-overlay {
     display: none; position: fixed; inset: 0; z-index: 9500;
-    background: rgba(45, 38, 34, 0.55); backdrop-filter: blur(4px);
+    background: rgba(45, 38, 34, 0.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     align-items: center; justify-content: center; padding: 18px;
 }
 #booklet-modal-overlay.open { display: flex; }
@@ -602,7 +603,7 @@ body, html {
 /* === 11. 收集景點印章彈窗與即時預覽 === */
 #stamp-modal-overlay {
     display: none; position: fixed; inset: 0; z-index: 9600;
-    background: rgba(45, 38, 34, 0.56); backdrop-filter: blur(4px);
+    background: rgba(45, 38, 34, 0.56); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
     align-items: center; justify-content: center; padding: 16px;
 }
 #stamp-modal-overlay.open { display: flex; }
