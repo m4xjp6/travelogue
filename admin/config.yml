@@ -302,8 +302,6 @@ collections:
   # =====================================================================
   - name: "passport"
     label: "🛂 行旅集冊＆國家設定"
-    extension: "json"
-    format: "json"
     files:
       - name: "passport_data"
         label: "國境足跡與國家解鎖設定"
@@ -359,7 +357,7 @@ collections:
               - {label: "國家代碼 (ISO-2)", name: "code", widget: "string", hint: "如 TW、JP、KR、HK、MY、SG"}
               - {label: "中文名稱", name: "name", widget: "string", hint: "如 台灣、日本、韓國"}
               - {label: "手動點亮解鎖", name: "unlocked", widget: "boolean", default: true, required: false}
-              - {label: "自訂徽章圖片", name: "badgeImage", widget: "string", required: false, hint: "填 R2 路徑（如 _stamps/JP-badge.png），留空自動生成國旗圓章"}
+              - {label: "自訂徽章圖片", name: "badgeImage", widget: "string", required: false, hint: "R2 路徑（如 _stamps/JP-badge.png），留空自動生成國旗圓章"}
               - {label: "旅遊小語 / 備註", name: "note", widget: "text", required: false}
 
   # =====================================================================
@@ -367,8 +365,6 @@ collections:
   # =====================================================================
   - name: "picks"
     label: "🧳 隨行選物清單"
-    extension: "json"
-    format: "json"
     files:
       - name: "picks_data"
         label: "隨行選物好物清單"
@@ -376,13 +372,13 @@ collections:
         fields:
           - {label: "頁面頂部簡介", name: "pageSubtitle", widget: "text", required: false}
           - {label: "最後更新日期", name: "updatedAt", widget: "string", required: false, hint: "YYYY-MM-DD，如 2026-12-02"}
-          - label: "🎒 好物選品清單（可拖曳調整排序）"
+          - label: "🎒 好物選品清單（可拖曳排序）"
             name: "items"
             widget: "list"
             required: false
             summary: "[{{fields.category}}] {{fields.name}} ｜ {{fields.brand}}"
             fields:
-              - {label: "品項 ID（選填）", name: "id", widget: "string", required: false, hint: "英文代碼，如 pick-esim-jp"}
+              - {label: "品項 ID", name: "id", widget: "string", required: false, hint: "英文代碼，如 pick-esim-jp"}
               - {label: "品名", name: "name", widget: "string"}
               - {label: "品牌 / 副標", name: "brand", widget: "string", required: false}
               - label: "品項分類"
@@ -398,15 +394,15 @@ collections:
                 default: ["四季通用"]
                 options: ["四季通用", "寒冬雪國", "熱帶南洋", "長途飛行", "日常生活"]
               - {label: "⭐ 置頂精選（必帶推薦）", name: "featured", widget: "boolean", default: false, required: false}
-              - {label: "📝 設為草稿（暫時隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
+              - {label: "📝 設為草稿（隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
               - {label: "推薦星等 (1–5)", name: "rating", widget: "number", value_type: "int", min: 1, max: 5, default: 5, required: false}
               - {label: "參考價位帶", name: "priceRange", widget: "string", required: false, hint: "如 NT$ 250 – 650"}
-              - {label: "實拍圖片（R2 路徑或網址）", name: "image", widget: "string", required: false, hint: "填 R2 相對路徑（如 picks/esim.jpg）或完整網址，留空顯示分類圖卡"}
+              - {label: "實拍圖片", name: "image", widget: "string", required: false, hint: "R2 路徑（如 picks/esim.jpg）或完整網址，留空顯示分類圖卡"}
               - {label: "實測旅程標籤", name: "testedTrip", widget: "string", required: false, hint: "如 日本東北實測、星馬常備"}
-              - {label: "對應遊記 tripId（選填）", name: "testedTripId", widget: "string", required: false, hint: "填入如 tohoku_2026 會自動變成可點擊跳轉的標籤"}
+              - {label: "對應遊記 tripId", name: "testedTripId", widget: "string", required: false, hint: "如 tohoku_2026，填入會自動變為跳轉標籤"}
               - {label: "實測心得", name: "summary", widget: "text", required: false}
               - {label: "💡 使用小撇步 / 避雷提醒", name: "tips", widget: "text", required: false}
-              - label: "🔗 購買 / 分潤連結（可放多平台比價）"
+              - label: "🔗 購買 / 分潤連結"
                 name: "links"
                 widget: "list"
                 required: false
@@ -420,8 +416,6 @@ collections:
   # =====================================================================
   - name: "brief"
     label: "📋 行前備忘清單"
-    extension: "json"
-    format: "json"
     files:
       - name: "brief_data"
         label: "通用必備（含保險）與各國行前準備"
@@ -430,7 +424,7 @@ collections:
           - {label: "頁面頂部簡介", name: "pageSubtitle", widget: "text", required: false}
           - {label: "最後更新日期", name: "updatedAt", widget: "string", required: false, hint: "YYYY-MM-DD，如 2026-12-02"}
 
-          # --- 1. 每次出國都要（常駐通用區，不因國家隱藏） ---
+          # --- 1. 每次出國都要（常駐通用區） ---
           - label: "🛡️ 每次出國都要（保險 ＆ 通用必備）"
             name: "alwaysRequired"
             widget: "list"
@@ -439,7 +433,7 @@ collections:
             fields:
               - {label: "項目 ID", name: "id", widget: "string", hint: "英文代碼供勾選記憶，如 req-insurance"}
               - {label: "項目名稱", name: "title", widget: "string"}
-              - {label: "標籤（選填）", name: "badge", widget: "string", required: false, hint: "如 每次必保、出發必核、隨身攜帶"}
+              - {label: "標籤", name: "badge", widget: "string", required: false, hint: "如 每次必保、出發必核、隨身攜帶"}
               - {label: "說明與注意事項", name: "desc", widget: "text", required: false}
 
           # --- 2. 各國行前準備與相關網頁 ---
