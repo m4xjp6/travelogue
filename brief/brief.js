@@ -193,7 +193,7 @@
     } catch (err) {
       console.error('載入 brief.json 失敗：', err);
       if ($('brief-count-pill')) $('brief-count-pill').textContent = '⚠️ 讀取清單失敗';
-      const errHtml = `<div class="brief-empty">目前無法讀取行前備忘資料（${escHtml(err.message)}），請稍後重新整理。</div>`;
+      const errHtml = `<div class="brief-empty">目前無法讀取行前錦囊資料（${escHtml(err.message)}），請稍後重新整理。</div>`;
       if ($('brief-universal-list')) $('brief-universal-list').innerHTML = errHtml;
       if ($('brief-country-blocks')) $('brief-country-blocks').innerHTML = errHtml;
     }
