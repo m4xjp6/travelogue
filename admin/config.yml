@@ -7,7 +7,7 @@ backend:
 media_folder: "media"
 public_folder: "media"
 
-# === 3. 五模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物 ＆ 行前備忘） ===
+# === 3. 五模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物 ＆ 行前錦囊） ===
 collections:
   # =====================================================================
   # 模組 A：行程規劃、票券、花費與情報（itinerary/*.json）
@@ -36,7 +36,7 @@ collections:
       - {label: "首頁天數標籤", name: "memberTag", widget: "string", required: false, hint: "如 春季漫旅・11天10夜"}
       - {label: "首頁日期副標", name: "dateSubTitle", widget: "string", required: false}
       - {label: "首頁交通標籤", name: "vehicleTag", widget: "string", required: false}
-      - {label: "首頁行前備忘 HTML", name: "memoHtml", widget: "text", required: false}
+      - {label: "首頁行前錦囊 HTML", name: "memoHtml", widget: "text", required: false}
       - {label: "主要幣別代碼", name: "currency", widget: "string", default: "TWD", required: false, hint: "如 TWD、JPY、MYR、SGD"}
       - {label: "貨幣符號", name: "currencySymbol", widget: "string", default: "NT$", required: false, hint: "如 NT$、¥、RM、S$"}
       - {label: "預估總預算", name: "budgetTotal", widget: "number", value_type: "int", default: 160000, required: false}
@@ -412,10 +412,10 @@ collections:
                   - {label: "購買 / 分潤網址", name: "url", widget: "string"}
 
   # =====================================================================
-  # 模組 E：行前備忘清單（brief/brief.json）
+  # 模組 E：行前錦囊清單（brief/brief.json）
   # =====================================================================
   - name: "brief"
-    label: "📋 行前備忘清單"
+    label: "📋 行前錦囊清單"
     files:
       - name: "brief_data"
         label: "通用必備（含保險）與各國行前準備"
