@@ -58,6 +58,12 @@ function normalizeImagePath(raw) {
   return clean.includes('/') ? `${R2_MEDIA_BASE}/${clean}` : `${R2_PILGRIMAGE_BASE}/${clean}`;
 }
 
+function sanitizeWebsiteUrl(raw) {
+  const s = String(raw || '').trim();
+  if (!s || /^(javascript|data|vbscript):/i.test(s)) return '';
+  return /^https?:\/\//i.test(s) ? s : `https://${s}`;
+}
+
 function buildTripUrl(item) {
   if (!item?.tripId) return '';
   let url = `../journal/?trip=${encodeURIComponent(item.tripId)}`;
@@ -101,7 +107,7 @@ function getPrefDef(prefCode) {
 const getBookRecords = (bookId = activeBookId) =>
   allRecords.filter(r => (r.bookId || (r.country === 'JP' ? 'jp_goshuin' : 'world_pilgrimage')) === bookId);
 
-// 比對圖鑑社寺是否已收錄（支援 catalogId 與名稱 / 別名比對）
+// 比對圖鑑社寺是否已收錄（支援 catalogId 與名稱 / 別名比對，並依日期由新到舊回傳）
 function findRecordsForCatalogItem(catItem, records = allRecords) {
   const candidateKeys = new Set();
   const addKey = v => {
@@ -166,13 +172,15 @@ async function loadCloudRecords(showFeedback = false) {
   try {
     const res = await fetch(`${GAS_API_URL}?action=getPilgrimage`).then(r => r.json());
     if (res?.ok && Array.isArray(res.items)) {
-      allRecords = res.items.map(item => ({
-        ...item,
-        bookId: item.bookId || (item.country === 'JP' ? 'jp_goshuin' : 'world_pilgrimage'),
-        country: String(item.country || 'JP').toUpperCase(),
-        prefCode: /^\d{1,2}$/.test(String(item.prefCode || '')) ? String(item.prefCode).padStart(2, '0') : String(item.prefCode || ''),
-        artifactTypes: Array.isArray(item.artifactTypes) ? item.artifactTypes : []
-      }));
+      allRecords = res.items
+        .map(item => ({
+          ...item,
+          bookId: item.bookId || (item.country === 'JP' ? 'jp_goshuin' : 'world_pilgrimage'),
+          country: String(item.country || 'JP').toUpperCase(),
+          prefCode: /^\d{1,2}$/.test(String(item.prefCode || '')) ? String(item.prefCode).padStart(2, '0') : String(item.prefCode || ''),
+          artifactTypes: Array.isArray(item.artifactTypes) ? item.artifactTypes : []
+        }))
+        .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
       cloudSyncState = 'ready';
       if (showFeedback) showToast(`已同步最新紀錄（共 ${allRecords.length} 筆）`);
     } else {
@@ -295,11 +303,14 @@ function renderHeroAndBookSwitcher() {
 
   const switcher = $('bookSwitcher');
   if (switcher) {
-    switcher.innerHTML = catalogData.books.map(b => `
-      <button type="button" class="book-switch-btn${b.id === activeBookId ? ' active' : ''}" onclick="PlgApp.switchBook('${escHtml(b.id)}')">
-        <span>${escHtml(b.icon)} ${escHtml(b.shortName)}</span>
-        <span class="book-switch-count">${getBookRecords(b.id).length}</span>
-      </button>`).join('');
+    switcher.innerHTML = catalogData.books.map(b => {
+      const isAct = b.id === activeBookId;
+      return `
+        <button type="button" class="book-switch-btn${isAct ? ' active' : ''}" role="tab" aria-selected="${isAct ? 'true' : 'false'}" onclick="PlgApp.switchBook('${escHtml(b.id)}')">
+          <span>${escHtml(b.icon)} ${escHtml(b.shortName)}</span>
+          <span class="book-switch-count">${getBookRecords(b.id).length}</span>
+        </button>`;
+    }).join('');
   }
 }
 
@@ -336,7 +347,7 @@ function renderKpiStrip() {
       <div class="plg-kpi-card">
         <div class="plg-kpi-label">巡禮圖鑑點亮</div>
         <div class="plg-kpi-value">${unlockedCatalog} / ${jpCatalog.length}</div>
-        <div class="plg-kpi-sub">47 縣代表・十社・東北</div>
+        <div class="plg-kpi-sub">47 縣代表・十社・名剎</div>
       </div>`;
   } else {
     const unlockedCountries = new Set(records.map(r => r.country).filter(Boolean)).size;
@@ -363,7 +374,7 @@ function renderKpiStrip() {
       <div class="plg-kpi-card">
         <div class="plg-kpi-label">世界巡禮圖鑑</div>
         <div class="plg-kpi-value">${unlockedCatalog} / ${worldCatalog.length}</div>
-        <div class="plg-kpi-sub">星馬・台灣・朝聖之路</div>
+        <div class="plg-kpi-sub">台灣・亞洲・歐美澳聖地</div>
       </div>`;
   }
 }
@@ -478,11 +489,11 @@ function renderGallery() {
   }
 
   if (cloudSyncState === 'loading') {
-    grid.innerHTML = `<div class="plg-empty"><div class="plg-empty-icon">⏳</div><h3>正在翻開雲端巡禮冊…</h3><p>同步御朱印與朝聖紀錄中</p></div>`;
+    grid.innerHTML = '<div class="plg-empty"><div class="plg-empty-icon">⏳</div><h3>正在翻開雲端巡禮冊…</h3><p>同步御朱印與朝聖紀錄中</p></div>';
     return;
   }
   if (cloudSyncState === 'unconfigured') {
-    grid.innerHTML = `<div class="plg-empty"><div class="plg-empty-icon">⚙️</div><h3>尚未設定 GAS 同步網址</h3><p>請於 <code>collection/pilgrimage.js</code> 填入 <code>GAS_API_URL</code>。</p></div>`;
+    grid.innerHTML = '<div class="plg-empty"><div class="plg-empty-icon">⚙️</div><h3>尚未設定 GAS 同步網址</h3><p>請於 <code>collection/pilgrimage.js</code> 填入 <code>GAS_API_URL</code>。</p></div>';
     return;
   }
   if (cloudSyncState === 'error') {
@@ -500,7 +511,7 @@ function renderGallery() {
   if (!list.length) {
     const hasAnyInBook = getBookRecords(activeBookId).length > 0;
     grid.innerHTML = hasAnyInBook
-      ? `<div class="plg-empty"><div class="plg-empty-icon">🔍</div><h3>沒有符合篩選條件的收藏</h3><p>可清除篩選或切換其他地區與形式。</p><button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.resetFilters()">清除篩選</button></div>`
+      ? '<div class="plg-empty"><div class="plg-empty-icon">🔍</div><h3>沒有符合篩選條件的收藏</h3><p>可清除篩選或切換其他地區與形式。</p><button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.resetFilters()">清除篩選</button></div>'
       : `<div class="plg-empty"><div class="plg-empty-icon">${activeBookId === 'jp_goshuin' ? '⛩️' : '🌍'}</div><h3>這本巡禮冊還是全新第一頁</h3><p>點右上「＋ 登錄新頁」寫下第一筆收藏，或至「巡禮圖鑑」挑選想點亮的名所。</p><button type="button" class="plg-btn plg-btn-primary" onclick="PlgApp.openAddModal()">＋ 寫下第一頁</button></div>`;
     return;
   }
@@ -727,7 +738,7 @@ function renderCatalogView() {
         </div>
         <p class="catalog-highlight">${escHtml(spot.highlight || '')}</p>
         <div class="catalog-card-actions">
-          <a href="${mapUrl}" target="_blank" rel="noopener" style="font-size:0.78rem;color:var(--text-light);font-weight:600;">🗺️ 地圖</a>
+          <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" style="font-size:0.78rem;color:var(--text-light);font-weight:600;">🗺️ 地圖</a>
           ${actionBtn}
         </div>
       </div>`;
@@ -769,16 +780,16 @@ function openDetailModal(id) {
   const searchKeyword = item.localName || item.name;
   const mapsQuery = [searchKeyword, prefDef?.name || item.region || (item.country !== 'JP' ? countryDef.name : '')].filter(Boolean).join(' ');
   const extLinks = [
-    `<a class="ext-link-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener">🗺️ Google Maps</a>`
+    `<a class="ext-link-btn" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapsQuery)}" target="_blank" rel="noopener noreferrer">🗺️ Google Maps</a>`
   ];
-  if (item.website) {
-    const safeUrl = /^https?:\/\//i.test(item.website) ? item.website : `https://${item.website}`;
-    extLinks.push(`<a class="ext-link-btn" href="${escHtml(safeUrl)}" target="_blank" rel="noopener">🌐 官方網站</a>`);
+  const safeWebsite = sanitizeWebsiteUrl(item.website);
+  if (safeWebsite) {
+    extLinks.push(`<a class="ext-link-btn" href="${escHtml(safeWebsite)}" target="_blank" rel="noopener noreferrer">🌐 官方網站</a>`);
   }
   if (item.country === 'JP') {
     extLinks.push(
-      `<a class="ext-link-btn" href="https://hotokami.jp/search/?keyword=${encodeURIComponent(searchKeyword)}" target="_blank" rel="noopener">⛩️ ホトカミ</a>`,
-      `<a class="ext-link-btn" href="https://omairi.club/search?q=${encodeURIComponent(searchKeyword)}" target="_blank" rel="noopener">📕 Omairi</a>`
+      `<a class="ext-link-btn" href="https://hotokami.jp/search/?keyword=${encodeURIComponent(searchKeyword)}" target="_blank" rel="noopener noreferrer">⛩️ ホトカミ</a>`,
+      `<a class="ext-link-btn" href="https://omairi.club/search?q=${encodeURIComponent(searchKeyword)}" target="_blank" rel="noopener noreferrer">📕 Omairi</a>`
     );
   }
   const tripUrl = buildTripUrl(item);
@@ -786,11 +797,11 @@ function openDetailModal(id) {
     extLinks.push(`<a class="ext-link-btn" href="${tripUrl}" style="border-color:var(--plg-primary);color:var(--plg-primary);">📖 對應遊記${item.day ? `（${escHtml(item.day)}）` : ''}</a>`);
   }
   if (item.country && item.country !== 'TW' && item.country !== 'OTHER' && countryDef.name) {
-    extLinks.push(`<a class="ext-link-btn" href="../brief/?country=${encodeURIComponent(countryDef.name)}">📋 行前備忘</a>`);
+    extLinks.push(`<a class="ext-link-btn" href="../brief/?country=${encodeURIComponent(countryDef.name)}">📋 行前錦囊</a>`);
   }
 
   const photoBlock = imgUrl
-    ? `<div class="detail-photo-frame" onclick="PlgApp.openLightbox('${escHtml(imgUrl)}')" title="點擊放大"><img src="${escHtml(imgUrl)}" alt="${escHtml(item.name)}"></div>`
+    ? `<div class="detail-photo-frame" id="plgDetailPhotoFrame" title="點擊放大"><img src="${escHtml(imgUrl)}" alt="${escHtml(item.name)}"></div>`
     : `<div class="detail-photo-frame" style="cursor:default;">${buildPlaceholderVisual(item)}</div>`;
 
   if (titleEl) titleEl.textContent = item.name;
@@ -826,10 +837,14 @@ function openDetailModal(id) {
       </div>
     </div>`;
 
+  if (imgUrl) {
+    $('plgDetailPhotoFrame')?.addEventListener('click', () => openLightbox(imgUrl));
+  }
+
   if (footerEl) {
     footerEl.innerHTML = `
       <button type="button" class="plg-btn plg-btn-danger plg-btn-sm" onclick="PlgApp.deleteRecord('${escHtml(item.id)}')">🗑️ 刪除</button>
-      <div style="display:flex;gap:8px;">
+      <div class="plg-modal-footer-right">
         <button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.closeDetailModal()">關閉</button>
         <button type="button" class="plg-btn plg-btn-primary" onclick="PlgApp.openEditModal('${escHtml(item.id)}')">✏️ 編輯這頁</button>
       </div>`;
@@ -963,7 +978,7 @@ function openAddFromCatalog(catalogId) {
   openAddModal({
     bookId: spot.bookId, catalogId: spot.id, name: spot.name, localName: spot.localName,
     country: spot.country, prefCode: spot.prefCode || '', region: spot.region || '',
-    city: spot.city || '', siteType: spot.siteType, lat: spot.lat, lng: spot.lng
+    city: spot.city || '', siteType: spot.siteType
   });
 }
 
@@ -1029,14 +1044,15 @@ async function searchPlacesOnline() {
   const bookId = $('fBookId')?.value || activeBookId;
   const qLower = query.toLowerCase();
 
-  // 1. 優先比對內建圖鑑
+  // 1. 優先比對內建圖鑑（目前分冊結果優先排序）
   const localMatches = (catalogData?.catalog || [])
     .filter(c => `${c.name} ${c.localName || ''} ${(c.aliases || []).join(' ')} ${c.region || ''} ${c.city || ''}`.toLowerCase().includes(qLower))
-    .slice(0, 4)
+    .sort((a, b) => (a.bookId === bookId ? -1 : 1) - (b.bookId === bookId ? -1 : 1))
+    .slice(0, 6)
     .map(c => ({
       source: 'catalog', catalogId: c.id, bookId: c.bookId, name: c.name, localName: c.localName || c.name,
       country: c.country, prefCode: c.prefCode || '', region: c.region || '', city: c.city || '',
-      siteType: c.siteType, lat: c.lat, lng: c.lng, website: '',
+      siteType: c.siteType, lat: '', lng: '', website: '',
       subtitle: `⭐ 內建圖鑑・${c.region || ''} ${c.city || ''}`.trim()
     }));
 
@@ -1264,7 +1280,9 @@ async function initPilgrimageApp() {
   const qPref = params.get('pref');
 
   try {
-    catalogData = await fetch('./pilgrimage-catalog.json?v=20261129').then(r => r.json());
+    const res = await fetch('./pilgrimage-catalog.json?v=20261203', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    catalogData = await res.json();
   } catch {
     showToast('載入巡禮圖鑑檔失敗', true);
     return;
@@ -1273,7 +1291,9 @@ async function initPilgrimageApp() {
   if (qBook && catalogData.books.some(b => b.id === qBook)) activeBookId = qBook;
   document.body.dataset.book = activeBookId;
   activeCollectionId = (catalogData.collections || []).find(c => c.bookId === activeBookId)?.id || '';
-  if (qPref && activeBookId === 'jp_goshuin') filterState.regionOrCountry = qPref.padStart(2, '0');
+  if (qPref && /^\d{1,2}$/.test(qPref) && activeBookId === 'jp_goshuin') {
+    filterState.regionOrCountry = qPref.padStart(2, '0');
+  }
 
   populateFormSelects();
   bindEvents();
