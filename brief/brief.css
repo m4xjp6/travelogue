@@ -4,14 +4,13 @@
    ===================================================================== */
 
 :root {
+  /* 【🎨 顏色修改】行前備忘頁溫潤奶茶可可色票 */
   --br-bg: #FDFBF7;
   --br-card: #FFFFFF;
   --br-soft: #F5EFE6;
   --br-brown: #C4A99E;
   --br-brown-dark: #a6897c;
   --br-pink: #E5D1C7;
-  --br-sage: #D8E2D5;
-  --br-sage-dark: #5B7A67;
   --br-text: #7A6258;
   --br-text-light: #9E887E;
   --br-border: rgba(196, 169, 158, 0.36);
@@ -39,7 +38,7 @@ button { font-family: inherit; }
   padding: 24px 22px 68px;
 }
 
-/* === Hero 橫幅 === */
+/* === 1. 頂部 Hero 橫幅 === */
 .brief-hero {
   background: linear-gradient(135deg, #FFFFFF 0%, #F7F0E8 100%);
   border: 1.5px solid var(--br-border);
@@ -100,7 +99,7 @@ button { font-family: inherit; }
   font-weight: 600;
 }
 
-/* === 每次出國都要（常駐通用區，含保險） === */
+/* === 2. 區塊卡片共用容器 === */
 .brief-section {
   background: var(--br-card);
   border: 1.5px solid var(--br-border);
@@ -134,6 +133,7 @@ button { font-family: inherit; }
   color: var(--br-text-light);
 }
 
+/* === 3. 每次出國都要（常駐通用區，純展示無勾選） === */
 .universal-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -148,18 +148,6 @@ button { font-family: inherit; }
   display: flex;
   flex-direction: column;
   gap: 6px;
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
-}
-
-.universal-card:hover {
-  border-color: var(--br-brown);
-  transform: translateY(-2px);
-}
-
-.universal-card.is-checked {
-  background: #F7FAF5;
-  border-color: #A7BFA2;
 }
 
 .universal-top {
@@ -169,29 +157,15 @@ button { font-family: inherit; }
   gap: 8px;
 }
 
-.universal-check-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.universal-title {
+  margin: 0;
   font-weight: 700;
   font-size: 0.95rem;
   color: var(--br-brown-dark);
-  cursor: pointer;
-}
-
-.universal-card.is-checked .universal-check-label span {
-  text-decoration: line-through;
-  color: var(--br-sage-dark);
-}
-
-.universal-check-label input[type="checkbox"] {
-  accent-color: var(--br-sage-dark);
-  width: 16px;
-  height: 16px;
-  cursor: pointer;
 }
 
 .universal-badge {
+  flex-shrink: 0;
   padding: 2px 9px;
   border-radius: 999px;
   background: var(--br-soft);
@@ -209,7 +183,7 @@ button { font-family: inherit; }
   line-height: 1.6;
 }
 
-/* === 分國家切換與內容 === */
+/* === 4. 分國家切換與內容 === */
 .country-filter-bar {
   display: flex;
   align-items: center;
@@ -326,7 +300,7 @@ button { font-family: inherit; }
   margin-top: 1px;
 }
 
-/* 相關網頁連動區 */
+/* === 5. 相關網頁連動區 === */
 .country-links-wrap {
   padding-top: 10px;
   border-top: 1px solid rgba(196, 169, 158, 0.25);
@@ -383,6 +357,7 @@ button { font-family: inherit; }
   font-size: 0.9rem;
 }
 
+/* === 6. 手機版響應式優化 === */
 @media (max-width: 768px) {
   .brief-container {
     padding: 16px 14px 56px;
