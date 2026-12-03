@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./journal.css?v=20261202">
+    <link rel="stylesheet" href="./journal.css?v=20261203">
 </head>
 <body>
 
@@ -46,7 +46,7 @@
                     <button type="button" class="view-mode-btn active" data-view="view-itinerary" onclick="switchRightView('view-itinerary')">📅 行程安排</button>
                     <button type="button" class="view-mode-btn" data-view="view-info" onclick="switchRightView('view-info')">📡 資訊情報</button>
                     <button type="button" class="view-mode-btn" data-view="view-pack" onclick="switchRightView('view-pack')">🎫 票券蒐集</button>
-                    <button type="button" class="view-mode-btn" id="btn-view-journal" data-view="view-journal" onclick="switchRightView('view-journal')">📖 圖文遊記</button>
+                    <button type="button" class="view-mode-btn" data-view="view-journal" onclick="switchRightView('view-journal')">📖 圖文遊記</button>
                 </div>
 
                 <div class="day-tabs" id="day-tabs"></div>
@@ -98,7 +98,7 @@
                         <button type="button" class="clip-pill" data-cat="防災">防災安全</button>
                     </div>
                     <div class="clip-search-row">
-                        <select id="clip-region-select" class="clip-select" onchange="filterInfoClippings()">
+                        <select id="clip-region-select" class="clip-select" aria-label="篩選地區" onchange="filterInfoClippings()">
                             <option value="ALL">全部地區</option>
                         </select>
                         <input type="text" id="clip-search-input" class="clip-input" autocomplete="off" placeholder="🔍 搜尋關鍵字（交通、天氣、入境…）" oninput="filterInfoClippings()">
@@ -133,11 +133,11 @@
     </div>
 
     <!-- === 3. 媒體放大燈箱 === -->
-    <div id="lightbox-overlay" onclick="handleOverlayClick()">
-        <button type="button" class="lightbox-nav prev" id="lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1)">❮</button>
+    <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="媒體放大檢視" onclick="handleOverlayClick()">
+        <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="上一張" onclick="event.stopPropagation(); stepLightbox(-1)">❮</button>
         <img id="lightbox-img" alt="放大預覽" onclick="event.stopPropagation()">
         <video id="lightbox-video" controls loop playsinline onclick="event.stopPropagation()" style="display:none;"></video>
-        <button type="button" class="lightbox-nav next" id="lightbox-next" onclick="event.stopPropagation(); stepLightbox(1)">❯</button>
+        <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="下一張" onclick="event.stopPropagation(); stepLightbox(1)">❯</button>
         <div id="lightbox-info" class="lightbox-info"></div>
     </div>
 
@@ -269,7 +269,7 @@
     <!-- 【⚙️ 功能設定】載入地圖、印章與手帳核心腳本 -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../assets/stamp-engine.js?v=20261129"></script>
-    <script src="./core.js?v=20261201"></script>
-    <script src="./cloud.js?v=20261201"></script>
+    <script src="./core.js?v=20261203"></script>
+    <script src="./cloud.js?v=20261203"></script>
 </body>
 </html>
