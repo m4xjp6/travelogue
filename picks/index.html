@@ -7,15 +7,16 @@
   <title>隨行選物 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
 
-  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+  <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
   <script src="../assets/affiliate.js"></script>
+  <script src="../assets/site-header.js?v=20261203" defer></script>
 
   <!-- 字體與樣式 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
-  <link rel="stylesheet" href="./picks.css?v=20261202c">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261203">
+  <link rel="stylesheet" href="./picks.css?v=20261203">
 </head>
 <body>
 
@@ -32,13 +33,13 @@
 
       <nav class="fl-nav-pills" aria-label="全站主選單">
         <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
-        <a href="../brief/index.html" class="fl-nav-link">行前備忘</a>
+        <a href="../brief/" class="fl-nav-link">行前錦囊</a>
         <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
         <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
         <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
-        <a href="../collection/index.html" class="fl-nav-link">行旅集冊</a>
-        <a href="./index.html" class="fl-nav-link active">隨行選物</a>
-        <a href="../watch/index.html" class="fl-nav-link">旅價尋蹤</a>
+        <a href="../collection/" class="fl-nav-link">行旅集冊</a>
+        <a href="./" class="fl-nav-link active">隨行選物</a>
+        <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
       </nav>
     </div>
   </header>
@@ -56,27 +57,27 @@
         </p>
       </div>
       <div class="picks-hero-meta">
-        <span id="picks-count-pill" class="picks-status-pill">🧳 載入選物清單中...</span>
+        <span id="picks-count-pill" class="picks-status-pill">🧳 載入選物清單中…</span>
         <span id="picks-updated-at">依實際旅程持續更新</span>
       </div>
     </section>
 
-    <!-- 合作廠商廣告版位（位置 A ＋ 樣式 1 莫蘭迪卡片框） -->
+    <!-- 合作廠商廣告版位（位置 A ＋ 莫蘭迪卡片框） -->
     <section class="picks-adslot-wrap" aria-label="合作優惠推薦">
       <div class="picks-adslot-label">SPONSORED ・ 合作優惠推薦</div>
       <div class="picks-adslot-inner">
         <!-- KKday 解鎖全新會員制 -->
-        <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/cf5a31fea5456cd58f7b9719a7eafdbfa6e57c81325dcdb84eb8885f8effaf26(2).js"></script>
-        <!-- klook 黑五購物狂潮來襲 -->
-        <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/4a5bfde8c6eafcb0372a7ddb7f26a53693f73f855a437ae94440459031d96b3e.js"></script>
-        <!-- klook 精選日本頂級飯店優惠 -->
-        <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/8c62a9a6a13255c45d3f984c9b47518de08a46d7abe2fea15943641b59f3e290.js"></script>
+        <script src="https://cdn.adotone.com/production/adslots/cf5a31fea5456cd58f7b9719a7eafdbfa6e57c81325dcdb84eb8885f8effaf26(2).js"></script>
+        <!-- Klook 黑五購物狂潮來襲 -->
+        <script src="https://cdn.adotone.com/production/adslots/4a5bfde8c6eafcb0372a7ddb7f26a53693f73f855a437ae94440459031d96b3e.js"></script>
+        <!-- Klook 精選日本頂級飯店優惠 -->
+        <script src="https://cdn.adotone.com/production/adslots/8c62a9a6a13255c45d3f984c9b47518de08a46d7abe2fea15943641b59f3e290.js"></script>
         <!-- Trip.com 超值機場接送限時搶 -->
-        <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/0e0d8e0d5ae509dafd5afd198563d623c4ef13dfadc03d31c0e54c0fe80ddd9b.js"></script>
+        <script src="https://cdn.adotone.com/production/adslots/0e0d8e0d5ae509dafd5afd198563d623c4ef13dfadc03d31c0e54c0fe80ddd9b.js"></script>
         <!-- Trip.com 每週五優惠 -->
-        <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/6518817cc498bc7bb86fda88a2c31c2f99290bc1d9ac874438718b2389dfa3db.js"></script>
+        <script src="https://cdn.adotone.com/production/adslots/6518817cc498bc7bb86fda88a2c31c2f99290bc1d9ac874438718b2389dfa3db.js"></script>
         <!-- Trip.com 機票優惠代碼 -->
-        <script text="text/javascript" src="https://cdn.adotone.com/production/adslots/45efb7196fd7092d4a58a4a27facae4b85411cc857cba2e255514eee4451c93d.js"></script>
+        <script src="https://cdn.adotone.com/production/adslots/45efb7196fd7092d4a58a4a27facae4b85411cc857cba2e255514eee4451c93d.js"></script>
       </div>
     </section>
 
@@ -85,20 +86,20 @@
       <div class="picks-toolbar-row">
         <div class="picks-filter-group">
           <span class="picks-filter-label">品項分類</span>
-          <div id="picks-cat-pills" class="filter-pill-group" role="tablist" aria-label="品項分類篩選"></div>
+          <div id="picks-cat-pills" class="filter-pill-group" role="group" aria-label="品項分類篩選"></div>
         </div>
       </div>
 
       <div class="picks-toolbar-row secondary">
         <div class="picks-filter-group">
           <span class="picks-filter-label">使用情境</span>
-          <div id="picks-climate-pills" class="filter-pill-group" role="tablist" aria-label="使用情境篩選"></div>
+          <div id="picks-climate-pills" class="filter-pill-group" role="group" aria-label="使用情境篩選"></div>
         </div>
 
         <div class="picks-search-controls">
           <label class="picks-search-box" aria-label="搜尋選物">
             <span class="picks-search-icon">🔍</span>
-            <input type="text" id="picks-search-input" autocomplete="off" placeholder="搜尋 eSIM、外套、保濕、生活好物...">
+            <input type="text" id="picks-search-input" autocomplete="off" placeholder="搜尋 eSIM、外套、保濕、生活好物…">
             <button type="button" id="picks-search-clear" class="picks-search-clear" aria-label="清除搜尋" style="display:none;">✕</button>
           </label>
           <select id="picks-sort-select" class="picks-select" aria-label="排序方式">
@@ -115,7 +116,7 @@
     <!-- 選物卡片牆 -->
     <section aria-label="好物推薦列表">
       <div id="picks-grid" class="picks-grid">
-        <div class="picks-empty">讀取隨行選物清單中...</div>
+        <div class="picks-empty">讀取隨行選物清單中…</div>
       </div>
     </section>
 
@@ -129,11 +130,11 @@
   <div id="picks-lightbox" class="picks-lightbox" role="dialog" aria-modal="true" aria-label="圖片放大預覽">
     <button type="button" id="picks-lightbox-close" class="picks-lightbox-close" aria-label="關閉預覽">✕</button>
     <figure class="picks-lightbox-figure">
-      <img id="picks-lightbox-img" src="" alt="選物實拍大圖">
+      <img id="picks-lightbox-img" alt="選物實拍大圖">
       <figcaption id="picks-lightbox-caption" class="picks-lightbox-caption"></figcaption>
     </figure>
   </div>
 
-  <script src="./picks.js?v=20261202c"></script>
+  <script src="./picks.js?v=20261203"></script>
 </body>
 </html>
