@@ -7,15 +7,16 @@
   <title>旅價尋蹤 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
 
-  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+  <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
   <script src="../assets/affiliate.js"></script>
+  <script src="../assets/site-header.js?v=20261203" defer></script>
 
   <!-- 字體與樣式 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
-  <link rel="stylesheet" href="./watch.css?v=20261202">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261203">
+  <link rel="stylesheet" href="./watch.css?v=20261203">
 </head>
 <body>
 
@@ -32,13 +33,13 @@
 
       <nav class="fl-nav-pills" aria-label="全站主選單">
         <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
-        <a href="../brief/index.html" class="fl-nav-link">行前備忘</a>
+        <a href="../brief/" class="fl-nav-link">行前錦囊</a>
         <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
         <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
         <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
-        <a href="../collection/index.html" class="fl-nav-link">行旅集冊</a>
-        <a href="../picks/index.html" class="fl-nav-link">隨行選物</a>
-        <a href="./index.html" class="fl-nav-link active">旅價尋蹤</a>
+        <a href="../collection/" class="fl-nav-link">行旅集冊</a>
+        <a href="../picks/" class="fl-nav-link">隨行選物</a>
+        <a href="./" class="fl-nav-link active">旅價尋蹤</a>
       </nav>
     </div>
   </header>
@@ -61,7 +62,7 @@
           <button type="button" id="btn-run-watch-now" class="watch-btn sm sage" style="display:none;" title="手動觸發 GAS 抓今日匯率與促銷">⚡ 立即巡邏</button>
           <button type="button" id="btn-watch-auth" class="watch-btn sm">🔑 解鎖編輯</button>
         </div>
-        <span id="watch-sync-status" class="watch-status-pill">⏳ 雲端同步中...</span>
+        <span id="watch-sync-status" class="watch-status-pill">⏳ 雲端同步中…</span>
         <span>每日 09:00 自動巡邏・每 2 小時轉推 Gmail 降價信</span>
       </div>
     </section>
@@ -75,7 +76,7 @@
         </div>
       </div>
       <div id="fx-watch-grid" class="fx-grid">
-        <div class="watch-empty">讀取匯率監控資料中...</div>
+        <div class="watch-empty">讀取匯率監控資料中…</div>
       </div>
     </section>
 
@@ -89,8 +90,8 @@
       </div>
 
       <div class="fx-chart-toolbar">
-        <div id="fx-chart-currency-pills" class="filter-pill-group" role="tablist" aria-label="幣別切換"></div>
-        <div class="filter-pill-group" aria-label="區間切換">
+        <div id="fx-chart-currency-pills" class="filter-pill-group" role="group" aria-label="幣別切換"></div>
+        <div class="filter-pill-group" role="group" aria-label="區間切換">
           <button type="button" class="filter-pill" data-fx-days="30">近 30 日</button>
           <button type="button" class="filter-pill active" data-fx-days="90">近 90 日</button>
           <button type="button" class="filter-pill" data-fx-days="180">近 180 日</button>
@@ -156,11 +157,11 @@
       </div>
 
       <div class="deals-filter-bar">
-        <div id="deals-category-pills" class="filter-pill-group" role="tablist" aria-label="優惠分類篩選"></div>
+        <div id="deals-category-pills" class="filter-pill-group" role="group" aria-label="優惠分類篩選"></div>
       </div>
 
       <div id="deals-grid" class="deals-grid">
-        <div class="watch-empty">讀取優惠情報中...</div>
+        <div class="watch-empty">讀取優惠情報中…</div>
       </div>
     </section>
 
@@ -168,7 +169,7 @@
     <section id="private-locked-banner" class="private-locked-banner">
       <div>
         <strong>🔒 私人監控帳本（換匯批次紀錄・旅宿免費取消追蹤）</strong>
-        <div style="font-size:0.84rem;color:var(--ink-muted);margin-top:4px;">
+        <div class="private-locked-desc">
           為保護個人訂房與換匯紀錄，須輸入編輯密碼解鎖後才從雲端載入。
         </div>
       </div>
@@ -183,7 +184,7 @@
         <div class="watch-section-head">
           <div>
             <h2 id="sec-lots-title" class="watch-section-title">💼 我的換匯批次帳本</h2>
-            <p id="fx-lots-summary" class="watch-section-sub">累計換匯統計讀取中...</p>
+            <p id="fx-lots-summary" class="watch-section-sub">累計換匯統計讀取中…</p>
           </div>
           <button type="button" id="btn-add-fx-lot" class="watch-btn sm primary">＋ 新增換匯批次</button>
         </div>
@@ -261,6 +262,6 @@
 
   <!-- 圖表套件與核心腳本 -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-  <script src="./watch.js?v=20261201b"></script>
+  <script src="./watch.js?v=20261203"></script>
 </body>
 </html>
