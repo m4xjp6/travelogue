@@ -31,11 +31,11 @@
   --shadow-hover: 0 12px 26px rgba(166, 137, 124, 0.2);
 }
 
-/* 【✏️ 文字修改】全域字體設定 */
-* {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
+/* 【✏️ 文字修改】全域字體設定 */
 html, body {
   margin: 0;
   padding: 0;
@@ -72,7 +72,7 @@ button, input, select, textarea {
   transition: all 0.2s ease;
 }
 
-.watch-btn:hover {
+.watch-btn:hover:not(:disabled) {
   border-color: var(--accent-clay);
   transform: translateY(-1px);
   box-shadow: var(--shadow-soft);
@@ -90,7 +90,7 @@ button, input, select, textarea {
   color: #FFFFFF;
 }
 
-.watch-btn.primary:hover {
+.watch-btn.primary:hover:not(:disabled) {
   background: var(--accent-clay-dark);
   border-color: var(--accent-clay-dark);
 }
@@ -560,17 +560,13 @@ button, input, select, textarea {
 }
 
 .booking-watch-table th,
-.booking-watch-table td,
-.watch-table:has(#booking-watch-tbody) th,
-.watch-table:has(#booking-watch-tbody) td {
+.booking-watch-table td {
   padding: 9px 8px;
   font-size: 0.84rem;
 }
 
 .booking-watch-table th:nth-child(2),
-.booking-watch-table td:nth-child(2),
-.watch-table:has(#booking-watch-tbody) th:nth-child(2),
-.watch-table:has(#booking-watch-tbody) td:nth-child(2) {
+.booking-watch-table td:nth-child(2) {
   white-space: normal;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -579,21 +575,18 @@ button, input, select, textarea {
   line-height: 1.45;
 }
 
-.booking-watch-table td:nth-child(7),
-.watch-table:has(#booking-watch-tbody) td:nth-child(7) {
+.booking-watch-table td:nth-child(7) {
   white-space: normal;
   word-break: break-word;
   min-width: 96px;
   max-width: 155px;
 }
 
-.booking-watch-table td:last-child,
-.watch-table:has(#booking-watch-tbody) td:last-child {
+.booking-watch-table td:last-child {
   white-space: nowrap;
 }
 
-.booking-watch-table .watch-btn.sm,
-.watch-table:has(#booking-watch-tbody) .watch-btn.sm {
+.booking-watch-table .watch-btn.sm {
   padding: 4px 9px;
   font-size: 0.76rem;
 }
@@ -711,6 +704,12 @@ button, input, select, textarea {
   flex-wrap: wrap;
 }
 
+.private-locked-desc {
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
 .alert-badge {
   display: inline-block;
   padding: 2px 8px;
@@ -737,9 +736,10 @@ button, input, select, textarea {
 .watch-modal-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 200;
+  z-index: 2000;
   background: rgba(58, 46, 40, 0.55);
   backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -784,8 +784,17 @@ button, input, select, textarea {
   border: none;
   background: transparent;
   font-size: 1.2rem;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 8px;
   cursor: pointer;
   color: var(--ink-muted);
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.watch-modal-close:hover {
+  background: rgba(166, 137, 124, 0.14);
+  color: var(--ink-main);
 }
 
 .watch-modal-body {
@@ -823,6 +832,16 @@ button, input, select, textarea {
   background: var(--bg-cream);
   color: var(--ink-main);
   font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus,
+.link-editor-row input:focus {
+  border-color: var(--accent-clay);
+  background: #FFFFFF;
 }
 
 .form-hint {
@@ -859,6 +878,8 @@ button, input, select, textarea {
   background: var(--bg-cream);
   color: var(--ink-main);
   font-size: 0.84rem;
+  outline: none;
+  transition: border-color 0.18s ease, background 0.18s ease;
 }
 
 .watch-modal-foot {
@@ -885,7 +906,8 @@ button, input, select, textarea {
   position: fixed;
   bottom: 22px;
   right: 22px;
-  z-index: 220;
+  z-index: 2200;
+  max-width: calc(100vw - 28px);
   background: rgba(94, 76, 68, 0.96);
   color: #FFFFFF;
   padding: 10px 16px;
@@ -935,5 +957,9 @@ button, input, select, textarea {
   }
   .calc-input {
     width: 104px;
+  }
+  .watch-toast {
+    right: 14px;
+    bottom: 16px;
   }
 }
