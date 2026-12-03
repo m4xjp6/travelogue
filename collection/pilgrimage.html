@@ -7,14 +7,15 @@
   <title>朱印巡禮 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛩️</text></svg>">
 
-  <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+  <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
   <script src="../assets/affiliate.js"></script>
+  <script src="../assets/site-header.js?v=20261203" defer></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/site-header.css?v=20261202">
-  <link rel="stylesheet" href="./pilgrimage.css?v=20261202">
+  <link rel="stylesheet" href="../assets/site-header.css?v=20261203">
+  <link rel="stylesheet" href="./pilgrimage.css?v=20261203">
 </head>
 <body data-book="jp_goshuin">
 
@@ -31,11 +32,11 @@
 
       <nav class="fl-nav-pills" aria-label="全站主選單">
         <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
-        <a href="../brief/" class="fl-nav-link">行前備忘</a>
+        <a href="../brief/" class="fl-nav-link">行前錦囊</a>
         <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
         <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
         <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
-        <a href="./index.html" class="fl-nav-link active">行旅集冊</a>
+        <a href="./" class="fl-nav-link active">行旅集冊</a>
         <a href="../picks/" class="fl-nav-link">隨行選物</a>
         <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
       </nav>
@@ -46,8 +47,8 @@
   <div class="collection-subbar">
     <div class="collection-subbar-inner">
       <nav class="collection-tabs" aria-label="行旅集冊分頁">
-        <a class="collection-tab" href="./index.html?tab=border">🛂 國境足跡</a>
-        <a class="collection-tab" href="./index.html?tab=stamps">📍 景點印記</a>
+        <a class="collection-tab" href="./?tab=border">🛂 國境足跡</a>
+        <a class="collection-tab" href="./?tab=stamps">📍 景點印記</a>
         <a class="collection-tab active" href="./pilgrimage.html">⛩️ 朱印巡禮</a>
       </nav>
       <div class="collection-subbar-tools">
@@ -142,7 +143,7 @@
         <button type="button" class="plg-modal-close" onclick="PlgApp.closeFormModal()" aria-label="關閉">×</button>
       </div>
 
-      <form id="plgForm" style="display:flex;flex-direction:column;overflow:hidden;flex:1;">
+      <form id="plgForm" class="plg-form-shell">
         <div class="plg-modal-body">
           <input type="hidden" id="fId">
           <input type="hidden" id="fCatalogId">
@@ -150,7 +151,7 @@
           <!-- 智慧搜尋：內建圖鑑 ＋ OpenStreetMap -->
           <div class="osm-search-panel">
             <div class="osm-search-label"><span>🔎 智慧搜尋地標</span></div>
-            <div id="plgOsmHint" class="plg-field-hint" style="margin-bottom:8px;">比對內建圖鑑與 OpenStreetMap</div>
+            <div id="plgOsmHint" class="plg-field-hint osm-search-hint">比對內建圖鑑與 OpenStreetMap</div>
             <div class="osm-search-row">
               <input type="text" id="plgOsmInput" class="plg-input" autocomplete="off" placeholder="輸入社寺、古廟或教堂名稱…">
               <button type="button" id="plgOsmBtn" class="plg-btn plg-btn-primary plg-btn-sm">搜尋帶入</button>
@@ -245,9 +246,9 @@
 
             <div class="plg-field">
               <label for="fDay">天數 / 站點 ID</label>
-              <div style="display:flex;gap:8px;">
-                <input type="text" id="fDay" class="plg-input" placeholder="如：Day 03" style="flex:1;">
-                <input type="text" id="fSpotId" class="plg-input" aria-label="站點 ID" placeholder="站點 ID" style="flex:1;">
+              <div class="plg-inline-pair">
+                <input type="text" id="fDay" class="plg-input" placeholder="如：Day 03">
+                <input type="text" id="fSpotId" class="plg-input" aria-label="站點 ID" placeholder="站點 ID">
               </div>
             </div>
 
@@ -260,7 +261,7 @@
 
         <div class="plg-modal-footer">
           <button type="button" id="fDeleteBtn" class="plg-btn plg-btn-danger plg-btn-sm" style="display:none;">🗑️ 刪除</button>
-          <div style="display:flex;gap:8px;margin-left:auto;">
+          <div class="plg-modal-footer-right">
             <button type="button" class="plg-btn plg-btn-ghost" onclick="PlgApp.closeFormModal()">取消</button>
             <button type="submit" id="fSubmitBtn" class="plg-btn plg-btn-primary">💾 儲存至巡禮冊</button>
           </div>
@@ -278,6 +279,6 @@
   <div id="plgToast" class="plg-toast" role="status" aria-live="polite"></div>
 
   <!-- 【⚙️ 功能設定】載入巡禮冊核心腳本 -->
-  <script src="./pilgrimage.js?v=20261129"></script>
+  <script src="./pilgrimage.js?v=20261203"></script>
 </body>
 </html>
