@@ -7,13 +7,14 @@
     <title>漫遊提案 ｜ °•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 智能行程規劃器</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
 
-    <!-- 【⚙️ 功能設定】全站共用聯盟行銷分潤腳本 -->
+    <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
     <script src="assets/affiliate.js"></script>
+    <script src="assets/site-header.js?v=20261203" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="assets/site-header.css?v=20261202">
+    <link rel="stylesheet" href="assets/site-header.css?v=20261203">
 
     <style>
         /* === 【🎨 顏色修改】全站共用溫潤奶茶色調 === */
@@ -30,7 +31,7 @@
         }
 
         body {
-            margin: 0; padding: 0 0 88px; box-sizing: border-box;
+            margin: 0; padding: 0 0 56px; box-sizing: border-box;
             font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
             background: var(--bg-color); color: var(--text-main); -webkit-font-smoothing: antialiased;
         }
@@ -46,6 +47,7 @@
             gap: 8px; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1.5px solid var(--border-soft);
         }
         .section-title { font-size: 1.3rem; font-weight: 700; margin: 0; }
+        .section-subtitle { font-size: 0.82rem; color: var(--text-light); }
         .planner-desc { font-size: 0.9rem; color: var(--text-light); margin: 0 0 20px; line-height: 1.65; }
         .planner-controls { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
         .planner-field { display: flex; flex-direction: column; gap: 6px; }
@@ -71,6 +73,13 @@
         .season-alert-card { background: var(--callout-bg); border-left: 4px solid var(--accent-brown-dark); margin-bottom: 14px; }
         .festival-alert-card { background: #F4F7F2; border-left: 4px solid #8FA889; margin-bottom: 18px; }
         .alert-title { font-weight: 700; color: var(--accent-brown-dark); margin-bottom: 4px; }
+        .alert-list { margin: 6px 0 0; padding-left: 20px; }
+        .alert-list li { margin-bottom: 5px; }
+        .alert-list li:last-child { margin-bottom: 0; }
+        .festival-badge {
+            display: inline-block; background: var(--accent-sage); padding: 1px 8px;
+            border-radius: 10px; font-size: 0.78rem; font-weight: 700; margin-right: 6px;
+        }
 
         /* === 每日生成行程卡片 === */
         .generated-days-list { display: flex; flex-direction: column; gap: 16px; }
@@ -85,8 +94,8 @@
         .smart-spot-item { background: #fff; border: 1px solid var(--border-soft); border-radius: 12px; padding: 11px 14px; }
         .smart-spot-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
         .smart-spot-name { font-weight: 700; color: var(--accent-brown-dark); font-size: 0.93rem; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-        .spot-time-badge { background: #F5EFE6; border: 1px solid var(--accent-brown); color: var(--accent-brown-dark); padding: 2px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
-        .smart-spot-tag { font-size: 0.75rem; background: #F5EFE6; color: var(--text-light); padding: 2px 9px; border-radius: 10px; font-weight: 600; }
+        .spot-time-badge { background: var(--callout-bg); border: 1px solid var(--accent-brown); color: var(--accent-brown-dark); padding: 2px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+        .smart-spot-tag { font-size: 0.75rem; background: var(--callout-bg); color: var(--text-light); padding: 2px 9px; border-radius: 10px; font-weight: 600; }
         .smart-spot-desc { font-size: 0.83rem; color: var(--text-main); margin: 6px 0 0; line-height: 1.5; }
         .smart-route-connector { font-size: 0.78rem; color: var(--text-light); padding-left: 16px; }
 
@@ -103,8 +112,9 @@
         }
         .planner-secondary-btn:hover { background: var(--accent-pink); color: #fff; }
 
+        /* === 手機版響應式優化 === */
         @media (max-width: 768px) {
-            body { padding: 0 0 72px; }
+            body { padding: 0 0 48px; }
             .planner-controls { grid-template-columns: 1fr; }
             .planner-box { padding: 18px 16px; }
         }
@@ -140,10 +150,10 @@
         <section class="planner-box">
             <div class="section-header-bar">
                 <h2 class="section-title">🧭 智能行程規劃器</h2>
-                <span style="font-size:0.82rem;color:var(--text-light);">★ 連動各國 1 / 12 月氣候、營業時間與合理餐期</span>
+                <span class="section-subtitle">★ 連動各國 1～12 月氣候、營業時間與合理餐期</span>
             </div>
             <p class="planner-desc">
-                選擇國家、地區、天數與出發月份，系統會切換該國專屬的<strong>1 / 12 月氣候與節慶特徵</strong>，並從實測景點池中依<strong>「戶外排白天、正餐不連吃、住宿排夜晚」</strong>編排順路行程。
+                選擇國家、地區、天數與出發月份，系統會切換該國專屬的<strong>1～12 月氣候與節慶特徵</strong>，並從實測景點池中依<strong>「戶外排白天、正餐不連吃、住宿排夜晚」</strong>編排順路行程。
             </p>
 
             <div class="planner-controls">
@@ -189,7 +199,7 @@
 
     <script>
         /* =====================================================================
-           【⚙️ 新增國家修改區】各國 1 / 12 月氣候、季節防踩雷與節慶資料庫
+           【⚙️ 新增國家修改區】各國 1～12 月氣候、季節防踩雷與節慶資料庫
            新增國家時，複製其中一個國家區塊並填入對應 itinerary/*.json 的 tripId
            ===================================================================== */
         const $ = id => document.getElementById(id);
@@ -224,7 +234,7 @@
                     5: '5 月（新綠慢旅・黃金週連假 / 乾爽舒適）',
                     6: '6 月（初夏梅雨・紫陽花季 / 東北避暑）',
                     7: '7 月（盛夏綠意・山寺峽谷避暑 / 花火大會）',
-                    8: '8 月（東北大祭・仙台七夕祭 8/6-8/8 / 睡魔祭）',
+                    8: '8 月（東北大祭・仙台七夕祭 8/6～8/8 / 睡魔祭）',
                     9: '9 月（初秋微涼・藏王山岳漫步 / 秋味海鮮）',
                     10: '10 月（秋季賞楓・藏王纜車紅葉 / 松島夜楓）',
                     11: '11 月（晚秋銀杏・松島円通院夜楓 / 東京銀杏）',
@@ -232,7 +242,7 @@
                 },
                 precautions: {
                     winter: {
-                        title: '❄️ 日本冬季（12 / 2 月）防踩雷重點',
+                        title: '❄️ 日本冬季（12～2 月）防踩雷重點',
                         tips: [
                             '<strong>藏王樹冰交通：</strong>冬季山交巴士套票常因暴雪停售，直接刷 Suica 上車再到藏王山麓站買纜車票最順暢。',
                             '<strong>雪地防滑與防凍：</strong>山寺石階與山頂極滑，務必帶「簡易冰爪」；低溫手機易掉電，備妥暖暖包與行動電源。',
@@ -240,23 +250,23 @@
                         ]
                     },
                     spring: {
-                        title: '🌸 日本春季（3 / 5 月）換季提醒',
+                        title: '🌸 日本春季（3～5 月）換季提醒',
                         tips: [
                             '<strong>景觀轉換：</strong>藏王樹冰約於 3 月上旬結束，春季建議以松島遊船、山寺新綠與仙台古剎為主。',
-                            '<strong>早晚溫差大：</strong>東北 3 / 4 月仍可能有春雪或強風，採洋蔥式穿法並備防風外套。'
+                            '<strong>早晚溫差大：</strong>東北 3～4 月仍可能有春雪或強風，採洋蔥式穿法並備防風外套。'
                         ]
                     },
                     summer: {
-                        title: '🌿 日本夏季（6 / 8 月）防曬與祭典提醒',
+                        title: '🌿 日本夏季（6～8 月）防曬與祭典提醒',
                         tips: [
                             '<strong>避暑與防蚊：</strong>松島與山寺爬階梯請備飲水與防蚊液；藏王山岳為涼爽避暑地。',
-                            '<strong>大祭訂房：</strong>8 月上旬適逢仙台七夕祭（8/6 / 8/8），市區飯店建議提早 4 / 6 個月預訂。'
+                            '<strong>大祭訂房：</strong>8 月上旬適逢仙台七夕祭（8/6～8/8），市區飯店建議提早 4～6 個月預訂。'
                         ]
                     },
                     autumn: {
-                        title: '🍁 日本秋季（9 / 11 月）賞楓與日照提醒',
+                        title: '🍁 日本秋季（9～11 月）賞楓與日照提醒',
                         tips: [
-                            '<strong>日落提早：</strong>10 / 11 月東北約 16:30 天黑，狐狸村、山寺與銀山溫泉請排於上午。',
+                            '<strong>日落提早：</strong>10～11 月東北約 16:30 天黑，狐狸村、山寺與銀山溫泉請排於上午。',
                             '<strong>楓期差異：</strong>藏王紅葉約在 10 月中旬，松島與仙台市區落在 10 月下旬至 11 月中旬。'
                         ]
                     },
@@ -264,15 +274,15 @@
                         title: '💡 日本通用防踩雷提醒',
                         tips: [
                             '<strong>營業時間最佳化：</strong>已將狐狸村（16:00 閉園）、藏王纜車與銀山溫泉排於日間，正餐以景點隔開不連吃。',
-                            '<strong>四季差異：</strong>1 / 2 月賞藏王樹冰與銀山雪景；春秋適合松島遊船、瑞巖寺與東京谷中銀座。'
+                            '<strong>四季差異：</strong>1～2 月賞藏王樹冰與銀山雪景；春秋適合松島遊船、瑞巖寺與東京谷中銀座。'
                         ]
                     }
                 },
                 festivals: [
                     { months: [1], keywords: ['大崎八幡宮', '松焚祭', '仙台'], badge: '🔥 1/14 限定・千年國寶祭典', note: '<strong>大崎八幡宮「松焚祭」：</strong>每年 1 月 14 日晚間舉行，燃起御神火並有傳統「裸參拜」隊伍。' },
-                    { months: [12, 1, 2, 3], keywords: ['藏王', '樹冰'], badge: '❄️ 12 月底 / 2 月底・藏王樹冰', note: '<strong>藏王樹冰：</strong>全盛期為 1 月下旬至 2 月中旬，特定夜晚另設「樹冰幻想迴廊」點燈。' },
-                    { months: [10, 11], keywords: ['松島', '瑞巖寺', '円通院'], badge: '🍁 10 月底 / 11 月底・松島夜楓', note: '<strong>松島円通院夜楓：</strong>每年 10 月下旬至 11 月下旬舉辦夜間點燈，心字池倒影如鏡。' },
-                    { months: [8], keywords: ['仙台', '一番町'], badge: '🎋 8/6 / 8/8・仙台七夕祭', note: '<strong>仙台七夕祭：</strong>拱廊街掛滿巨型和紙吹流，瑞鳳殿同步舉辦竹燈夜。' }
+                    { months: [12, 1, 2, 3], keywords: ['藏王', '樹冰'], badge: '❄️ 12 月底～2 月底・藏王樹冰', note: '<strong>藏王樹冰：</strong>全盛期為 1 月下旬至 2 月中旬，特定夜晚另設「樹冰幻想迴廊」點燈。' },
+                    { months: [10, 11], keywords: ['松島', '瑞巖寺', '円通院'], badge: '🍁 10 月底～11 月底・松島夜楓', note: '<strong>松島円通院夜楓：</strong>每年 10 月下旬至 11 月下旬舉辦夜間點燈，心字池倒影如鏡。' },
+                    { months: [8], keywords: ['仙台', '一番町'], badge: '🎋 8/6～8/8・仙台七夕祭', note: '<strong>仙台七夕祭：</strong>拱廊街掛滿巨型和紙吹流，瑞鳳殿同步舉辦竹燈夜。' }
                 ]
             },
 
@@ -305,10 +315,10 @@
                     }
                 },
                 festivals: [
-                    { months: [3, 4], keywords: ['吉隆坡', '馬六甲', '清真寺', '獨立廣場'], badge: '🌙 3 / 4 月・齋戒月與開齋節', note: '<strong>開齋節：</strong>傍晚可逛齋戒月美食市集（Bazaar Ramadan），商場與清真寺周邊皆有節慶佈置。' },
-                    { months: [1, 2], keywords: ['黑風洞', '茨廠街', '鬼仔巷', '雞場街', '馬六甲', '怡保'], badge: '🏮 1 / 2 月・春節與大寶森節', note: '<strong>春節＆大寶森節：</strong>茨廠街、怡保與雞場街年味濃；黑風洞於大寶森節有盛大印度教遊行。' },
+                    { months: [3, 4], keywords: ['吉隆坡', '馬六甲', '清真寺', '獨立廣場'], badge: '🌙 3～4 月・齋戒月與開齋節', note: '<strong>開齋節：</strong>傍晚可逛齋戒月美食市集（Bazaar Ramadan），商場與清真寺周邊皆有節慶佈置。' },
+                    { months: [1, 2], keywords: ['黑風洞', '茨廠街', '鬼仔巷', '雞場街', '馬六甲', '怡保'], badge: '🏮 1～2 月・春節與大寶森節', note: '<strong>春節＆大寶森節：</strong>茨廠街、怡保與雞場街年味濃；黑風洞於大寶森節有盛大印度教遊行。' },
                     { months: [8], keywords: ['獨立廣場', '吉隆坡', '蘇丹阿都沙末'], badge: '🎆 8/31・馬來西亞國慶日', note: '<strong>大馬國慶：</strong>獨立廣場周邊舉行閱兵與煙火，留意交管。' },
-                    { months: [10, 11], keywords: ['黑風洞', '馬里安曼', '興都廟'], badge: '🪔 10 / 11 月・屠妖節', note: '<strong>屠妖節：</strong>興都廟與十五碑小印度滿街彩米繪畫（Kolam）與燈飾。' }
+                    { months: [10, 11], keywords: ['黑風洞', '馬里安曼', '興都廟'], badge: '🪔 10～11 月・屠妖節', note: '<strong>屠妖節：</strong>興都廟與十五碑小印度滿街彩米繪畫（Kolam）與燈飾。' }
                 ]
             },
 
@@ -342,10 +352,10 @@
                     }
                 },
                 festivals: [
-                    { months: [1, 2], keywords: ['牛車水', '史密斯街', '魚尾獅', '濱海灣'], badge: '🏮 1 / 2 月・牛車水燈海＆春到河畔', note: '<strong>春節慶典：</strong>牛車水掛滿巨型燈飾，濱海灣花園同步舉辦「春到河畔」花燈展。' },
+                    { months: [1, 2], keywords: ['牛車水', '史密斯街', '魚尾獅', '濱海灣'], badge: '🏮 1～2 月・牛車水燈海＆春到河畔', note: '<strong>春節慶典：</strong>牛車水掛滿巨型燈飾，濱海灣花園同步舉辦「春到河畔」花燈展。' },
                     { months: [8], keywords: ['魚尾獅', '濱海灣', '鴨子船', '新達城'], badge: '🎆 8/9・新加坡國慶煙火', note: '<strong>國慶月：</strong>7 月底至 8/9 週末皆有預演與濱海灣煙火，魚尾獅公園周邊極熱門。' },
                     { months: [9], keywords: ['濱海灣', '新達城', '魚尾獅', '牛車水'], badge: '🏎️ 9 月・F1 大獎賽＆中秋燈會', note: '<strong>F1 夜間賽事：</strong>濱海灣周邊實施封路改道，建議改搭地鐵；同期牛車水點亮中秋彩燈。' },
-                    { months: [11, 12], keywords: ['濱海灣', '星耀樟宜'], badge: '🎄 11 / 12 月・聖誕仙境＆跨年', note: '<strong>聖誕仙境：</strong>濱海灣花園巨型燈光城堡與星耀樟宜冬季主題佈置。' }
+                    { months: [11, 12], keywords: ['濱海灣', '星耀樟宜'], badge: '🎄 11～12 月・聖誕仙境＆跨年', note: '<strong>聖誕仙境：</strong>濱海灣花園巨型燈光城堡與星耀樟宜冬季主題佈置。' }
                 ]
             }
         };
@@ -401,7 +411,7 @@
                 if (!itin || itin.isDraft === true) continue;
 
                 const coordMap = new Map();
-                (data?.days || []).forEach(d => (d.chapters || []).forEach(c => coordMap.set(c.id, { lat: c.lat, lng: c.lng, stars: d.stars || 5 })));
+                (data?.days || []).forEach(d => (d.chapters || []).forEach(c => coordMap.set(c.id, { lat: c.lat, lng: c.lng })));
 
                 const tripDefaultCountry = normalizeCountryName(itin.country || '');
                 const fallbackCoord = targetCountry === '新加坡'
@@ -427,7 +437,7 @@
                         if (!name || sp.categoryLabel === '交通樞紐') return;
                         if (/(小港|成田|吉隆坡|樟宜).*機場|新幹線|ETS\s*電動列車|TBS.*巴士總站|跨國私人包車|大石田站|Skyliner|仙石線|市營巴士/i.test(name)) return;
 
-                        const coord = coordMap.get(sp.id) || { lat: sp.lat ?? fallbackCoord.lat, lng: sp.lng ?? fallbackCoord.lng, stars: 5 };
+                        const coord = coordMap.get(sp.id) || { lat: sp.lat ?? fallbackCoord.lat, lng: sp.lng ?? fallbackCoord.lng };
                         let slotType = 'DAY_SIGHT', stayMins = 75, role = sp.categoryLabel || '經典必訪';
                         const isHotel = ['溫泉住宿', '飯店住宿', '古蹟住宿'].includes(sp.categoryLabel)
                             || (/御宿野乃|飯店|酒店|旅館|Hotel|Heritage Stay/i.test(name) && !sp.isFood && !/五十番|能登屋|遊船/.test(name));
@@ -448,7 +458,7 @@
                             slotType = 'MORNING_MUST';
                             stayMins = 100;
                             role = '🌅 上午優先';
-                        } else if (/鐵塔|夜景|敘宴|又見麻六甲|Encore Melaka|濱海灣花園|夜市|糖水街|時光塔公園|松焚祭/i.test(name)) {
+                        } else if (/鐵塔|夜景|敘宴|又見[馬麻]六甲|Encore Melaka|濱海灣花園|夜市|糖水街|時光塔公園|松焚祭/i.test(name)) {
                             slotType = 'EVENING_SIGHT';
                             stayMins = 85;
                             role = '🌇 傍晚 / 夜間體驗';
@@ -459,7 +469,6 @@
                             id: sp.id, name,
                             lat: Number(coord.lat), lng: Number(coord.lng),
                             region: regionClean, slotType, stayMins, roleLabel: role,
-                            stars: coord.stars,
                             highlight: introClean.length > 82 ? `${introClean.slice(0, 82)}…` : (introClean || '實測推薦站點，點擊下方查看攻略。'),
                             tripId: id, sourceDay: d.day
                         });
@@ -563,20 +572,23 @@
                 (byDayGroups[`${s.tripId}::${s.sourceDay}`] ||= []).push(s);
             });
 
-            const plans = Object.keys(byDayGroups).slice(0, targetDays).map((dk, idx) => {
-                const stops = buildSingleDaySchedule(byDayGroups[dk]);
-                const regName = stops[0]?.region || country;
-                const names = stops.slice(0, 2).map(s => s.name.split(/[（(]/)[0].trim()).filter(Boolean).join('・');
-                return {
-                    dayNum: idx + 1,
-                    sourceDay: stops[0]?.sourceDay || '',
-                    regionBadge: formatRegionLabel(country, regName),
-                    themeTitle: `${regName}順路漫遊｜${names}`,
-                    spots: stops
-                };
-            });
+            const plans = Object.keys(byDayGroups)
+                .map(dk => buildSingleDaySchedule(byDayGroups[dk]))
+                .filter(stops => stops.length > 0)
+                .slice(0, targetDays)
+                .map((stops, idx) => {
+                    const regName = stops[0]?.region || country;
+                    const names = stops.slice(0, 2).map(s => s.name.split(/[（(]/)[0].trim()).filter(Boolean).join('・');
+                    return {
+                        dayNum: idx + 1,
+                        sourceDay: stops[0]?.sourceDay || '',
+                        regionBadge: formatRegionLabel(country, regName),
+                        themeTitle: `${regName}順路漫遊｜${names}`,
+                        spots: stops
+                    };
+                });
 
-            // 1. 季節防踩雷提醒
+            /* 季節防踩雷提醒 */
             const countryCfg = COUNTRY_CLIMATE_DB[country] || {};
             const pObj = countryCfg.precautions?.[getSeasonKey(monthVal)] || countryCfg.precautions?.default || {
                 title: `💡 ${escHtml(country)}防踩雷提醒`,
@@ -585,32 +597,30 @@
             $('season-alert-container').innerHTML = `
                 <div class="season-alert-card">
                     <div class="alert-title">${pObj.title}</div>
-                    <ul style="margin:6px 0 0;padding-left:20px;">
-                        ${pObj.tips.map(t => `<li style="margin-bottom:4px;">${t}</li>`).join('')}
+                    <ul class="alert-list">
+                        ${pObj.tips.map(t => `<li>${t}</li>`).join('')}
                     </ul>
                 </div>`;
 
-            // 2. 節慶與期間限定提醒
+            /* 節慶與期間限定提醒 */
             const fullPlanText = plans.map(d => `${d.regionBadge} ${d.spots.map(s => s.name).join(' ')}`).join(' ');
             const matchedFestivals = (countryCfg.festivals || []).filter(f => f.keywords.some(kw => fullPlanText.includes(kw)));
 
             $('festival-alert-container').innerHTML = matchedFestivals.length ? `
                 <div class="festival-alert-card">
                     <div class="alert-title">🎉 ${escHtml(country)}節慶與期間限定備註</div>
-                    <ul style="margin:6px 0 0;padding-left:20px;">
+                    <ul class="alert-list">
                         ${matchedFestivals.map(f => {
                             const isExact = monthVal !== 'ANY' && f.months.includes(parseInt(monthVal, 10));
-                            return `<li style="margin-bottom:6px;">
-                                <span style="background:#D8E2D5;padding:1px 8px;border-radius:10px;font-size:0.78rem;font-weight:700;margin-right:6px;">
-                                    ${isExact ? '🌟 選定月份正逢此活動！' : escHtml(f.badge)}
-                                </span>${f.note}
+                            return `<li>
+                                <span class="festival-badge">${isExact ? '🌟 選定月份正逢此活動！' : escHtml(f.badge)}</span>${f.note}
                             </li>`;
                         }).join('')}
                     </ul>
                 </div>` : '';
 
-            // 3. 每日行程時間軸卡片
-            const firstTripId = plans[0]?.spots[0]?.tripId || 'tohoku_2026';
+            /* 每日行程時間軸卡片 */
+            const firstTripId = plans[0]?.spots[0]?.tripId || countryCfg.trips?.[0] || 'tohoku_2026';
             $('planner-journal-link').href = `journal/?trip=${encodeURIComponent(firstTripId)}&view=itinerary`;
 
             listEl.innerHTML = plans.map(p => {
@@ -684,7 +694,7 @@
             });
 
             const params = new URLSearchParams(location.search);
-            const hasParams = params.has('planCountry') || params.has('planDays') || params.has('planRegion');
+            const hasParams = ['planCountry', 'planRegion', 'planDays', 'planMonth'].some(k => params.has(k));
             if (hasParams && params.get('planCountry') && [...countryEl.options].some(o => o.value === params.get('planCountry'))) {
                 countryEl.value = params.get('planCountry');
             }
@@ -693,11 +703,14 @@
             if (hasParams) {
                 updateRegionOptionsByCountry().then(() => {
                     const regEl = $('plan-region');
+                    const monthEl = $('plan-month');
                     if (params.get('planRegion') && [...regEl.options].some(o => o.value === params.get('planRegion'))) {
                         regEl.value = params.get('planRegion');
                     }
                     if (params.get('planDays')) $('plan-days').value = params.get('planDays');
-                    if (params.get('planMonth')) $('plan-month').value = params.get('planMonth');
+                    if (params.get('planMonth') && [...monthEl.options].some(o => o.value === params.get('planMonth'))) {
+                        monthEl.value = params.get('planMonth');
+                    }
                     generateSmartItinerary();
                 });
             } else {
