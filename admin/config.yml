@@ -7,7 +7,7 @@ backend:
 media_folder: "media"
 public_folder: "media"
 
-# === 3. 五模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物 ＆ 行前錦囊） ===
+# === 3. 六模組資料集合（行程規劃 ＆ 圖文遊記 ＆ 行旅集冊 ＆ 隨行選物 ＆ 行前錦囊 ＆ 紙上環遊） ===
 collections:
   # =====================================================================
   # 模組 A：行程規劃、票券、花費與情報（itinerary/*.json）
@@ -21,7 +21,7 @@ collections:
     extension: "json"
     format: "json"
     fields:
-      # --- 基本與首頁設定 ---
+      # --- 基本與未來旅程倒數設定 ---
       - {label: "旅程 ID", name: "tripId", widget: "string", hint: "須與遊記相同，如 tohoku_2026"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
       - {label: "設為草稿（隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
@@ -31,12 +31,12 @@ collections:
       - {label: "結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD，過期後自動封存情報"}
       - {label: "目的地時區", name: "timezone", widget: "string", default: "Asia/Tokyo", required: false, hint: "如 Asia/Tokyo、Asia/Kuala_Lumpur"}
       - {label: "時區顯示名", name: "timezoneLabel", widget: "string", required: false, hint: "如 星馬時間"}
-      - {label: "首頁天氣城市", name: "weatherCity", widget: "string", required: false, hint: "如 吉隆坡"}
-      - {label: "首頁路線標籤", name: "routeTag", widget: "string", required: false, hint: "如 吉隆坡・怡保・馬六甲・新加坡"}
-      - {label: "首頁天數標籤", name: "memberTag", widget: "string", required: false, hint: "如 春季漫旅・11天10夜"}
-      - {label: "首頁日期副標", name: "dateSubTitle", widget: "string", required: false}
-      - {label: "首頁交通標籤", name: "vehicleTag", widget: "string", required: false}
-      - {label: "首頁行前錦囊 HTML", name: "memoHtml", widget: "text", required: false}
+      - {label: "未來旅程天氣城市", name: "weatherCity", widget: "string", required: false, hint: "如 吉隆坡"}
+      - {label: "未來旅程路線標籤", name: "routeTag", widget: "string", required: false, hint: "如 吉隆坡・怡保・馬六甲・新加坡"}
+      - {label: "未來旅程天數標籤", name: "memberTag", widget: "string", required: false, hint: "如 春季漫旅・11天10夜"}
+      - {label: "未來旅程日期副標", name: "dateSubTitle", widget: "string", required: false}
+      - {label: "未來旅程交通標籤", name: "vehicleTag", widget: "string", required: false}
+      - {label: "未來旅程行前錦囊 HTML", name: "memoHtml", widget: "text", required: false}
       - {label: "主要幣別代碼", name: "currency", widget: "string", default: "TWD", required: false, hint: "如 TWD、JPY、MYR、SGD"}
       - {label: "貨幣符號", name: "currencySymbol", widget: "string", default: "NT$", required: false, hint: "如 NT$、¥、RM、S$"}
       - {label: "預估總預算", name: "budgetTotal", widget: "number", value_type: "int", default: 160000, required: false}
@@ -470,3 +470,39 @@ collections:
                     options:
                       - {label: "📌 站內連動（同視窗開啟）", value: "internal"}
                       - {label: "🌐 外部網站（開新分頁）", value: "external"}
+
+  # =====================================================================
+  # 模組 F：紙上環遊・每日航點題庫（daily/daily-spots.json）
+  # =====================================================================
+  - name: "daily"
+    label: "✈️ 紙上環遊・每日航點"
+    files:
+      - name: "daily_spots"
+        label: "全球景點登機證題庫"
+        file: "daily/daily-spots.json"
+        fields:
+          - {label: "最後更新日期", name: "updatedAt", widget: "string", required: false, hint: "YYYY-MM-DD，如 2026-12-04"}
+          - label: "🌍 全球景點清單（依順序對應每日登機證，可拖曳排序）"
+            name: "spots"
+            widget: "list"
+            required: false
+            summary: "{{fields.country}}{{fields.city}}・{{fields.name}} ({{fields.continent}})"
+            fields:
+              - {label: "景點 ID", name: "id", widget: "string", hint: "英文代碼，如 is-sun-voyager"}
+              - {label: "國家", name: "country", widget: "string", hint: "須與護照名稱一致（如 台灣、日本），才會自動蓋「已踏足」郵戳"}
+              - {label: "城市 / 地區", name: "city", widget: "string", hint: "如 雷克雅維克"}
+              - {label: "景點名稱", name: "name", widget: "string", hint: "如 太陽航海者"}
+              - label: "所屬洲別"
+                name: "continent"
+                widget: "select"
+                default: "歐洲"
+                options: ["亞洲", "歐洲", "北美洲", "南美洲", "非洲", "大洋洲", "南極洲"]
+              - {label: "緯度 (Lat)", name: "lat", widget: "number", value_type: "float", hint: "北緯正、南緯負，如 64.1476"}
+              - {label: "經度 (Lng)", name: "lng", widget: "number", value_type: "float", hint: "東經正、西經負，如 -21.9223"}
+              - {label: "時區 (UTC)", name: "utc", widget: "string", default: "UTC+8", hint: "如 UTC+0、UTC+9、UTC-5"}
+              - {label: "海拔高度", name: "elevation", widget: "string", default: "0 m", hint: "如 0 m、2,430 m"}
+              - {label: "氣候帶", name: "climate", widget: "string", hint: "如 亞寒帶氣候、地中海型氣候"}
+              - {label: "景點歷史與介紹", name: "story", widget: "text", hint: "約 80～120 字，顯示於登機證右上欄"}
+              - {label: "冷知識 / 小知識", name: "trivia", widget: "text", hint: "顯示於登機證下方小知識框"}
+              - {label: "Wikipedia 英文條目名（自動抓圖）", name: "wikiTitle", widget: "string", required: false, hint: "英文維基網址最後一段，如 Sun_Voyager；若有填 R2 實拍可留空"}
+              - {label: "自訂 R2 實拍照片（優先顯示）", name: "r2Image", widget: "string", required: false, hint: "填 R2 路徑（如 daily/is-sun-voyager.jpg）或完整網址，留空自動抓維基高畫質圖"}
