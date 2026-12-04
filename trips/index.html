@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 【✏️ 文字修改】瀏覽器分頁名稱 -->
+    <title>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
+
+    <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
+    <script src="../assets/affiliate.js"></script>
+    <script src="../assets/site-header.js?v=20261203" defer></script>
+    <script src="./trips.js?v=20261204" defer></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/site-header.css?v=20261203">
+    <link rel="stylesheet" href="./trips.css?v=20261204">
+</head>
+<body>
+
+    <!-- === 全站共用頂部導覽列（✈ 首頁與品牌標題統一回到根目錄「紙上環遊」） === -->
+    <header class="fl-site-header">
+        <div class="fl-header-inner">
+            <div class="fl-brand-group">
+                <a href="../index.html" class="fl-back-btn">✈ 首頁</a>
+                <div class="fl-brand-text">
+                    <a href="../index.html" class="fl-brand-link" title="回到首頁・紙上環遊">
+                        <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</h1>
+                    </a>
+                    <div class="fl-site-sub">行旅足跡・倒數備忘・珍藏遊記</div>
+                </div>
+            </div>
+
+            <nav class="fl-nav-pills" aria-label="手帳主選單">
+                <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
+                <a href="../brief/" class="fl-nav-link">行前錦囊</a>
+                <button type="button" class="fl-nav-link active" data-target="tab-upcoming">未來旅程</button>
+                <button type="button" class="fl-nav-link" data-target="tab-ongoing">旅途連載</button>
+                <button type="button" class="fl-nav-link" data-target="tab-completed">歸檔風景</button>
+                <a href="../collection/" class="fl-nav-link">行旅集冊</a>
+                <a href="../picks/" class="fl-nav-link">隨行選物</a>
+                <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="fl-page-main">
+        <!-- === 分頁 1：未來旅程（預設視角） === -->
+        <section class="tab-view-panel active" id="tab-upcoming">
+            <div class="section-header-bar">
+                <h2 class="section-title">✈️ 未來旅程・期待倒數</h2>
+                <div class="header-tools">
+                    <select id="upcoming-trip-switcher" class="trip-switcher" aria-label="切換未來旅程"></select>
+                    <div class="dest-clock-pill" id="dest-clock">當地時間讀取中…</div>
+                </div>
+            </div>
+
+            <div class="upcoming-container" id="upcoming-content-wrap">
+                <div class="upcoming-main-card">
+                    <div class="upcoming-illustration weather-sunny" id="up-weather-stage">
+                        <div class="illustration-badges">
+                            <span class="upcoming-status-badge" id="up-status-badge">籌備倒數中</span>
+                            <span class="live-weather-pill" id="live-weather-pill" title="點擊切換天氣預覽">🌤️ 當地天氣連線中…</span>
+                        </div>
+                        <div class="weather-particles" id="weather-particles"></div>
+
+                        <!-- 繪本風動態天氣 SVG -->
+                        <svg viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <g id="svg-sun-group" class="svg-sun-anim">
+                                <circle cx="95" cy="52" r="26" fill="#F3D999" opacity="0.35"/>
+                                <circle cx="95" cy="52" r="20" fill="#F3D999" opacity="0.95"/>
+                            </g>
+                            <g id="svg-moon-group" style="display:none;">
+                                <path d="M105 36 A20 20 0 1 0 122 65 A16 16 0 1 1 105 36 Z" fill="#F3D999" opacity="0.95"/>
+                            </g>
+                            <g id="svg-clouds-group" class="svg-cloud-anim" opacity="0.55">
+                                <path id="cloud-path-1" d="M68 68 C68 58 78 52 88 55 C94 46 110 46 116 55 C125 54 132 61 132 70 C132 78 124 82 115 82 L78 82 C71 82 68 76 68 68 Z" fill="#FFFFFF"/>
+                                <path id="cloud-path-2" d="M270 52 C270 43 279 38 288 41 C294 33 308 33 314 41 C322 40 328 46 328 54 C328 61 321 65 312 65 L280 65 C273 65 270 59 270 52 Z" fill="#FFFFFF" opacity="0.85"/>
+                            </g>
+                            <path id="svg-hill" d="M0 155 Q150 120 320 150 T600 135 L600 180 L0 180 Z" fill="#D8E2D5" opacity="0.78"/>
+                            <path d="M180 155 L250 65 L320 155 Z" fill="#C4A99E" opacity="0.48"/>
+                            <path d="M225 97 L250 65 L275 97 L262 103 L250 93 L238 103 Z" fill="#FDFBF7"/>
+                            <g id="svg-rain-extras" style="display:none;">
+                                <ellipse cx="145" cy="166" rx="22" ry="3.5" fill="#9BB0C1" opacity="0.65"/>
+                                <ellipse cx="295" cy="168" rx="18" ry="3" fill="#9BB0C1" opacity="0.55"/>
+                                <path d="M286 144 C286 131 310 131 310 144 Z" fill="#D98A82" stroke="#7A6258" stroke-width="1.8"/>
+                                <line x1="298" y1="144" x2="298" y2="157" stroke="#7A6258" stroke-width="1.8"/>
+                            </g>
+                            <g id="svg-snow-extras" style="display:none;">
+                                <circle cx="150" cy="154" r="9" fill="#FFFFFF" stroke="#7A6258" stroke-width="1.8"/>
+                                <circle cx="150" cy="140" r="6.5" fill="#FFFFFF" stroke="#7A6258" stroke-width="1.8"/>
+                            </g>
+                            <rect x="420" y="75" width="38" height="80" rx="4" fill="#E5D1C7" stroke="#7A6258" stroke-width="2"/>
+                            <rect x="428" y="60" width="22" height="15" rx="2" fill="#F3D999" stroke="#7A6258" stroke-width="2"/>
+                            <line x1="439" y1="42" x2="439" y2="60" stroke="#7A6258" stroke-width="2.5"/>
+                            <g id="svg-tower-lights" opacity="0.35">
+                                <rect x="428" y="86" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                                <rect x="442" y="86" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                                <rect x="428" y="104" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                                <rect x="442" y="104" width="8" height="10" rx="1.5" fill="#FFF3B0"/>
+                            </g>
+                            <path id="svg-headlight" d="M330 144 L292 135 L292 155 Z" fill="#FFF3B0" opacity="0"/>
+                            <rect x="330" y="132" width="68" height="24" rx="8" fill="#F3D999" stroke="#7A6258" stroke-width="2"/>
+                            <rect x="340" y="137" width="18" height="9" rx="2" fill="#FDFBF7" stroke="#7A6258" stroke-width="1.5"/>
+                            <rect x="364" y="137" width="18" height="9" rx="2" fill="#FDFBF7" stroke="#7A6258" stroke-width="1.5"/>
+                            <circle cx="346" cy="158" r="6" fill="#7A6258"/>
+                            <circle cx="382" cy="158" r="6" fill="#7A6258"/>
+                            <g transform="translate(145, 28)">
+                                <path d="M10 18 L52 12 C58 11 62 15 56 19 L14 25 Z" fill="#FDFBF7" stroke="#7A6258" stroke-width="2"/>
+                                <path d="M26 15 L18 4 L26 3 L38 14 Z" fill="#E5D1C7" stroke="#7A6258" stroke-width="1.8"/>
+                                <path d="M12 18 L6 9 L13 8 L18 17 Z" fill="#C4A99E" stroke="#7A6258" stroke-width="1.8"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="upcoming-body">
+                        <div class="upcoming-tags">
+                            <span class="up-tag" id="up-route-tag">吉隆坡・怡保・馬六甲・新加坡</span>
+                            <span class="up-tag members" id="up-member-tag">春季漫旅・11天10夜</span>
+                        </div>
+                        <h3 class="upcoming-title" id="up-title">南洋雙星春季漫旅</h3>
+                        <p class="upcoming-subtitle" id="up-date-text">2027.04.07 (三) — 2027.04.17 (六) ・ 吉隆坡敘宴、又見馬六甲、星耀樟宜</p>
+
+                        <div class="countdown-boxes">
+                            <div class="cd-box highlight"><span class="cd-num" id="cd-days">00</span><span class="cd-label">天</span></div>
+                            <div class="cd-box"><span class="cd-num" id="cd-hours">00</span><span class="cd-label">時</span></div>
+                            <div class="cd-box"><span class="cd-num" id="cd-mins">00</span><span class="cd-label">分</span></div>
+                            <div class="cd-box"><span class="cd-num" id="cd-secs">00</span><span class="cd-label">秒</span></div>
+                        </div>
+                        <p class="countdown-note" id="up-note-text">距離展開 南洋雙星春季漫旅 倒數中</p>
+                    </div>
+                </div>
+
+                <div class="memo-card">
+                    <div class="memo-card-header">
+                        <span class="memo-badge">🧳 行前錦囊</span>
+                        <span class="memo-vehicle" id="up-vehicle-tag">ETS 電動列車・跨國包車慢旅</span>
+                    </div>
+                    <div class="memo-list" id="up-memo-list">
+                        • <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內線上申報）。<br>
+                        • <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。
+                    </div>
+                </div>
+
+                <a href="../journal/?trip=malaysia_2027&view=itinerary" class="upcoming-action-btn" id="up-link-btn">
+                    📅 查看行程安排 ➔
+                </a>
+            </div>
+        </section>
+
+        <!-- === 分頁 2：旅途連載 === -->
+        <section class="tab-view-panel" id="tab-ongoing">
+            <div class="section-header-bar">
+                <h2 class="section-title">🚃 旅途連載・即時手帳</h2>
+            </div>
+            <div id="ongoing-container">
+                <div class="status-empty-box" id="ongoing-empty">
+                    <div class="empty-icon">🍵</div>
+                    <div class="empty-title">目前沒有進行中的旅程</div>
+                    <p class="empty-desc">
+                        下一趟「<span id="ongoing-next-name">南洋雙星春季漫旅</span>」將於 <span id="ongoing-next-date">2027/04/07</span> 出發，屆時自動切換為旅途實戰模式。
+                    </p>
+                    <div class="empty-actions">
+                        <button type="button" class="secondary-pill-btn" data-switch-tab="tab-upcoming">查看出發倒數</button>
+                        <button type="button" class="secondary-pill-btn" data-switch-tab="tab-completed">瀏覽歸檔手帳</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === 分頁 3：歸檔風景（依 ../data/*.json 的 isDraft 控制顯示） === -->
+        <section class="tab-view-panel" id="tab-completed">
+            <div class="section-header-bar">
+                <h2 class="section-title">🎞️ 歸檔風景・珍藏回憶</h2>
+            </div>
+
+            <div class="filter-section">
+                <div class="filter-row" id="continent-filters">
+                    <button type="button" class="filter-btn active" data-continent="ALL">全部</button>
+                    <button type="button" class="filter-btn" data-continent="亞洲">亞洲</button>
+                    <button type="button" class="filter-btn" data-continent="歐洲">歐洲</button>
+                    <button type="button" class="filter-btn" data-continent="北美洲">北美洲</button>
+                    <button type="button" class="filter-btn" data-continent="非洲">非洲</button>
+                    <button type="button" class="filter-btn" data-continent="南美洲">南美洲</button>
+                    <button type="button" class="filter-btn" data-continent="大洋洲">大洋洲</button>
+                    <button type="button" class="filter-btn" data-continent="南極洲">南極洲</button>
+                </div>
+                <div class="filter-row" id="country-filters">
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="台灣">台灣</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="日本">日本</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="韓國">韓國</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="香港">香港</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="中國">中國</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="馬來西亞">馬來西亞</button>
+                    <button type="button" class="country-btn" data-continent="亞洲" data-country="新加坡">新加坡</button>
+                </div>
+            </div>
+
+            <div class="callout">
+                <strong>📚 總覽：</strong>點擊上方洲別可展開國家篩選，點選卡片即可開啟互動地圖手帳。
+            </div>
+
+            <!-- 【✏️ 文字修改】歸檔旅程卡片（封面照存於 Cloudflare R2 各旅程 cover/） -->
+            <div class="grid-container" id="cards-grid">
+                <a href="../journal/?trip=malaysia_2027" class="trip-card"
+                   data-trip-id="malaysia_2027" data-continent="亞洲" data-country="馬來西亞,新加坡"
+                   data-start="2027-04-07" data-end="2027-04-17">
+                    <div class="cover-collage">
+                        <div><img data-r2-src="my-malaysia-2027/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
+                        <div><img data-r2-src="my-malaysia-2027/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
+                        <div><img data-r2-src="my-malaysia-2027/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>南洋雙星春季漫旅</h3>
+                        <table>
+                            <tr><th>日期</th><td>2027/04/07 — 04/17 (11天10夜)</td></tr>
+                            <tr><th>重點</th><td>吉隆坡敘宴、又見馬六甲、星耀樟宜</td></tr>
+                            <tr><th>季節</th><td>2027 春季</td></tr>
+                        </table>
+                    </div>
+                </a>
+
+                <a href="../journal/?trip=yilan_2026" class="trip-card"
+                   data-trip-id="yilan_2026" data-continent="亞洲" data-country="台灣"
+                   data-start="2026-09-25" data-end="2026-09-28">
+                    <div class="cover-collage">
+                        <div><img data-r2-src="tw-yilan-2026/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
+                        <div><img data-r2-src="tw-yilan-2026/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
+                        <div><img data-r2-src="tw-yilan-2026/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>台灣宜蘭秋季漫旅</h3>
+                        <table>
+                            <tr><th>天數</th><td>4 天 3 夜</td></tr>
+                            <tr><th>重點</th><td>蘭陽博物館、張美阿嬤農場、國立傳統藝術中心</td></tr>
+                            <tr><th>季節</th><td>2026 秋季</td></tr>
+                        </table>
+                    </div>
+                </a>
+
+                <a href="../journal/?trip=tohoku_2026" class="trip-card"
+                   data-trip-id="tohoku_2026" data-continent="亞洲" data-country="日本"
+                   data-start="2026-01-09" data-end="2026-01-17">
+                    <div class="cover-collage">
+                        <div><img data-r2-src="jp-tohoku-2026/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
+                        <div><img data-r2-src="jp-tohoku-2026/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
+                        <div><img data-r2-src="jp-tohoku-2026/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                    </div>
+                    <div class="card-content">
+                        <h3>日本東北冬季漫旅</h3>
+                        <table>
+                            <tr><th>天數</th><td>9 天 8 夜</td></tr>
+                            <tr><th>重點</th><td>藏王樹冰、銀山溫泉、狐狸村</td></tr>
+                            <tr><th>季節</th><td>2026 冬季</td></tr>
+                        </table>
+                    </div>
+                </a>
+            </div>
+
+            <div id="empty-state" class="status-empty-box" style="display:none;">
+                ✨ 這個地區的手帳正在醞釀中，敬請期待下一段旅程！
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>
