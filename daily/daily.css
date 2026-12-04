@@ -1,0 +1,559 @@
+/* === 【🎨 顏色修改】紙上環遊色票（對齊全站溫潤奶茶可可系） === */
+:root {
+    --bg-color: #FDFBF7;
+    --ticket-paper: #FFFFFF;
+    --ticket-warm: #F9F5EF;
+    --ticket-dark: #433630;        /* 登機證票頭深焙可可 */
+    --accent-brown: #C4A99E;
+    --accent-brown-dark: #A6897C;
+    --accent-terracotta: #B9695B;  /* 航點座標紅點與郵戳 */
+    --accent-sage: #D8E2D5;
+    --accent-sage-dark: #5A725A;
+    --accent-gold: #F3D999;
+    --text-main: #6B554B;
+    --text-dark: #433630;
+    --text-light: #9E887E;
+    --callout-bg: #F5EFE6;
+    --border-soft: rgba(196, 169, 158, 0.38);
+}
+
+/* === 基礎版面與品牌標題連結 === */
+body {
+    margin: 0;
+    padding: 0 0 64px;
+    box-sizing: border-box;
+    font-family: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+    background: var(--bg-color);
+    color: var(--text-main);
+    -webkit-font-smoothing: antialiased;
+}
+.fl-brand-link {
+    color: inherit;
+    text-decoration: none;
+    display: inline-block;
+    transition: opacity 0.2s ease;
+}
+.fl-brand-link:hover { opacity: 0.8; }
+
+/* === 紙上環遊主容器 === */
+.daily-wrap {
+    max-width: 820px;
+    margin: 6px auto 0;
+}
+
+.daily-top-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid var(--border-soft);
+}
+.daily-kicker {
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent-brown-dark);
+    margin-bottom: 3px;
+}
+.daily-main-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.55rem;
+    color: var(--text-dark);
+    margin: 0;
+    line-height: 1.25;
+}
+.daily-status-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+.day-counter-pill {
+    background: var(--ticket-dark);
+    color: #FDFBF7;
+    padding: 5px 15px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+.day-counter-pill.is-history { background: var(--accent-brown-dark); }
+.day-counter-pill.is-random  { background: var(--accent-terracotta); }
+.unlock-progress-note {
+    font-size: 0.76rem;
+    color: var(--text-light);
+}
+
+/* === 登機證主卡片 === */
+.boarding-pass {
+    background: var(--ticket-paper);
+    border: 1.5px solid var(--accent-brown);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(138, 111, 99, 0.14);
+    transition: transform 0.28s ease, opacity 0.25s ease;
+}
+.boarding-pass.is-flipping {
+    opacity: 0.45;
+    transform: translateY(6px);
+}
+
+/* 票頭深焙可可條 */
+.bp-top-bar {
+    background: var(--ticket-dark);
+    color: #F7EFE7;
+    padding: 10px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+.bp-class { color: var(--accent-gold); }
+
+/* 上半部：左主圖 ＋ 右日期與歷史故事 */
+.bp-upper {
+    display: grid;
+    grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
+    background: var(--ticket-paper);
+}
+
+.bp-photo-stage {
+    position: relative;
+    min-height: 290px;
+    background: linear-gradient(135deg, #EAE0D5 0%, #D9C9BC 100%);
+    overflow: hidden;
+}
+.bp-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+.bp-photo.is-loaded { opacity: 1; }
+
+.bp-photo-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--text-main);
+    padding: 20px;
+    text-align: center;
+}
+.bp-photo-fallback.is-hidden { display: none; }
+.fallback-plane { font-size: 2rem; opacity: 0.75; }
+.fallback-text { font-size: 0.85rem; color: var(--text-light); }
+
+.bp-visited-stamp {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(253, 251, 247, 0.94);
+    color: var(--accent-terracotta);
+    border: 1.5px dashed var(--accent-terracotta);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    transform: rotate(-3deg);
+}
+.bp-photo-credit {
+    position: absolute;
+    right: 10px;
+    bottom: 8px;
+    background: rgba(46, 36, 31, 0.56);
+    color: #FDFBF7;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.68rem;
+    backdrop-filter: blur(4px);
+}
+
+/* 右側日期與介紹欄 */
+.bp-story-pane {
+    padding: 20px 22px 22px;
+    display: flex;
+    flex-direction: column;
+    border-left: 1px dashed var(--border-soft);
+    background: linear-gradient(180deg, #FDFBF7 0%, #FFFFFF 100%);
+}
+.bp-date-grid {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1.5px solid var(--border-soft);
+}
+.bp-date-col { display: flex; flex-direction: column; gap: 2px; }
+.bp-date-col.is-right { align-items: flex-end; text-align: right; }
+.bp-date-tag {
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    color: var(--text-light);
+}
+.bp-month-en, .bp-day-num {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.05;
+    letter-spacing: 0.04em;
+}
+.bp-date-sub {
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin-top: 2px;
+}
+.bp-plane-mid {
+    font-size: 1.15rem;
+    color: var(--accent-brown-dark);
+    padding: 0 4px;
+}
+
+.bp-spot-strip {
+    background: var(--callout-bg);
+    border-left: 3.5px solid var(--accent-brown-dark);
+    color: var(--text-dark);
+    padding: 6px 11px;
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+.bp-story-text {
+    margin: 0;
+    font-size: 0.89rem;
+    line-height: 1.8;
+    color: var(--text-main);
+    text-align: justify;
+}
+
+/* === 登機證撕票虛線與左右半圓缺口 === */
+.bp-tear-line {
+    position: relative;
+    height: 22px;
+    background: var(--ticket-warm);
+    display: flex;
+    align-items: center;
+}
+.tear-dashes {
+    width: 100%;
+    border-top: 2px dashed rgba(166, 137, 124, 0.42);
+    margin: 0 18px;
+}
+.tear-notch {
+    position: absolute;
+    top: 50%;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--bg-color);
+    border: 1.5px solid var(--accent-brown);
+    transform: translateY(-50%);
+}
+.tear-notch.left  { left: -12px; }
+.tear-notch.right { right: -12px; }
+
+/* === 中半部：左迷你世界航線地圖 ＋ 右地理資訊與冷知識 === */
+.bp-lower {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+    gap: 18px;
+    padding: 16px 22px 20px;
+    background: var(--ticket-warm);
+    align-items: center;
+}
+
+.bp-map-pane {
+    position: relative;
+    background: #F2ECE3;
+    border: 1px solid var(--border-soft);
+    border-radius: 14px;
+    padding: 6px;
+    overflow: hidden;
+}
+#bp-world-map {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+.map-land {
+    fill: #D8CFC4;
+    stroke: #F2ECE3;
+    stroke-width: 0.45;
+}
+.map-flight-arc {
+    fill: none;
+    stroke: var(--text-dark);
+    stroke-width: 1.5;
+    stroke-dasharray: 4 3;
+    stroke-linecap: round;
+    opacity: 0.85;
+}
+.map-origin-dot {
+    fill: var(--accent-brown-dark);
+    stroke: #FFFFFF;
+    stroke-width: 1.2;
+}
+.map-dest-halo {
+    fill: var(--accent-terracotta);
+    opacity: 0.25;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mapPulse 2.2s ease-out infinite;
+}
+.map-dest-dot {
+    fill: var(--accent-terracotta);
+    stroke: #FFFFFF;
+    stroke-width: 1.5;
+}
+@keyframes mapPulse {
+    0%   { transform: scale(0.9); opacity: 0.45; }
+    100% { transform: scale(2.3); opacity: 0; }
+}
+.bp-map-legend {
+    position: absolute;
+    left: 10px;
+    bottom: 7px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent-brown-dark);
+    background: rgba(253, 251, 247, 0.86);
+    padding: 2px 7px;
+    border-radius: 6px;
+}
+
+/* 右側地理資訊與冷知識 */
+.bp-geo-pane {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.bp-full-title {
+    font-family: 'Noto Serif TC', serif;
+    font-size: 1.2rem;
+    color: var(--text-dark);
+    margin: 0;
+}
+.bp-coords {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--accent-brown-dark);
+    letter-spacing: 0.03em;
+}
+.bp-meta-row {
+    font-size: 0.84rem;
+    color: var(--text-main);
+    padding-bottom: 6px;
+}
+.bp-trivia-box {
+    background: #FFFFFF;
+    border: 1px solid var(--border-soft);
+    border-radius: 12px;
+    padding: 10px 13px;
+    font-size: 0.85rem;
+    line-height: 1.65;
+    color: var(--text-main);
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+}
+.bp-trivia-badge {
+    background: var(--accent-brown);
+    color: #FFFFFF;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* === 底部條碼票根 === */
+.bp-stub-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 22px 14px;
+    background: #FFFFFF;
+    border-top: 1px solid var(--border-soft);
+}
+.bp-stub-left {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.bp-continent-tag {
+    background: var(--callout-bg);
+    color: var(--accent-brown-dark);
+    border: 1px solid var(--border-soft);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+}
+.bp-gmap-link {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--accent-brown-dark);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-brown);
+    padding-bottom: 1px;
+    transition: color 0.2s ease;
+}
+.bp-gmap-link:hover { color: var(--text-dark); }
+
+.bp-barcode-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 3px;
+}
+.bp-barcode {
+    display: flex;
+    align-items: stretch;
+    height: 28px;
+    gap: 1.5px;
+}
+.bp-barcode span {
+    background: var(--text-dark);
+    display: block;
+    border-radius: 0.5px;
+    opacity: 0.86;
+}
+.bp-ticket-code {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    color: var(--text-light);
+}
+
+/* === 票務互動操作按鈕列 === */
+.daily-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+.ctrl-btn {
+    font-family: inherit;
+    background: #FFFFFF;
+    color: var(--accent-brown-dark);
+    border: 1.5px solid var(--accent-brown);
+    padding: 9px 18px;
+    border-radius: 999px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 10px rgba(196, 169, 158, 0.14);
+}
+.ctrl-btn:hover:not(:disabled) {
+    background: var(--accent-brown);
+    color: #FFFFFF;
+    transform: translateY(-1px);
+}
+.ctrl-btn.is-accent {
+    background: var(--callout-bg);
+    color: var(--text-dark);
+    border-color: var(--accent-brown-dark);
+}
+.ctrl-btn.is-accent:hover:not(:disabled) {
+    background: var(--ticket-dark);
+    border-color: var(--ticket-dark);
+    color: #FDFBF7;
+}
+.ctrl-btn.is-today {
+    background: var(--accent-sage);
+    border-color: #B4C4B0;
+    color: var(--accent-sage-dark);
+}
+.ctrl-btn.is-today:hover:not(:disabled) {
+    background: var(--accent-sage-dark);
+    border-color: var(--accent-sage-dark);
+    color: #FFFFFF;
+}
+.ctrl-btn:disabled {
+    opacity: 0.42;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.daily-footnote {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    margin: 14px 0 0;
+    line-height: 1.6;
+}
+
+/* === 浮動提示 Toast === */
+.daily-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%) translateY(16px);
+    background: var(--ticket-dark);
+    color: #FDFBF7;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 0.84rem;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    z-index: 200;
+    max-width: calc(100vw - 32px);
+    text-align: center;
+}
+.daily-toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* === 手機與平板響應式優化 === */
+@media (max-width: 768px) {
+    .daily-main-title { font-size: 1.32rem; }
+    .daily-status-stack { align-items: flex-start; }
+    .bp-top-bar { padding: 9px 16px; font-size: 0.72rem; }
+    .bp-upper { grid-template-columns: 1fr; }
+    .bp-photo-stage { min-height: 220px; aspect-ratio: 16 / 10; }
+    .bp-story-pane {
+        padding: 16px;
+        border-left: none;
+        border-top: 1px dashed var(--border-soft);
+    }
+    .bp-month-en, .bp-day-num { font-size: 1.6rem; }
+    .bp-lower {
+        grid-template-columns: 1fr;
+        gap: 14px;
+        padding: 14px 16px 18px;
+    }
+    .bp-stub-bar { padding: 12px 16px; }
+    .ctrl-btn { padding: 8px 14px; font-size: 0.83rem; }
+}
