@@ -1,7 +1,7 @@
 /* =====================================================================
    °•* Flâneur *•° 全站共用頂部導覽列與基礎暖奶茶色票（assets/site-header.css）
    架構：黏性全寬三段式頁首（左：返回/品牌 ｜ 中：八大選單 ｜ 右：頁面工具）
-   手機／平板版：左側固定 < 首頁，右側固定站名與副標
+   手機／平板版：左側固定 ✈ 首頁，右側固定站名與副標
    ===================================================================== */
 
 :root {
@@ -56,7 +56,7 @@
   flex-wrap: wrap;
 }
 
-/* === 2. 品牌區（電腦版靠左；平板／手機版改為左 < 首頁、右標題固定） === */
+/* === 2. 品牌區（電腦版靠左；平板／手機版改為左 ✈ 首頁、右標題固定） === */
 .fl-brand-group {
   display: flex;
   align-items: center;
@@ -93,6 +93,19 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+/* 品牌標題連結（點擊統一返回根目錄「紙上環遊」） */
+.fl-brand-link {
+  display: inline-block;
+  max-width: 100%;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+.fl-brand-link:hover {
+  opacity: 0.78;
 }
 
 .fl-site-header .fl-site-title {
@@ -245,7 +258,7 @@
   }
 }
 
-/* 平板／手機版：左側固定 < 首頁，標題固定在右側不再左右跳動 */
+/* 平板／手機版：左側固定 ✈ 首頁，標題固定在右側不再左右跳動 */
 @media (max-width: 1040px) {
   .fl-brand-group {
     width: 100%;
@@ -256,6 +269,11 @@
     margin-left: auto;
     align-items: flex-end;
     text-align: right;
+  }
+
+  .fl-brand-link {
+    display: block;
+    max-width: 100%;
   }
 
   .fl-site-header .fl-site-title,
