@@ -397,7 +397,7 @@ async function initDailyPage() {
         loadUnlockedCountries()
     ]);
 
-    spotsPool = Array.isArray(spotsRes) ? spotsRes : [];
+    spotsPool = Array.isArray(spotsRes) ? spotsRes : (Array.isArray(spotsRes?.spots) ? spotsRes.spots : []);
     if (!spotsPool.length) {
         $('bp-spot-strip').textContent = '題庫載入失敗';
         $('bp-story-text').textContent = '請確認 daily/daily-spots.json 已正確上傳至專案目錄。';
