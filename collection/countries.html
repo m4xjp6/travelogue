@@ -14,7 +14,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../assets/site-header.css?v=20261203">
+    <link rel="stylesheet" href="../assets/site-header.css?v=20261204">
 
     <!-- 互動世界地圖引擎（D3 + TopoJSON） -->
     <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
@@ -268,13 +268,15 @@
 </head>
 <body>
 
-    <!-- === 全站共用頂部導覽列 === -->
+    <!-- === 全站共用頂部導覽列（✈ 首頁與品牌標題統一回到根目錄「紙上環遊」） === -->
     <header class="fl-site-header">
         <div class="fl-header-inner">
             <div class="fl-brand-group">
-                <a href="../index.html" class="fl-back-btn">&lt; 首頁</a>
+                <a href="../index.html" class="fl-back-btn">✈ 首頁</a>
                 <div class="fl-brand-text">
-                    <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</h1>
+                    <a href="../index.html" class="fl-brand-link" title="回到首頁・紙上環遊">
+                        <h1 class="fl-site-title">°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 行旅集冊</h1>
+                    </a>
                     <div class="fl-site-sub">世界地圖・國家蒐集・郵戳圓章</div>
                 </div>
             </div>
@@ -282,9 +284,9 @@
             <nav class="fl-nav-pills" aria-label="全站主選單">
                 <a href="../planner.html" class="fl-nav-link">漫遊提案</a>
                 <a href="../brief/" class="fl-nav-link">行前錦囊</a>
-                <a href="../index.html?tab=tab-upcoming" class="fl-nav-link">未來旅程</a>
-                <a href="../index.html?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
-                <a href="../index.html?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
+                <a href="../trips/" class="fl-nav-link">未來旅程</a>
+                <a href="../trips/?tab=tab-ongoing" class="fl-nav-link">旅途連載</a>
+                <a href="../trips/?tab=tab-completed" class="fl-nav-link">歸檔風景</a>
                 <a href="./" class="fl-nav-link active">行旅集冊</a>
                 <a href="../picks/" class="fl-nav-link">隨行選物</a>
                 <a href="../watch/" class="fl-nav-link">旅價尋蹤</a>
