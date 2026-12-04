@@ -590,9 +590,9 @@ a.pick-tag.trip:hover {
   font-size: 0.92rem;
 }
 
-/* === 4. 合作廠商廣告版位（位置 A ＋ 莫蘭迪卡片框） === */
+/* === 4. 合作廠商廣告版位（卡片牆下方 ＋ 莫蘭迪卡片框） === */
 .picks-adslot-wrap {
-  margin: 0 0 22px;
+  margin: 26px 0 0;
   background: var(--bg-card);
   border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-lg);
