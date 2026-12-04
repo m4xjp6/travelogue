@@ -392,15 +392,26 @@ if (window.netlifyIdentity) {
 async function initDailyPage() {
     todayInfo = getTodayTaipeiInfo();
 
-    const [spotsRes] = await Promise.all([
-        fetch(`./daily/daily-spots.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : []).catch(() => []),
-        loadUnlockedCountries()
-    ]);
+    let spotsRes = null;
+    let loadErr = '';
+    try {
+        const [res] = await Promise.all([
+            fetch(`./daily/daily-spots.json?t=${Date.now()}`, { cache: 'no-store' }),
+            loadUnlockedCountries()
+        ]);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        spotsRes = await res.json();
+    } catch (err) {
+        loadErr = err?.message || '網路或 JSON 格式異常';
+        console.error('[紙上環遊題庫載入失敗]', err);
+    }
 
     spotsPool = Array.isArray(spotsRes) ? spotsRes : (Array.isArray(spotsRes?.spots) ? spotsRes.spots : []);
     if (!spotsPool.length) {
         $('bp-spot-strip').textContent = '題庫載入失敗';
-        $('bp-story-text').textContent = '請確認 daily/daily-spots.json 已正確上傳至專案目錄。';
+        $('bp-story-text').textContent = loadErr
+            ? `無法讀取 daily/daily-spots.json（${loadErr}），請檢查檔案位置或 JSON 括號格式。`
+            : '題庫為空或格式不符，請確認 daily/daily-spots.json 內含 spots 陣列。';
         return;
     }
 
