@@ -12,7 +12,7 @@ const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
 /* === 1. 全域狀態與共用工具 === */
 const $ = id => document.getElementById(id);
 const urlParams = new URLSearchParams(location.search);
-const tripId = urlParams.get('trip') || 'tohoku_2026';
+const tripId = urlParams.get('trip') || '2026-jp-tohoku';
 const isPreviewMode = ['1', 'true'].includes(urlParams.get('preview'));
 
 let rawJournalData = {}, rawItineraryData = {};
