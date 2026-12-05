@@ -1,7 +1,8 @@
 {
   "trackedTrips": [
-    "tohoku_2026",
-    "malaysia_2027"
+    "2026-jp-tohoku",
+    "2026-tw-yilan",
+    "2027-malaysia-singapore"
   ],
   "manualCrossings": [
     {
