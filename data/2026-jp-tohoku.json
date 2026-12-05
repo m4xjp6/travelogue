@@ -22,9 +22,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放專車接送或小港機場登機照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day01/d1-ch1-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch1-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch1-3.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day01/d1-ch1-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch1-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch1-3.png", "caption": "" }
           ],
           "content": "帶著輕簡行囊搭專車摸黑出發，乘 AirAsia FD234 直飛成田，揮別南台灣的陽光，展開三千公里雪國旅程。<div class='callout-box callout-tip'><div class='callout-icon'>💳</div><div class='callout-content'><div class='callout-title'>省錢妙招｜信用卡機場接送</div>預訂專車前先確認刷機票的信用卡權益，不少銀行提供<strong>免費或優惠價接送</strong>（需提前預約），可先與平台比價。</div></div><div class='callout-box callout-tip'><div class='callout-icon'>🚗</div><div class='callout-content'><div class='callout-title'>專車預約｜車型與行李規則</div><ul><li><strong>車型：</strong>五人座（1–3人、2–4件大行李）、七人座（4–6人、4–6件）、九人座（5–8人、6–8件）。</li><li><strong>計件：</strong>20吋以上及紙箱皆算一件大行李；嬰兒車、滑雪板等特殊行李須事先告知。</li></ul></div></div>"
         },
@@ -38,10 +38,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 Skyliner 車票或いろり庵きらくそば照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day01/d1-ch2-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch2-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch2-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch2-4.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day01/d1-ch2-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch2-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch2-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch2-4.png", "caption": "" }
           ],
           "content": "抵達 9°C 的成田機場，兌換 Skyliner 車票直奔上野。轉車空檔在 JR 上野站旁「いろり庵きらくそば」快速享用蕎麥麵與烏龍麵補充體力。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>換票留意｜Skyliner 乘車提醒</div><ul><li><strong>須換實體票：</strong>QR Code 無法直接進站，須至成田機場 B1 售票機或櫃檯兌換<strong>實體車票</strong>。</li><li><strong>確認方向：</strong>上野站轉乘新幹線時留意動線，避免排錯往機場的隊伍。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🍜</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜いろり庵きらくそば 上野店</div><ul><li><strong>交通位置：</strong>JR 上野站 1F 中央改札外（出站往左、淺草口方向左側）。</li><li><strong>營業時間：</strong>平日 06:30–22:30 / 週六至 22:00 / 週日及假日 07:00–21:30。</li><li><strong>平均預算：</strong>¥450–¥850（現金 / IC 卡）。</li><li><strong>預留時間：</strong>約 20–30 分鐘。</li><li><strong>推薦餐點：</strong>什錦天婦羅蕎麥麵（かき揚げそば）。</li></ul></div></div>"
         },
@@ -55,8 +55,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放新幹線列車或窗外積雪照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day01/d1-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch3-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day01/d1-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch3-2.png", "caption": "" }
           ],
           "content": "拖著行李搭上往山形的新幹線，窗外漸現路邊積雪，隨著到站廣播響起：「山形，請多多指教！」<div class='callout-box callout-sci'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>鐵道迷必看：福島站「華麗分手」</div>山形新幹線「翼號（Tsubasa）」在<strong>福島站</strong>會與前方的「山彥號（Yamabiko）」解聯，車身較窄的翼號隨後獨自駛入山區前往山形。</div></div>"
         },
@@ -70,8 +70,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放山形大都會飯店或五十番炒飯照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day01/d1-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day01/d1-ch4-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day01/d1-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day01/d1-ch4-2.png", "caption": "" }
           ],
           "content": "入住與 JR 山形站東口直結的「山形大都會飯店」，出站 3 分鐘不吹風淋雪即達大廳。晚餐到站前步行 3 分鐘的「山形五十番飯店」，用鍋氣十足的炒飯與炒豆苗溫暖收尾。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>點餐小撇步｜附圖平板點餐</div>桌邊設有附照片的觸控平板，免開口也能輕鬆加點。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🛏️</div><div class='callout-content'><div class='callout-title'>飯店資訊｜山形大都會飯店（Hotel Metropolitan Yamagata）</div><ul><li><strong>交通位置：</strong>山形縣山形市香澄町 1-1-1（JR 山形站東口直結，出改札步行 1–3 分鐘免淋雪）。</li><li><strong>入住 / 退房：</strong>15:00 後 / 11:00 前（可於櫃檯寄放行李）。</li><li><strong>館內設施：</strong>直通車站商場 S-PAL 山形，2F 即為平田牧場餐廳，採買伴手禮與轉乘新幹線、巴士極為便利。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🍽️</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜山形五十番飯店 駅前店</div><ul><li><strong>交通位置：</strong>山形市香澄町 1-8-8 1F（JR 山形站東口步行 2–3 分鐘）。</li><li><strong>營業時間：</strong>週一至六 11:30–15:00、15:30–02:00（週四晚間 17:00 開始） / 週日公休。</li><li><strong>平均預算：</strong>¥800–¥1,500（以現金為主）。</li><li><strong>預留時間：</strong>約 40–50 分鐘。</li><li><strong>推薦餐點：</strong>炒飯（チャーハン）、炒豆苗（豆苗炒め）。</li></ul></div></div>"
         }
@@ -93,10 +93,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放山交巴士或藏王纜車山麓線雪景照",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day02/d2-ch1-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch1-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch1-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch1-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day02/d2-ch1-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch1-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch1-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch1-4.mp4", "caption": "" }
           ],
           "content": "從山形站前 1 號月台搭山交巴士抵藏王溫泉，套上簡易冰爪沿結冰路面步行約 15 分鐘至「藏王山麓站」。隨兩段纜車攀升，滿山白色雪怪映入眼簾，壯闊得讓人屏息。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>小提醒｜藏王交通與防滑</div><ul><li><strong>套票異動：</strong>2026 年山交巴士停售「藏王樹冰套票」，建議提早至站前排隊或先網購纜車優先票。</li><li><strong>必備冰爪：</strong>巴士站至纜車站路面易結冰，強烈建議套上簡易冰爪防滑。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🚡</div><div class='callout-content'><div class='callout-title'>景點資訊｜藏王纜車（蔵王ロープウェイ）</div><ul><li><strong>交通位置：</strong>藏王溫泉巴士總站步行 10–15 分鐘至「藏王山麓站」。</li><li><strong>營業時間：</strong>山麓線 08:30–17:00 / 山頂線 08:45–16:45（建議 16:00 前上山）。</li><li><strong>纜車票價：</strong>地藏山頂站來回成人 ¥4,400、兒童 ¥2,200（現金 / 信用卡）。</li><li><strong>預留時間：</strong>含排隊與山頂賞景約 2–3 小時。</li></ul></div></div>"
         },
@@ -110,10 +110,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放藏王樹冰、山頂霜淇淋或藏王地藏尊照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day02/d2-ch2-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch2-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch2-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch2-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day02/d2-ch2-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch2-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch2-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch2-4.mp4", "caption": "" }
           ],
           "content": "步出地藏山頂站迎面就是零下低溫，在 360 度展望台與樹冰合影後，躲進 1 樓「レストラン山頂」吃霜淇淋配熱紅茶回溫。離開前敲響開運之鐘、參拜半埋雪中的藏王地藏尊，還在厚雪上躺雪玩鬧，回程更幸運全家包下一整台纜車！<div class='callout-box callout-tip'><div class='callout-icon'>🔋</div><div class='callout-content'><div class='callout-title'>預防掉電｜極凍山頂手機保命法</div>山頂極冷掉電極快，不拍時務必將<strong>手機與暖暖包放進外套內袋保暖</strong>，避免自動關機。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🏔️</div><div class='callout-content'><div class='callout-title'>景點資訊｜地藏山頂站展望台 ＆ 藏王地藏尊</div><ul><li><strong>景點位置：</strong>地藏山頂站頂樓（展望台）、1F 站外步行 1 分鐘（地藏尊、開運之鐘）。</li><li><strong>開放時間：</strong>08:45–16:45（隨山頂線纜車營運，留意下山末班車）。</li><li><strong>參觀費用：</strong>免費開放（須搭纜車上山）。</li><li><strong>預留時間：</strong>約 30–40 分鐘。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>☕</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜レストラン山頂 (Restaurant Sancho)</div><ul><li><strong>餐廳位置：</strong>地藏山頂站 1F 室內暖氣區。</li><li><strong>營業時間：</strong>08:30–16:00（熱食 L.O. 15:00）。</li><li><strong>平均預算：</strong>點心 ¥400–¥700 / 正餐 ¥1,000–¥1,800（食券機，<strong>僅收現金</strong>）。</li><li><strong>預留時間：</strong>約 20–30 分鐘。</li><li><strong>推薦餐點：</strong>牛奶霜淇淋配熱紅茶、芋煮蕎麥麵、熱玉蒟蒻。</li></ul></div></div>"
         },
@@ -127,8 +127,8 @@
           "mediaLayout": "grid-4",
           "mediaPlaceholder": "此處可放音茶屋湯咖哩或巧克力巴斯克照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day02/d2-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch3-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day02/d2-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch3-2.mp4", "caption": "" }
           ],
           "content": "下纜車步行 2 分鐘抵達質感小店「音茶屋」，熱騰騰的湯咖哩、咖哩牛與牛蓋飯瞬間療癒脾胃。最驚豔的是「巧克力巴斯克佐柚子檸檬醬」，微酸自製果醬平衡濃郁起司，層次十足。<div class='callout-box callout-info'><div class='callout-icon'>🍛</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜音茶屋 (Otochaya)</div><ul><li><strong>交通位置：</strong>山形市藏王溫泉 553-20（藏王中央纜車旁步行 2 分鐘 / 巴士總站步行 5 分鐘）。</li><li><strong>營業時間：</strong>10:00–18:00（L.O. 17:30，無午休）/ 週三公休。</li><li><strong>平均預算：</strong>¥1,200–¥2,200（現金 / 信用卡 / IC 卡）。</li><li><strong>預留時間：</strong>約 45–60 分鐘。</li><li><strong>推薦餐點：</strong>湯咖哩、咖哩牛、牛蓋飯、巧克力巴斯克。</li></ul></div></div>"
         },
@@ -142,10 +142,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放紅色鳥居、雪地階梯或酢川溫泉神社照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day02/d2-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch4-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch4-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch4-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day02/d2-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch4-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch4-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch4-4.mp4", "caption": "" }
           ],
           "content": "漫步在硫磺氣息瀰漫的溫泉街，經過週末公休的藏王溫泉郵便局後，獨自挑戰覆滿白雪的五段長階梯，登上西元 110 年創立的「酢川溫泉神社」答謝好天氣。下山見階梯積滿厚雪，索性緊抓扶手直接用屁股當雪板溜下來，解鎖另類滑雪成就。<div class='callout-box callout-sci'><div class='callout-icon'>📮</div><div class='callout-content'><div class='callout-title'>集章必存：日本郵局「風景印」規則</div><ul><li><strong>須貼郵票：</strong>風景印屬郵戳，寄出或蓋集章本皆<strong>須先買郵票貼上</strong>（僅平日 09:00–17:00 受理）。</li><li><strong>實用日文：</strong>「風景印を押してもらえますか？」（請問可以蓋風景印嗎？）</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🏣</div><div class='callout-content'><div class='callout-title'>營業資訊｜藏王溫泉郵便局</div><ul><li><strong>交通位置：</strong>山形市藏王溫泉 709-1（巴士總站對面步行 1 分鐘）。</li><li><strong>營業時間：</strong>平日 09:00–17:00 / 週末及國定假日公休。</li><li><strong>郵資費用：</strong>純蓋章須貼 ¥85 以上郵票 / 國際明信片 ¥100（現金 / IC 卡）。</li><li><strong>預留時間：</strong>約 10–15 分鐘（圖案為樹冰、滑雪客與御釜）。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⛩️</div><div class='callout-content'><div class='callout-title'>景點資訊｜酢川溫泉神社（酢川温泉神社）</div><ul><li><strong>交通位置：</strong>山形市藏王溫泉 12（巴士總站沿高湯通步行 6–8 分鐘）。</li><li><strong>開放時間：</strong>24 小時免費參拜（冬季建議白天前往）。</li><li><strong>預留時間：</strong>約 25–40 分鐘（含 229 階雪地階梯）。</li><li><strong>防滑提醒：</strong>冬季石階易積雪成斜坡，務必穿戴冰爪並抓緊中央扶手。</li></ul></div></div>"
         },
@@ -159,9 +159,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放山形牛拼盤、煙火或霞城中央大樓夜景照",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day02/d2-ch5-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch5-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day02/d2-ch5-3.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day02/d2-ch5-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch5-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day02/d2-ch5-3.mp4", "caption": "" }
           ],
           "content": "搭巴士返山形站稍作休息，直奔肉舖直營的「かかし駅前店」大啖油花迷人的 A4/A5 山形牛拼盤，油脂滲進熱白飯簡直銷魂。餐後散步至霞城公園巧遇冬季煙火，最後登上「霞城中央大樓」24 樓免費展望台，將 360 度雪國夜景收進眼底。<div class='callout-box callout-sci'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>吃貨科普：山形牛 vs. 米澤牛</div><ul><li><strong>產地：</strong>山形牛涵蓋全山形縣；米澤牛僅限置賜地區（三市五町）。</li><li><strong>門檻：</strong>米澤牛僅限 A3 以上未生育黑毛母牛，屬山形牛中的頂級優等生、單價較高。同樓層另有一間米澤牛餐廳，入店別看錯招牌。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🥩</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜山形牛ステーキ＆焼肉 かかし 駅前店</div><ul><li><strong>交通位置：</strong>山形市香澄町 1-16-34 東口交通中心 2F（JR 山形站東口步行 2 分鐘）。</li><li><strong>營業時間：</strong>11:00–15:00（L.O. 14:30）/ 17:00–22:00（L.O. 21:00）。</li><li><strong>平均預算：</strong>午 ¥1,500–¥3,000 / 晚 ¥4,500–¥8,000（現金 / 信用卡 / IC 卡）。</li><li><strong>預留時間：</strong>約 60–90 分鐘（附圖平板點餐，冬季晚餐建議預約）。</li><li><strong>推薦餐點：</strong>A4/A5 山形牛拼盤（盛り合わせ）、山形牛牛排。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🌃</div><div class='callout-content'><div class='callout-title'>景點資訊｜霞城中央大樓（霞城セントラル）24F 展望台</div><ul><li><strong>交通位置：</strong>山形市城南町 1-1-1 24F（JR 山形站西口經 2F 連通道步行 2–3 分鐘）。</li><li><strong>開放時間：</strong>07:00–23:00，免費入場（搭透明景觀電梯直達）。</li><li><strong>預留時間：</strong>約 20–30 分鐘（室內有暖氣，手機貼窗拍可減反光）。</li></ul></div></div>"
         }
@@ -183,9 +183,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放大石田車站或新幹線照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch1-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch1-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch1-3.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch1-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch1-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch1-3.mp4", "caption": "" }
           ],
           "content": "將大行李寄放山形飯店後輕裝出發，搭 JR 奧羽本線抵大石田站，車上近九成乘客都在此下車。因本站 IC 卡僅限在來線使用，排隊請站務員人工過卡即可順利出站轉乘巴士。"
         },
@@ -199,7 +199,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放銀山溫泉街道全景或白雪木屋照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch2-1.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch2-1.mp4", "caption": "" }
           ],
           "content": "搭「尾花澤市營巴士銀山線」直達溫泉街入口。清澈的銀山川兩旁並列著覆雪木造建築，空氣中飄散著溫泉氣息，彷彿瞬間穿越回百年前的大正時代。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>銀山溫泉冬季管制提醒</div><ul><li><strong>一般路線巴士（銀山線）：</strong>直達溫泉街入口免換車。</li><li><strong>自駕 / 觀光巴士：</strong>須於大正浪漫館轉乘接駁車，管制期間該路段禁止步行。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>♨️</div><div class='callout-content'><div class='callout-title'>景點資訊｜銀山溫泉 大正浪漫街道</div><ul><li><strong>交通位置：</strong>山形縣尾花澤市銀山新畑（JR 大石田站搭市營巴士約 35–40 分鐘）。</li><li><strong>開放時間：</strong>全天開放（冬季一日遊管制約 09:00–20:00 / 瓦斯燈約 16:30 點亮）。</li><li><strong>免費足湯：</strong>入口河畔「和樂足湯」免費（09:00–17:30，建議自備毛巾）。</li><li><strong>預留時間：</strong>約 2.5–3 小時（含漫步拍照與午餐）。</li></ul></div></div>"
         },
@@ -213,9 +213,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放伊豆之華二樓神席窗景或炸茄子蕎麥麵照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch3-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch3-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch3-3.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch3-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch3-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch3-3.mp4", "caption": "" }
           ],
           "content": "提早報到由 140 年古民家改建的人氣名店「伊豆の華」，剛開門 10 分鐘就需候位。幸運坐到二樓窗邊俯瞰銀山川，大啖尾花澤產「最上早生」蕎麥粉製成的炸茄子蕎麥麵，超推！<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>覓食小撇步｜搶佔二樓窗邊神席</div>溫泉街餐廳少且冬季極易客滿，建議 <strong>11:00 開店前抵達</strong>或先抽號碼牌，坐上二樓靠窗位就能邊吹暖氣邊俯瞰整條雪景街。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🍜</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜伊豆の華（Izu no Hana）</div><ul><li><strong>交通位置：</strong>山形縣尾花澤市銀山新畑 440（溫泉街入口步行 2–3 分鐘）。</li><li><strong>營業時間：</strong>11:00–18:00（L.O. 17:30，17:00 後預約制）/ 週三公休。</li><li><strong>平均預算：</strong>¥1,500–¥2,400（現金 / 信用卡 / IC 卡）。</li><li><strong>預留時間：</strong>約 45–60 分鐘（2 樓需脫鞋入座）。</li><li><strong>推薦餐點：</strong>炸茄子蘿蔔泥蕎麥麵（冷 / 溫）、蕎麥霜淇淋。</li></ul></div></div>"
         },
@@ -229,8 +229,8 @@
           "mediaLayout": "grid-4",
           "mediaPlaceholder": "此處可放能登屋旅館前紅色木橋或人物打卡照",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch4-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch4-2.mp4", "caption": "" }
           ],
           "content": "往街道深處走，紅橋橫跨溪流、身後是煙霧繚繞的「能登屋旅館」。雖未獲官方證實，走過紅橋那刻腦海仍自動響起《神隱少女》配樂，彷彿化身千尋。<div class='callout-box callout-warning'><div class='callout-icon'>📸</div><div class='callout-content'><div class='callout-title'>拍照禮儀提醒</div>紅橋主要供住客進出，非住客建議在橋頭留影即可，避免長時間佔用或闖入旅館。</div></div>"
         },
@@ -244,8 +244,8 @@
           "mediaLayout": "grid-4",
           "mediaPlaceholder": "此處可放白銀瀑布震撼水流或雪中紅色欄杆照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch5-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch5-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch5-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch5-2.mp4", "caption": "" }
           ],
           "content": "溫泉街盡頭，高 22 公尺的「白銀瀑布」轟隆宣洩，黑白對比在細雪飄落時格外震撼浪漫。轉身對面則是守護兒童的「鬼子母神」，雪白中的紅色欄杆格外醒目。"
         },
@@ -259,7 +259,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放平田牧場豬排",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch6-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch6-1.png", "caption": "" }
           ],
           "content": "傍晚轉車回到山形，在車站旁的「平田牧場」品嚐產地直送的優質豬排，接著領取行李搭高速巴士前往仙台。<div class='callout-box callout-sci'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>吃貨科普：金華豚 vs. 三元豚</div><ul><li><strong>金華豚（幻之豚）：</strong>珍稀品種，油脂甘甜入口即化，適合愛濃郁脂香者。</li><li><strong>三元豚：</strong>肉質緊實彈牙、油瘦均衡；選擇障礙直接點「雙拼套餐（食べ比べ膳）」。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🐷</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜平田牧場 ホテルメトロポリタン山形店</div><ul><li><strong>交通位置：</strong>JR 山形站 2F 改札外右側步行 1 分鐘（山形大都會大飯店 2F）。</li><li><strong>營業時間：</strong>餐廳 11:00–21:00（L.O. 20:00）/ 外帶 10:00–20:00。</li><li><strong>平均預算：</strong>¥1,600–¥3,200（現金 / 信用卡 / IC 卡）。</li><li><strong>預留時間：</strong>約 45–60 分鐘。</li><li><strong>推薦餐點：</strong>金華豚＆三元豚雙拼、金華豚厚切里肌（內用白飯、高麗菜絲、味噌湯免費續）。</li></ul></div></div>"
         },
@@ -273,8 +273,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放榻榻米房間或宵夜拉麵照",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day03/d3-ch7-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day03/d3-ch7-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day03/d3-ch7-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day03/d3-ch7-2.png", "caption": "" }
           ],
           "content": "搭近一小時高速巴士抵達溫泉系商務飯店「御宿 野乃仙台」。全館榻榻米進門即脫鞋，晚上 21:30 泡完天然溫泉再來碗免費醬油拉麵，完美撫慰整天奔波。<div class='callout-box callout-warning'><div class='callout-icon'>🚌</div><div class='callout-content'><div class='callout-title'>山形 ⇔ 仙台 末班車警報</div><ul><li><strong>高速巴士：</strong>末班 21:30（山形站前 1 號往廣瀨通一番町）。</li><li><strong>JR 仙山線：</strong>末班 21:46。</li><li><strong>錯過代價：</strong>計程車至少 ¥15,000 起跳（不含夜間加成），務必抓準時間。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>♨️</div><div class='callout-content'><div class='callout-title'>飯店資訊｜天然温泉 杜都の湯 御宿 野乃仙台</div><ul><li><strong>交通位置：</strong>仙台市青葉區本町 2-2-5（地鐵廣瀨通站東 2 出口步行 1 分鐘 / 山形巴士廣瀨通一番町下車 5 分鐘 / JR 仙台站 12 分鐘）。</li><li><strong>入住 / 退房：</strong>15:00 後 / 11:00 前。</li><li><strong>溫泉設施：</strong>14F 天然大浴場 15:00–翌 10:00（01:00–05:00 桑拿暫停）。</li><li><strong>免費福利：</strong>2F 宵夜拉麵（21:30–23:00）、14F 冰棒（15:00–01:00）＆晨間乳酸飲（05:00–10:00）。</li><li><strong>館內設施：</strong>全館榻榻米（備行李擦輪機）、免費洗衣機（烘衣 20 分鐘 ¥100），電視可查浴場與洗衣機使用狀態。</li></ul></div></div>"
         }
@@ -296,8 +296,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放仙台站東口觀光巴士或HIS標誌照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day04/d4-ch1-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch1-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day04/d4-ch1-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch1-2.mp4", "caption": "" }
           ],
           "content": "08:00 從飯店散步至仙台站東口觀光巴士乘車點（藍色 HIS 標誌），08:45 準時搭上暖氣專車前往宮城藏王狐狸村。"
         },
@@ -311,9 +311,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放狐狸村雪景或放養狐狸照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day04/d4-ch2-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch2-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch2-3.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day04/d4-ch2-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch2-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch2-3.mp4", "caption": "" }
           ],
           "content": "抵達宮城藏王狐狸村，雖遇風雪取消抱狐狸體驗，但看著成群狐狸在雪地穿梭，還調皮輕咬褲腳與衣襬，仍是難忘的近距離互動。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>狐狸村安全提醒</div><ul><li><strong>禁止觸摸：</strong>放養區狐狸具野性可能咬人，僅限專人指導活動觸碰。</li><li><strong>收好配件：</strong>手機吊飾、手套繩等懸掛物易吸引狐狸咬扯，務必收好。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🦊</div><div class='callout-content'><div class='callout-title'>景點資訊｜宮城藏王狐狸村（宮城蔵王キツネ村）</div><ul><li><strong>交通位置：</strong>宮城縣白石市福岡八宮字川原子 11-3（建議參加仙台一日遊，或自 JR 白石藏王站搭計程車 25 分鐘）。</li><li><strong>營業時間：</strong>冬季（12/1–3/15）09:00–16:00（最終入園 15:30）/ 夏季至 17:00 / 週三公休（2 月無休）。</li><li><strong>門票費用：</strong>成人 ¥1,500、小學生以下免費 / 飼料 ¥200（門票現金為主，賣店可刷卡）。</li><li><strong>預留時間：</strong>約 60–90 分鐘；抱狐體驗每日 11:00、14:00（惡劣天候取消）。</li></ul></div></div>"
         },
@@ -327,10 +327,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放草莓棚或紅寶石完熟草莓照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day04/d4-ch3-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch3-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch3-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch3-4.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day04/d4-ch3-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch3-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch3-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch3-4.png", "caption": "" }
           ],
           "content": "下午搭專車來到「JRフルーツパーク仙台あらはま」，聽完工作人員示範採摘技巧後，正式展開 30 分鐘的草莓吃到飽甜蜜爆擊！<div class='callout-box callout-sci'><div class='callout-icon'>🍓</div><div class='callout-content'><div class='callout-title'>採果撇步：挑摘「完熟草莓」</div><ul><li><strong>看蒂頭：</strong>挑紅至根部且<strong>綠色蒂頭向上反折翹起</strong>的最甜。</li><li><strong>轉瓶蓋法：</strong>捏住蒂頭上方果梗，像轉開寶特瓶蓋般向上輕扭即可摘下，勿硬往下扯。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🧺</div><div class='callout-content'><div class='callout-title'>景點資訊｜JR 水果公園仙台荒濱（JRフルーツパーク仙台あらはま）</div><ul><li><strong>交通位置：</strong>仙台市若林區荒濱新 2-17-1（仙台站東口車程約 30 分鐘 / 地鐵荒井站轉巴士步行 7 分鐘）。</li><li><strong>營業時間：</strong>10:00–16:00（採草莓 10:00–14:00 共 5 場，各季水果不同）/ 週二公休。</li><li><strong>體驗費用：</strong>30 分鐘吃到飽成人 ¥2,100–¥2,500、兒童 ¥1,100–¥1,300（現金 / 信用卡 / IC 卡）。</li><li><strong>預留時間：</strong>約 45–60 分鐘；品種為宮城限定「にこにこベリー」與「もういっこ」。</li></ul></div></div>"
         },
@@ -344,8 +344,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放麵包超人雕像或地磚照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day04/d4-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch4-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day04/d4-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch4-2.png", "caption": "" }
           ],
           "content": "回到仙台站東口解散，順手買好明天用的「仙台二日券」，並與電梯口地磚及人氣「麵包超人」雕像合影，重溫八年級生的童年回憶。"
         },
@@ -359,10 +359,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 A5 仙台牛或海膽炙燒料理照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day04/d4-ch5-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch5-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch5-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch5-4.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day04/d4-ch5-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch5-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch5-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch5-4.png", "caption": "" }
           ],
           "content": "隱身在一番町商圈的「創作料理 真都 －マツ－」，享用預約的高級暢飲套餐（¥8,800 / 人）。奢華海膽與炙燒 A5 仙台牛在口中化開，配綠茶解膩超滿足。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>預訂提醒｜留意用餐限時</div>不同套餐的用餐限時各異（2 / 2.5 / 3 小時），預約時務必確認方案內容。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🥩</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜創作料理 真都 －マツ－</div><ul><li><strong>交通位置：</strong>仙台市青葉區一番町 4-3-12 第五吉岡屋ビル 5F（地鐵勾當台公園站或廣瀨通站步行 3–4 分鐘）。</li><li><strong>營業時間：</strong>16:00–翌 01:00（料理 L.O. 24:00）。</li><li><strong>平均預算：</strong>¥5,000–¥8,800（「竹コース」含暢飲 ¥8,800 / 人，現金 / 信用卡）。</li><li><strong>預留時間：</strong>約 2–2.5 小時（全獨立包廂）。</li><li><strong>推薦餐點：</strong>A5 仙台牛生海膽炙燒、宮城三陸鮮魚刺身。</li></ul></div></div>"
         },
@@ -376,8 +376,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放天然溫泉大浴場或榻榻米走廊照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day04/d4-ch6-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day04/d4-ch6-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day04/d4-ch6-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day04/d4-ch6-2.png", "caption": "" }
           ],
           "content": "散步回御宿野乃泡天然溫泉，讓熱泉舒緩緊繃肌肉，養足精神迎接明天日本三景「松島」。"
         }
@@ -399,8 +399,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 JR 仙台站月台或仙石線列車照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch1-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch1-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch1-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch1-2.png", "caption": "" }
           ],
           "content": "在御宿野乃享用豐盛日式早餐後，步行至 JR 仙台站搭 08:30 的 JR 仙石線，約 25–30 分鐘抵達「本鹽釜站」，準備前往鹽釜港搭遊船。<div class='callout-box callout-tip'><div class='callout-icon'>🚆</div><div class='callout-content'><div class='callout-title'>JR 仙石線搭乘小撇步</div><ul><li><strong>票券與 IC 卡：</strong>本鹽釜站與松島海岸站皆可使用仙台二日券或 Suica / PASMO 等 IC 卡直接進出。</li><li><strong>海景座位：</strong>若直接搭往松島海岸站（車程約 40 分鐘），去程坐<strong>右側</strong>可搶先賞海灣群島。</li></ul></div></div>"
         },
@@ -414,10 +414,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放松島灣遊船照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch2-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch2-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch2-3.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch2-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch2-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch2-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch2-3.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch2-4.mp4", "caption": "" }
           ],
           "content": "從本鹽釜站步行約 7–10 分鐘，走過跨路天橋抵達鹽釜港碼頭（Marine Gate 鹽釜）登船。松島灣散落約 260 座松樹覆蓋的奇岩小島，航行其間宛如走進活生生的水墨畫。<div class='callout-box callout-tip'><div class='callout-icon'>🛳️</div><div class='callout-content'><div class='callout-title'>松島遊船雙路線怎麼選？</div><ul><li><strong>鹽釜 ➔ 松島（芭蕉單向路線）：</strong>JR 本鹽釜站步行搭船直達松島海岸，適合串聯鹽釜水產仲卸市場或鹽竈神社。</li><li><strong>松島 ➔ 松島（周遊路線）：</strong>JR 松島海岸站碼頭原地上下船，班次最密集，下船即達五大堂與瑞巖寺。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⚓</div><div class='callout-content'><div class='callout-title'>碼頭資訊｜Marine Gate 鹽釜 ＆ 松島海岸中央碼頭</div><ul><li><strong>鹽釜港（單向至松島）：</strong>鹽竈市港町 1-4-1 1F（本鹽釜站步行 7–10 分鐘）/ 10:00–15:00 約每小時一班（丸文松島汽船，冬季班次少請先查官網）。</li><li><strong>松島中央碼頭（環島周遊）：</strong>松島町松島字町內 85（松島海岸站步行 6–7 分鐘）/ 09:00–16:00 整點開船（11–3 月末班 15:00）。</li><li><strong>票價與航程：</strong>兩路線皆約 50 分鐘，成人 ¥1,500、小學生 ¥750（周遊船可加 ¥600 升等 2F 綠色展望艙）。</li></ul></div></div>"
         },
@@ -431,9 +431,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放五大堂結緣橋或福浦橋紅橋照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch3-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch3-3.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch3-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch3-3.png", "caption": "" }
           ],
           "content": "下船走訪建於海中小島的松島地標「五大堂」，必經的紅色「透橋（結緣橋）」橋板間留有縫隙，可直視下方海水，走起來格外專注。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>參拜亮點與安全提醒</div><ul><li><strong>留意腳下與手機：</strong>透橋縫隙約 15 公分寬，拍照務必握緊手機，穿細跟鞋或帶孩童請留心。</li><li><strong>屋簷十二生肖：</strong>繞行時可抬頭欣賞伊達政宗時期的十二生肖木雕；堂內秘佛每 33 年開帳一次（下次 2039 年）。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🪷</div><div class='callout-content'><div class='callout-title'>景點資訊｜瑞巖寺 五大堂（Godai-do）</div><ul><li><strong>交通位置：</strong>松島町松島字町內 111（遊船碼頭步行 1 分鐘 / 松島海岸站步行 7 分鐘）。</li><li><strong>開放時間：</strong>08:30–17:00（日落關閉，冬季建議 16:30 前）。</li><li><strong>參觀費用：</strong>免費參觀（御朱印僅收現金）。</li><li><strong>預留時間：</strong>約 15–20 分鐘。</li></ul></div></div>"
         },
@@ -447,8 +447,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放松島魚市場烤牡蠣照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch4-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch4-2.mp4", "caption": "" }
           ],
           "content": "沿海岸散步來到「松島魚市場」，一樓集結現烤大牡蠣與海鮮丼。現烤牡蠣鮮甜飽滿、毫無腥味，一口咬下超滿足。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>用餐提醒</div>11:30–13:00 尖峰一位難求，建議一人先找位，其餘人排隊買餐。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🦪</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜松島魚市場（松島さかな市場）</div><ul><li><strong>交通位置：</strong>松島町松島字普賢堂 4-10（五大堂步行 5 分鐘 / 松島海岸站步行 10 分鐘）。</li><li><strong>營業時間：</strong>08:00–16:00（海鮮丼至 15:00、假日至 15:30 / 戶外烤牡蠣 09:00–15:00，無休）。</li><li><strong>平均預算：</strong>¥1,000–¥3,000（食券機建議備現金，賣店可刷卡）。</li><li><strong>預留時間：</strong>約 45–60 分鐘。</li><li><strong>推薦餐點：</strong>現烤帶殼大牡蠣、氣仙沼鮪魚丼、松島牡蠣漢堡、炸牡蠣。</li></ul></div></div>"
         },
@@ -462,7 +462,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放伊達政宗歷史館外觀、獨眼龍甲冑或館內蠟像展區照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch5-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch5-1.png", "caption": "" }
           ],
           "content": "館內以兩百多尊等身蠟像與 25 個歷史場景，生動重現「奧州獨眼龍」伊達政宗的傳奇一生，搭配語音導覽輕鬆讀懂戰國故事。<div class='callout-box callout-tip'><div class='callout-icon'>🌙</div><div class='callout-content'><div class='callout-title'>參觀小撇步</div><ul><li><strong>中文導覽：</strong>展區附 QR Code，手機掃碼即可收聽中文語音與圖文解說。</li><li><strong>門票優惠：</strong>現場出示「仙台二日券」享門票折扣。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🏯</div><div class='callout-content'><div class='callout-title'>景點資訊｜陸奧 伊達政宗歷史館（みちのく伊達政宗歴史館）</div><ul><li><strong>交通位置：</strong>松島町松島字普賢堂 13-13（松島魚市場隔壁步行 1 分鐘）。</li><li><strong>營業時間：</strong>09:00–17:00（最終入館 16:30，無休）。</li><li><strong>門票費用：</strong>成人 ¥1,000、高中生以下 ¥500（現金 / 信用卡 / IC 卡）。</li><li><strong>預留時間：</strong>約 40–60 分鐘；另提供預約制甲冑穿戴體驗。</li><li><strong>必看亮點：</strong>25 個歷史場景蠟像、復刻弦月甲冑、東北偉人展區。</li></ul></div></div>"
         },
@@ -476,10 +476,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放瑞巖寺杉樹林參道或本堂照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch6-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch6-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch6-3.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch6-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch6-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch6-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch6-3.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch6-4.mp4", "caption": "" }
           ],
           "content": "走進東北名剎、伊達政宗家族菩提寺「瑞巖寺」。穿過高聳杉木林參道頓覺莊嚴沉靜，本堂與庫裡的桃山樣式雕刻更是難得的國寶工藝。也順訪隔壁的円通院但可惜抵達時已經閉園，只好留著下次再去！<div class='callout-box callout-tip'><div class='callout-icon'>🍁</div><div class='callout-content'><div class='callout-title'>參拜小撇步</div><ul><li><strong>季節夜參：</strong>瑞巖寺與円通院秋季常辦限定夜間點燈，出發前可查官網公告。</li><li><strong>冬季早閉門：</strong>12–1 月瑞巖寺 15:30 閉門（15:00 停止入場），円通院 16:00 閉門。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⛩️</div><div class='callout-content'><div class='callout-title'>景點資訊｜國寶 瑞巖寺（Zuigan-ji Temple）</div><ul><li><strong>交通位置：</strong>松島町松島字町內 91（松島海岸站步行 5–8 分鐘）。</li><li><strong>開放時間：</strong>08:30 起（閉門：12–1 月 15:30 / 2・11 月 16:00 / 3・10 月 16:30 / 4–9 月 17:00，前 30 分鐘止票）。</li><li><strong>門票費用：</strong>成人 ¥700、國中小 ¥400（現金）。</li><li><strong>預留時間：</strong>約 60–90 分鐘（含石窟群、本堂、庫裡與寶物館）。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>📿</div><div class='callout-content'><div class='callout-title'>景點資訊｜松島 円通院（Entsuin Temple）</div><ul><li><strong>交通位置：</strong>松島町松島字町內 67（瑞巖寺總門左側步行 1 分鐘）。</li><li><strong>開放時間：</strong>4–11 月 08:30–17:00 / 12–3 月 09:00–16:00。</li><li><strong>門票費用：</strong>成人 ¥500、高中 ¥200、中小學 ¥100。</li><li><strong>預留時間：</strong>約 30–45 分鐘（另有免預約念珠 DIY ¥1,000 起）。</li></ul></div></div>"
         },
@@ -493,8 +493,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放炭烤厚切牛舌定食、半熟牛舌或店門招牌照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch7-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day05/d5-ch7-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch7-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day05/d5-ch7-2.png", "caption": "" }
           ],
           "content": "傍晚搭 JR 仙石線返仙台，直奔一番町人氣名店「閣」。炭烤厚切牛舌外焦內嫩多汁，配溫潤牛尾湯與麥飯超銷魂！<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>排隊卡位攻略</div>店內僅 26 席，午餐不接受預約建議開店前 20–30 分鐘排隊；晚餐強烈建議先訂位（售罄即提早打烊）。</div></div><div class='callout-box callout-info'><div class='callout-icon'>👅</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜牛たん料理 閣 ブランドーム本店</div><ul><li><strong>交通位置：</strong>仙台市青葉區一番町 3-8-14 鈴喜ビル B1F（地鐵廣瀨通站或青葉通一番町站步行 3 分鐘）。</li><li><strong>營業時間：</strong>11:30–14:30（L.O. 14:00）/ 17:00–22:30（L.O. 21:30，售完為止）。</li><li><strong>平均預算：</strong>午 ¥2,800–¥3,800 / 晚 ¥4,000–¥6,000（現金 / 信用卡）。</li><li><strong>預留時間：</strong>約 60–90 分鐘（不含排隊）。</li><li><strong>推薦餐點：</strong>炭烤牛舌定食、半熟炙燒牛舌（たんタタキ）、生牛舌刺身、牛舌角煮。</li></ul></div></div>"
         },
@@ -508,7 +508,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放御宿野乃溫泉飯店或宵夜拉麵照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day05/d5-ch8-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day05/d5-ch8-1.png", "caption": "" }
           ],
           "content": "飽餐後散步回御宿野乃，以天然溫泉與免費宵夜醬油拉麵溫暖收尾，滿懷暖意入眠。"
         }
@@ -530,9 +530,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放巴士窗外巨大觀音身影或住宅區街景照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch1-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch1-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch1-3.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch1-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch1-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch1-3.png", "caption": "" }
           ],
           "content": "飯後散步至「商工會議所前」搭市營巴士尋訪白色巨人。車駛入住宅區後，就能在建築縫隙間望見祂的巨大身影，超現實畫面宛如動漫場景。"
         },
@@ -546,10 +546,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放大觀音正面全景或龍口入口照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch2-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch2-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch2-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch2-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch2-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch2-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch2-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch2-4.mp4", "caption": "" }
           ],
           "content": "站在 100 公尺巨像腳下仰到脖子發酸！穿過寓意開運的龍口入口進入 12 層胎內空間，在高聳挑高的螺旋天井間參拜 108 尊佛像，莊嚴又帶點巨物震撼感。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>參拜小撇步</div><ul><li><strong>省力動線：</strong>先搭電梯直上 12F 遠眺市景與太平洋，再順螺旋迴廊往下參拜 108 尊佛像（內部無廁所，入內前先至入口旁使用）。</li><li><strong>早閉館：</strong>平日 <strong>15:00 即停止入場</strong>（假日 15:30），留意造訪時間。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⛩️</div><div class='callout-content'><div class='callout-title'>景點資訊｜仙台大觀音（仙台天道白衣大観音 / 大觀密寺）</div><ul><li><strong>交通位置：</strong>仙台市泉區實澤字中山南 31-36（市營巴士「仙台大観音前」即達）。</li><li><strong>開放時間：</strong>平日 10:00–15:30（最終入場 15:00）/ 假日至 16:00（最終入場 15:30），無休。</li><li><strong>門票費用：</strong>外部免費；胎內參拜國中生以上 ¥500（附守護札，現金）。</li><li><strong>預留時間：</strong>約 45–60 分鐘；亮點為住宅區巨像街拍、龍口入口、12F 展望與螺旋天井。</li></ul></div></div>"
         },
@@ -563,8 +563,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放油掛大黑天神像或彩帶祈願照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch3-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch3-2.mp4", "caption": "" }
           ],
           "content": "順道參拜入口旁的「油掛大黑天」，入鄉隨俗舀起專用油淋在神像上祈求旅途平安，一旁也可綁粉色（良緣）或紫色（事業）彩帶許願。<div class='callout-box callout-story'><div class='callout-icon'>📖</div><div class='callout-content'><div class='callout-title'>油掛大黑天傳說</div>相傳古時有賣油商人在神社前打翻油桶（另一說為貧困無錢買供品），便以油淋神像誠心供奉，自此生意興隆、心想事成，「淋油祈福」習俗因而流傳。</div></div><div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>獨特「浴油法」3 步驟</div><ul><li><strong>流程：</strong>1. 點蠟燭 ➔ 2. 點線香 ➔ 3. 舀油淋在神像上，<strong>默念心願或真言 7 次</strong>（建議自備 ¥100 投入奉納箱）。</li><li><strong>大黑天真言：</strong>「おん・まか・きゃらや・そわか」祈求財運與平安。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🏺</div><div class='callout-content'><div class='callout-title'>景點資訊｜油掛大黑天（油掛け大黒天）</div><ul><li><strong>交通位置：</strong>大觀密寺境內（面對大觀音龍口右側步行 1 分鐘）。</li><li><strong>開放時間：</strong>同仙台大觀音（平日 10:00–15:30 / 假日至 16:00）。</li><li><strong>參拜費用：</strong>免費參拜（淋油與良緣 / 事業彩帶約 ¥100–¥500，僅收現金）。</li><li><strong>預留時間：</strong>約 15–20 分鐘。</li></ul></div></div>"
         },
@@ -578,10 +578,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放辣味噌拉麵或叉燒照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch4-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch4-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch4-4.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch4-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch4-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch4-4.png", "caption": "" }
           ],
           "content": "麻油香勾起食慾，步行前往源自北海道的「らーめん山頭火 仙台南中山店」。必點「辣味噌拉麵」，Q 彈麵條吸附濃郁鹹辣豚骨味噌湯，冬天喝一口超幸福。<div class='callout-box callout-info'><div class='callout-icon'>🥢</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜らーめん山頭火 仙台南中山店</div><ul><li><strong>交通位置：</strong>仙台市泉區南中山 1-1-12（大觀音步行 15–25 分鐘，或搭巴士至南中山一丁目）。</li><li><strong>營業時間：</strong>11:00–21:00（L.O. 20:30，無午休）。</li><li><strong>平均預算：</strong>¥950–¥1,500（現金為主）。</li><li><strong>預留時間：</strong>約 45–60 分鐘。</li><li><strong>推薦餐點：</strong>辣味噌拉麵、鹽味拉麵、特選豬頰肉拉麵。</li></ul></div></div>"
         },
@@ -595,10 +595,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放伊達政宗騎馬像或仙台市景遠眺照",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch5-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch5-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch5-3.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch5-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch5-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch5-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch5-3.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch5-4.mp4", "caption": "" }
           ],
           "content": "搭巴士上仙台城跡，經典的伊達政宗騎馬像立於高處俯瞰整座仙台市，一旁則是宮城縣護國神社，處處透著歷史厚重感。<div class='callout-box callout-sci'><div class='callout-icon'>🏯</div><div class='callout-content'><div class='callout-title'>歷史冷知識</div><ul><li><strong>不建天守閣：</strong>伊達政宗為向德川家康表忠，加上青葉山天然斷崖易守難攻，刻意不蓋天守閣，轉而打造華麗「大廣間」。</li><li><strong>城跡大鳥居：</strong>灰色鳥居為明治時期增建的「宮城縣護國神社」，造就穿過鳥居進城跡的獨特風景。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🐎</div><div class='callout-content'><div class='callout-title'>景點資訊｜仙台城跡（青葉城跡）＆ 本丸會館</div><ul><li><strong>交通位置：</strong>仙台市青葉區川內 1（Loople 仙台巴士「仙台城跡」站即達）。</li><li><strong>開放時間：</strong>戶外 24 小時（點燈至 23:00）/ 資料展示館 4–10 月 09:00–17:00、11–3 月至 16:00。</li><li><strong>門票費用：</strong>戶外免費；資料展示館成人 ¥700、中小學生 ¥300–¥500（仙台二日券享優惠）。</li><li><strong>預留時間：</strong>約 45–60 分鐘；必看騎馬像、市景展望台、大廣間遺構與護國神社。</li></ul></div></div>"
         },
@@ -612,10 +612,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放大崎八幡宮黑底金箔御社殿照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch6-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch6-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch6-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch6-4.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch6-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch6-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch6-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch6-4.png", "caption": "" }
           ],
           "content": "搭 Loople 仙台來到守護神「大崎八幡宮」。伊達政宗敕建的國寶御社殿採華麗權現造，黑漆金箔與五彩雕刻和樸素長床形成強烈對比。<div class='callout-box callout-sci'><div class='callout-icon'>🎓</div><div class='callout-content'><div class='callout-title'>建築科普：國寶級「權現造」</div><ul><li><strong>H 型結構：</strong>以走廊（石之間）串聯本殿與拜殿，俯瞰呈 <strong>H 或 I 字型</strong>。</li><li><strong>現存最古：</strong>大崎八幡宮（1607 年竣工）比日光東照宮更早落成，是<strong>日本現存最古老的權現造建築</strong>。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⛩️</div><div class='callout-content'><div class='callout-title'>景點資訊｜國寶 大崎八幡宮（Osaki Hachimangu）</div><ul><li><strong>交通位置：</strong>仙台市青葉區八幡 4-6-1（Loople 或市營巴士「大崎八幡宮前」即達）。</li><li><strong>開放時間：</strong>境內 24 小時免費 / 授與所 09:00–16:00（祭典延長）。</li><li><strong>預留時間：</strong>約 30–40 分鐘（松焚祭建議 1.5–2 小時）。</li><li><strong>必看亮點：</strong>國寶御社殿、重要文化財長床、二之鳥居、必勝繪馬牆與松川達摩。</li></ul></div></div>"
         },
@@ -629,9 +629,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放御神火巨大火堆或屋台攤販照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch7-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch7-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day06/d6-ch7-3.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch7-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch7-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day06/d6-ch7-3.mp4", "caption": "" }
           ],
           "content": "適逢一年一度「松焚祭（どんと祭）」，眾人點燃堆成小山的「御神火」送走年神。零下低溫中成千上萬「裸參拜」隊伍伴隨鈴聲前行，震撼人心；參道屋台的熱湯更是暖胃又暖心。<div class='callout-box callout-sci'><div class='callout-icon'>🔥</div><div class='callout-content'><div class='callout-title'>祭典科普：御神火與裸參拜</div><ul><li><strong>御神火送神：</strong>每年 1 月 14 日焚燒門松、注連繩送年神回天，相傳被火光白煙燻過能一整年無病息災。</li><li><strong>口含白紙：</strong>裸參拜者寒冬僅穿白短褲或短法被、<strong>嘴咬白紙（含み紙）防儀式間閒聊</strong>，並搖鈴淨化厄運。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⛩️</div><div class='callout-content'><div class='callout-title'>祭典資訊｜大崎八幡宮 松焚祭（どんと祭 / Dontosai）</div><ul><li><strong>活動地點：</strong>大崎八幡宮境內（當日仙台站西口有臨時直達巴士）。</li><li><strong>活動時間：</strong>每年 1 月 14 日（約 16:00 點火 / 裸參拜傍晚至 21:00 最熱鬧）。</li><li><strong>參觀費用：</strong>免費參觀（屋台僅收現金）；建議停留 60–90 分鐘。</li></ul></div></div>"
         },
@@ -645,7 +645,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放御宿野乃溫泉飯店或深夜泡湯照",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day06/d6-ch8-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day06/d6-ch8-1.png", "caption": "" }
           ],
           "content": "體驗完道地冬日祭典，回御宿野乃泡進熱騰騰天然泉水褪去寒氣，替充實的仙台最終夜畫下句點。"
         }
@@ -667,10 +667,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放東北新幹線列車或APA飯店房間照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day07/d7-ch1-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch1-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch1-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch1-4.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day07/d7-ch1-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch1-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch1-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch1-4.png", "caption": "" }
           ],
           "content": "吃飽御宿野乃自助早餐（牛舌與海鮮丼吃到飽！），搭新幹線 Hayabusa 108 號僅 1.5 小時便重返東京上野。入住交通超方便的「APA 京成上野站前飯店」，挑戰行李收納的空間極限。<div class='callout-box callout-info'><div class='callout-icon'>🛏️</div><div class='callout-content'><div class='callout-title'>飯店資訊｜APA 京成上野站前飯店（アパホテル〈京成上野駅前〉）</div><ul><li><strong>交通位置：</strong>東京都台東區上野 2-14-26（京成上野站池之端口步行 1 分鐘 / JR 上野站不忍口步行 3 分鐘）。</li><li><strong>入住 / 退房：</strong>15:00 後 / 10:00 前（房卡投回收箱即快速退房）。</li><li><strong>早餐時間：</strong>1F 餐廳 07:00–09:30（最終入場 09:00）。</li><li><strong>館內設施：</strong>大廳寄放行李、1F 投幣洗衣機、製冰機與微波爐（50 吋電視可投屏及查洗衣機狀態）。</li></ul></div></div>"
         },
@@ -684,8 +684,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放北京烤鴨或美食照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day07/d7-ch2-1.png", "caption": "沒吃到的鴨to葱" },
-            { "src": "jp-tohoku-2026/day07/d7-ch2-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day07/d7-ch2-1.png", "caption": "沒吃到的鴨to葱" },
+            { "src": "2026-jp-tohoku/day07/d7-ch2-2.png", "caption": "" }
           ],
           "content": "原想朝聖「らーめん 鴨to葱」，無奈人潮過長只好放棄。轉戰車站旁的「民福北京烤鴨店」，巧遇會說中文的店員，點滿一桌讓四人吃得超飽足。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>付款與用餐規定提醒</div><ul><li><strong>不收交通系 IC 卡：</strong>結帳支援信用卡、NFC 感應與 PayPay，但<strong>不支援 Suica / PASMO 等交通卡</strong>，記得備妥卡片或現金。</li><li><strong>同桌方案一致：</strong>選擇吃到飽或單點方案須全桌統一；店內素食餐點選項較少，同行若有純素者請先評估。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🦆</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜民福北京烤鴨店 上野店</div><ul><li><strong>交通位置：</strong>東京都台東區上野公園 1-57 UENO3153 1F（上野站不忍口步行 1 分鐘，京成上野站旁）。</li><li><strong>營業時間：</strong>每日 11:00–23:00（最後點餐時間 22:30 / 下午不午休）。</li><li><strong>平均預算：</strong>午餐約 ¥1,000–¥1,600 / 晚餐及吃到飽約 ¥4,000–¥5,200。</li><li><strong>預留時間：</strong>約 60–90 分鐘（吃到飽建議預留 120 分鐘）。</li><li><strong>空間與服務：</strong>支援中文點餐，設有獨立包廂、兒童餐椅、無障礙座位與免費 Wi-Fi。</li></ul></div></div>"
         },
@@ -699,10 +699,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放上野動物園熊貓、鯨頭鸛或北極熊照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day07/d7-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch3-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch3-3.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch3-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day07/d7-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch3-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch3-3.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch3-4.mp4", "caption": "" }
           ],
           "content": "穿過上野恩賜公園來到上野動物園。雖因平日下午大貓熊「曉曉」與「蕾蕾」觀覽已滿無緣一見，但看了厭世鯨頭鸛、表情豐富的兔猻，以及北極熊與海豹，依然相當療癒。<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>2026 最新參觀提醒：大貓熊返還快訊＆動物收園時間</div><ul><li><strong>大貓熊現況更新：</strong>人氣雙胞胎大貓熊「曉曉」與「蕾蕾」已於 2026 年 1 月 27 日正式返還中國，目前園內已無大貓熊展示，出發前請留意別撲空喔！</li><li><strong>建議提早入園：</strong>雖然開放至 17:00，但多數動物約 15:30–16:00 就會陸續回室內獸舍休息，建議中午前入園才能一次逛完東西兩園。</li></ul></div></div><div class='callout-box callout-tip'><div class='callout-icon'>🗺️</div><div class='callout-content'><div class='callout-title'>逛園動線小撇步</div><ul><li><strong>東園 ↔ 西園移動：</strong>兩區由「伊索橋」相連，散步約 10 分鐘，也可免費搭乘園內電動接駁巴士（優先禮讓輪椅與行動不便者）。</li><li><strong>順路動線推薦：</strong>若參觀完要接著逛阿美橫丁或去御徒町吃晚餐，建議從<strong>「東園正門進 ➔ 西園弁天門出」</strong>，沿不忍池走出最省腳力！</li></ul></div></div><div class='callout-box callout-sci'><div class='callout-icon'>🐾</div><div class='callout-content'><div class='callout-title'>動物園趣味冷知識：北極熊會冬眠嗎？小熊貓≠浣熊！</div><ul><li><strong>動物園裡的熊不冬眠：</strong>野生北極熊只有懷孕母熊會冬眠，且冬眠是為了撐過食物短缺；動物園內三餐供應無虞，所以冬天來還是看得到活力滿滿的熊科動物喔！</li><li><strong>小熊貓不是浣熊：</strong>在西園看到的「喜馬拉雅小熊貓（Red Panda）」與漫威《星際異攻隊》裡的浣熊火箭（Raccoon）其實是完全不同的物種呢！</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🐼</div><div class='callout-content'><div class='callout-title'>景點資訊｜東京都恩賜上野動物園（Ueno Zoo）</div><ul><li><strong>位置與入口：</strong>東京都台東區上野公園 9-83（東園正門自 JR 上野站「公園口」步行 5 分鐘；西園弁天門近「不忍口」與京成上野站；池之端門近根津站）。</li><li><strong>開放時間：</strong>09:30–17:00（最後入園與售票 16:00 / 每週一休園，遇國定假日則順延至隔日休園；12/29–1/1 休園）。</li><li><strong>門票費用：</strong>成人 ¥600、65 歲以上 ¥300、中學生 ¥200、小學生以下免費（現場支援現金、信用卡；人工窗口可用 Suica 等交通系 IC 卡）。</li><li><strong>免費入園日：</strong>3/20（開園紀念日）、5/4（綠之日）、10/1（都民之日）。</li><li><strong>預留時間：</strong>建議停留約 2–3 小時（想細逛東西兩園建議預留 3–4 小時）。</li></ul></div></div>"
         },
@@ -716,8 +716,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放羊肉湯或東北料理照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day07/d7-ch4-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day07/d7-ch4-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day07/d7-ch4-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day07/d7-ch4-2.png", "caption": "" }
           ],
           "content": "晃到阿美橫丁尾端隨興走進「羊貴妃羊湯館 御徒町店」，參考鄰桌點了溫潤濃郁的純肉羊肉湯，全家人一致好評，榮登整趟最愛（僅次於免費宵夜）！<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>點餐小撇步：純肉「羊肉湯」vs. 含內臟「全羊湯」</div><ul><li><strong>怕內臟請選純肉：</strong>店內「全羊湯 / 羊雜湯」含有羊內臟，若不敢吃內臟，點餐時請選擇純肉片的<strong>「羊肉湯」</strong>，濃白湯頭溫潤鮮甜無羶味，可依喜好自由加香菜、蔥花、白胡椒與辣油！</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>付款方式提醒（不收信用卡與交通卡）</div>店內<strong>不支援信用卡與 Suica / PASMO 等電子貨幣</strong>，僅接受<strong>日幣現金</strong>以及 PayPay、支付寶、微信支付，入店用餐前記得先備妥足夠現金（剛好等等逛阿美橫丁 OS Drug 也用得到）！</div></div><div class='callout-box callout-info'><div class='callout-icon'>🍲</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜羊貴妃羊湯館 御徒町店</div><ul><li><strong>交通位置：</strong>JR 御徒町站「北口」步行 1–2 分鐘（東京都台東區上野 4-1-3 仙家ビル B1F，大江戶線上野御徒町站 A6 出口旁、阿美橫丁南端）。</li><li><strong>營業時間：</strong>週一至週六 11:30–23:00（最後點餐時間 22:30）/ 週日 11:30–22:00（最後點餐時間 21:30；平日下午偶有 15:00–17:00 午休，建議避開或先確認）。</li><li><strong>平均預算：</strong>午餐約 ¥1,000–¥1,500 / 晚餐約 ¥2,000–¥4,000。</li><li><strong>預留時間：</strong>約 45–60 分鐘（手機掃描桌面 QR Code 點餐）。</li><li><strong>推薦餐點：</strong>招牌純肉羊肉湯（大 / 中 / 小碗）、烤羊排、現烤羊肉串（2 串起點）、酥脆燒餅。</li></ul></div></div>"
         },
@@ -731,7 +731,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放阿美橫丁商店街或藥妝戰利品照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day07/d7-ch5-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day07/d7-ch5-1.png", "caption": "" }
           ],
           "content": "飯後直接投入藥妝零食一級戰區「阿美橫丁」，在 OS Drug 與周邊免稅藥妝店掃貨，再到二木の菓子狂買伴手禮，大包小包收穫滿滿。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>阿美橫丁購物攻略：藥妝＆零食這樣買最划算</div><ul><li><strong>零食鎖定二木の菓子：</strong>各種期間限定餅乾與伴手禮品項超齊全，批發價比機場便宜非常多，滿未稅 ¥5,000 即可辦理免稅。</li><li><strong>護照隨身帶：</strong>連鎖藥妝店與二木の菓子免稅門檻皆為未稅滿 ¥5,000，記得隨身備妥<strong>護照正本</strong>（及免稅 QR Code）。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>打烊時間與付款避坑提醒</div><ul><li><strong>把握 19:30 前掃貨：</strong>多數藥妝與零食店於 19:30–20:00 就陸續打烊，晚餐後建議盡早進攻，別逛太晚撲空！</li><li><strong>現金一定要備足：</strong>超便宜的「OS Drug」<strong>僅收日幣現金且無退稅服務</strong>，街邊攤販也多為現金交易，出發前務必確認手邊日幣充足。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🛍️</div><div class='callout-content'><div class='callout-title'>商圈資訊｜上野阿美橫丁商店街（アメ横 / Ameyoko）</div><ul><li><strong>位置與交通：</strong>東京都台東區上野 4-9-14 一帶（連接 JR 上野站「不忍口」至 JR 御徒町站「北口」之間的高架橋下，聚集逾 400 間店舖）。</li><li><strong>營業時間：</strong>約 10:00–20:00（各店不同，傍晚最熱鬧；藥妝與零食批發店多於 19:30–20:00 陸續打烊）。</li><li><strong>必逛重點：</strong>超低價藥妝「OS Drug」、零食批發天堂「二木の菓子」、生鮮乾貨與街邊攤販。</li><li><strong>預留時間：</strong>建議停留約 90–120 分鐘（吃飽由御徒町端一路往北逛回上野車站最順路）。</li></ul></div></div>"
         }
@@ -753,9 +753,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放日暮里纖維街布料行或復古街道照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch1-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch1-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch1-3.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch1-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch1-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch1-3.png", "caption": "" }
           ],
           "content": "搭京成本線 5 分鐘抵達下町味濃厚的日暮里。東口「纖維街」聚集超過 80 間平價布料與裁縫批發店，是手作迷天堂，媽媽也挑得不亦樂乎。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>手作迷必逛名店推薦</div><ul><li><strong>TOMATO Fabrics（Main Shop）：</strong>纖維街地標級名店，超佛心的 ¥100 特價區絕對必逛！</li><li><strong>E &amp; SON Decor：</strong>想尋找歐美與各國進口布料的首選店家。</li><li><strong>歇業資訊更新：</strong>過去熱門的 Mihama Cloth 已標示永久歇業，安排動線時可略過免撲空。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>日暮里纖維街採買避坑提醒</div><ul><li><strong>避開週日與國定假日：</strong>多數店家屬批發性質，週日及國定假日幾乎公休，千萬別撲空！</li><li><strong>備妥日幣現金：</strong>許多布料店（尤其是特價區）僅收現金，建議攜帶充足日幣。</li><li><strong>確認剪裁單位：</strong>日本布料多以「公尺」計價，選購前請先確認各店標示之最低剪裁量（通常為 10cm、0.5 公尺或 1 公尺起跳）。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🧵</div><div class='callout-content'><div class='callout-title'>景點資訊｜日暮里纖維街（Nippori Fabric Town / 日暮里繊維街）</div><ul><li><strong>位置與交通：</strong>東京都荒川區東日暮里（綿延約 1 公里的日暮里中央通；京成上野站搭京成本線約 5 分鐘抵日暮里站，自東口 / 南口步行約 3 分鐘）。</li><li><strong>營業時間：</strong>約 10:00–18:00（大部分店家於週日及國定假日公休）。</li><li><strong>逛街特色：</strong>聚集逾 80 間布料、皮革、蕾絲、鈕扣與裁縫配件批發老店，價格約為市價 5–7 折。</li><li><strong>預留時間：</strong>建議停留約 60–90 分鐘（逛完可步行 8 分鐘往西口銜接谷根千散策）。</li></ul></div></div>"
         },
@@ -769,7 +769,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放印度奶茶或起司蛋糕照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch2-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch2-1.png", "caption": "" }
           ],
           "content": "走進巷弄裡孟加拉老闆開設的「大吉嶺（ダージリン）」，在寶石藍燈光與華麗掛毯間，點杯現沖香料奶茶（Chai）配濃郁重乳酪蛋糕，享受片刻異國風情。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>吃貨必點推薦：香料奶茶＋隱藏版起司蛋糕</div><ul><li><strong>印度香料奶茶（Chai）：</strong>選用高等級茶葉現點現沖，茶香馥郁溫潤不澀，還有機會欣賞老闆表演高空拉茶！</li><li><strong>重乳酪起司蛋糕：</strong>店內的隱藏人氣王，屬於紮實濃郁的重乳酪派，配熱奶茶超合拍。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>低消與店內拍照提醒</div><ul><li><strong>低消規定：</strong>入內用餐每人低消為一杯飲品或一份餐點。</li><li><strong>留意隨身背包：</strong>店內陳設許多古董骨瓷茶具與水晶吊飾，走動與拍照時請小心背包避免碰撞。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🫖</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜大吉嶺 日暮里店（ダージリン / Darjeeling Nippori）</div><ul><li><strong>位置與交通：</strong>東京都荒川區西日暮里 3-10-3 2F（JR 日暮里站「西口」步行約 3 分鐘；自東口日暮里纖維街步行約 8 分鐘）。</li><li><strong>營業時間：</strong>11:00–23:00。</li><li><strong>平均預算：</strong>午餐套餐約 ¥1,000–¥1,200 / 晚餐及下午茶約 ¥1,500–¥2,500。</li><li><strong>預留時間：</strong>建議停留約 60 分鐘（飯後步行約 8 分鐘即可銜接谷中巷弄與貓町藝廊）。</li><li><strong>推薦餐點：</strong>現沖印度香料奶茶（Masala Chai）、重乳酪起司蛋糕、道地印度咖哩烤餅。</li></ul></div></div>"
         },
@@ -783,8 +783,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放貓町藝廊木造老宅或陶藝作品照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch3-2.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch3-2.png", "caption": "" }
           ],
           "content": "鑽進谷中靜巷，探訪昭和木造老宅改建的「貓町藝廊（ギャラリー猫町）」，欣賞溫潤陶藝與貓咪主題個展，在靜謐氛圍中品味生活美學。<div class='callout-box callout-tip'><div class='callout-icon'>🗺️</div><div class='callout-content'><div class='callout-title'>巷弄尋路＆看展小撇步</div><ul><li><strong>認明綠意長石階：</strong>藝廊隱身於靜謐民宅巷弄中，務必開啟 Google Maps 導航，看到一條被藤蔓綠意與貓咪雕像包圍的長石階梯往上走就對了！</li><li><strong>定期更換主題展：</strong>專辦日本陶藝、插畫與雕刻家的「貓咪主題」個展與聯展，每次造訪都能邂逅不同風格的創作。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>休館日與參觀禮儀提醒</div><ul><li><strong>週一至週三休館：</strong>每週僅開廊四天，且展覽最終日提早至 17:00 閉館，出發前建議先上官網確認當期展覽時程。</li><li><strong>脫鞋入內：</strong>保留昭和木造老宅格局，入內參觀需脫鞋，建議穿著方便穿脫的鞋子與乾淨襪子。</li><li><strong>拍照須先確認：</strong>外觀與招牌可自由拍照，但館內展品僅開放獲作家許可者拍攝（禁用閃光燈與三腳架），拍攝前請先徵詢館方同意。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🐈</div><div class='callout-content'><div class='callout-title'>景點資訊｜貓町藝廊（ギャラリー猫町 / Gallery Necomachi）</div><ul><li><strong>位置與交通：</strong>東京都台東區谷中 2-6-24（東京 Metro 千代田線「千駄木站」1 號出口步行約 6 分鐘 / JR「日暮里站」步行約 10 分鐘）。</li><li><strong>開放時間：</strong>週四至週日 11:00–18:00（展期最後一日至 17:00 結束 / 週一至週三固定休館，夏季及年底年初另有休廊期）。</li><li><strong>入場費用：</strong>免費參觀（購買藝術品另計）。</li><li><strong>預留時間：</strong>建議停留約 30–60 分鐘（參觀完步行約 7 分鐘即可銜接根津神社）。</li></ul></div></div>"
         },
@@ -798,9 +798,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放根津神社木造建築或迷你千本鳥居照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch4-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch4-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch4-3.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch4-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch4-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch4-3.mp4", "caption": "" }
           ],
           "content": "走訪近 1,900 年歷史的東京十社之一「根津神社」，欣賞保存完整的江戶神社建築群，並走過乙女稻荷神社蜿蜒山坡的迷你千本鳥居，莊嚴又寧靜。<div class='callout-box callout-tip'><div class='callout-icon'>💮</div><div class='callout-content'><div class='callout-title'>參拜小撇步：限定御朱印＆春季杜鵑花祭</div><ul><li><strong>收藏季節御朱印：</strong>根津神社常依月份或季節推出限定御朱印（如 1 月限定款），精緻又具紀念價值，記得把握授與所開放時間領取！</li><li><strong>四季皆美：</strong>每年 4 月中旬至 5 月上旬為著名的「杜鵑花祭（つつじ祭り）」；非花季造訪人潮更少，更能靜靜感受江戶古社的莊嚴氛圍。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>乙女稻荷神社千本鳥居通行提醒</div><ul><li><strong>高個子小心碰頭：</strong>這裡的千本鳥居屬於迷你尺寸、高度較低，身高較高的旅人通過時務必留意上方木樑！</li><li><strong>通道禮讓通行：</strong>鳥居隧道較窄，取景拍照時請留意前後參拜動線，避免長時間停留阻擋他人通過。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>⛩️</div><div class='callout-content'><div class='callout-title'>景點資訊｜根津神社（Nezu Jinja）</div><ul><li><strong>位置與交通：</strong>東京都文京區根津 1-28-9（東京 Metro 千代田線「根津站」或「千駄木站」/ 南北線「東大前站」步行約 5 分鐘）。</li><li><strong>開放時間：</strong>06:00–17:00（依季節微調至最晚約 18:00；御朱印與授與所請於 16:30–17:00 前造訪）。</li><li><strong>參拜費用：</strong>境內免費參拜（每年 4 月中旬～5 月上旬杜鵑花祭入苑另收費用）。</li><li><strong>預留時間：</strong>約 30–45 分鐘（參拜完步行約 10 分鐘即可前往谷中銀座商店街）。</li><li><strong>必看亮點：</strong>近 1,900 年歷史東京十社之一、完整保存 7 棟江戶時代國定重要文化財建築群。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🦊</div><div class='callout-content'><div class='callout-title'>景點資訊｜乙女稻荷神社（Otome Inari Jinja）</div><ul><li><strong>景點位置：</strong>位於根津神社境內西側池塘旁山坡（自根津神社樓門左側步行約 1–2 分鐘即達）。</li><li><strong>開放時間：</strong>06:00–17:00（配合根津神社開門時間，依季節微調）。</li><li><strong>參拜費用：</strong>免費參拜。</li><li><strong>預留時間：</strong>約 15–20 分鐘（含漫步與拍攝千本鳥居隧道）。</li><li><strong>必看亮點：</strong>蜿蜒於小山坡的朱紅色迷你版千本鳥居、社殿俯瞰神池景致，主祈求良緣、開運招福與女性守護。</li></ul></div></div>"
         },
@@ -814,10 +814,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放元氣炸肉餅或貓尾巴甜甜圈照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch5-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch5-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch5-3.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch5-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch5-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch5-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch5-3.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch5-4.mp4", "caption": "" }
           ],
           "content": "來到貓咪元素滿滿的「谷中銀座商店街」，邊尋貓邊吃排隊美食：外酥多汁的「肉のすずき」元氣炸肉餅，配可愛的虎紋貓尾巴甜甜圈超滿足。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>谷中銀座美食＆尋貓推薦</div><ul><li><strong>元氣炸肉餅（元気メンチカツ）：</strong>創業自 1933 年的和牛熟食老店招牌，外皮酥脆、肉汁飽滿，強烈建議趁熱吃！</li><li><strong>貓尾巴甜甜圈：</strong>人氣第一名的 Tora（虎紋貓）為可可麵團配白巧克力豆，另有香蕉卡士達（Nana）、蘋果醬與季節限定口味。</li><li><strong>趣味尋貓：</strong>逛街時別忘了抬頭尋找店家巧妙藏在屋頂與巷口的「七隻木雕貓」喔！</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>逛街禮儀與營業時間提醒</div><ul><li><strong>嚴禁邊走邊吃：</strong>商店街禁止邊走邊吃（食べ歩き禁止），購買炸肉餅或甜甜圈後，請於店門口指定區吃完再將紙袋丟回店家垃圾桶。</li><li><strong>備妥日幣現金：</strong>街邊老店多數僅收現金，記得準備充足零錢。</li><li><strong>避免太早撲空：</strong>多數店家 10:30–11:00 才陸續開門，部分熱門熟食售完即止。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🐾</div><div class='callout-content'><div class='callout-title'>商圈資訊｜谷中銀座商店街（Yanaka Ginza）</div><ul><li><strong>位置與交通：</strong>東京都台東區谷中 3-13-1（JR「日暮里站」西口步行約 5 分鐘）。</li><li><strong>營業時間：</strong>街道全天開放（各店家通常約 10:30–18:00 營業，售完為止）。</li><li><strong>逛街特色：</strong>全長約 170 公尺的昭和下町「貓町」老街，可尋訪屋頂七隻木雕貓與品嚐銅板熟食點心。</li><li><strong>預留時間：</strong>建議停留約 60–90 分鐘（逛完步行 2 分鐘即達夕陽階梯）。</li></ul></div></div>"
         },
@@ -831,8 +831,8 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放夕陽階梯黃金時刻天空照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch6-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch6-2.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch6-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch6-2.mp4", "caption": "" }
           ],
           "content": "立於「夕陽階梯」頂端俯瞰，橘黃天色灑落懷舊商店街，宛如日劇名場景，靜靜珍藏下町最溫柔的餘暉。<div class='callout-box callout-tip'><div class='callout-icon'>📸</div><div class='callout-content'><div class='callout-title'>賞夕陽卡位小撇步</div><ul><li><strong>先查當日日落時間：</strong>傍晚黃金時刻變化很快，建議出發前先查好當天落日時間並提早到階梯頂端卡位，往下俯瞰整條谷中銀座最有日劇感！</li><li><strong>順路動線：</strong>就在谷中銀座入口與日暮里站西口之間，逛完商店街剛好走上來迎夕陽，接著直接進站搭車超順路。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>石階拍照禮儀提醒</div>夕陽階梯同時是周邊居民日常往返的通道，拍攝全景時請<strong>靠兩側欄杆站立</strong>，預留中央空間供當地居民與推車通行喔！</div></div><div class='callout-box callout-info'><div class='callout-icon'>🌇</div><div class='callout-content'><div class='callout-title'>景點資訊｜谷中 夕陽階梯（夕やけだんだん / Yuyake Dandan）</div><ul><li><strong>位置與交通：</strong>東京都荒川區西日暮里 3-13（JR「日暮里站」北改札口 / 西口步行約 3–5 分鐘；自谷中銀座商店街步行約 2 分鐘）。</li><li><strong>開放時間：</strong>全天開放。</li><li><strong>參觀費用：</strong>免費。</li><li><strong>預留時間：</strong>建議停留約 15–20 分鐘。</li><li><strong>必看亮點：</strong>1990 年由散文家森まゆみ命名的寬闊石階，俯瞰谷中銀座商店街的橘金暮色，為眾多日劇與動漫取景聖地。</li></ul></div></div>"
         },
@@ -846,9 +846,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放野田岩合掌造建築或鰻魚飯照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch7-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch7-2.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch7-3.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch7-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch7-2.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch7-3.png", "caption": "" }
           ],
           "content": "看夜景前造訪兩百年老字號、曾獲米其林一星的「五代目 野田岩 麻布飯倉本店」。在與東京鐵塔相映的合掌造建築裡，品嚐傳承江戶手藝的精緻鰻魚飯。<div class='callout-box callout-tip'><div class='callout-icon'>💡</div><div class='callout-content'><div class='callout-title'>百年老鋪亮點＆品嚐小撇步</div><ul><li><strong>江戶前蒸烤技法：</strong>傳承五代「素燒、深蒸、秘傳醬汁三度炭烤」工法，鰻魚鬆軟綿密且油脂清雅不膩，想品嚐原味推薦點「志ら焼（白燒）」。</li><li><strong>合掌造 × 東京鐵塔同框：</strong>由飛驒高山移築的古民家合掌造建築與現代東京鐵塔相映成趣，進門前別忘了先在店外拍下這幅穿越時空的街景！</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>預約、服裝儀容與服務費提醒</div><ul><li><strong>強烈建議預約：</strong>極受歡迎的米其林星級名店，未預約晚餐時段容易排隊，甚至可能因鰻魚售完提早打烊，若現場候位建議 17:00 一開門就抵達。</li><li><strong>服裝與氣味禮儀：</strong>建議穿著整潔得體的休閒正裝（Smart Casual），避免拖鞋、運動短褲或噴灑濃烈香水入店。</li><li><strong>另收服務費：</strong>店內用餐會額外加收 <strong>10% 服務費</strong>，規劃預算時請一併考量。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🍱</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜五代目 野田岩 麻布飯倉本店（Godaime Nodaiwa）</div><ul><li><strong>位置與交通：</strong>東京都港區東麻布 1-5-4（都營大江戶線「赤羽橋站」中之橋口步行 5 分鐘 / 東京 Metro 日比谷線「神谷町站」步行 8 分鐘）。</li><li><strong>營業時間：</strong>午餐 11:00–13:30（部分時段至 14:30）/ 晚餐 17:00–20:00（每週日及不定休）。</li><li><strong>平均預算：</strong>鰻重（鰻魚飯盒）約 ¥4,500–¥6,000 起 / 套餐約 ¥10,000–¥15,000（另收 10% 服務費）。</li><li><strong>預留時間：</strong>建議預留約 90–120 分鐘（飯後步行 5 分鐘即達東京鐵塔）。</li><li><strong>推薦餐點：</strong>招牌江戶前蒲燒鰻重、老鋪特製「志ら焼（白燒）」、鰻魚茶碗蒸。</li></ul></div></div>"
         },
@@ -862,10 +862,10 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放東京鐵塔夜景或頂層展望台照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day08/d8-ch8-1.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch8-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch8-3.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day08/d8-ch8-4.mp4", "caption": "" }
+            { "src": "2026-jp-tohoku/day08/d8-ch8-1.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch8-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch8-3.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day08/d8-ch8-4.mp4", "caption": "" }
           ],
           "content": "登上 250 公尺高的東京鐵塔 Top Deck 展望台俯瞰流動光河般的東京夜景，兌現去年的約定，為 9 天 8 夜旅程寫下最璀璨的夜章。<div class='callout-box callout-sci'><div class='callout-icon'>✨</div><div class='callout-content'><div class='callout-title'>東京鐵塔趣味冷知識：冬天橘色、夏天白色！</div>東京鐵塔的經典燈光（Landmark Light）其實會隨季節變換色調──<strong>冬天是溫暖療癒的「橘色」，夏天則會換上清涼爽朗的「白色」</strong>，不同季節造訪都能拍到截然不同的氛圍！</div></div><div class='callout-box callout-tip'><div class='callout-icon'>🎟️</div><div class='callout-content'><div class='callout-title'>登塔購票＆賞夜景小撇步</div><ul><li><strong>Top Deck 導覽亮點：</strong>250m Top Deck Tour 已含 Main Deck 門票、迎賓飲品、語音導覽與紀念小卡。</li><li><strong>絕美鏡面夜拍：</strong>Top Deck 內設有大量幾何鏡面玻璃，能同時將人物倒影與 360 度流動車河夜景收進畫面（館內亦不定期舉辦動漫 / 遊戲聯名活動）。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>時段報到、天候休館與夜歸交通提醒</div><ul><li><strong>準時報到別遲到：</strong>Top Deck 採每 15 分鐘一梯次的時段預約制，須先至 Main Deck 2F 電梯口報到，遲到可能導致票券失效。</li><li><strong>天候與人潮變數：</strong>Top Deck 遇強風或惡劣天氣可能臨時關閉，擁擠時 Main Deck 最終入場亦可能提前（頂層禁用三腳架）。</li><li><strong>留意返程班次：</strong>鐵塔周邊夜間地鐵班次相對較少，賞完夜景準備返回上野等市區飯店時建議預留轉乘緩衝時間。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🗼</div><div class='callout-content'><div class='callout-title'>景點資訊｜東京鐵塔（東京タワー / Tokyo Tower）</div><ul><li><strong>位置與交通：</strong>東京都港區芝公園 4-2-8（都營大江戶線「赤羽橋站」赤羽橋口步行 5 分鐘 / 都營三田線「御成門站」A1 出口步行 6 分鐘 / 日比谷線「神谷町站」1 號出口步行 7 分鐘）。</li><li><strong>營業時間：</strong>Main Deck（150m）09:00–23:00（最終入場 22:30）/ Top Deck Tour（150m＋250m）09:00–22:45（最終梯次 22:15）。</li><li><strong>2026 成人門票：</strong>Main Deck ¥1,500 / Top Deck Tour 官網預購 ¥3,300（現場 ¥3,500）/ TOKYO DIAMOND TOUR ¥7,000（須預約）。</li><li><strong>預留時間：</strong>約 60–90 分鐘（含 250m Top Deck 導覽建議預留 90–120 分鐘）。</li></ul></div></div>"
         }
@@ -887,7 +887,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 Skyliner 列車或車站照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day09/d9-ch1-1.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day09/d9-ch1-1.png", "caption": "" }
           ],
           "content": "退房後推著變重的行李搭 Skyliner，從京成上野最快 41 分鐘直抵成田第二航廈，在窗外田野間迎來旅程終章。<div class='callout-box callout-tip'><div class='callout-icon'>🧳</div><div class='callout-content'><div class='callout-title'>京成上野站搭車＆行李收納小撇步</div><ul><li><strong>推大行李走「池之端口」：</strong>出口設有電梯與手扶梯。</li><li><strong>行李架黃金座位：</strong>每節車廂皆設有免費大型行李置放區（位於各車廂 1 號座位前方），想就近看顧行李建議劃位時優先挑選前排座位。</li><li><strong>退房最後衝刺：</strong>若班機較晚，可善用 B1 改札外寄物櫃或人工行李服務櫃檯（12:00 前另提供當日直送成田機場服務）。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>Skyliner 兌票與下車航廈提醒</div><ul><li><strong>QR Code 不可直接進站：</strong>網購電子憑證務必先至 B1 藍色自動售票機或人工櫃檯（05:10–20:20）劃位兌換<strong>實體指定席車票</strong>。</li><li><strong>只刷 Suica 不能搭乘：</strong>全車皆為對號座，持交通卡進站者仍須另購 Skyliner 特急券（¥1,300），上車補票會加收 ¥300 手續費。</li><li><strong>確認所屬航廈：</strong>搭往第 2、3 航廈請於「機場第 2 航廈站」下車；第 1 航廈則搭至終點站「成田機場站」。</li></ul></div></div><div class='callout-box callout-info'><div class='callout-icon'>🚄</div><div class='callout-content'><div class='callout-title'>交通資訊｜京成電鐵 京成上野站 ＆ Skyliner</div><ul><li><strong>車站位置：</strong>東京都台東區上野公園 1-60（池之端口距 APA 京成上野站前步行約 1 分鐘；正面口距 JR 上野站不忍口步行約 3 分鐘）。</li><li><strong>運行與車程：</strong>京成上野發車約 05:58–20:20（約 20–30 分鐘一班），最快 41 分鐘直達成田機場第 2・3 航廈。</li><li><strong>售票櫃檯：</strong>B1 改札口旁 Skyliner 售票處 05:10–20:20（另設多語系自動售票機與 B1 行李寄物櫃 / 行李櫃檯）。</li><li><strong>單程票價：</strong>全車指定席成人現場 ¥2,580 / 兒童現場 ¥1,290。</li></ul></div></div>"
         },
@@ -901,7 +901,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放謝朋殿炒飯或機場美食照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day09/d9-ch2-1.png", "caption": "沒拍到謝朋殿就用星巴克代勞" }
+            { "src": "2026-jp-tohoku/day09/d9-ch2-1.png", "caption": "沒拍到謝朋殿就用星巴克代勞" }
           ],
           "content": "辦妥託運後在第二航廈 4 樓美食街「謝朋殿」享用最後一餐，軟嫩雞牛肉與炒飯讓人飽足滿足。<div class='callout-box callout-tip'><div class='callout-icon'>🛍️</div><div class='callout-content'><div class='callout-title'>機場用餐＆免稅伴手禮小撇步</div><ul><li><strong>點餐小提醒：</strong>店內炒飯與肉類熱炒都相當軟嫩好入口；「五目炒麵」屬日式勾芡風格，偏愛乾炒口感的人建議改點炒飯或機場限定豆漿擔擔麵！</li><li><strong>伴手禮分流策略：</strong>機場免稅店雖方便，但多為經典常見款（如東京芭娜娜、ROYCE）；若偏好「當地限定」特色伴手禮，建議在景點當地就先買齊，免稅區則留給最後補貨與幫親友帶免稅菸酒。</li></ul></div></div><div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>出境安檢前位置與時間提醒</div>餐廳位於第 2 航廈 4 樓<strong>「出境審查前（一般區域）」</strong>，用餐完還須下至 3 樓排隊安檢與出境，建議最晚於<strong>航班起飛前 75–90 分鐘</strong>結帳離開，避免趕登機手忙腳亂！</div></div><div class='callout-box callout-info'><div class='callout-icon'>🥢</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜中華料理 謝朋殿 成田國際機場店（SHAHODEN）</div><ul><li><strong>餐廳位置：</strong>成田國際機場 第 2 航廈本館 4F 美食商店街（出境安檢前公共區域，辦理完 3F 託運後搭電扶梯上樓約 5 分鐘）。</li><li><strong>營業時間：</strong>每日 08:30–21:00（最後點餐時間 20:30 / 全年無休）。</li><li><strong>平均預算：</strong>約 ¥1,200–¥2,500（支援現金、信用卡、交通系 IC 卡與行動支付）。</li><li><strong>預留時間：</strong>建議停留約 45–60 分鐘（全店 106 席，附多語系菜單與兒童餐椅，推車可停店口）。</li><li><strong>推薦餐點：</strong>謝朋殿五目炒飯、軟嫩雞牛肉熱炒套餐、機場限定豆漿擔擔麵。</li></ul></div></div>"
         },
@@ -915,9 +915,9 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放飛機窗外富士山雪景照片",
           "mediaList": [
-            { "src": "jp-tohoku-2026/day09/d9-ch3-1.png", "caption": "" },
-            { "src": "jp-tohoku-2026/day09/d9-ch3-2.mp4", "caption": "" },
-            { "src": "jp-tohoku-2026/day09/d9-ch3-3.png", "caption": "" }
+            { "src": "2026-jp-tohoku/day09/d9-ch3-1.png", "caption": "" },
+            { "src": "2026-jp-tohoku/day09/d9-ch3-2.mp4", "caption": "" },
+            { "src": "2026-jp-tohoku/day09/d9-ch3-3.png", "caption": "" }
           ],
           "content": "起飛後幸運坐到右側窗位，近距離望見覆雪富士山與破雲陽光。九天三千公里冬日漫旅圓滿落幕——旅行的終點，是為了帶著熱誠重新擁抱生活。<div class='callout-box callout-tip'><div class='callout-icon'>🗻</div><div class='callout-content'><div class='callout-title'>空中賞富士山選位小撇步</div><ul><li><strong>回程選右側靠窗：</strong>從東京（成田 / 羽田）飛返台灣，富士山會出現在飛機<strong>右側</strong>（如單走道機型 F 排、廣體機型 K 排），劃位時記得避開機翼正上方排數！</li><li><strong>最佳觀賞時機：</strong>起飛後約 20–30 分鐘便會飛越富士山附近，冬季晴朗率高，記得把手機或相機先準備在手邊待命。</li></ul></div></div>"
         }
