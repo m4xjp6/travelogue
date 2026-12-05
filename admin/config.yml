@@ -22,7 +22,7 @@ collections:
     format: "json"
     fields:
       # --- 基本與未來旅程倒數設定 ---
-      - {label: "旅程 ID", name: "tripId", widget: "string", hint: "須與遊記相同，如 tohoku_2026"}
+      - {label: "旅程 ID", name: "tripId", widget: "string", hint: "須與遊記相同，如 2026-jp-tohoku"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
       - {label: "設為草稿（隱藏）", name: "isDraft", widget: "boolean", default: false, required: false}
       - {label: "主要國家", name: "country", widget: "string", required: false, hint: "填「台灣」不蓋海關章；跨國請填於每日行程"}
@@ -215,7 +215,7 @@ collections:
     extension: "json"
     format: "json"
     fields:
-      - {label: "旅程 ID", name: "tripId", widget: "string", hint: "如 tohoku_2026"}
+      - {label: "旅程 ID", name: "tripId", widget: "string", hint: "如 2026-jp-tohoku"}
       - {label: "地圖頭貼", name: "avatar", widget: "string", default: "🦊", required: false}
       - {label: "結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
@@ -312,7 +312,7 @@ collections:
             name: "trackedTrips"
             widget: "list"
             required: false
-            hint: "填入 itinerary/ 內的 tripId（如 tohoku_2026、malaysia_2027）"
+            hint: "填入 itinerary/ 內的 tripId（如 2026-jp-tohoku、2027-malaysia-singapore）"
             field: {label: "旅程 ID", name: "tripId", widget: "string"}
 
           # --- 2. 手動補登出入境紀錄 ---
@@ -399,7 +399,7 @@ collections:
               - {label: "參考價位帶", name: "priceRange", widget: "string", required: false, hint: "如 NT$ 250 – 650"}
               - {label: "實拍圖片", name: "image", widget: "string", required: false, hint: "R2 路徑（如 picks/esim.jpg）或完整網址，留空顯示分類圖卡"}
               - {label: "實測旅程標籤", name: "testedTrip", widget: "string", required: false, hint: "如 日本東北實測、星馬常備"}
-              - {label: "對應遊記 tripId", name: "testedTripId", widget: "string", required: false, hint: "如 tohoku_2026，填入會自動變為跳轉標籤"}
+              - {label: "對應遊記 tripId", name: "testedTripId", widget: "string", required: false, hint: "如 2026-jp-tohoku，填入會自動變為跳轉標籤"}
               - {label: "實測心得", name: "summary", widget: "text", required: false}
               - {label: "💡 使用小撇步 / 避雷提醒", name: "tips", widget: "text", required: false}
               - label: "🔗 購買 / 分潤連結"
