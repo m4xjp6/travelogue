@@ -37,8 +37,8 @@ if (initTab && $(initTab)) switchMainTab(initTab, false, false);
 
 /* === 2. 未來旅程倒數、自動掃描與即時天氣 === */
 const DEFAULT_UPCOMING_META = {
-    malaysia_2027: {
-        tripId: 'malaysia_2027',
+    '2027-malaysia-singapore': {
+        tripId: '2027-malaysia-singapore',
         tripTitle: '南洋雙星春季漫旅',
         routeTag: '吉隆坡・怡保・馬六甲・新加坡',
         memberTag: '春季漫旅・11天10夜',
@@ -55,7 +55,7 @@ const DEFAULT_UPCOMING_META = {
     }
 };
 
-let activeUpcomingTrip = { ...DEFAULT_UPCOMING_META.malaysia_2027 };
+let activeUpcomingTrip = { ...DEFAULT_UPCOMING_META['2027-malaysia-singapore'] };
 let upcomingTripsPool = [];
 let weatherModeIdx = 0;
 let liveWeather = { mode: 'sunny', temp: 29, desc: '晴時多雲' };
