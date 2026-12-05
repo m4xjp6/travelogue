@@ -275,14 +275,14 @@ collections:
                 name: "mediaPlaceholder"
                 widget: "string"
                 required: false
-                hint: "填 R2 路徑（如 jp-tohoku-2026/day01/d1-ch1-1.png）或純文字提示"
+                hint: "填 R2 路徑（如 2026-jp-tohoku/day01/d1-ch1-1.png）或純文字提示"
               - label: "多張照片與影片（R2 路徑）"
                 name: "mediaList"
                 widget: "list"
                 required: false
                 summary: "{{fields.src}}"
                 fields:
-                  - {label: "R2 媒體路徑", name: "src", widget: "string", hint: "如 jp-tohoku-2026/day01/d1-ch1-1.png"}
+                  - {label: "R2 媒體路徑", name: "src", widget: "string", hint: "如 2026-jp-tohoku/day01/d1-ch1-1.png"}
                   - {label: "圖說", name: "caption", widget: "string", required: false}
               - {label: "遊記內文", name: "content", widget: "text"}
               # --- 聯盟行銷備援（建議統一填於行程規劃） ---
