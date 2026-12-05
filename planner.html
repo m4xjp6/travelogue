@@ -193,7 +193,7 @@
                 <div class="generated-days-list" id="generated-days-list"></div>
                 <div class="planner-footer-actions">
                     <button type="button" class="planner-secondary-btn" id="copy-plan-link-btn">📤 複製行程連結</button>
-                    <a href="journal/?trip=tohoku_2026&view=itinerary" id="planner-journal-link" class="planner-secondary-btn">📅 查看完整行程與地圖</a>
+                    <a href="journal/?trip=2026-jp-tohoku&view=itinerary" id="planner-journal-link" class="planner-secondary-btn">📅 查看完整行程與地圖</a>
                 </div>
             </div>
         </section>
@@ -226,7 +226,7 @@
         const COUNTRY_CLIMATE_DB = {
             /* --- 日本 --- */
             '日本': {
-                trips: ['tohoku_2026'],
+                trips: ['2026-jp-tohoku'],
                 months: {
                     ANY: '不限月份（含日本祭典與四季提醒）',
                     1: '1 月（深冬追雪・藏王樹冰 / 大崎八幡宮松焚祭）',
@@ -290,7 +290,7 @@
 
             /* --- 馬來西亞 --- */
             '馬來西亞': {
-                trips: ['malaysia_2027'],
+                trips: ['2027-malaysia-singapore'],
                 months: {
                     ANY: '不限月份（含西馬乾雨季與節慶提醒）',
                     1: '1 月（微涼季・茨廠街與雞場街農曆年味）',
@@ -326,7 +326,7 @@
 
             /* --- 新加坡 --- */
             '新加坡': {
-                trips: ['malaysia_2027'],
+                trips: ['2027-malaysia-singapore'],
                 singleRegionName: '新加坡',
                 months: {
                     ANY: '不限月份（含獅城乾雨季與節慶提醒）',
@@ -622,7 +622,7 @@
                 </div>` : '';
 
             /* 每日行程時間軸卡片 */
-            const firstTripId = plans[0]?.spots[0]?.tripId || countryCfg.trips?.[0] || 'tohoku_2026';
+            const firstTripId = plans[0]?.spots[0]?.tripId || countryCfg.trips?.[0] || '2026-jp-tohoku';
             $('planner-journal-link').href = `journal/?trip=${encodeURIComponent(firstTripId)}&view=itinerary`;
 
             listEl.innerHTML = plans.map(p => {
