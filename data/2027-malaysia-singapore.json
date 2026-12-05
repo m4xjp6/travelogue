@@ -22,7 +22,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放專車接送或小港機場登機照片",
           "mediaList": [
-            { "src": "media/malaysia_2027/d1-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day01/d1-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：08:00 起床整理行囊，10:00 搭專車前往小港機場的心情與報到實況）<div class='callout-box callout-tip'><div class='callout-icon'>💳</div><div class='callout-content'><div class='callout-title'>省錢妙招｜信用卡機場接送</div>預訂專車前先確認刷機票的信用卡權益，不少銀行提供<strong>免費或優惠價接送</strong>（需提前預約），可先與平台比價。</div></div><div class='callout-box callout-tip'><div class='callout-icon'>🚗</div><div class='callout-content'><div class='callout-title'>專車預約｜車型與行李規則</div><ul><li><strong>車型：</strong>五人座（1–3人、2–4件大行李）、七人座（4–6人、4–6件）、九人座（5–8人、6–8件）。</li><li><strong>計件：</strong>20吋以上及紙箱皆算一件大行李；嬰兒車等特殊行李須事先告知。</li></ul></div></div>"
         },
@@ -36,7 +36,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放亞航登機門、機翼雲海或吉隆坡機場照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d1-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day01/d1-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：13:45 亞航起飛、4 小時 25 分航程與 18:10 落地 klia2 通關領行李實錄）<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>入境提醒｜馬來西亞 MDAC 電子入境卡</div>抵達前 3 天內須至官網免費申報 <strong>MDAC</strong>，截圖確認信備查；klia2 航廈較大，通關與領行李建議預留 1–1.5 小時。</div></div>"
         },
@@ -50,7 +50,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放海南白咖啡、咖椰吐司或海南雞飯照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d1-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day01/d1-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：落地後第一餐「家鄉海南咖啡」的南洋滋味，海南白咖啡配咖椰牛油烤吐司與海南雞飯實評）<div class='callout-box callout-info'><div class='callout-icon'>☕</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜家鄉海南咖啡 (Hometown Hainan Coffee @klia2)</div><ul><li><strong>位置：</strong>gateway@klia2 2 樓入境層（L2-113），24 小時營業。</li><li><strong>推薦餐點：</strong>海南白咖啡 / 摻、咖椰牛油烤吐司、海南雞飯、咖哩叻沙麵（餐飲預算約 MYR40）。</li></ul></div></div>"
         },
@@ -64,7 +64,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 KLIA Ekspres 或艾美酒店房間照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d1-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day01/d1-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：搭機場快線 / Grab 進市區，入住 KL Sentral 直結艾美酒店的便利體驗）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜吉隆坡艾美酒店 (Le Méridien Kuala Lumpur)</div><ul><li><strong>位置：</strong>2, Jalan Stesen Sentral（KL Sentral 車站直結，隔早下樓即達 ETS 電動列車月台）。</li><li><strong>交通備註：</strong>KLIA Ekspres 成人單程 MYR65，2 人以上同行亦可彈性比價 Grab。</li></ul></div></div>"
         }
@@ -86,7 +86,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 ETS 列車或摩爾式怡保火車站外觀照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：08:00 由 KL Sentral 搭 ETS 北上沿途風景，以及抵達「怡保泰姬瑪哈陵」火車站的第一印象）<div class='callout-box callout-sci'><div class='callout-icon'>🚂</div><div class='callout-content'><div class='callout-title'>鐵道小知識｜ETS vs. KTM Komuter</div>ETS 為馬來亞鐵道最高速對號電動列車（時速 140km/h，如台鐵自強號），<strong>發車前 30 分鐘驗票、前 5 分鐘關閘門</strong>，別誤搭站站停的 Komuter 區間車。</div></div>"
         },
@@ -100,7 +100,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放古蹟旅宿外觀或南洋風房間照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：12:00 抵達舊街場核心區的百年古蹟旅宿 Check-in／寄放行李的氛圍感受）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜薩朗柏羅傳承飯店 (Sarang Paloh Heritage Stay)</div><ul><li><strong>位置：</strong>16, Jalan Sultan Iskandar（距二奶巷與白咖啡名店步行 3 分鐘）。</li><li><strong>備註：</strong>Day 03 退房可寄放行李至 18:00。</li></ul></div></div>"
         },
@@ -114,7 +114,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放冰白咖啡、酥皮蛋撻或茶室檔口照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：朝聖 OldTown 白咖啡發源老店，冰白咖啡與現烤千層蛋撻、雞絲河粉的實吃口感）<div class='callout-box callout-tip'><div class='callout-icon'>☕</div><div class='callout-content'><div class='callout-title'>傳統茶室點餐潛規則</div>先找空桌記桌號，<strong>飲品向茶室店員點、熟食直接找各檔口點</strong>，上桌時個別以馬幣現金結帳。</div></div>"
         },
@@ -128,7 +128,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放壯觀溶洞大廳或後山群山湖景照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：搭 Grab 前往極樂洞，穿過挑高鐘乳石洞窟後豁然開朗的湖景庭園震撼感）<div class='callout-box callout-info'><div class='callout-icon'>⛰️</div><div class='callout-content'><div class='callout-title'>景點資訊｜極樂洞 (Kek Lok Tong)</div><ul><li><strong>開放：</strong>07:00–17:30，免費入場（建議 Grab 往返）。</li><li><strong>停留：</strong>約 2–2.5 小時；洞內偶有滴水請留意腳步。</li></ul></div></div>"
         },
@@ -142,7 +142,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放肥美脆芽菜、白斬滑雞與沙河粉照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch5-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch5-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：怡保名物粗脆山泉芽菜配滑雞、沙河粉的實測心得，以及姚德勝街買香餅戰利品）"
         },
@@ -156,7 +156,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放新街場夜市燈火與在地市集攤位照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch6-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch6-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：18:35 飯後散步逛新街場夜間市集的熱鬧街景與挖掘在地小物實錄）"
         },
@@ -170,7 +170,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放時光塔公園地標與夜間散步照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch7-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch7-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：19:35 漫步至時光塔公園吹晚風、拍公園地標與感受怡保居民的悠閒夜生活）"
         },
@@ -184,7 +184,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放雜果冰、港式糖水或大排檔宵夜照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch8-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch8-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：20:15 走進露天宵夜美食街，大啖冰涼雜果冰、燉煮糖水與街邊小吃的滿足感）<div class='callout-box callout-tip'><div class='callout-icon'>🍨</div><div class='callout-content'><div class='callout-title'>糖水街點餐規則</div>露天大排檔型態，先找空桌坐下再向各攤口點餐（報桌號送餐並於上桌時付馬幣現金）。</div></div>"
         },
@@ -198,7 +198,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放夜晚古蹟旅宿庭院或房間休息照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d2-ch9-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day02/d2-ch9-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：21:30 跨越近打河返回舊街場的古蹟旅宿梳洗休息，養足精神迎接明日舊街場巡禮）"
         }
@@ -220,7 +220,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放大理石圓桌、白咖啡與咖椰吐司照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：08:00 退房寄行李後報到新源隆，與南香的味蕾對決、咖椰牛油吐司配半熟蛋實吃心得）"
         },
@@ -234,7 +234,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放三奶巷彩色雨傘陣或老街壁畫照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：趁 09:20 晨光柔和先拍三奶巷彩色雨傘空景與充滿童趣的在地生活壁畫）"
         },
@@ -248,7 +248,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放二奶巷紅燈籠排屋、豆腐花或冰球照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：漫步二奶巷與藝文小巷的文創選物、古早味豆腐花與熱鬧街景）"
         },
@@ -262,7 +262,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放閒真別墅藍白老宅外觀或立體模型展區照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：11:00 預約導覽，聽客家錫礦俱樂部的百年採錫史與精巧模型故事）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>參觀提醒｜全預約制</div>閒真別墅採全預約導覽（週一休），須先官網預約並提早 5 分鐘報到；免費參觀（建議隨喜樂捐），入內須脫鞋。</div></div>"
         },
@@ -276,7 +276,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放老屋內裝、椰漿飯或煎蕊冰品照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch5-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch5-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：12:05 躲進冷氣老屋吃蝶豆花椰漿飯與煎蕊冰品、吹冷氣充電 1.5 小時）"
         },
@@ -290,7 +290,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放錫米巷壁畫、《老虎與樹》或何人可藍色老宅照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch6-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch6-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：拍完錫米巷與《老虎與樹》壁畫，走進 1941 年大馬國民涼茶發源地免費試飲草本涼茶）"
         },
@@ -304,7 +304,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放《老人喝白咖啡》《紙飛機》壁畫或畢治紀念鐘樓照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch7-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch7-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：一口氣收集《演變》《工匠》《大蜂鳥》、細奶巷、再興大廈、《紙飛機》《老人喝白咖啡》與 1909 年畢治紀念鐘樓）"
         },
@@ -318,7 +318,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放怡保總郵局建築或蓋郵戳寄明信片照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch8-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch8-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：16:50 回飯店領行李後趕在 17:30 關門前衝怡保總郵局買郵票、寄出寫滿舊街場回憶的明信片）"
         },
@@ -332,7 +332,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放傍晚純白怡保火車站與 ETS 列車照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch9-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch9-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：17:30 抵達怡保火車站候車與補拍純白摩爾式車站外觀，搭乘晚間 ETS 列車返回吉隆坡）"
         },
@@ -346,7 +346,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放雅樂軒飯店設計大廳或房間照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d3-ch10-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day03/d3-ch10-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：約 21:00 抵達 KL Sentral 經室內空橋步行入住雅樂軒飯店，開啟連住 3 晚的都會基地）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜吉隆坡中央車站雅樂軒飯店 (Aloft KL Sentral)</div><ul><li><strong>位置：</strong>No. 5, Jalan Stesen Sentral（與 KL Sentral 及 NU Sentral 商場空橋直結）。</li><li><strong>入住房晚：</strong>Day 03–06 連續 3 晚。</li></ul></div></div>"
         }
@@ -368,7 +368,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放黑風洞彩虹階梯全景或天坑神廟洞穴照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：早上 08:00 出發攀登 272 級彩虹階梯的腳力挑戰、洞內天坑光影與獼猴互動）<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>黑風洞服裝與防猴提醒</div><ul><li><strong>服裝規定：</strong>男女皆禁露膝短褲短裙（現場租沙龍約 MYR15）。</li><li><strong>防猴守則：</strong>階梯獼猴會搶食，切勿手提塑膠袋、食物或水瓶。</li></ul></div></div>"
         },
@@ -382,7 +382,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放綠色哈奴曼神像或洞內彩繪史詩雕像照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：10:55 走進黑風洞左側的羅摩衍那洞，仰望洞口綠色猴神哈奴曼巨像與洞內七彩燈光演繹的印度史詩）<div class='callout-box callout-info'><div class='callout-icon'>🪔</div><div class='callout-content'><div class='callout-title'>參觀提醒｜羅摩衍那洞 (Ramayana Cave)</div>此洞須另購門票（約 MYR 5，馬幣現金為主），洞內階梯略陡且地面偶有潮濕，上下請留意腳步防滑。</div></div>"
         },
@@ -396,7 +396,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放冰鎮美祿恐龍、咖椰吐司或炒粿條照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：爬完 272 階與洞窟後躲進黑風洞旁冷氣茶室大喝冰飲、吃炒粿條的救贖感）"
         },
@@ -410,7 +410,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放敲擊錫碗過程、成品與圍裙紀念照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：13:45 先參加免費專人導覽，接續 14:30 親手敲出專屬刻字錫碗的趣味過程）<div class='callout-box callout-info'><div class='callout-icon'>🔨</div><div class='callout-content'><div class='callout-title'>體驗資訊｜皇家雪蘭莪遊客中心 (Royal Selangor)</div><ul><li><strong>開放：</strong>每日 09:00–17:00，免費導覽。</li><li><strong>工坊：</strong>敲擊錫碗體驗（🈯 預約制），成品、圍裙與證書皆可帶回留念。</li></ul></div></div>"
         },
@@ -424,7 +424,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放吉隆坡塔 Sky Deck 與雙峰塔同框夕陽照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch5-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch5-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：16:10–18:10 登上 300 公尺露天 Sky Deck，從晴空看到落日餘暉映照雙峰塔與默迪卡 118）"
         },
@@ -438,7 +438,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放古風宮廷舞台演出與位上御膳料理照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch6-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch6-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：19:00 入席體驗一道菜配一段歌舞演出的沉浸式宮廷晚宴，視聽與味覺雙重盛宴實錄）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>預約報到提醒｜吉隆坡敘宴</div>採預約場次制（本次為純用餐方案），建議開席前 15–20 分鐘完成報到入場。</div></div>"
         },
@@ -452,7 +452,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放吉隆坡夜色或雅樂軒飯店休息照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d4-ch7-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d4-ch7-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：21:00 返回雅樂軒飯店梳洗休息，養足體力迎接隔日的吉隆坡老城文化走讀）"
         }
@@ -474,7 +474,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放純白摩爾式舊火車站與鐵道局大樓照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：08:15 趁晨間車少，在天橋與廣場拍下 1910 年純白摩爾式火車站全貌）"
         },
@@ -488,7 +488,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 18 角藍色摺疊屋頂、紫色長袍或幾何迴廊照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：穿過地下道造訪國家清真寺，換穿紫色長袍走進水池與幾何光影迴廊的寧靜感受）<div class='callout-box callout-warning'><div class='callout-icon'>🕌</div><div class='callout-content'><div class='callout-title'>參訪規定｜國家清真寺</div>週日非穆斯林開放時段為 09:00–12:00、15:00–16:00、17:30–18:30；免費入場與借長袍頭巾，入迴廊須脫鞋。</div></div>"
         },
@@ -502,7 +502,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放鬼仔巷紅橋與復古壁畫互動照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：11:00 走進茨廠街旁翻修老巷，掃 QR Code 聽粵語配音配復古壁畫拍照）"
         },
@@ -516,7 +516,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放羅漢果冬瓜茶、炭炒福建麵或鹹鴨照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：在吉隆坡百年唐人街品嚐羅漢果龍眼水、金蓮記福建麵、四眼仔鹹鴨等老味實評）"
         },
@@ -530,7 +530,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放馬里安曼興都廟五彩神像高塔門與關帝廟照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch5-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch5-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：同條街從百年華人關帝廟走到雕滿 228 尊神像的南印興都廟，感受大馬宗教並存魅力）"
         },
@@ -544,7 +544,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放蘇丹阿都沙末大廈鐘樓或中央藝術坊照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch6-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch6-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：途經中央藝術坊與生命之河，來到 1957 年大馬宣布獨立的歷史廣場與紅磚鐘樓）"
         },
@@ -558,7 +558,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放按摩館環境或舒壓體驗照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch7-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch7-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：17:00–19:00 在成功時代廣場 D'Blue 享受兩小時芳香精油與穴位按摩，徹底釋放雙腿疲勞）"
         },
@@ -572,7 +572,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放湯肉骨茶、乾肉骨茶與蒜香油飯照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch8-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch8-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：19:15 按摩後步行前往友誼肉骨茶，以藥膳湯肉骨茶與焦香乾肉骨茶為吉隆坡最後一晚收尾）"
         },
@@ -586,7 +586,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放雅樂軒飯店夜景或整理戰利品照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d5-ch9-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d5-ch9-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：21:00 返回雅樂軒飯店梳洗與打包行李，結束吉隆坡連住 3 晚都會巡禮，準備隔日南下馬六甲）"
         }
@@ -608,7 +608,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 TBS 總站大廳或三排座長途巴士照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：08:45 從 TBS 總站兌票登車，搭寬敞 VIP 三排座巴士南下馬六甲的 3 小時車程）<div class='callout-box callout-warning'><div class='callout-icon'>🚌</div><div class='callout-content'><div class='callout-title'>TBS 搭車小提醒</div>電子憑證須先至 3F 換領實體登車證（可能收 MYR 1–2 設施費）再下 2F 候車；車上冷氣強記得帶薄外套。</div></div>"
         },
@@ -622,7 +622,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放馬六甲中央車站午餐照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：12:00 抵達馬六甲中央車站吹冷氣吃午餐，餐後轉車赴海濱飯店）"
         },
@@ -636,7 +636,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放麻六甲假日酒店外觀或海景房照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：14:20 抵達緊鄰馬六甲海峽的麻六甲假日酒店辦理入住與寄放行李，開啟連住 2 晚度假時光）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜麻六甲假日酒店 (Holiday Inn Melaka by IHG)</div><ul><li><strong>位置：</strong>Jalan Syed Abdul Aziz（緊鄰馬六甲海峽與英雄廣場，步行可達古城核心區）。</li><li><strong>入住房晚：</strong>Day 06–08 連續 2 晚。</li></ul></div></div>"
         },
@@ -650,7 +650,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放馬六甲河彩繪壁畫、跨河石橋或遊船視角照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：15:30 搭乘馬六甲河敞篷觀光船，從水面穿梭荷蘭紅屋、彩繪河岸壁畫與馬來高腳屋聚落）<div class='callout-box callout-tip'><div class='callout-icon'>⛴️</div><div class='callout-content'><div class='callout-title'>遊船取景小撇步</div>建議開航前 15 分鐘至 Muara Jetty 報到，選船尾或兩側座位最方便拍河岸壁畫。</div></div>"
         },
@@ -664,7 +664,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 A Famosa 古城門或聖保羅山海峽落日照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch5-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch5-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：16:30 走訪 1511 年葡萄牙城門遺蹟，登上聖保羅山迎著海風眺望馬六甲海峽黃金暮色）"
         },
@@ -678,7 +678,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放荷蘭紅屋建築群、鐘樓與維多利亞噴泉照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch6-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch6-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：18:05 走下聖保羅山來到荷蘭紅屋廣場，捕捉磚紅外牆在傍晚斜陽映照下的經典畫面）"
         },
@@ -692,7 +692,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放手揉雞飯粒、海南白斬雞與烏達照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch7-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch7-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：18:40 跨過陳金聲橋走進雞場街口，品嚐馬六甲招牌手揉雞飯粒配白斬滑雞與西刀魚丸湯）"
         },
@@ -706,7 +706,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放夜晚雞場街牌樓與馬六甲河畔燈火倒影照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch8-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch8-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：19:45 漫步平日夜晚寧靜的雞場街百年騎樓，轉進馬六甲河畔步道欣賞燈火倒映水面的浪漫夜景）"
         },
@@ -720,7 +720,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放馬六甲海濱夜景或飯店休息照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d6-ch9-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d6-ch9-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：21:00 返回麻六甲假日酒店梳洗休息，養足精神迎接隔日的馬六甲世遺古蹟與劇場大秀）"
         }
@@ -742,7 +742,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放全榫卯木造蘇丹皇宮與庭園照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d7-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d7-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：09:00 開館首波參觀未用一釘的七層木造復刻蘇丹皇宮，認識馬六甲王朝興衰）"
         },
@@ -756,7 +756,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放青雲亭、甘榜吉寧清真寺或興都廟照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d7-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d7-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：跨過荷蘭紅屋步入和諧街，短短數百公尺內一次參訪青雲亭、寶塔風清真寺與興都廟）"
         },
@@ -770,7 +770,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放黃牆藍窗轉角老宅、椰漿飯或椰糖西米露照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d7-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d7-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：走進《夏日麼麼茶》取景的黃色百年轉角老宅，大啖娘惹叻沙與椰糖西米露）"
         },
@@ -784,7 +784,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放 1:1 葡萄牙巨型木造古帆船外觀與船艙照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d7-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d7-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：13:35–16:00 一張聯票連逛古帆船本館、海事二館與海軍博物館的大航海時代巡禮）<div class='callout-box callout-tip'><div class='callout-icon'>⛵</div><div class='callout-content'><div class='callout-title'>參觀提醒</div>登上佛羅德號木造船艙須脫鞋，建議穿襪子避免午後木甲板過燙。</div></div>"
         },
@@ -798,7 +798,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放純白海濱劇院外觀與海峽夕照（場內依規定拍攝）",
           "mediaList": [
-            { "src": "media/malaysia_2027/d7-ch5-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d7-ch5-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：提前抵達拍純白劇院與夕陽，17:30 觀賞 70 分鐘水舞台旋轉大秀的感動與餘韻）"
         }
@@ -820,7 +820,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放包車出發照或悅樂武吉士酒店房間照（關口禁止拍照）",
           "mediaList": [
-            { "src": "media/malaysia_2027/d8-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d8-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：09:30 包車出發、免下車通關新馬陸路邊境的奇妙體驗，13:10 入住悅樂武吉士連住 3 晚）<div class='callout-box callout-warning'><div class='callout-icon'>🛂</div><div class='callout-content'><div class='callout-title'>新加坡陸路通關提醒</div>入境前 3 天內須免費填報 <strong>SG Arrival Card</strong>；關口嚴禁拍照，並禁止攜帶口香糖、電子菸與肉製品。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜悅樂武吉士酒店 (Village Hotel Bugis)</div><ul><li><strong>位置：</strong>390 Victoria Street（距武吉士地鐵站步行約 5 分鐘，鄰近甘榜格南）。</li><li><strong>入住房晚：</strong>Day 08–11 連續 3 晚。</li></ul></div></div>"
         },
@@ -834,7 +834,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放濃郁雞白湯拉麵或炙燒雞肉定食照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d8-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d8-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：放完行李在 14:00 享用乳白濃郁雞白湯拉麵，開啟新加坡行程）"
         },
@@ -848,7 +848,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放牛車水佛牙寺、彩色騎樓與街頭解謎線索照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d8-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d8-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：16:00 邊解謎邊穿梭牛車水古蹟巷弄，在夕陽與華燈初上之間破關的成就感）<div class='callout-box callout-tip'><div class='callout-icon'>🧩</div><div class='callout-content'><div class='callout-title'>解謎小提醒</div>全程需開行動網路與 GPS 定位，務必攜帶行動電源；傍晚玩較涼爽且能順遊牛車水夜景。</div></div>"
         }
@@ -870,7 +870,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放鴨子船下水瞬間、海上金沙視角或財富之泉照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d9-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d9-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：10:30 搭兩棲船直接衝進濱海灣的新奇瞬間，下船後順繞新達城財富之泉三圈許願）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>報到提醒｜DUCKtours 鴨子船</div>開航前 <strong>30 分鐘</strong>須至新達城 1F #01-330 櫃檯領取登船牌，切勿遲到。</div></div>"
         },
@@ -884,7 +884,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放薄脆咖椰吐司、半熟養生蛋與南洋咖啡照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d9-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d9-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：在新達城商場內享用亞坤 A 套餐，炭烤脆吐司沾醬油胡椒半熟蛋的銷魂吃法）"
         },
@@ -898,7 +898,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放花穹花海、35 公尺雲霧林瀑布與超級樹夜燈秀照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d9-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d9-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：從 14:00 玩到夜晚！花穹、雲霧林室內瀑布與侏羅紀展，最後躺在超級樹下看 19:45 聲光秀）<div class='callout-box callout-tip'><div class='callout-icon'>🌿</div><div class='callout-content'><div class='callout-title'>參觀小撇步｜濱海灣花園</div><ul><li><strong>冷室保暖：</strong>花穹與雲霧林恆溫 23–25°C 偏涼，記得隨身帶薄外套。</li><li><strong>免費燈光秀：</strong>「花園狂想曲」每晚 19:45、20:45 各一場（15 分鐘）。</li></ul></div></div>"
         }
@@ -920,7 +920,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放大魚尾獅接財水借位照與金沙全景照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d10-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d10-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：09:20 趁順光拍下大小魚尾獅與對岸金沙酒店同框，必玩借位接財水照）"
         },
@@ -934,7 +934,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放史密斯街彩色騎樓與老店街景照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d10-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d10-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：漫步史密斯街老店街區，逛林志源、美珍香與特色伴手禮小鋪，注意肉乾禁帶回台）"
         },
@@ -948,7 +948,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放天天海南雞飯、老伴豆花與甘蔗檸檬汁照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d10-ch3-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d10-ch3-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：體驗新加坡經典小販中心，排隊吃到天天海南雞飯配冰涼甘蔗檸檬汁的實評）<div class='callout-box callout-warning'><div class='callout-icon'>🍽️</div><div class='callout-content'><div class='callout-title'>小販中心兩大鐵則</div><ul><li><strong>面紙佔位（Chope）：</strong>桌上放面紙代表已有人坐，也可自備面紙先卡位。</li><li><strong>餐盤必歸還：</strong>餐後依法必須自行回收餐盤至回收架，違者可能受罰；老攤以新幣現金為主。</li></ul></div></div>"
         },
@@ -962,7 +962,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放紅毛猩猩、白老虎或雨林遊園車照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d10-ch4-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d10-ch4-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：13:45–18:00 沉浸全球頂級無鐵籠雨林動物園，看紅毛猩猩在頭頂樹冠穿梭）<div class='callout-box callout-tip'><div class='callout-icon'>🦧</div><div class='callout-content'><div class='callout-title'>交通與遊園小撇步</div>地鐵卡迪站 (NS14) A 出口轉 <strong>Mandai Shuttle</strong>（SGD 2.50，僅刷卡不收現金）；園區大建議搭含票遊園車並先載 Mandai App 查餵食秀。</div></div>"
         }
@@ -984,7 +984,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放星耀樟宜 40 公尺室內瀑布、輕軌穿流或斑蘭蛋糕照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d11-ch1-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d11-ch1-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：10:00 抵星耀樟宜先預辦登機／寄行李，狂拍 40 公尺雨漩渦、吃松發肉骨茶並掃貨 Bengawan Solo 斑蘭蛋糕）"
         },
@@ -998,7 +998,7 @@
           "mediaLayout": "auto",
           "mediaPlaceholder": "此處可放樟宜登機門或返程機窗雲海照",
           "mediaList": [
-            { "src": "media/malaysia_2027/d11-ch2-1.png", "caption": "" }
+            { "src": "2027-malaysia-singapore/day0/d11-ch2-1.png", "caption": "" }
           ],
           "content": "（出發後補寫：走進樟宜登機門安檢、揮別新加坡，為 11 天 10 夜吉隆坡、怡保、馬六甲與新加坡漫旅寫下收尾感言）<div class='callout-box callout-warning'><div class='callout-icon'>✈️</div><div class='callout-content'><div class='callout-title'>樟宜機場登機提醒</div>T1/T2/T3 隨身行李 X 光安檢設於<strong>各登機門入口</strong>，起飛前 60 分鐘須抵登機門，保溫瓶請先倒空水。</div></div>"
         }
