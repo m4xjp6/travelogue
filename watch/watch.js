@@ -912,7 +912,7 @@ function openFxLotModal(editId = '') {
     </div>
     <div class="form-row-2">
       <div class="form-field"><label>成交匯率（留空自動算）</label><input type="number" id="m-lot-rate" step="0.0001" value="${d.rate || ''}" placeholder="例如 0.2130"></div>
-      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-lot-trip" value="${escWatch(d.tripId)}" placeholder="例如 malaysia_2027"></div>
+      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-lot-trip" value="${escWatch(d.tripId)}" placeholder="例如 2027-malaysia-singapore"></div>
     </div>
     <div class="form-field"><label>換匯管道 / 備註</label><input type="text" id="m-lot-channel" value="${escWatch(d.channel || d.note || '')}" placeholder="例如 台銀線上結匯、ATM 提領"></div>
   `, async () => {
@@ -1057,7 +1057,7 @@ function openBookingWatchModal(editId = '') {
     </div>
     <div class="form-row-2">
       <div class="form-field"><label>主平台 / 航司（未貼網址時顯示）</label><input type="text" id="m-bkw-plat" value="${escWatch(d.platform)}" placeholder="例如 Agoda、Trip.com、虎航"></div>
-      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-bkw-trip" value="${escWatch(d.tripId)}" placeholder="例如 malaysia_2027"></div>
+      <div class="form-field"><label>對應旅程 ID（選填）</label><input type="text" id="m-bkw-trip" value="${escWatch(d.tripId)}" placeholder="例如 2027-malaysia-singapore"></div>
     </div>
     <div class="form-field"><label>方案條件備註</label><input type="text" id="m-bkw-cond" value="${escWatch(d.condition)}" placeholder="雙人房、含早餐、可免費取消"></div>
     <div class="form-field">
