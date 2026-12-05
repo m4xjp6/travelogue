@@ -799,7 +799,7 @@
         }
 
         async function initPassportPage() {
-            let passportCfg = { trackedTrips: ['tohoku_2026', 'malaysia_2027'], manualCrossings: [], countries: [] };
+            let passportCfg = { trackedTrips: ['2026-jp-tohoku', '2026-tw-yilan', '2027-malaysia-singapore'], manualCrossings: [], countries: [] };
 
             const [cfgRes, cloudRes] = await Promise.all([
                 fetch(`./passport.json?t=${Date.now()}`, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null),
