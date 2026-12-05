@@ -134,13 +134,33 @@
     function inferCountryFromContext(countryHint, regionHint, tripIdHint, timezoneHint) {
         const direct = String(countryHint || '').trim();
         if (direct) return direct;
-        const hay = `${regionHint || ''} ${tripIdHint || ''}`;
-        if (/新加坡|樟宜|魚尾獅|聖淘沙|牛車水|Singapore|SIN\b/i.test(hay)) return '新加坡';
-        if (/馬來西亞|吉隆坡|怡保|馬六甲|檳城|新山|Malaysia|KUL\b/i.test(hay)) return '馬來西亞';
-        if (/高雄|台北|臺北|台中|臺中|台南|臺南|宜蘭|花蓮|台灣|臺灣|KHH\b|TPE\b|RMQ\b/i.test(hay)) return '台灣';
-        if (/首爾|釜山|韓國|ICN\b/i.test(hay)) return '韓國';
-        if (/香港|HKG\b/i.test(hay)) return '香港';
-        if (/日本|東京|山形|仙台|藏王|銀山|松島|上野|成田|關西|大阪|京都|tohoku|NRT\b|KIX\b/i.test(hay)) return '日本';
+
+        const matchCountry = text => {
+            const s = String(text || '');
+            if (!s) return '';
+            if (/新加坡|樟宜|魚尾獅|聖淘沙|牛車水|Singapore|\bSIN\b/i.test(s)) return '新加坡';
+            if (/馬來西亞|吉隆坡|怡保|馬六甲|檳城|新山|Malaysia|\bKUL\b/i.test(s)) return '馬來西亞';
+            if (/高雄|台北|臺北|台中|臺中|台南|臺南|宜蘭|花蓮|台灣|臺灣|yilan|\b(KHH|TPE|RMQ)\b/i.test(s)) return '台灣';
+            if (/首爾|釜山|韓國|\bICN\b/i.test(s)) return '韓國';
+            if (/香港|\bHKG\b/i.test(s)) return '香港';
+            if (/日本|東京|山形|仙台|藏王|銀山|松島|上野|成田|關西|大阪|京都|tohoku|\b(NRT|KIX)\b/i.test(s)) return '日本';
+            return '';
+        };
+
+        // 3-1. 優先依站點名稱與地區判斷（避免跨國 tripId 互相干擾）
+        const byRegion = matchCountry(regionHint);
+        if (byRegion) return byRegion;
+
+        // 3-2. 跨國 tripId 同時含 malaysia 與 singapore 時，依時區判斷、預設退回馬來西亞
+        const tripStr = String(tripIdHint || '');
+        if (/malaysia/i.test(tripStr) && /singapore/i.test(tripStr)) {
+            return timezoneHint === 'Asia/Singapore' ? '新加坡' : '馬來西亞';
+        }
+
+        // 3-3. 再依單國 tripId 或時區判斷
+        const byTrip = matchCountry(tripStr);
+        if (byTrip) return byTrip;
+
         const tzMap = { 'Asia/Tokyo': '日本', 'Asia/Kuala_Lumpur': '馬來西亞', 'Asia/Singapore': '新加坡', 'Asia/Taipei': '台灣' };
         return tzMap[timezoneHint] || '日本';
     }
