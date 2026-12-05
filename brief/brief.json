@@ -45,7 +45,7 @@
       "relatedLinks": [
         { "label": "🧭 日本漫遊提案", "url": "../planner.html?planCountry=日本", "type": "internal" },
         { "label": "🧳 日本實測選物", "url": "../picks/?q=日本", "type": "internal" },
-        { "label": "📖 日本東北手帳", "url": "../journal/?trip=tohoku_2026&view=itinerary", "type": "internal" },
+        { "label": "📖 日本東北手帳", "url": "../journal/?trip=2026-jp-tohoku&view=itinerary", "type": "internal" },
         { "label": "🌐 Visit Japan Web", "url": "https://www.vjw.digital.go.jp/", "type": "external" }
       ]
     },
@@ -69,7 +69,7 @@
       ],
       "relatedLinks": [
         { "label": "🧭 馬來西亞漫遊提案", "url": "../planner.html?planCountry=馬來西亞", "type": "internal" },
-        { "label": "📖 南洋雙星行程", "url": "../journal/?trip=malaysia_2027&view=itinerary", "type": "internal" },
+        { "label": "📖 南洋雙星行程", "url": "../journal/?trip=2027-malaysia-singapore&view=itinerary", "type": "internal" },
         { "label": "🌐 馬來西亞 MDAC 官方", "url": "https://imigresen-online.imi.gov.my/mdac/main", "type": "external" }
       ]
     },
@@ -93,7 +93,7 @@
       ],
       "relatedLinks": [
         { "label": "🧭 新加坡漫遊提案", "url": "../planner.html?planCountry=新加坡", "type": "internal" },
-        { "label": "📖 南洋雙星行程", "url": "../journal/?trip=malaysia_2027&view=itinerary", "type": "internal" },
+        { "label": "📖 南洋雙星行程", "url": "../journal/?trip=2027-malaysia-singapore&view=itinerary", "type": "internal" },
         { "label": "🌐 SG Arrival Card 官方", "url": "https://eservices.ica.gov.sg/sgarrivalcard/", "type": "external" }
       ]
     }
