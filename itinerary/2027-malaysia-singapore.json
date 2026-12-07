@@ -1527,7 +1527,11 @@
           "timetableLabel": "查看皇宮博物館地圖",
           "intro": "依《馬來紀年》記載復刻的 15 世紀馬六甲蘇丹王朝木造宮殿，採用傳統馬來木造建築工法，展示王朝文物、王室生活與歷史故事。",
           "note": "• 安排開館首波參觀避開正午酷熱；開放時間為每日 09:00–17:00。\n• 外籍成人票價參考 MYR 20（以現場公告為準），入館木地板區須脫鞋，建議穿好穿脫的鞋襪。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜馬六甲王朝皇宮博物館", "url": "https://www.instagram.com/melakamuseum/" },
+            { "text": "facebook｜馬六甲王朝皇宮博物館", "url": "https://www.facebook.com/MelakaMuseum" },
+            { "text": "trip.com｜馬六甲王朝皇宮博物館", "url": "https://linkgo.one/s/hjMZp" }
+          ]
         },
         {
           "id": "d7-ch2",
@@ -1565,7 +1569,9 @@
           "timetableLabel": "查看甘榜吉寧清真寺地圖",
           "intro": "建於 1748 年的歷史清真寺，融合馬來、蘇門答臘、印度、中國及歐洲建築元素，最具辨識度的是具有中國寶塔風格的宣禮塔。",
           "note": "• 以外觀參觀為主，不特別安排入內；若時間充裕欲入內參觀請避開禮拜時段、留意服裝規範並尊重信徒。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜甘榜吉寧清真寺", "url": "https://onelink.one/s/nlu7t" }
+          ]
         },
         {
           "id": "d7-ch4",
@@ -1584,7 +1590,10 @@
           "timetableLabel": "查看青雲亭地圖",
           "intro": "創建於 1645 年的馬來西亞最古老華人廟宇之一，融合佛教、道教及儒家文化，精緻木雕、屋脊剪黏與傳統格局展現早期華人移民的信仰傳承。",
           "note": "• 參觀時請保持安靜，留意廟內祭祀動線，避免打擾參拜民眾。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "facebook｜甘榜吉寧清真寺", "url": "https://www.facebook.com/chenghoonteng/" },
+            { "text": "trip.com｜甘榜吉寧清真寺", "url": "https://afflink.one/s/Ru7wM" }
+          ]
         },
         {
           "id": "d7-ch5",
@@ -1601,12 +1610,16 @@
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=The+Geographer+Cafe+Melaka",
           "timetableLabel": "查看地理學家咖啡館地圖",
-          "intro": "位於雞場街（Jonker Street）轉角的歷史街屋咖啡館，以旅行主題裝潢與復古南洋氛圍聞名，曾為電影取景地，適合午餐小憩並順道採買雞場街白天老店伴手禮。",
+          "intro": "位於雞場街（Jonker Street）轉角的歷史街屋咖啡館，以旅行主題裝潢與復古南洋氛圍聞名，曾為電影《夏日麼麼茶》取景地，適合午餐小憩並順道採買雞場街白天老店伴手禮。",
           "note": "• 實際菜色以餐廳當日供應為準；午間用餐尖峰時段建議提早入座。\n• 推薦餐點：馬來式雞肉沙嗲（Geo-Signature Chicken Satay）、甘榜風味炒飯（Kampung Fried Rice）、馬來西亞炒麵（Mee Goreng）、麻六甲海峽沙拉（Straits of Malacca Salad）、娘惹叻沙（Nyonya Laksa）。",
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點香氣十足的招牌雞肉沙嗲與濃郁娘惹叻沙，搭配甘榜炒飯或清爽麻六甲海峽沙拉，飯後來杯南洋咖啡消暑正好。",
           "foodPolicy": "• 馬來西亞特色餐廳多另加 10% 服務費與 SST 銷售服務稅；支援現金與多數信用卡／電子支付（以現場公告為準）。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜地理學家咖啡館", "url": "https://geographer.com.my/" },
+            { "text": "instagram｜地理學家咖啡館", "url": "https://www.instagram.com/geo.mlk/" },
+            { "text": "facebook｜地理學家咖啡館", "url": "https://www.facebook.com/GeographerCafe" }
+          ]
         },
         {
           "id": "d7-ch6",
@@ -1625,7 +1638,12 @@
           "timetableLabel": "查看馬六甲海事博物館地圖",
           "intro": "以葡萄牙古船 Flor de la Mar 為原型建造的大型船型博物館，展示馬六甲作為歷史海上貿易樞紐的發展，以及葡萄牙、荷蘭與英國殖民時期的海事文化。",
           "note": "• 船艙內部階梯較陡且須脫鞋入內，請小心行走；購票時可向櫃檯確認套票是否涵蓋 Samudera Phase II 與馬來西亞皇家海軍博物館。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜馬六甲海事博物館", "url": "https://perzim.gov.my/" },
+            { "text": "instagram｜馬六甲海事博物館", "url": "https://www.instagram.com/melakamuseum/" },
+            { "text": "facebook｜馬六甲海事博物館", "url": "https://www.facebook.com/muziumsamudera/" },
+            { "text": "trip.com｜馬六甲海事博物館", "url": "https://afflink.one/s/d5yxC" }
+          ]
         },
         {
           "id": "d7-ch7",
@@ -1644,7 +1662,9 @@
           "timetableLabel": "查看馬來西亞皇家海軍博物館地圖",
           "intro": "專門介紹馬來西亞皇家海軍（TLDM）歷史的博物館，展出海軍制服、勳章、軍事通訊設備、航海器材與海軍發展相關文物。",
           "note": "• 與海事博物館緊鄰，可持同一張海事博物館套票參觀；建議控制停留約 30 分鐘，避免壓縮後續旋轉塔與劇場行程。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜馬來西亞皇家海軍博物館", "url": "https://linkgo.one/s/ySfbM" }
+          ]
         },
         {
           "id": "d7-ch8",
@@ -1663,7 +1683,12 @@
           "timetableLabel": "官方網站｜查看門票與營業時間",
           "intro": "馬六甲代表性的觀景地標，搭乘旋轉式觀景艙升至約 80 公尺高空，可 360 度欣賞城市天際線、歷史建築、馬六甲河及馬六甲海峽。",
           "note": "• 平日營業時間 09:00–22:00；日間票適用時段 09:00–17:59，官方外籍成人參考票價 MYR 26。\n• 觀景塔旁即為 Mahkota Parade（皇冠百利廣場）與英雄廣場，結束後可先喝杯飲料或吃碗煎蕊休息，約 16:40 再叫 Grab 前往劇場，免去太早在劇場枯等。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "agoga｜馬六甲旋轉塔", "url": "https://onelink.one/s/uUIDB" },
+            { "text": "trip.com｜馬六甲旋轉塔", "url": "https://afflink.one/s/1oxa6" },
+            { "text": "kkday｜馬六甲旋轉塔", "url": "https://linkgo.one/s/jzONT" },
+            { "text": "klook｜馬六甲旋轉塔", "url": "https://onelink.one/s/xxCO8" }
+          ]
         },
         {
           "id": "d7-ch9",
@@ -1682,7 +1707,15 @@
           "timetableLabel": "官方網站｜查看演出資訊與購票",
           "intro": "以馬六甲 600 年歷史為背景的大型沉浸式舞台劇，透過 360 度旋轉觀眾席、多層水霧舞台、燈光音效及 3D 投影，呈現馬六甲多元族群的文化記憶。",
           "note": "• 🈯【17:30 演出提醒】建議開演前至少 20–30 分鐘（17:00 左右）抵達領取實體票券，攜帶護照及訂票確認憑證。\n• 劇場內全程禁止拍照與錄影，空調偏冷請備薄外套；出發前請於官網再次確認當週平日場次時刻。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜Encore Melaka", "url": "https://encore-melaka.com/" },
+            { "text": "instagram｜Encore Melaka", "url": "https://www.instagram.com/encore_melaka/" },
+            { "text": "facebook｜Encore Melaka", "url": "https://www.facebook.com/encore.melaka" },
+            { "text": "agoga｜Encore Melaka", "url": "https://onelink.one/s/FbuNF" },
+            { "text": "trip.com｜Encore Melaka", "url": "https://linkgo.one/s/9H3MJ" },
+            { "text": "kkday｜Encore Melaka", "url": "https://afflink.one/s/gJdul" },
+            { "text": "klook｜Encore Melaka", "url": "https://onelink.one/s/1aXfg" }
+          ]
         },
         {
           "id": "d7-ch10",
@@ -1704,7 +1737,10 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點酥脆娘惹小金杯、酸香開胃的亞參炭烤五花肉與濃郁黑果燉雞腿，再來份創意感情叻沙義大利麵，最後以香甜椰糖西米露收尾。",
           "foodPolicy": "• 建議事前預約座位；馬來西亞餐廳多另加 10% 服務費與 SST 稅金，支援現金與信用卡結帳（以現場為準）。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "what's app｜The Kam Cheng", "url": "https://api.whatsapp.com/send/?phone=60103125278&text&type=phone_number&app_absent=0" },
+            { "text": "instagram｜The Kam Cheng", "url": "https://www.instagram.com/thekamcheng/" },
+          ]
         },
         {
           "id": "d7-ch11",
