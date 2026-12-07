@@ -525,6 +525,7 @@ a.pick-tag.trip:hover {
   font-size: 0.81rem;
   color: var(--ink-main);
   line-height: 1.6;
+  white-space: pre-line;
 }
 
 .pick-tips-title {
@@ -532,6 +533,7 @@ a.pick-tag.trip:hover {
   color: var(--accent-clay-dark);
   margin-bottom: 2px;
   font-size: 0.78rem;
+  white-space: normal;
 }
 
 /* 底部多平台連結按鈕 */
