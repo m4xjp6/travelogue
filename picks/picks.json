@@ -1,22 +1,21 @@
 {
   "pageSubtitle": "橫跨零下雪國與赤道南洋的實測旅伴，也收錄日常反覆回購的生活愛用好物。",
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-07",
   "items": [
     {
-      "name": "日本・星馬跨國旅遊 eSIM",
+      "name": "跨國旅遊 eSIM",
       "brand": "免換卡・落地即連",
       "category": "網路通訊",
       "climates": ["四季通用", "寒冬雪國", "熱帶南洋"],
       "featured": true,
       "rating": 5,
       "priceRange": "NT$ 250 – 650",
-      "testedTrip": "日本東北實測",
-      "testedTripId": "2026-jp-tohoku",
-      "summary": "不用拔原本的實體 SIM 卡，收台灣銀行簡訊驗證碼非常方便。在雪地與跨城移動時訊號穩定，下飛機開啟漫遊不到一分鐘就能查車班與導航。",
-      "tips": "建議出發前一天在台灣連 Wi-Fi 先掃 QR Code 安裝好，先把該門號關閉，等飛機落地再開啟數據漫遊才開始計算天數。",
+      "testedTrip": "南洋雙星實測",
+      "testedTripId": "2027-malaysia-singapore",
+      "summary": "不用拔原本的實體 SIM 卡，收台灣銀行簡訊驗證碼非常方便。跨城移動時訊號穩定，下飛機開啟漫遊不到一分鐘就能查車班與導航。",
+      "tips": "雙 12 促銷優惠：12/07-12/17 全館單件 9 折；任選 3 件 8 折。早鳥方案：出發前 180-239 天前預訂 9 折；出發前 240 天以上之前預訂 8 折。訂單成立後，eSIM 將於使用日期前 7 天發送至指定電子信箱。建議出發前一天在台灣連 Wi-Fi 先掃 QR Code 安裝好，先把該門號關閉，等飛機落地再開啟數據漫遊才開始計算天數。",
       "links": [
-        { "label": "Klook 查看方案", "url": "https://www.klook.com/zh-TW/" },
-        { "label": "KKday 方案比價", "url": "https://www.kkday.com/zh-tw" }
+        { "label": "DJB", "url": "https://djbcard.com/" }
       ]
     },
     {
