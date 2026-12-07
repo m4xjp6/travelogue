@@ -14,7 +14,7 @@
   "vehicleTag": "ETS電動列車・跨國包車慢旅",
   "currency": "TWD",
   "currencySymbol": "NT$",
-  "budgetTotal": 65000,
+  "budgetTotal": 70000,
   "memoHtml": "• <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內免費線上申報）。<br>• <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。",
   "borderCrossings": [
     {
@@ -432,7 +432,7 @@
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Sarang+Paloh+Heritage+Stay+Ipoh",
           "timetableLabel": "查看飯店位置",
           "intro": "• 藏身怡保舊街場的近百年歷史老屋旅宿，由 1930 年代古建築修復而成，全館僅有 11 間以當地鳥類命名的特色房型，挑高空間與木質地板保留濃厚的南洋復古韻味。最大優勢是地點極佳，出門散步幾分鐘就能走遍二奶巷、白咖啡老店與怡保火車站。\n• 老建築沒有電梯、隔音偏弱且無大型飯店公設，適合喜歡歷史氛圍勝過制式星級設施的旅人。",
-          "note": "• 訂房平台：Booking.com。\n• 地址：16, Jalan Sultan Iskandar, 30000 Ipoh, Perak。\n• • 絕佳位置：步行至二奶巷約 2–3 分鐘、至怡保火車站約 6–8 分鐘，舊街場壁畫與美食老店都在腳程內，門口叫 Grab 也順暢。\n• 老屋限制：全館無電梯（部分閣樓房型房內也有階梯），搬運大件行李較費力；木造結構加上緊鄰大馬路，臨街房型易有車流聲，若逢活動廳舉辦聚會也會較熱鬧，淺眠者建議備妥耳塞。\n• 入住提醒：不提供飯店自助早餐，但周邊南洋茶室與咖啡店林立。\n• 小型旅宿櫃檯人力精簡，建議提前確認入住與寄放行李時段，外國旅客現場另須支付馬來西亞旅遊稅（每房每晚 MYR10）。",
+          "note": "• 訂房平台：Booking.com。\n• 地址：16, Jalan Sultan Iskandar, 30000 Ipoh, Perak。\n• 絕佳位置：步行至二奶巷約 2–3 分鐘、至怡保火車站約 6–8 分鐘，舊街場壁畫與美食老店都在腳程內，門口叫 Grab 也順暢。\n• 老屋限制：全館無電梯（部分閣樓房型房內也有階梯），搬運大件行李較費力；木造結構加上緊鄰大馬路，臨街房型易有車流聲，若逢活動廳舉辦聚會也會較熱鬧，淺眠者建議備妥耳塞。\n• 入住提醒：不提供飯店自助早餐，但周邊南洋茶室與咖啡店林立。\n• 小型旅宿櫃檯人力精簡，建議提前確認入住與寄放行李時段，外國旅客現場另須支付馬來西亞旅遊稅（每房每晚 MYR10）。",
           "affiliateLinks": [
             { "text": "官方網站｜薩朗柏羅傳承飯店", "url": "https://sarangpaloh.com/" },
             { "text": "agoda｜薩朗柏羅傳承飯店", "url": "https://afflink.one/s/A77Nb" },
@@ -729,7 +729,7 @@
           "seatType": "🚶 舊街場漫步",
           "transitMins": 5,
           "transitCost": 0,
-          "timetableUrl": "https://hoyanhor.com/museum/",
+          "timetableUrl": "https://hyhmuseum.com/",
           "timetableLabel": "何人可博物館官網",
           "intro": "緊鄰閒真別墅旁的復古老宅，是馬來西亞家喻戶曉的「何人可涼茶」創辦人何繼昌博士於 1940 年代起家的故居。館內重現昔日炒茶廚房、草本配方與南洋華人白手起家的創業故事，不僅免費參觀、有冷氣可吹，工作人員解說親切，逛完還能免費試喝多款涼茶，且完全沒有強迫推銷感。本質屬單一品牌的企業故事館、展區不大，加上採人數控管、關門時間偏早且老宅須上下樓梯，適合當作舊街場散步時輕鬆納涼補水的 40 分鐘順遊小站。",
           "note": "• 預約與開放時間：免費入場但管制人流，強烈建議提前至官網線上預約（平日現場偶有餘額可登記，但週末與尖峰時段易滿）；週一公休，週二至週日僅開放 10:00–16:00，建議預留 30–45 分鐘。\n• 試飲與限定伴手禮：導覽尾聲可在樓下免費試喝數款經典草本涼茶，一樓另售博物館限定的復古老屋造型禮盒，不買也不會有壓力。\n• 動線與設施提醒：就位在閒真別墅正隔壁，兩處同樣週一公休且皆需預約，排在一起串聯最順路；老建築沒有電梯與無障礙入口，同行若有行動不便長輩需斟酌樓梯動線。",
@@ -1117,8 +1117,8 @@
           "transitCost": 0,
           "timetableUrl": "https://maps.app.goo.gl/dNGhPG9B7jS5JVzb8",
           "timetableLabel": "查看關帝廟地圖",
-          "intro": "• 一座位於馬來西亞吉隆坡敦李孝式街的華人廟宇，由雪隆廣肇會館興建及管理，為該會館所屬廟產。\n• 廟宇建於清朝光緒十四年前後，是吉隆坡現存歷史最悠久的華人廟宇之一，也是茨場街地區的重要歷史地標。\n• 關帝廟主祀關聖帝君，並陪祀關平、周倉、財神、文昌帝君及觀世音菩薩等神祇。",
-          "note": "• 若臨時想入內參觀興都廟，須於門口右側寄放鞋子（保管費約 MYR 0.50），勿踩踏門檻或打擾祈福信徒。",
+          "intro": "• 一座位於馬來西亞吉隆坡敦李孝式街的華人廟宇，由雪隆廣肇會館興建及管理，為該會館所屬廟產。\n• 廟宇建於清朝光緒十四年前後，是吉隆坡現存歷史最悠久的華人廟宇之一，也是茨廠街地區的重要歷史地標。\n• 關帝廟主祀關聖帝君，並陪祀關平、周倉、財神、文昌帝君及觀世音菩薩等神祇。",
+          "note": "• 入內參觀勿踩踏門檻或打擾祈福信徒。",
           "affiliateLinks": [
             { "text": "facebook｜吉隆坡關帝廟", "url": "https://www.facebook.com/GuanDiMiaoKL/" }
           ]
@@ -1128,7 +1128,7 @@
           "lat": 3.1437,
           "lng": 101.6965,
           "transport": "walk",
-          "time": "13:45",
+          "time": "14:20",
           "spotName": "馬里安曼興都廟",
           "categoryLabel": "歷史古剎",
           "routeFromTo": "關帝廟 → 馬里安曼興都廟",
@@ -1141,7 +1141,7 @@
           "intro": "同條街串聯 1888 年的吉隆坡關帝廟，與 1873 年吉隆坡最古老、主祀瑪哈馬里安曼保護女神並雕有 228 尊五彩神像高塔門的馬里安曼興都廟。",
           "note": "• 若臨時想入內參觀興都廟，須於門口右側寄放鞋子（保管費約 MYR 0.50），勿踩踏門檻或打擾祈福信徒。",
           "affiliateLinks": [
-            { "text": "trip.com｜吉隆坡關帝廟", "url": "https://onelink.one/s/f4xa5" }
+            { "text": "trip.com｜馬里安曼興都廟", "url": "https://onelink.one/s/f4xa5" }
           ]
         },
         {
@@ -1170,7 +1170,7 @@
           "lat": 3.1488,
           "lng": 101.6945,
           "transport": "walk",
-          "time": "15:20",
+          "time": "16:00",
           "spotName": "蘇丹阿都沙末大廈",
           "categoryLabel": "名勝絕景",
           "routeFromTo": "獨立廣場 → 蘇丹阿都沙末大廈",
@@ -1183,9 +1183,9 @@
           "intro": "從獨立廣場可坐擁 95 公尺高旗桿與摩爾式紅磚地標「蘇丹阿都沙末大廈」大鐘樓。",
           "note": "• 途中先逛有冷氣的「中央藝術坊 (Central Market)」避開午後酷熱並順買峇迪蠟染與文創伴手禮，接著沿「生命之河」漫步至獨立廣場。",
           "affiliateLinks": [
-            { "text": "instagram｜獨立廣場", "url": "https://www.instagram.com/bsas.kl/" },
-            { "text": "facebook｜獨立廣場", "url": "https://www.facebook.com/bsas.kl/" },
-            { "text": "trip.com｜獨立廣場", "url": "https://afflink.one/s/WY7ff" }
+            { "text": "instagram｜蘇丹阿都沙末大廈", "url": "https://www.instagram.com/bsas.kl/" },
+            { "text": "facebook｜蘇丹阿都沙末大廈", "url": "https://www.facebook.com/bsas.kl/" },
+            { "text": "trip.com｜蘇丹阿都沙末大廈", "url": "https://afflink.one/s/WY7ff" }
           ]
         },
         {
@@ -1289,7 +1289,10 @@
           "intro": "由 KL Sentral 搭 KLIA Transit 或 KTM 至 TBS 總站，轉乘寬敞 2+1 三排座長途巴士南下古城馬六甲。",
           "note": "• 【出發提醒】建議約 07:35–07:45 自雅樂軒飯店退房出發前往 TBS，預留搭車、換票與步行至 2 樓候車閘門時間。\n• 【TBS 兌票提醒】持電子憑證須先至 3 樓取票機 / 櫃檯換領實體登車證（可能收 MYR 1–2 設施費），再下 2 樓候車。\n• 車上冷氣極強，請隨身帶薄外套。",
           "affiliateLinks": [
-            { "text": "官方網站｜TBS 巴士總站", "url": "https://cn.busonlineticket.com/terminal/terminal-bersepadu-selatan-tbs/" }
+            { "text": "官方網站｜TBS 巴士總站", "url": "https://tbsbts.gohub.com.my/" },
+            { "text": "官方網站｜TBS 巴士總站", "url": "https://cn.busonlineticket.com/terminal/terminal-bersepadu-selatan-tbs/" },
+            { "text": "instagram｜TBS 巴士總站", "url": "https://www.instagram.com/terminalbersepaduselatan/?hl=en" },
+            { "text": "facebook｜TBS 巴士總站", "url": "https://www.facebook.com/terminalbersepaduselatan/?locale=ms_MY" }
           ]
         },
         {
@@ -1299,7 +1302,7 @@
           "transport": "bus",
           "time": "12:00",
           "spotName": "馬六甲中央車站 (Melaka Sentral) 午餐",
-          "categoryLabel": "在地美饌",
+          "categoryLabel": "交通樞紐",
           "routeFromTo": "馬六甲中央車站下車 → 車站商場美食區",
           "scheduleTime": "12:00–13:30 車站商場午餐（停留 1.5 hr）",
           "seatType": "🚶 車站商場步行",
@@ -1393,7 +1396,7 @@
           "lat": 2.1928,
           "lng": 102.2495,
           "transport": "walk",
-          "time": "16:30",
+          "time": "17:00",
           "spotName": "聖保羅教堂遺址",
           "categoryLabel": "歷史古剎",
           "routeFromTo": "聖地牙哥古城門 → 聖保羅教堂遺址",
@@ -1402,7 +1405,7 @@
           "transitMins": 10,
           "transitCost": 0,
           "timetableUrl": "https://maps.app.goo.gl/DqgX7DUzFYuhJJWj9",
-          "timetableLabel": "查看古城門地圖",
+          "timetableLabel": "查看聖保羅堂地圖",
           "intro": "走訪 1511 年葡萄牙法摩沙堡僅存城門，並登上聖保羅山探訪東南亞最古老天主教堂遺址，遠眺馬六甲海峽午後斜陽景致。",
           "note": "• 兩處古蹟全天免費開放；下山往北步行約 5 分鐘即達荷蘭紅屋廣場。",
           "affiliateLinks": [
@@ -1591,8 +1594,8 @@
           "intro": "創建於 1645 年的馬來西亞最古老華人廟宇之一，融合佛教、道教及儒家文化，精緻木雕、屋脊剪黏與傳統格局展現早期華人移民的信仰傳承。",
           "note": "• 參觀時請保持安靜，留意廟內祭祀動線，避免打擾參拜民眾。",
           "affiliateLinks": [
-            { "text": "facebook｜甘榜吉寧清真寺", "url": "https://www.facebook.com/chenghoonteng/" },
-            { "text": "trip.com｜甘榜吉寧清真寺", "url": "https://afflink.one/s/Ru7wM" }
+            { "text": "facebook｜青雲亭", "url": "https://www.facebook.com/chenghoonteng/" },
+            { "text": "trip.com｜青雲亭", "url": "https://afflink.one/s/Ru7wM" }
           ]
         },
         {
@@ -1684,7 +1687,7 @@
           "intro": "馬六甲代表性的觀景地標，搭乘旋轉式觀景艙升至約 80 公尺高空，可 360 度欣賞城市天際線、歷史建築、馬六甲河及馬六甲海峽。",
           "note": "• 平日營業時間 09:00–22:00；日間票適用時段 09:00–17:59，官方外籍成人參考票價 MYR 26。\n• 觀景塔旁即為 Mahkota Parade（皇冠百利廣場）與英雄廣場，結束後可先喝杯飲料或吃碗煎蕊休息，約 16:40 再叫 Grab 前往劇場，免去太早在劇場枯等。",
           "affiliateLinks": [
-            { "text": "agoga｜馬六甲旋轉塔", "url": "https://onelink.one/s/uUIDB" },
+            { "text": "agoda｜馬六甲旋轉塔", "url": "https://onelink.one/s/uUIDB" },
             { "text": "trip.com｜馬六甲旋轉塔", "url": "https://afflink.one/s/1oxa6" },
             { "text": "kkday｜馬六甲旋轉塔", "url": "https://linkgo.one/s/jzONT" },
             { "text": "klook｜馬六甲旋轉塔", "url": "https://onelink.one/s/xxCO8" }
@@ -1711,7 +1714,7 @@
             { "text": "官方網站｜Encore Melaka", "url": "https://encore-melaka.com/" },
             { "text": "instagram｜Encore Melaka", "url": "https://www.instagram.com/encore_melaka/" },
             { "text": "facebook｜Encore Melaka", "url": "https://www.facebook.com/encore.melaka" },
-            { "text": "agoga｜Encore Melaka", "url": "https://onelink.one/s/FbuNF" },
+            { "text": "agoda｜Encore Melaka", "url": "https://onelink.one/s/FbuNF" },
             { "text": "trip.com｜Encore Melaka", "url": "https://linkgo.one/s/9H3MJ" },
             { "text": "kkday｜Encore Melaka", "url": "https://afflink.one/s/gJdul" },
             { "text": "klook｜Encore Melaka", "url": "https://onelink.one/s/1aXfg" }
@@ -1738,8 +1741,8 @@
           "foodReview": "【AI 美味預覽】必點酥脆娘惹小金杯、酸香開胃的亞參炭烤五花肉與濃郁黑果燉雞腿，再來份創意感情叻沙義大利麵，最後以香甜椰糖西米露收尾。",
           "foodPolicy": "• 建議事前預約座位；馬來西亞餐廳多另加 10% 服務費與 SST 稅金，支援現金與信用卡結帳（以現場為準）。",
           "affiliateLinks": [
-            { "text": "what's app｜The Kam Cheng", "url": "https://api.whatsapp.com/send/?phone=60103125278&text&type=phone_number&app_absent=0" },
-            { "text": "instagram｜The Kam Cheng", "url": "https://www.instagram.com/thekamcheng/" },
+            { "text": "whatsapp｜The Kam Cheng", "url": "https://api.whatsapp.com/send/?phone=60103125278&text&type=phone_number&app_absent=0" },
+            { "text": "instagram｜The Kam Cheng", "url": "https://www.instagram.com/thekamcheng/" }
           ]
         },
         {
