@@ -1284,14 +1284,12 @@
           "seatType": "🚌 三排座 VIP 長途巴士",
           "transitMins": 195,
           "transitCost": 120,
-          "timetableUrl": "https://www.tbsbts.com.my/",
+          "timetableUrl": "https://cn.busonlineticket.com/terminal/terminal-bersepadu-selatan-tbs/",
           "timetableLabel": "TBS 巴士總站官網",
           "intro": "由 KL Sentral 搭 KLIA Transit 或 KTM 至 TBS 總站，轉乘寬敞 2+1 三排座長途巴士南下古城馬六甲。",
           "note": "• 【出發提醒】建議約 07:35–07:45 自雅樂軒飯店退房出發前往 TBS，預留搭車、換票與步行至 2 樓候車閘門時間。\n• 【TBS 兌票提醒】持電子憑證須先至 3 樓取票機 / 櫃檯換領實體登車證（可能收 MYR 1–2 設施費），再下 2 樓候車。\n• 車上冷氣極強，請隨身帶薄外套。",
           "affiliateLinks": [
-            { "text": "官方網站｜TBS 巴士總站", "url": "https://www.tbsbts.com.my/" },
-            { "text": "kkday｜吉隆坡至馬六甲巴士", "url": "" },
-            { "text": "klook｜吉隆坡至馬六甲巴士", "url": "" }
+            { "text": "官方網站｜TBS 巴士總站", "url": "https://cn.busonlineticket.com/terminal/terminal-bersepadu-selatan-tbs/" }
           ]
         },
         {
@@ -1311,10 +1309,11 @@
           "timetableLabel": "查看馬六甲車站地圖",
           "intro": "於馬六甲中央車站複合商場先吹冷氣享用午餐，餐後再轉搭市區巴士或叫 Grab 前往海濱飯店。",
           "note": "• 車站洗手間須投幣約 MYR 0.30–0.50 零錢。",
-          "isFood": true,
-          "foodReview": "【AI 美味預覽】可先嚐鮮馬六甲特色海南雞飯粒、娘惹叻沙或拉茶配印度煎餅。",
-          "foodPolicy": "• 車站內多數攤檔以馬幣現金結帳為主。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "時刻表｜馬六甲中央車站", "url": "https://www.omio.cn/bus-stations/malaysia/malacca/malacca-melaka-sentral-p86mn" },
+            { "text": "instagram｜馬六甲中央車站", "url": "https://www.instagram.com/melaka_sentral/" },
+            { "text": "facebook｜馬六甲中央車站", "url": "https://www.facebook.com/melakasentral/" }
+          ]
         },
         {
           "id": "d6-ch3",
@@ -1364,24 +1363,26 @@
           "note": "• 🈯【15:30 搭船提醒】建議提早 15 分鐘（15:15）抵達 Muara Jetty（海事博物館旁）報到登船；一般散客多採現場排隊隨到隨開（約 20–30 分鐘一班）。\n• 外籍船票約 MYR 30，15:30 陽光漸趨柔和，選船尾或兩側座位最方便拍河岸壁畫。",
           "affiliateLinks": [
             { "text": "官方網站｜馬六甲河遊船", "url": "https://www.melakarivercruise.my/" },
-            { "text": "kkday｜馬六甲河遊船船票", "url": "" },
-            { "text": "klook｜馬六甲河遊船船票", "url": "" }
+            { "text": "facebook｜馬六甲河遊船", "url": "https://www.facebook.com/melakarivercruise" },
+            { "text": "agoda｜馬六甲河遊船", "url": "https://afflink.one/s/q9PFg" },
+            { "text": "trip.com｜馬六甲河遊船", "url": "https://linkgo.one/s/vPoBI" },
+            { "text": "kkday｜馬六甲河遊船船票", "url": "https://onelink.one/s/4xYEV" }
           ]
         },
         {
           "id": "d6-ch5",
           "lat": 2.1920,
-          "lng": 102.2503,
+          "lng": 102.2504,
           "transport": "walk",
           "time": "16:30",
-          "spotName": "聖地牙哥古城門 (A Famosa) ＆ 聖保羅教堂遺址",
+          "spotName": "聖地牙哥古城門 (A Famosa)",
           "categoryLabel": "歷史古剎",
-          "routeFromTo": "馬六甲河碼頭 → 聖地牙哥古城門 → 聖保羅教堂遺址",
-          "scheduleTime": "16:30–16:55 古城門（25 min）→ 17:00–18:00 聖保羅山上山與教堂遺址（1 hr）",
+          "routeFromTo": "馬六甲河碼頭 → 聖地牙哥古城門",
+          "scheduleTime": "16:30–16:55 古城門（25 min）",
           "seatType": "🚶 古城山丘漫步",
           "transitMins": 10,
           "transitCost": 0,
-          "timetableUrl": "https://www.google.com/maps/search/?api=1&query=A+Famosa+Melaka",
+          "timetableUrl": "https://maps.app.goo.gl/ymRyPv4ddDbStvnz9",
           "timetableLabel": "查看古城門地圖",
           "intro": "走訪 1511 年葡萄牙法摩沙堡僅存城門，並登上聖保羅山探訪東南亞最古老天主教堂遺址，遠眺馬六甲海峽午後斜陽景致。",
           "note": "• 兩處古蹟全天免費開放；下山往北步行約 5 分鐘即達荷蘭紅屋廣場。",
@@ -1389,6 +1390,27 @@
         },
         {
           "id": "d6-ch6",
+          "lat": 2.1928,
+          "lng": 102.2495,
+          "transport": "walk",
+          "time": "16:30",
+          "spotName": "聖保羅教堂遺址",
+          "categoryLabel": "歷史古剎",
+          "routeFromTo": "聖地牙哥古城門 → 聖保羅教堂遺址",
+          "scheduleTime": "17:00–18:00 聖保羅山上山與教堂遺址（1 hr）",
+          "seatType": "🚶 古城山丘漫步",
+          "transitMins": 10,
+          "transitCost": 0,
+          "timetableUrl": "https://maps.app.goo.gl/DqgX7DUzFYuhJJWj9",
+          "timetableLabel": "查看古城門地圖",
+          "intro": "走訪 1511 年葡萄牙法摩沙堡僅存城門，並登上聖保羅山探訪東南亞最古老天主教堂遺址，遠眺馬六甲海峽午後斜陽景致。",
+          "note": "• 兩處古蹟全天免費開放；下山往北步行約 5 分鐘即達荷蘭紅屋廣場。",
+          "affiliateLinks": [
+            { "text": "trip.com｜聖保羅堂", "url": "https://afflink.one/s/SjnY8" }
+          ]
+        },
+        {
+          "id": "d6-ch7",
           "lat": 2.1941,
           "lng": 102.2491,
           "transport": "walk",
@@ -1404,11 +1426,13 @@
           "timetableLabel": "查看荷蘭紅屋地圖",
           "intro": "馬六甲最具代表性的世界遺產地標群，由 1650 年落成的東南亞最古老荷蘭建築「荷蘭紅屋 (Stadthuys)」、基督教堂、陳明水鐘樓與維多利亞女王噴泉環繞而成，磚紅外牆在傍晚黃金斜陽映照下尤為迷人。",
           "note": "• 廣場戶外全天免費開放（紅屋內部歷史博物館 17:00 打烊，此時段以廣場外觀、三輪花車與午後斜陽取景為主，點燈夜景可於晚餐後散步時順道回頭欣賞）。\n• 拍完紅屋後過一旁的陳金聲橋（馬六甲河橋），步行 3 分鐘即進入雞場街口。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜紅屋廣場", "url": "https://onelink.one/s/Drx8a" }
+          ]
         },
         {
-          "id": "d6-ch7",
-          "lat": 2.1950,
+          "id": "d6-ch8",
+          "lat": 2.1949,
           "lng": 102.2480,
           "transport": "walk",
           "time": "18:40",
@@ -1426,10 +1450,12 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點海南白斬雞套餐配手揉雞飯粒，推薦加點西刀魚丸湯、烏達（Otak-Otak）與炒空心菜；招牌蜜汁叉燒人氣很高但晚間較容易售完。",
           "foodPolicy": "• 不接受事前訂位，採現場候位入座；店內設有座位服務，支援現金與信用卡結帳。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜雞場街雞飯粒", "url": "https://www.jonkerstreetchickenriceball.com/" }
+          ]
         },
         {
-          "id": "d6-ch8",
+          "id": "d6-ch9",
           "lat": 2.1962,
           "lng": 102.2471,
           "transport": "walk",
@@ -1448,7 +1474,7 @@
           "affiliateLinks": []
         },
         {
-          "id": "d6-ch9",
+          "id": "d6-ch10",
           "lat": 2.1876,
           "lng": 102.2476,
           "transport": "walk",
