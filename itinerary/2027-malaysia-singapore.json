@@ -181,7 +181,7 @@
   "expenseItems": [
     { "category": "交通", "day": "Day 01", "title": "亞洲航空 KHH → KUL（含 20kg 行李）", "amount": 4138 },
     { "category": "住宿", "day": "Day 01–02", "title": "吉隆坡艾美酒店（1晚・AGODA）", "amount": 3841 },
-    { "category": "其他", "day": "行前", "title": "新馬跨國網卡吃到飽（11天）", "amount": 1200 },
+    { "category": "其他", "day": "行前", "title": "新馬跨國網卡吃到飽（11天）", "amount": 656 },
     { "category": "其他", "day": "行前", "title": "旅遊平安險 + 旅遊不便險", "amount": 1600 },
     { "category": "交通", "day": "行前", "title": "馬來西亞 Touch 'n Go 交通卡空卡", "amount": 75 },
     { "category": "其他", "day": "行前", "title": "跨國明信片郵資預估（MYR7 + SGD4）", "amount": 250 },
@@ -1035,7 +1035,9 @@
           "timetableLabel": "查看舊火車站地圖",
           "intro": "1910 年落成的純白摩爾式與維多利亞混搭鐵道古蹟，對面即為氣勢宏偉的馬來亞鐵道局總部大樓。",
           "note": "• 08:15 晨間車少，從對面行人天橋或鐵道局廣場取景最完整。\n• 【週日交通提醒】週日早晨 KTM Komuter 班距較長，若候車過久可直接叫 Grab（車程約 5–8 分鐘）。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜吉隆坡舊火車站", "url": "https://linkgo.one/s/KBWh7" }
+          ]
         },
         {
           "id": "d5-ch2",
@@ -1054,7 +1056,10 @@
           "timetableLabel": "國家清真寺官網",
           "intro": "1965 年落成的國家級清真寺，以象徵皇室雨傘的 18 角湛藍摺疊屋頂、73 公尺宣禮塔與水池幾何迴廊聞名。",
           "note": "• Day 05 為週日，非穆斯林開放時段為 09:00–12:00、15:00–16:00、17:30–18:30。\n• 免費入場並免費借穿紫色長袍頭巾，入迴廊須脫鞋。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜國家清真寺", "url": "https://www.instagram.com/masjidnegaramalaysia/" },
+            { "text": "trip.com｜國家清真寺", "url": "https://onelink.one/s/QrGRG" }
+          ]
         },
         {
           "id": "d5-ch3",
@@ -1103,40 +1108,88 @@
           "lng": 101.6967,
           "transport": "walk",
           "time": "13:45",
-          "spotName": "吉隆坡關帝廟 ＆ 馬里安曼興都廟",
+          "spotName": "吉隆坡關帝廟",
           "categoryLabel": "歷史古剎",
-          "routeFromTo": "茨廠街 → 關帝廟 → 馬里安曼興都廟",
-          "scheduleTime": "13:45–14:15 關帝廟參拜 → 14:20–14:35 馬里安曼興都廟（外觀拍彩繪高塔門，時間充裕可彈性脫鞋入內）",
+          "routeFromTo": "茨廠街 → 關帝廟",
+          "scheduleTime": "13:45–14:15 關帝廟參拜",
           "seatType": "🚶 步行（兩廟相距 100 公尺）",
           "transitMins": 3,
           "transitCost": 0,
-          "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Sri+Mahamariamman+Temple+Kuala+Lumpur",
-          "timetableLabel": "查看雙廟地圖",
-          "intro": "同條街串聯 1888 年的吉隆坡關帝廟，與 1873 年吉隆坡最古老、主祀瑪哈馬里安曼保護女神並雕有 228 尊五彩神像高塔門的馬里安曼興都廟。",
+          "timetableUrl": "https://maps.app.goo.gl/dNGhPG9B7jS5JVzb8",
+          "timetableLabel": "查看關帝廟地圖",
+          "intro": "• 一座位於馬來西亞吉隆坡敦李孝式街的華人廟宇，由雪隆廣肇會館興建及管理，為該會館所屬廟產。\n• 廟宇建於清朝光緒十四年前後，是吉隆坡現存歷史最悠久的華人廟宇之一，也是茨場街地區的重要歷史地標。\n• 關帝廟主祀關聖帝君，並陪祀關平、周倉、財神、文昌帝君及觀世音菩薩等神祇。",
           "note": "• 若臨時想入內參觀興都廟，須於門口右側寄放鞋子（保管費約 MYR 0.50），勿踩踏門檻或打擾祈福信徒。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "facebook｜吉隆坡關帝廟", "url": "https://www.facebook.com/GuanDiMiaoKL/" }
+          ]
         },
         {
           "id": "d5-ch6",
+          "lat": 3.1437,
+          "lng": 101.6965,
+          "transport": "walk",
+          "time": "13:45",
+          "spotName": "馬里安曼興都廟",
+          "categoryLabel": "歷史古剎",
+          "routeFromTo": "關帝廟 → 馬里安曼興都廟",
+          "scheduleTime": "14:20–14:35 馬里安曼興都廟（外觀拍彩繪高塔門，時間充裕可彈性脫鞋入內）",
+          "seatType": "🚶 步行（兩廟相距 100 公尺）",
+          "transitMins": 3,
+          "transitCost": 0,
+          "timetableUrl": "https://maps.app.goo.gl/ExyaGqda1NUn6UcZ6",
+          "timetableLabel": "查看馬里安曼興都廟地圖",
+          "intro": "同條街串聯 1888 年的吉隆坡關帝廟，與 1873 年吉隆坡最古老、主祀瑪哈馬里安曼保護女神並雕有 228 尊五彩神像高塔門的馬里安曼興都廟。",
+          "note": "• 若臨時想入內參觀興都廟，須於門口右側寄放鞋子（保管費約 MYR 0.50），勿踩踏門檻或打擾祈福信徒。",
+          "affiliateLinks": [
+            { "text": "trip.com｜吉隆坡關帝廟", "url": "https://onelink.one/s/f4xa5" }
+          ]
+        },
+        {
+          "id": "d5-ch7",
           "lat": 3.1493,
-          "lng": 101.6937,
+          "lng": 101.6936,
           "transport": "walk",
           "time": "15:20",
-          "spotName": "獨立廣場 (Merdeka Square) ＆ 蘇丹阿都沙末大廈",
+          "spotName": "獨立廣場 (Merdeka Square)",
           "categoryLabel": "名勝絕景",
           "routeFromTo": "馬里安曼興都廟 → 中央藝術坊 → 獨立廣場",
           "scheduleTime": "14:40–15:10 順逛中央藝術坊吹冷氣 → 15:20–16:20 獨立廣場歷史建築巡禮（停留 1 hr）",
           "seatType": "🚶 歷史街區漫步",
           "transitMins": 15,
           "transitCost": 0,
-          "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Merdeka+Square+Kuala+Lumpur",
+          "timetableUrl": "https://maps.app.goo.gl/F1wboGemZQATUyf77",
           "timetableLabel": "查看獨立廣場地圖",
-          "intro": "1957 年大馬宣布獨立的歷史廣場，坐擁 95 公尺高旗桿與摩爾式紅磚地標「蘇丹阿都沙末大廈」大鐘樓。",
+          "intro": "馬來西亞最具歷史意義的地標之一，1957年8月31日午夜，英國國旗在此降下，馬來西亞國旗首次升起，象徵著國家脫離英國殖民統治而獨立。",
           "note": "• 途中先逛有冷氣的「中央藝術坊 (Central Market)」避開午後酷熱並順買峇迪蠟染與文創伴手禮，接著沿「生命之河」漫步至獨立廣場。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜獨立廣場", "url": "https://onelink.one/s/7e8fO" }
+          ]
         },
         {
-          "id": "d5-ch7",
+          "id": "d5-ch8",
+          "lat": 3.1488,
+          "lng": 101.6945,
+          "transport": "walk",
+          "time": "15:20",
+          "spotName": "蘇丹阿都沙末大廈",
+          "categoryLabel": "名勝絕景",
+          "routeFromTo": "獨立廣場 → 蘇丹阿都沙末大廈",
+          "scheduleTime": "15:20–16:20 獨立廣場歷史建築巡禮（停留 1 hr）",
+          "seatType": "🚶 歷史街區漫步",
+          "transitMins": 15,
+          "transitCost": 0,
+          "timetableUrl": "https://maps.app.goo.gl/6QV3VdJxV4QWva2TA",
+          "timetableLabel": "查看獨立廣場地圖",
+          "intro": "從獨立廣場可坐擁 95 公尺高旗桿與摩爾式紅磚地標「蘇丹阿都沙末大廈」大鐘樓。",
+          "note": "• 途中先逛有冷氣的「中央藝術坊 (Central Market)」避開午後酷熱並順買峇迪蠟染與文創伴手禮，接著沿「生命之河」漫步至獨立廣場。",
+          "affiliateLinks": [
+            { "text": "instagram｜獨立廣場", "url": "https://www.instagram.com/bsas.kl/" },
+            { "text": "facebook｜獨立廣場", "url": "https://www.facebook.com/bsas.kl/" },
+            { "text": "trip.com｜獨立廣場", "url": "https://afflink.one/s/WY7ff" }
+          ]
+        },
+        {
+          "id": "d5-ch9",
           "lat": 3.1424,
           "lng": 101.7106,
           "transport": "metro",
@@ -1153,12 +1206,12 @@
           "intro": "在武吉免登成功時代廣場內享受 2 小時芳香精油與穴位按摩，舒緩一整天老城步行的雙腿疲勞。",
           "note": "• 🈯【預約提醒】建議提早 10 分鐘抵達報到；按摩結束後步行約 10 分鐘前往友誼肉骨茶享用晚餐。",
           "affiliateLinks": [
-            { "text": "kkday｜吉隆坡按摩體驗", "url": "" },
-            { "text": "klook｜吉隆坡按摩體驗", "url": "" }
+            { "text": "官方網站｜吉隆坡按摩體驗", "url": "https://www.dblue.com.my/" },
+            { "text": "instagram｜吉隆坡按摩體驗", "url": "https://www.instagram.com/dblue.my/" }
           ]
         },
         {
-          "id": "d5-ch8",
+          "id": "d5-ch10",
           "lat": 3.143,
           "lng": 101.7154,
           "transport": "walk",
@@ -1177,10 +1230,13 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】推薦招牌湯肉骨茶與鹹香微辣的乾肉骨茶雙拼，搭配油條、腐竹、金針菇與蒜香油飯。",
           "foodPolicy": "• 依人數點選份量與配料共享，建議備妥馬幣現金。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "instagram｜友誼肉骨茶", "url": "https://www.instagram.com/yuyibakkutteh/" },
+            { "text": "facebook｜友誼肉骨茶", "url": "https://www.facebook.com/yuyibakkutteh/" }
+          ]
         },
         {
-          "id": "d5-ch9",
+          "id": "d5-ch11",
           "lat": 3.133,
           "lng": 101.6863,
           "transport": "drive",
