@@ -4,33 +4,37 @@
    色票：對齊主首頁溫潤奶茶可可系
    ===================================================================== */
 
-/* 【🎨 顏色修改】溫潤奶茶可可色票 */
+/* 【🎨 顏色與圓角設定】溫潤奶茶可可色票（改這裡即可同步調整全頁配色） */
 :root {
-  --bg-cream: #FDFBF7;
-  --bg-card: #FFFFFF;
-  --bg-soft: #F5EFE6;
-  --ink-main: #7A6258;
-  --ink-muted: #9E887E;
-  --border-warm: rgba(196, 169, 158, 0.38);
+  /* 基礎背景與文字 */
+  --bg-cream: #FDFBF7;                       /* 全站暖紙米白底色 */
+  --bg-card: #FFFFFF;                        /* 卡片與工具列純白底色 */
+  --bg-soft: #F5EFE6;                        /* 淺奶茶柔霧底色（標籤、小提醒框、次要按鈕） */
+  --ink-main: #7A6258;                       /* 主內文深可可棕 */
+  --ink-muted: #9E887E;                      /* 次要說明文字淺褐灰 */
+  --border-warm: rgba(196, 169, 158, 0.38);  /* 暖調淡框線 */
 
-  --accent-clay: #C4A99E;
-  --accent-clay-dark: #a6897c;
-  --accent-clay-soft: #F5EFE6;
-  --accent-pink: #E5D1C7;
-  --accent-sage: #7A9A8B;
-  --accent-sage-soft: #E8F0E6;
-  --accent-slate: #6D828C;
-  --accent-slate-soft: #EDF2F4;
-  --accent-amber: #B88B5A;
-  --accent-amber-soft: #F8F0E3;
+  /* 主題強調色與分類標籤色 */
+  --accent-clay: #C4A99E;                    /* 主強調奶茶棕（選中膠囊、主購買按鈕） */
+  --accent-clay-dark: #a6897c;               /* 深奶茶棕（大標題、卡片品名、懸停狀態） */
+  --accent-clay-soft: #F5EFE6;               /* 淺奶茶底色（頂部英文小標） */
+  --accent-pink: #E5D1C7;                    /* 柔霧粉褐（次要按鈕懸停底色） */
+  --accent-sage: #7A9A8B;                    /* 鼠尾草綠（使用情境選中膠囊） */
+  --accent-sage-soft: #E8F0E6;               /* 淺鼠尾草綠（氣候／情境標籤底色） */
+  --accent-slate: #6D828C;                   /* 莫蘭迪藍灰（品項分類標籤文字） */
+  --accent-slate-soft: #EDF2F4;              /* 淺藍灰（品項分類標籤底色） */
+  --accent-amber: #B88B5A;                   /* 暖琥珀棕（實測旅程標籤懸停底色） */
+  --accent-amber-soft: #F8F0E3;              /* 淺琥珀米（實測旅程標籤底色） */
 
-  --radius-lg: 18px;
-  --radius-md: 13px;
-  --radius-pill: 999px;
-  --shadow-soft: 0 6px 20px rgba(196, 169, 158, 0.14);
-  --shadow-hover: 0 12px 26px rgba(166, 137, 124, 0.2);
+  /* 圓角與陰影 */
+  --radius-lg: 18px;                         /* 大區塊圓角（Hero、工具列、卡片、廣告框） */
+  --radius-md: 13px;                         /* 中型元件圓角（篩選摘要、小提醒框、燈箱圖） */
+  --radius-pill: 999px;                      /* 膠囊全圓角（按鈕、標籤、搜尋欄） */
+  --shadow-soft: 0 6px 20px rgba(196, 169, 158, 0.14);   /* 預設柔和卡片陰影 */
+  --shadow-hover: 0 12px 26px rgba(166, 137, 124, 0.2);  /* 滑鼠懸停時的浮起陰影 */
 }
 
+/* 【⚙️ 基礎重置】統一盒模型與全站字體設定 */
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body {
@@ -46,13 +50,14 @@ html, body {
 a { color: inherit; text-decoration: none; }
 button, input, select { font-family: inherit; }
 
-/* === 1. 主容器與 Hero === */
+/* === 1. 主容器與頂部橫幅（Hero） === */
 .picks-container {
-  max-width: 1180px;
+  max-width: 1180px;                         /* 對齊全站頁首最大寬度 */
   margin: 0 auto;
   padding: 24px 22px 64px;
 }
 
+/* 頂部漸層介紹橫幅 */
 .picks-hero {
   background: linear-gradient(135deg, #FFFFFF 0%, #F7F0E8 100%);
   border: 1.5px solid var(--border-warm);
@@ -67,6 +72,7 @@ button, input, select { font-family: inherit; }
   flex-wrap: wrap;
 }
 
+/* 橫幅上方英文小標籤（FLÂNEUR PACKING PICKS） */
 .picks-hero-kicker {
   display: inline-block;
   padding: 3px 10px;
@@ -80,6 +86,7 @@ button, input, select { font-family: inherit; }
   margin-bottom: 8px;
 }
 
+/* 橫幅主標題 */
 .picks-hero-title {
   margin: 0 0 6px;
   font-family: 'Noto Serif TC', serif;
@@ -88,6 +95,7 @@ button, input, select { font-family: inherit; }
   color: var(--accent-clay-dark);
 }
 
+/* 橫幅副標說明文字（讀取 picks.json 的 pageSubtitle） */
 .picks-hero-desc {
   margin: 0;
   font-size: 0.92rem;
@@ -95,6 +103,7 @@ button, input, select { font-family: inherit; }
   max-width: 680px;
 }
 
+/* 橫幅右側收錄件數與更新日期區塊 */
 .picks-hero-meta {
   display: flex;
   flex-direction: column;
@@ -104,6 +113,7 @@ button, input, select { font-family: inherit; }
   color: var(--ink-muted);
 }
 
+/* 已收錄件數狀態膠囊 */
 .picks-status-pill {
   padding: 5px 13px;
   border-radius: var(--radius-pill);
@@ -134,6 +144,7 @@ button, input, select { font-family: inherit; }
   flex-wrap: wrap;
 }
 
+/* 第二排工具列（使用情境 ＋ 搜尋排序）的虛線分隔線 */
 .picks-toolbar-row.secondary {
   padding-top: 12px;
   border-top: 1px dashed var(--border-warm);
@@ -146,6 +157,7 @@ button, input, select { font-family: inherit; }
   flex-wrap: wrap;
 }
 
+/* 分類名稱小標題（品項分類／使用情境） */
 .picks-filter-label {
   font-size: 0.78rem;
   font-weight: 700;
@@ -153,6 +165,7 @@ button, input, select { font-family: inherit; }
   white-space: nowrap;
 }
 
+/* 篩選膠囊按鈕群組 */
 .filter-pill-group {
   display: flex;
   align-items: center;
@@ -181,6 +194,7 @@ button, input, select { font-family: inherit; }
   background: var(--bg-soft);
 }
 
+/* 品項分類選中狀態（奶茶棕） */
 .filter-pill.active {
   background: var(--accent-clay);
   border-color: var(--accent-clay);
@@ -188,6 +202,7 @@ button, input, select { font-family: inherit; }
   box-shadow: 0 3px 10px rgba(196, 169, 158, 0.36);
 }
 
+/* 使用情境選中狀態（鼠尾草綠） */
 .filter-pill.climate.active {
   background: var(--accent-sage);
   border-color: var(--accent-sage);
@@ -195,11 +210,13 @@ button, input, select { font-family: inherit; }
   box-shadow: 0 3px 10px rgba(122, 154, 139, 0.32);
 }
 
+/* 膠囊上的項目數量數字 */
 .pill-count {
   font-size: 0.72rem;
   opacity: 0.82;
 }
 
+/* 關鍵字搜尋框與排序選單區 */
 .picks-search-controls {
   display: flex;
   align-items: center;
@@ -246,6 +263,7 @@ button, input, select { font-family: inherit; }
   opacity: 0.8;
 }
 
+/* 搜尋框右側一鍵清除鈕（✕） */
 .picks-search-clear {
   border: none;
   background: transparent;
@@ -259,6 +277,7 @@ button, input, select { font-family: inherit; }
   color: var(--ink-main);
 }
 
+/* 排序方式下拉選單 */
 .picks-select {
   padding: 7px 12px;
   border-radius: var(--radius-pill);
@@ -277,6 +296,7 @@ button, input, select { font-family: inherit; }
   background: #FFFFFF;
 }
 
+/* 目前篩選條件摘要列（有套用篩選時顯示） */
 .picks-active-summary {
   display: flex;
   align-items: center;
@@ -290,6 +310,7 @@ button, input, select { font-family: inherit; }
   color: var(--ink-muted);
 }
 
+/* 重設所有篩選的連結按鈕 */
 .picks-reset-link {
   border: none;
   background: transparent;
@@ -304,10 +325,11 @@ button, input, select { font-family: inherit; }
 /* === 3. 選物卡片牆 === */
 .picks-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));  /* 桌機版預設三欄排列 */
   gap: 18px;
 }
 
+/* 單張選物卡片 */
 .pick-card {
   background: var(--bg-card);
   border: 1.5px solid var(--border-warm);
@@ -325,15 +347,16 @@ button, input, select { font-family: inherit; }
   border-color: var(--accent-clay);
 }
 
+/* 精選好物卡片外框加強 */
 .pick-card.is-featured {
   border-color: var(--accent-clay);
 }
 
-/* 卡片主圖 / 莫蘭迪預設封面 */
+/* --- 卡片主圖區與各分類莫蘭迪預設封面 --- */
 .pick-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 16 / 10;                     /* 統一封面長寬比避免卡片高度參差 */
   background: var(--bg-soft);
   overflow: hidden;
   border-bottom: 1px solid var(--border-warm);
@@ -344,7 +367,7 @@ button, input, select { font-family: inherit; }
   height: 100%;
   object-fit: cover;
   display: block;
-  cursor: zoom-in;
+  cursor: zoom-in;                           /* 提示點擊可開啟大圖燈箱 */
   transition: transform 0.35s ease;
 }
 
@@ -352,6 +375,7 @@ button, input, select { font-family: inherit; }
   transform: scale(1.03);
 }
 
+/* 尚未上傳商品照片時的預設漸層封面 */
 .pick-media-placeholder {
   width: 100%;
   height: 100%;
@@ -366,12 +390,13 @@ button, input, select { font-family: inherit; }
   text-align: center;
 }
 
-.pick-media-placeholder.cat-net  { background: linear-gradient(135deg, #EEF3F6 0%, #E1EBF0 100%); }
-.pick-media-placeholder.cat-wear { background: linear-gradient(135deg, #F6EFEA 0%, #EBDDD3 100%); }
-.pick-media-placeholder.cat-care { background: linear-gradient(135deg, #EEF5F1 0%, #DFECE5 100%); }
-.pick-media-placeholder.cat-pack { background: linear-gradient(135deg, #F7F1E5 0%, #EFE2CE 100%); }
-.pick-media-placeholder.cat-gear { background: linear-gradient(135deg, #F4EFF4 0%, #E8DFEA 100%); }
-.pick-media-placeholder.cat-life { background: linear-gradient(135deg, #F8EFEF 0%, #ECDADA 100%); }
+/* 各品項分類專屬莫蘭迪漸層色 */
+.pick-media-placeholder.cat-net  { background: linear-gradient(135deg, #EEF3F6 0%, #E1EBF0 100%); } /* 網路通訊：霧藍 */
+.pick-media-placeholder.cat-wear { background: linear-gradient(135deg, #F6EFEA 0%, #EBDDD3 100%); } /* 穿搭保暖：暖杏 */
+.pick-media-placeholder.cat-care { background: linear-gradient(135deg, #EEF5F1 0%, #DFECE5 100%); } /* 保養防護：青綠 */
+.pick-media-placeholder.cat-pack { background: linear-gradient(135deg, #F7F1E5 0%, #EFE2CE 100%); } /* 行李收納：燕麥 */
+.pick-media-placeholder.cat-gear { background: linear-gradient(135deg, #F4EFF4 0%, #E8DFEA 100%); } /* 旅途小物：丁香灰 */
+.pick-media-placeholder.cat-life { background: linear-gradient(135deg, #F8EFEF 0%, #ECDADA 100%); } /* 生活好物：乾燥玫瑰 */
 
 .pick-placeholder-icon {
   font-size: 2.2rem;
@@ -385,6 +410,7 @@ button, input, select { font-family: inherit; }
   opacity: 0.85;
 }
 
+/* 封面左上與右上懸浮徽章列 */
 .pick-badges-overlay {
   position: absolute;
   top: 10px;
@@ -394,9 +420,10 @@ button, input, select { font-family: inherit; }
   align-items: center;
   justify-content: space-between;
   gap: 6px;
-  pointer-events: none;
+  pointer-events: none;                      /* 不阻擋點擊底下的大圖燈箱 */
 }
 
+/* 精選好物徽章 */
 .pick-featured-badge {
   display: inline-flex;
   align-items: center;
@@ -410,6 +437,7 @@ button, input, select { font-family: inherit; }
   box-shadow: 0 3px 10px rgba(122, 98, 88, 0.2);
 }
 
+/* 草稿預覽模式（?preview=1）專屬紅褐徽章 */
 .pick-draft-badge {
   display: inline-flex;
   align-items: center;
@@ -421,6 +449,7 @@ button, input, select { font-family: inherit; }
   font-weight: 700;
 }
 
+/* 右上角參考價位膠囊 */
 .pick-price-pill {
   margin-left: auto;
   padding: 3px 10px;
@@ -432,7 +461,7 @@ button, input, select { font-family: inherit; }
   font-weight: 700;
 }
 
-/* 卡片主體 */
+/* --- 卡片內容主體 --- */
 .pick-body {
   padding: 16px 18px 18px;
   display: flex;
@@ -441,6 +470,7 @@ button, input, select { font-family: inherit; }
   gap: 10px;
 }
 
+/* 分類、氣候情境、實測旅程標籤列 */
 .pick-tags-row {
   display: flex;
   align-items: center;
@@ -458,26 +488,28 @@ button, input, select { font-family: inherit; }
   font-weight: 600;
 }
 
-.pick-tag.cat {
+.pick-tag.cat {                              /* 品項分類標籤 */
   background: var(--accent-slate-soft);
   color: var(--accent-slate);
 }
 
-.pick-tag.climate {
+.pick-tag.climate {                          /* 使用情境／氣候標籤 */
   background: var(--accent-sage-soft);
   color: #4E6D5B;
 }
 
-.pick-tag.trip {
+.pick-tag.trip {                             /* 實測旅程標籤 */
   background: var(--accent-amber-soft);
   color: #8F6434;
 }
 
+/* 可點擊連回遊記的實測旅程標籤懸停效果 */
 a.pick-tag.trip:hover {
   background: var(--accent-amber);
   color: #FFFFFF;
 }
 
+/* 品名、品牌與推薦星等列 */
 .pick-title-row {
   display: flex;
   align-items: flex-start;
@@ -509,6 +541,7 @@ a.pick-tag.trip:hover {
   padding-top: 2px;
 }
 
+/* 實測心得內文（保留 picks.json 內的 \n 換行） */
 .pick-summary {
   margin: 0;
   font-size: 0.87rem;
@@ -517,6 +550,7 @@ a.pick-tag.trip:hover {
   white-space: pre-line;
 }
 
+/* 優惠／使用小提醒虛線框（保留 picks.json 內 tips 的 \n 換行） */
 .pick-tips-box {
   background: var(--bg-soft);
   border: 1px dashed var(--border-warm);
@@ -528,6 +562,7 @@ a.pick-tag.trip:hover {
   white-space: pre-line;
 }
 
+/* 小提醒框標題（維持單行正常排版，不吃額外換行） */
 .pick-tips-title {
   font-weight: 700;
   color: var(--accent-clay-dark);
@@ -536,9 +571,9 @@ a.pick-tag.trip:hover {
   white-space: normal;
 }
 
-/* 底部多平台連結按鈕 */
+/* --- 卡片底部多平台購買連結按鈕 --- */
 .pick-links {
-  margin-top: auto;
+  margin-top: auto;                          /* 自動對齊卡片最底部 */
   padding-top: 10px;
   border-top: 1px solid var(--bg-soft);
   display: flex;
@@ -547,6 +582,7 @@ a.pick-tag.trip:hover {
   flex-wrap: wrap;
 }
 
+/* 主要購買按鈕（第 1 顆連結） */
 .pick-link-btn {
   display: inline-flex;
   align-items: center;
@@ -569,6 +605,7 @@ a.pick-tag.trip:hover {
   transform: translateY(-1px);
 }
 
+/* 次要購買按鈕（第 2 顆以後的備用平台連結） */
 .pick-link-btn.secondary {
   background: var(--bg-soft);
   color: var(--ink-main);
@@ -581,6 +618,7 @@ a.pick-tag.trip:hover {
   color: #FFFFFF;
 }
 
+/* 查無符合項目或載入錯誤時的空狀態提示框 */
 .picks-empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -594,7 +632,7 @@ a.pick-tag.trip:hover {
 
 /* === 4. 合作廠商廣告版位（卡片牆下方 ＋ 莫蘭迪卡片框） === */
 .picks-adslot-wrap {
-  margin: 26px 0 0;
+  margin: 26px 0 0;                          /* 與上方選物卡片牆拉開呼吸間距 */
   background: var(--bg-card);
   border: 1.5px solid var(--border-warm);
   border-radius: var(--radius-lg);
@@ -612,6 +650,7 @@ a.pick-tag.trip:hover {
   margin-bottom: 10px;
 }
 
+/* 多組合作橫幅置中並自動換行，避免超出畫面 */
 .picks-adslot-inner {
   display: flex;
   flex-wrap: wrap;
@@ -622,7 +661,7 @@ a.pick-tag.trip:hover {
   overflow-x: auto;
 }
 
-/* === 5. 頁尾與大圖燈箱 === */
+/* === 5. 頁尾免責說明與大圖燈箱（Lightbox） === */
 .picks-footer-note {
   margin-top: 24px;
   text-align: center;
@@ -631,10 +670,11 @@ a.pick-tag.trip:hover {
   line-height: 1.7;
 }
 
+/* 點擊商品照片後的全螢幕黑底燈箱 */
 .picks-lightbox {
   position: fixed;
   inset: 0;
-  z-index: 2000;
+  z-index: 2000;                             /* 高於頂部導覽列確保完全遮罩 */
   background: rgba(58, 46, 40, 0.82);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
@@ -648,6 +688,7 @@ a.pick-tag.trip:hover {
   display: flex;
 }
 
+/* 燈箱右上角關閉圓鈕 */
 .picks-lightbox-close {
   position: absolute;
   top: 18px;
@@ -691,13 +732,15 @@ a.pick-tag.trip:hover {
   text-align: center;
 }
 
-/* === 6. 平板與手機版 RWD === */
+/* === 6. 平板與手機版響應式排版（RWD） === */
+/* 平板寬度：卡片牆改為兩欄 */
 @media (max-width: 980px) {
   .picks-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
+/* 手機寬度：縮減邊距、搜尋框撐滿、卡片牆改為單欄 */
 @media (max-width: 640px) {
   .picks-container {
     padding: 16px 14px 48px;
