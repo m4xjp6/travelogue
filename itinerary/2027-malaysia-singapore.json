@@ -486,7 +486,9 @@
           "timetableLabel": "查看極樂洞地圖",
           "intro": "怡保近打谷最具代表性的天然石灰岩洞穴寺廟，走進挑高開闊、天然涼爽的鐘乳石洞穴後，穿過洞口豁然開朗，後方藏著一座被陡峭岩壁環抱的靜謐湖景花園，呈現「別有洞天」的強烈對比，且免費開放參觀。",
           "note": "• 開放與天氣：免費入場（可自由添香油錢），目前開放時間為每日 08:00–15:45，建議上午前往避開正午曝曬。\n• 園區遇強降雨會立即暫時閉園，出發前務必先留意天氣。\n• 交通與動線：距離怡保舊街場車程約 15–20 分鐘，搭 Grab 往返最省力；重整後入口已增設坡道、扶手與防滑墊，對長輩相對友善，但洞內偶有滴水仍建議穿防滑好走的鞋。\n• 參觀提醒：屬宗教場所，衣著宜端莊得體；後花園步道幾乎無遮蔭且偶有野生猴子出沒，記得做好防曬補水，並將食物收進包內避免手提塑膠袋。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜極樂洞", "url": "https://linkgo.one/s/JshbH" }
+          ]
         },
         {
           "id": "d2-ch5",
@@ -853,9 +855,10 @@
           "intro": "吉隆坡北郊著名的印度教聖地，天然石灰岩溶洞群以高達 42.7 公尺的金色室建陀（Lord Murugan）神像與 272 階彩虹階梯聞名全球。",
           "note": "• 【週六交通提醒】KL Sentral 往黑風洞的 KTM Komuter 班距偏長（約 30–45 分鐘一班），出發前建議先查時刻表，若候車過久可直接改搭 Grab（約 25–30 分鐘）。\n• 【防猴提醒】階梯沿途獼猴眾多，切勿手提塑膠袋、食物或水瓶。\n• 【服裝規定】嚴禁露膝短褲或短裙（現場租沙龍約 MYR 15）；上午攀登較涼爽。",
           "affiliateLinks": [
-            { "text": "trip.com｜黑風洞半日遊", "url": "" },
-            { "text": "kkday｜黑風洞半日遊", "url": "" },
-            { "text": "klook｜黑風洞半日遊", "url": "" }
+            { "text": "booking.com｜黑風洞接送", "url": "https://onelink.one/s/jzdrX" },
+            { "text": "trip.com｜黑風洞", "url": "https://onelink.one/s/nMPkT" },
+            { "text": "kkday｜黑風洞半日遊（含接送）", "url": "https://linkgo.one/s/TC6jk" },
+            { "text": "klook｜黑風洞半日遊（含接送）", "url": "https://linkgo.one/s/YGLnp" }
           ]
         },
         {
@@ -875,7 +878,10 @@
           "timetableLabel": "查看羅摩衍那洞地圖",
           "intro": "位於黑風洞景區左側的彩繪石灰岩洞窟，洞口矗立醒目的綠色猴神哈奴曼（Hanuman）巨像，洞內以鮮豔燈光與雕像生動演繹印度史詩《羅摩衍那》，拾級而上可見天然鐘乳石形成的林迦神龕。",
           "note": "• 【門票與動線】此洞須另購門票（約 MYR 5，以馬幣現金為主）。\n• 洞內階梯略陡且地面偶有潮濕，上下請留意腳步防滑。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜羅摩衍那洞", "url": "https://afflink.one/s/8ljsB" },
+            { "text": "klook｜羅摩衍那洞半日遊（含接送）", "url": "https://linkgo.one/s/YGLnp" }
+          ]
         },
         {
           "id": "d4-ch3",
@@ -917,9 +923,11 @@
           "intro": "創立於 1885 年的全球最大錫鑞工藝品牌總部，提供免費導覽並可參加「錫碗敲擊工作坊」親手敲製刻字錫碗。",
           "note": "• 🈯【導覽與工坊節奏】免費導覽約 30–40 分鐘，先完成導覽剛好銜接 14:30 預約場次的錫碗敲擊 DIY（約 30 分鐘）；成品連同圍裙與證書皆可帶回紀念。\n• 全年無休 09:00–17:00。",
           "affiliateLinks": [
-            { "text": "官方網站｜皇家雪蘭莪遊客中心", "url": "https://visitorcentre.royalselangor.com/" },
-            { "text": "kkday｜皇家雪蘭莪錫鑞體驗", "url": "" },
-            { "text": "klook｜皇家雪蘭莪錫鑞體驗", "url": "" }
+            { "text": "官方網站｜皇家雪蘭莪訪客中心", "url": "https://visitorcentre.royalselangor.com/" },
+            { "text": "trip.com｜皇家雪蘭莪訪客中心", "url": "https://onelink.one/s/mAqvl" },
+            { "text": "kkday｜皇家雪蘭莪錫鑞館-錫器敲打體驗", "url": "https://afflink.one/s/Vozdr" },
+            { "text": "klook｜皇家雪蘭莪錫鑞館-錫器敲打體驗", "url": "https://afflink.one/s/YE551" },
+            { "text": "klook｜皇家雪蘭莪錫鑞館-錫器製作體驗", "url": "https://afflink.one/s/CR3Jc" }
           ]
         },
         {
@@ -941,9 +949,10 @@
           "note": "• 16:10–18:10 涵蓋午後晴空與柔和斜陽時段。\n• 若購買含 Sky Box 玻璃屋套票，上樓後請先抽號碼牌排隊拍照。",
           "affiliateLinks": [
             { "text": "官方網站｜吉隆坡塔 KL Tower", "url": "https://kltower.com.my/" },
-            { "text": "trip.com｜吉隆坡塔觀景台門票", "url": "" },
-            { "text": "kkday｜吉隆坡塔觀景台門票", "url": "" },
-            { "text": "klook｜吉隆坡塔觀景台門票", "url": "" }
+            { "text": "booking.com｜吉隆坡塔", "url": "https://linkgo.one/s/bwIE8" },
+            { "text": "trip.com｜吉隆坡塔", "url": "https://onelink.one/s/wFoSC" },
+            { "text": "kkday｜吉隆坡塔", "url": "https://linkgo.one/s/OIb4U" },
+            { "text": "klook｜吉隆坡塔", "url": "https://linkgo.one/s/dnfNb" }
           ]
         },
         {
@@ -967,9 +976,10 @@
           "foodReview": "【AI 美味預覽】以中式宮廷御膳位上套餐呈現，搭配現場古風樂舞與互動橋段，儀式感十足。",
           "foodPolicy": "• 全預約制並依場次統一開席，如有飲食禁忌或素食需求請於預約時提前備註。",
           "affiliateLinks": [
-            { "text": "trip.com｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "" },
-            { "text": "kkday｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "" },
-            { "text": "klook｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "" }
+            { "text": "官方網站｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://reurl.cc/OzbgOR" },
+            { "text": "instagram｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://www.instagram.com/my.xuyan/" },
+            { "text": "trip.com｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://linkgo.one/s/5Cw1g" },
+            { "text": "klook｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://onelink.one/s/IVG8M" }
           ]
         },
         {
