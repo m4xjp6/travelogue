@@ -1980,7 +1980,12 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點 Set A 招牌咖椰牛油吐司套餐，趁熱沾著淋上黑醬油與白胡椒粉的半熟蛋液一起入口，鹹甜交織再配上一杯香濃拉茶（Teh）或南洋咖啡最道地。",
           "foodPolicy": "• 櫃檯點餐先結帳、叫號或取餐入座，免收 10% 服務費；支援刷卡、感應支付與現金。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜亞坤咖椰吐司", "url": "https://yakun.com/" },
+            { "text": "agoda｜亞坤咖椰吐司", "url": "https://onelink.one/s/Y7Cfh" },
+            { "text": "trip.com｜亞坤咖椰吐司", "url": "https://afflink.one/s/saHkD" },
+            { "text": "klook｜亞坤咖椰吐司", "url": "https://afflink.one/s/s8Mby" }
+          ]
         },
         {
           "id": "d9-ch4",
@@ -1988,10 +1993,32 @@
           "lng": 103.8636,
           "transport": "metro",
           "time": "13:30",
+          "spotName": "《吉卜力工作室物語》沉浸式互動展",
+          "categoryLabel": "",
+          "routeFromTo": "新達城（寶門廊站 Promenade DT15）→ 海灣舫站 (Bayfront DT16) → 濱海灣花園",
+          "scheduleTime": "13:10 搭地鐵出發 → 13:30–16:30 《吉卜力工作室物語》沉浸式互動展（停留約 2 hr）",
+          "seatType": "🚇 地鐵濱海市區線（寶門廊 DT15 → 海灣舫 DT16，1 站）+ 步行",
+          "transitMins": 20,
+          "transitCost": 40,
+          "timetableUrl": "https://storyofstudioghibli.com/zh/",
+          "timetableLabel": "《吉卜力工作室物語》沉浸式互動展官網",
+          "intro": "走進吉卜力工作室的沉浸式展覽，感受大自然、想像力與故事交織的奇幻世界。探索佔地 3,000 平方公尺的吉卜力世界，其中包含12個迷人場景，例如：遇見《神隱少女》中高達八公尺的湯屋。踏入《龍貓》的雨中世界，龍貓就在你身旁，貓巴士彷彿近在咫尺等。",
+          "note": "• 【動線建議】午後最炎熱時段先參觀室內冷室（館內空調偏涼建議帶薄外套）。\n• 兩大冷室每月各有 1 天例行維護休館日，出發前請上官網確認當日開放狀況。",
+          "affiliateLinks": [
+            { "text": "官方網站｜吉卜力工作室物語", "url": "https://storyofstudioghibli.com/zh/" },
+            { "text": "klook｜吉卜力工作室物語", "url": "https://onelink.one/s/4BDrd" }
+          ]
+        },
+        {
+          "id": "d9-ch5",
+          "lat": 1.2816,
+          "lng": 103.8636,
+          "transport": "metro",
+          "time": "16:30",
           "spotName": "濱海灣花園 (Gardens by the Bay)",
           "categoryLabel": "名勝絕景",
           "routeFromTo": "新達城（寶門廊站 Promenade DT15）→ 海灣舫站 (Bayfront DT16) → 濱海灣花園",
-          "scheduleTime": "13:10 搭地鐵出發 → 13:30–20:10 漫遊花穹、雲霧林冷室、OCBC 空中步道與 19:45 超級樹燈光秀（停留約 6.5 hr）",
+          "scheduleTime": "16:30–20:10 漫遊花穹、雲霧林冷室、OCBC 空中步道與 19:45 超級樹燈光秀（停留約 4.5 hr）",
           "seatType": "🚇 地鐵濱海市區線（寶門廊 DT15 → 海灣舫 DT16，1 站）+ 步行",
           "transitMins": 20,
           "transitCost": 40,
@@ -2001,12 +2028,15 @@
           "note": "• 【動線建議】午後最炎熱時段先參觀室內冷室「雲霧林」與「花穹」（館內空調偏涼建議帶薄外套），約 17:30 後再走戶外 OCBC 空中步道欣賞黃昏，最後留在擎天樹叢觀賞每日 19:45 / 20:45《花園狂想曲 (Garden Rhapsody)》免費燈光音樂秀。\n• 晚餐可於園區內美食區（如 Satay by the Bay 沙嗲灣、Shake Shack）或步行連通至濱海灣金沙商場美食街解決。\n• 兩大冷室每月各有 1 天例行維護休館日，出發前請上官網確認當日開放狀況。",
           "affiliateLinks": [
             { "text": "官方網站｜濱海灣花園", "url": "https://www.gardensbythebay.com.sg/" },
-            { "text": "kkday｜濱海灣花園門票", "url": "" },
-            { "text": "klook｜濱海灣花園門票", "url": "" }
+            { "text": "agoda｜濱海灣花園", "url": "https://onelink.one/s/0qoRX" },
+            { "text": "booking.com｜濱海灣花園", "url": "https://linkgo.one/s/UFhMr" },
+            { "text": "trip.com｜濱海灣花園", "url": "https://linkgo.one/s/h60DE" },
+            { "text": "kkday｜濱海灣花園", "url": "https://onelink.one/s/0hOhb" },
+            { "text": "klook｜濱海灣花園", "url": "https://afflink.one/s/BL3Dw" }
           ]
         },
         {
-          "id": "d9-ch5",
+          "id": "d9-ch6",
           "lat": 1.3018,
           "lng": 103.8576,
           "transport": "metro",
@@ -2059,7 +2089,9 @@
           "timetableLabel": "查看魚尾獅公園地圖",
           "intro": "新加坡最具代表性的國家地標，8.6 公尺高的魚尾獅朝濱海灣噴水，與對岸金沙酒店及藝術科學博物館隔水相望，清晨光線柔和且人潮較少。",
           "note": "• 公園 24 小時免費開放；早上 09:30 前光線較不刺眼，可避開午後逆光與團客尖峰。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜魚尾獅公園", "url": "https://afflink.one/s/rW31e" }
+          ]
         },
         {
           "id": "d10-ch2",
@@ -2078,7 +2110,9 @@
           "timetableLabel": "查看安德遜橋地圖",
           "intro": "落成於 1910 年的新古典主義風格鋼骨拱橋，橫跨新加坡河口並緊鄰浮爾頓酒店（The Fullerton Hotel），現已改為人行徒步橋，典雅的白色橋拱與紅磚橋柱極具歐風韻味。",
           "note": "• 過橋後可順道遠眺維多利亞劇院與亞洲文明博物館，接著往西南方步行或搭車前往牛車水史密斯街。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜安德遜橋", "url": "https://linkgo.one/s/06KnK" }
+          ]
         },
         {
           "id": "d10-ch3",
@@ -2119,7 +2153,9 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點滑嫩雞腿飯配特製薑蓉與酸辣辣椒醬，推薦順手買杯老伴豆花或甘蔗汁加檸檬（Sugarcane with Lemon）解暑；同場還有金華魚片米粉與真真粥品也很受歡迎。",
           "foodPolicy": "• 熟食中心多數攤檔以新加坡幣現金為主（部分支援 PayNow / 刷卡），免收服務費與消費稅。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "trip.com｜天天海南雞飯", "url": "https://linkgo.one/s/QuisR" }
+          ]
         },
         {
           "id": "d10-ch5",
@@ -2140,8 +2176,12 @@
           "note": "• 【交通優化提醒】因傍晚尚須返回市區搭新加坡河遊船，強烈建議自麥士威直接叫 Grab 前往（約 30–35 分，車資約 SGD 24–28），可比地鐵轉接駁車省下逾半小時。\n• 開放時間 08:30–18:00（最後入園 17:00）；入園後建議下載 Mandai App 查看「Splash Safari 海獅秀」等下午表演時刻並預約免費座位。\n• 園區全為戶外熱帶雨林，請備妥防蚊液、遮陽傘／輕便雨衣與充足飲水。",
           "affiliateLinks": [
             { "text": "官方網站｜新加坡動物園", "url": "https://www.mandai.com/en/singapore-zoo.html" },
-            { "text": "kkday｜新加坡動物園門票", "url": "" },
-            { "text": "klook｜新加坡動物園門票", "url": "" }
+            { "text": "instagram｜新加坡動物園門票", "url": "https://www.instagram.com/mandaiwildlifereserve" },
+            { "text": "facebook｜新加坡動物園門票", "url": "https://www.facebook.com/MandaiWildlifeReserve/" },
+            { "text": "agoda｜新加坡動物園門票", "url": "https://linkgo.one/s/k5jGQ" },
+            { "text": "trip.com｜新加坡動物園門票", "url": "https://onelink.one/s/dfTU3" },
+            { "text": "kkday｜新加坡動物園門票", "url": "https://onelink.one/s/7pPr3" },
+            { "text": "klook｜新加坡動物園門票", "url": "https://linkgo.one/s/HtSfr" }
           ]
         },
         {
@@ -2164,7 +2204,12 @@
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點招牌排骨肉骨茶（Pork Ribs Soup）搭配油條沾湯、滷扣肉／滷豬腳與蒜蓉青菜，白胡椒湯頭溫潤辛香且可免費無限續湯。",
           "foodPolicy": "• 帳單另加 10% 服務費與 9% GST 消費稅（++），支援刷卡與電子支付；用餐尖峰期現場掃碼抽號候位。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜松發肉骨茶", "url": "https://songfa.com.sg/" },
+            { "text": "instagram｜松發肉骨茶", "url": "https://www.instagram.com/songfabkt/" },
+            { "text": "facebook｜松發肉骨茶", "url": "https://www.facebook.com/songfabkt/?locale=zh_TW" },
+            { "text": "trip.co,｜松發肉骨茶", "url": "https://linkgo.one/s/abS7Y" },
+          ]
         },
         {
           "id": "d10-ch7",
@@ -2185,8 +2230,11 @@
           "note": "• 【末班與時間提醒】新加坡河遊船最後一班通常為 21:00（售票／換票櫃檯約 20:30 截止，依官網當日為準），若搭 20:00 班次更有機會從水面遠眺金沙水舞光影秀（週五 20:00 / 21:00）。\n• 船上提供英文語音導覽；推薦搶坐船尾露天座位，拍照視野最開闊無遮擋。\n• 【體力備案】若萬態動物園結束後覺得拉車太累，也可彈性改至 Day 08 晚餐後或 Day 09 晚間搭乘。",
           "affiliateLinks": [
             { "text": "官方網站｜新加坡河觀光遊船", "url": "https://www.rivercruise.com.sg/" },
-            { "text": "kkday｜新加坡河觀光遊船", "url": "" },
-            { "text": "klook｜新加坡河觀光遊船", "url": "" }
+            { "text": "agoda｜新加坡河觀光遊船", "url": "https://onelink.one/s/EJXD7" },
+            { "text": "booking.com｜新加坡河觀光遊船", "url": "https://linkgo.one/s/puNtv" },
+            { "text": "trip.com｜新加坡河觀光遊船", "url": "https://onelink.one/s/JkrEg" },
+            { "text": "kkday｜新加坡河觀光遊船", "url": "https://onelink.one/s/MFAjz" },
+            { "text": "klook｜新加坡河觀光遊船", "url": "https://linkgo.one/s/neaND" }
           ]
         },
         {
