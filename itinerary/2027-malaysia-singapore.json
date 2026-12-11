@@ -204,7 +204,7 @@
     { "_status": "已訂購・完成付款", "category": "其他", "day": "行前", "title": "新馬跨國網卡吃到飽（11天）", "amount": 656 },
     { "_status": "已訂購・完成付款", "category": "交通", "day": "Day 01", "title": "亞洲航空 AK171 高雄 (KHH) → 吉隆坡 (KUL)（含 20kg 行李）", "amount": 4138 },
     { "_status": "已訂購・完成付款", "category": "住宿", "day": "Day 08–11", "title": "新加坡悅樂武吉士酒店（3晚・官網 + AGODA）", "amount": 8201 },
-    { "_status": "已訂購・完成付款", "category": "交通", "day": "Day 11", "title": "中華航空 CI758 新加坡樟宜 (SIN) → 高雄 (KHH)"（含 23kg 行李）", "amount": 10764 },
+    { "_status": "已訂購・完成付款", "category": "交通", "day": "Day 11", "title": "中華航空 CI758 新加坡樟宜 (SIN) → 高雄 (KHH)（含 23kg 行李）", "amount": 10764 },
     { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 01–02", "title": "吉隆坡艾美酒店（1晚・AGODA）", "amount": 3841 },
     { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 02–03", "title": "怡保薩朗柏羅傳承飯店（1晚・Booking）", "amount": 1500 },
     { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 03–06", "title": "吉隆坡雅樂軒飯店（3晚・AGODA）", "amount": 7500 },
