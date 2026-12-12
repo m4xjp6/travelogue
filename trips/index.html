@@ -7,7 +7,7 @@
     <title>°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° 旅行手帳書櫃</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧳</text></svg>">
 
-    <!-- 【⚙️ 功能設定】全站共用聯盟行銷與頁首記憶腳本 -->
+    <!-- 【⚙️ 功能設定】全站共用聯盟行銷、頁首記憶與書櫃主腳本 -->
     <script src="../assets/affiliate.js"></script>
     <script src="../assets/site-header.js?v=20261203" defer></script>
     <script src="./trips.js?v=20261205" defer></script>
@@ -17,10 +17,65 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../assets/site-header.css?v=20261204">
     <link rel="stylesheet" href="./trips.css?v=20261204">
+
+    <style>
+        /* =====================================================================
+           【🎨 區塊 A｜歸檔風景「手機版單列橫向滑動」覆寫樣式】
+           ---------------------------------------------------------------------
+           1. 放在 trips.css 之後，專門讓手機版（寬度 ≤ 768px）的洲別與國家分頁
+              維持「單列橫滑」，不再折成兩列佔用版面。
+           2. 刻意不強制覆寫 display，避免干擾 trips.js 隱藏 #country-filters 的邏輯。
+           3. 若未來將這段樣式直接整併回 trips/trips.css，這裡整段 style 區塊可直接移除。
+           ===================================================================== */
+        @media (max-width: 768px) {
+            #tab-completed .filter-section {
+                position: relative;
+            }
+
+            /* 右側微漸層淡出提示：暗示使用者還可以往右滑動，不擋點擊 */
+            #tab-completed .filter-section::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                right: 0;
+                bottom: 0;
+                width: 28px;
+                pointer-events: none;
+                background: linear-gradient(to right, rgba(253, 251, 247, 0), var(--bg-color, #FDFBF7) 88%);
+            }
+
+            #continent-filters,
+            #country-filters {
+                flex-wrap: nowrap !important;
+                justify-content: flex-start !important; /* 手機橫滑必靠左，避免最左側「全部」被切出螢幕 */
+                align-items: center;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                gap: 8px;
+                padding: 4px 28px 6px 2px;
+                scrollbar-width: none;    /* Firefox 隱藏捲軸 */
+                -ms-overflow-style: none; /* 舊版 Edge 隱藏捲軸 */
+            }
+
+            #continent-filters::-webkit-scrollbar,
+            #country-filters::-webkit-scrollbar {
+                display: none;            /* Chrome / Safari 隱藏捲軸 */
+            }
+
+            #continent-filters .filter-btn,
+            #country-filters .country-btn {
+                flex: 0 0 auto;           /* 防止膠囊被壓扁或換行 */
+                white-space: nowrap;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- === 全站共用頂部導覽列（✈ 首頁與品牌標題統一回到根目錄「紙上環遊」） === -->
+    <!-- =======================================================================
+         【🧭 區塊 B｜全站共用頂部導覽列】
+         ✈ 首頁與品牌標題統一回到根目錄「紙上環遊」；三個 button 由 trips.js 控制切換
+         ======================================================================= -->
     <header class="fl-site-header">
         <div class="fl-header-inner">
             <div class="fl-brand-group">
@@ -47,7 +102,11 @@
     </header>
 
     <main class="fl-page-main">
-        <!-- === 分頁 1：未來旅程（預設視角） === -->
+        <!-- ===================================================================
+             【✈️ 區塊 C｜分頁 1：未來旅程（預設視角）】
+             下方預設文字已與 itinerary/2027-malaysia-singapore.json 同步，
+             避免頁面載入瞬間閃跳舊文案；實際資料載入後仍由 trips.js 動態更新。
+             =================================================================== -->
         <section class="tab-view-panel active" id="tab-upcoming">
             <div class="section-header-bar">
                 <h2 class="section-title">✈️ 未來旅程・期待倒數</h2>
@@ -62,12 +121,12 @@
                     <div class="upcoming-illustration weather-sunny" id="up-weather-stage">
                         <div class="illustration-badges">
                             <span class="upcoming-status-badge" id="up-status-badge">籌備倒數中</span>
-                            <span class="live-weather-pill" id="live-weather-pill" title="點擊切換天氣預覽">🌤️ 當地天氣連線中…</span>
+                            <span class="live-weather-pill" id="live-weather-pill" role="button" tabindex="0" title="點擊切換天氣預覽">🌤️ 當地天氣連線中…</span>
                         </div>
-                        <div class="weather-particles" id="weather-particles"></div>
+                        <div class="weather-particles" id="weather-particles" aria-hidden="true"></div>
 
-                        <!-- 繪本風動態天氣 SVG -->
-                        <svg viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- 繪本風動態天氣 SVG（純裝飾，加入 aria-hidden 避免螢幕報讀器干擾） -->
+                        <svg viewBox="0 0 600 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                             <g id="svg-sun-group" class="svg-sun-anim">
                                 <circle cx="95" cy="52" r="26" fill="#F3D999" opacity="0.35"/>
                                 <circle cx="95" cy="52" r="20" fill="#F3D999" opacity="0.95"/>
@@ -121,7 +180,7 @@
                             <span class="up-tag members" id="up-member-tag">春季漫旅・11天10夜</span>
                         </div>
                         <h3 class="upcoming-title" id="up-title">南洋雙星春季漫旅</h3>
-                        <p class="upcoming-subtitle" id="up-date-text">2027.04.07 (三) — 2027.04.17 (六) ・ 吉隆坡敘宴、又見馬六甲、星耀樟宜</p>
+                        <p class="upcoming-subtitle" id="up-date-text">2027.04.07 (三) — 2027.04.17 (六) ・ 怡保舊街場、又見馬六甲、星耀樟宜</p>
 
                         <div class="countdown-boxes">
                             <div class="cd-box highlight"><span class="cd-num" id="cd-days">00</span><span class="cd-label">天</span></div>
@@ -136,11 +195,12 @@
                 <div class="memo-card">
                     <div class="memo-card-header">
                         <span class="memo-badge">🧳 行前錦囊</span>
-                        <span class="memo-vehicle" id="up-vehicle-tag">ETS 電動列車・跨國包車慢旅</span>
+                        <span class="memo-vehicle" id="up-vehicle-tag">ETS電動列車・跨國包車慢旅</span>
                     </div>
                     <div class="memo-list" id="up-memo-list">
-                        • <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內線上申報）。<br>
-                        • <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、濱海灣花園與星耀樟宜。
+                        • <strong>入境必辦：</strong>馬來西亞 MDAC 與新加坡 SG Arrival Card（均須於抵達前 3 天內免費線上申報）。<br>
+                        • <strong>重點體驗：</strong>怡保舊街場白咖啡與壁畫、皇家雪蘭莪錫碗工坊、又見馬六甲劇場、吉卜力特展、濱海灣花園與星耀樟宜。<br>
+                        • <strong>建議現金（每人）：</strong>馬幣 MYR 500–1,000（近一季賣出均價約 8.5）／新幣 SGD 100–300（約 25.6）。
                     </div>
                 </div>
 
@@ -150,7 +210,10 @@
             </div>
         </section>
 
-        <!-- === 分頁 2：旅途連載 === -->
+        <!-- ===================================================================
+             【🚃 區塊 D｜分頁 2：旅途連載】
+             當系統日期落在任一旅程的 startDate～endDate 之間，trips.js 會自動切為實戰模式
+             =================================================================== -->
         <section class="tab-view-panel" id="tab-ongoing">
             <div class="section-header-bar">
                 <h2 class="section-title">🚃 旅途連載・即時手帳</h2>
@@ -170,14 +233,25 @@
             </div>
         </section>
 
-        <!-- === 分頁 3：歸檔風景（依 ../data/*.json 的 isDraft 控制顯示） === -->
+        <!-- ===================================================================
+             【🎞️ 區塊 E｜分頁 3：歸檔風景（依 ../data/*.json 的 isDraft 控制顯示）】
+             -------------------------------------------------------------------
+             ★ 未來新增國家按鈕：
+               在 #country-filters 內複製一行 button 標籤，修改 data-continent 與 data-country。
+             ★ 未來新增歸檔旅程卡片：
+               在 #cards-grid 內複製一整組 trip-card 連結區塊，修改：
+               1. href="../journal/?trip=你的tripId" 與 data-trip-id="你的tripId"
+               2. data-continent（須與洲別按鈕一致）、data-country（多國用逗號分隔）
+               3. data-start / data-end（格式 YYYY-MM-DD）
+               4. data-r2-src 封面照路徑與下方「天數／重點／季節」三列表格
+             =================================================================== -->
         <section class="tab-view-panel" id="tab-completed">
             <div class="section-header-bar">
                 <h2 class="section-title">🎞️ 歸檔風景・珍藏回憶</h2>
             </div>
 
             <div class="filter-section">
-                <div class="filter-row" id="continent-filters">
+                <div class="filter-row" id="continent-filters" role="group" aria-label="依洲別篩選">
                     <button type="button" class="filter-btn active" data-continent="ALL">全部</button>
                     <button type="button" class="filter-btn" data-continent="亞洲">亞洲</button>
                     <button type="button" class="filter-btn" data-continent="歐洲">歐洲</button>
@@ -187,7 +261,7 @@
                     <button type="button" class="filter-btn" data-continent="大洋洲">大洋洲</button>
                     <button type="button" class="filter-btn" data-continent="南極洲">南極洲</button>
                 </div>
-                <div class="filter-row" id="country-filters">
+                <div class="filter-row" id="country-filters" role="group" aria-label="依國家篩選">
                     <button type="button" class="country-btn" data-continent="亞洲" data-country="台灣">台灣</button>
                     <button type="button" class="country-btn" data-continent="亞洲" data-country="日本">日本</button>
                     <button type="button" class="country-btn" data-continent="亞洲" data-country="韓國">韓國</button>
@@ -202,21 +276,21 @@
                 <strong>📚 總覽：</strong>點擊上方洲別可展開國家篩選，點選卡片即可開啟互動地圖手帳。
             </div>
 
-            <!-- 【✏️ 文字修改】歸檔旅程卡片（封面照存於 Cloudflare R2 各旅程 cover/） -->
+            <!-- 【✏️ 旅程卡片清單】封面照存於 Cloudflare R2 各旅程 cover/（三欄表格統一為：天數 / 重點 / 季節） -->
             <div class="grid-container" id="cards-grid">
                 <a href="../journal/?trip=2027-malaysia-singapore" class="trip-card"
                    data-trip-id="2027-malaysia-singapore" data-continent="亞洲" data-country="馬來西亞,新加坡"
                    data-start="2027-04-07" data-end="2027-04-17">
                     <div class="cover-collage">
-                        <div><img data-r2-src="2027-malaysia-singapore/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
-                        <div><img data-r2-src="2027-malaysia-singapore/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
-                        <div><img data-r2-src="2027-malaysia-singapore/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                        <div><img data-r2-src="2027-malaysia-singapore/cover/cover-1.png" alt="南洋雙星春季漫旅封面照 1" loading="lazy" onerror="this.parentElement.textContent='封面照 1'"></div>
+                        <div><img data-r2-src="2027-malaysia-singapore/cover/cover-2.png" alt="南洋雙星春季漫旅封面照 2" loading="lazy" onerror="this.parentElement.textContent='封面照 2'"></div>
+                        <div><img data-r2-src="2027-malaysia-singapore/cover/cover-3.png" alt="南洋雙星春季漫旅封面照 3" loading="lazy" onerror="this.parentElement.textContent='封面照 3'"></div>
                     </div>
                     <div class="card-content">
                         <h3>南洋雙星春季漫旅</h3>
                         <table>
-                            <tr><th>日期</th><td>2027/04/07 — 04/17 (11天10夜)</td></tr>
-                            <tr><th>重點</th><td>吉隆坡敘宴、又見馬六甲、星耀樟宜</td></tr>
+                            <tr><th>天數</th><td>11 天 10 夜</td></tr>
+                            <tr><th>重點</th><td>怡保舊街場、又見馬六甲、星耀樟宜</td></tr>
                             <tr><th>季節</th><td>2027 春季</td></tr>
                         </table>
                     </div>
@@ -226,9 +300,9 @@
                    data-trip-id="2026-tw-yilan" data-continent="亞洲" data-country="台灣"
                    data-start="2026-09-25" data-end="2026-09-28">
                     <div class="cover-collage">
-                        <div><img data-r2-src="2026-tw-yilan/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
-                        <div><img data-r2-src="2026-tw-yilan/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
-                        <div><img data-r2-src="2026-tw-yilan/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                        <div><img data-r2-src="2026-tw-yilan/cover/cover-1.png" alt="台灣宜蘭秋季漫旅封面照 1" loading="lazy" onerror="this.parentElement.textContent='封面照 1'"></div>
+                        <div><img data-r2-src="2026-tw-yilan/cover/cover-2.png" alt="台灣宜蘭秋季漫旅封面照 2" loading="lazy" onerror="this.parentElement.textContent='封面照 2'"></div>
+                        <div><img data-r2-src="2026-tw-yilan/cover/cover-3.png" alt="台灣宜蘭秋季漫旅封面照 3" loading="lazy" onerror="this.parentElement.textContent='封面照 3'"></div>
                     </div>
                     <div class="card-content">
                         <h3>台灣宜蘭秋季漫旅</h3>
@@ -244,9 +318,9 @@
                    data-trip-id="2026-jp-tohoku" data-continent="亞洲" data-country="日本"
                    data-start="2026-01-09" data-end="2026-01-17">
                     <div class="cover-collage">
-                        <div><img data-r2-src="2026-jp-tohoku/cover/cover-1.png" alt="封面照 1" loading="lazy" onerror="this.parentElement.innerHTML='封面照 1'"></div>
-                        <div><img data-r2-src="2026-jp-tohoku/cover/cover-2.png" alt="封面照 2" loading="lazy" onerror="this.parentElement.innerHTML='封面照 2'"></div>
-                        <div><img data-r2-src="2026-jp-tohoku/cover/cover-3.png" alt="封面照 3" loading="lazy" onerror="this.parentElement.innerHTML='封面照 3'"></div>
+                        <div><img data-r2-src="2026-jp-tohoku/cover/cover-1.png" alt="日本東北冬季漫旅封面照 1" loading="lazy" onerror="this.parentElement.textContent='封面照 1'"></div>
+                        <div><img data-r2-src="2026-jp-tohoku/cover/cover-2.png" alt="日本東北冬季漫旅封面照 2" loading="lazy" onerror="this.parentElement.textContent='封面照 2'"></div>
+                        <div><img data-r2-src="2026-jp-tohoku/cover/cover-3.png" alt="日本東北冬季漫旅封面照 3" loading="lazy" onerror="this.parentElement.textContent='封面照 3'"></div>
                     </div>
                     <div class="card-content">
                         <h3>日本東北冬季漫旅</h3>
@@ -260,10 +334,40 @@
             </div>
 
             <div id="empty-state" class="status-empty-box" style="display:none;">
-                ✨ 這個地區的手帳正在醞釀中，敬請期待下一段旅程！
+                <div class="empty-icon">🗺️</div>
+                <div class="empty-title">這個地區的手帳正在醞釀中</div>
+                <p class="empty-desc">敬請期待下一段足跡，或先點選「全部」瀏覽已歸檔的風景。</p>
             </div>
         </section>
     </main>
+
+    <!-- =======================================================================
+         【📱 區塊 F｜手機版篩選膠囊自動置中微互動】
+         點擊洲別／國家膠囊時自動滑動至視窗中央，與 trips.js 完全相容不衝突
+         ======================================================================= -->
+    <script>
+        (function () {
+            document.querySelectorAll('#continent-filters, #country-filters').forEach(function (row) {
+                row.addEventListener('click', function (e) {
+                    var btn = e.target.closest('button');
+                    if (btn && window.innerWidth <= 768) {
+                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                });
+            });
+
+            // 讓天氣預覽膠囊也支援鍵盤 Enter / Space 觸發點擊
+            var weatherPill = document.getElementById('live-weather-pill');
+            if (weatherPill) {
+                weatherPill.addEventListener('keydown', function (e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        weatherPill.click();
+                    }
+                });
+            }
+        })();
+    </script>
 
 </body>
 </html>
