@@ -80,14 +80,38 @@
       "address": "2, Jalan Stesen Sentral, Kuala Lumpur Sentral, 50470 Kuala Lumpur",
       "estNightCost": 3841,
       "affiliateLinks": [
-        { "text": "官方網站｜吉隆坡艾美酒店", "url": "https://www.marriott.com/en-us/hotels/kulmd-le-meridien-kuala-lumpur/overview/" },
-        { "text": "agoda｜吉隆坡艾美酒店", "url": "https://onelink.one/s/FFbKF" },
-        { "text": "booking.com｜吉隆坡艾美酒店", "url": "https://afflink.one/s/myKjg" },
-        { "text": "trip.com｜吉隆坡艾美酒店", "url": "https://linkgo.one/s/M6UHY" },
-        { "text": "Hotels.com｜吉隆坡艾美酒店", "url": "https://afflink.one/s/z9yKp" },
-        { "text": "Expedia｜吉隆坡艾美酒店", "url": "https://onelink.one/s/p6oFw" },
-        { "text": "ezTravel｜吉隆坡艾美酒店", "url": "https://hotel.eztravel.com.tw/detail-kualalumpur-315-994108/le-mridien-kuala-lumpur/" },
-        { "text": "kkday｜吉隆坡艾美酒店", "url": "https://linkgo.one/s/fRLxX" }
+        {
+          "text": "官方網站｜吉隆坡艾美酒店",
+          "url": "https://www.marriott.com/en-us/hotels/kulmd-le-meridien-kuala-lumpur/overview/"
+        },
+        {
+          "text": "agoda｜吉隆坡艾美酒店",
+          "url": "https://onelink.one/s/FFbKF"
+        },
+        {
+          "text": "booking.com｜吉隆坡艾美酒店",
+          "url": "https://afflink.one/s/myKjg"
+        },
+        {
+          "text": "trip.com｜吉隆坡艾美酒店",
+          "url": "https://linkgo.one/s/M6UHY"
+        },
+        {
+          "text": "Hotels.com｜吉隆坡艾美酒店",
+          "url": "https://afflink.one/s/z9yKp"
+        },
+        {
+          "text": "Expedia｜吉隆坡艾美酒店",
+          "url": "https://onelink.one/s/p6oFw"
+        },
+        {
+          "text": "ezTravel｜吉隆坡艾美酒店",
+          "url": "https://hotel.eztravel.com.tw/detail-kualalumpur-315-994108/le-mridien-kuala-lumpur/"
+        },
+        {
+          "text": "kkday｜吉隆坡艾美酒店",
+          "url": "https://linkgo.one/s/fRLxX"
+        }
       ]
     },
     {
@@ -101,15 +125,42 @@
       "address": "16, Jalan Sultan Iskandar, 30000 Ipoh, Perak",
       "estNightCost": 1500,
       "affiliateLinks": [
-        { "text": "官方網站｜薩朗柏羅傳承飯店", "url": "https://sarangpaloh.com/" },
-        { "text": "agoda｜薩朗柏羅傳承飯店", "url": "https://afflink.one/s/A77Nb" },
-        { "text": "booking.com｜薩朗柏羅傳承飯店", "url": "https://onelink.one/s/notj5" },
-        { "text": "trip.com｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/o3LsU" },
-        { "text": "Hotels.com｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/ezvGZ" },
-        { "text": "Expedia｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/OifPP" },
-        { "text": "ezTravel｜薩朗柏羅傳承飯店", "url": "https://hotel.eztravel.com.tw/detail-ipoh-1375-3396912/sarang-paloh-heritage-stay/" },
-        { "text": "klook｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/JwIWN" },
-        { "text": "kkday｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/rsP44" }
+        {
+          "text": "官方網站｜薩朗柏羅傳承飯店",
+          "url": "https://sarangpaloh.com/"
+        },
+        {
+          "text": "agoda｜薩朗柏羅傳承飯店",
+          "url": "https://afflink.one/s/A77Nb"
+        },
+        {
+          "text": "booking.com｜薩朗柏羅傳承飯店",
+          "url": "https://onelink.one/s/notj5"
+        },
+        {
+          "text": "trip.com｜薩朗柏羅傳承飯店",
+          "url": "https://linkgo.one/s/o3LsU"
+        },
+        {
+          "text": "Hotels.com｜薩朗柏羅傳承飯店",
+          "url": "https://linkgo.one/s/ezvGZ"
+        },
+        {
+          "text": "Expedia｜薩朗柏羅傳承飯店",
+          "url": "https://linkgo.one/s/OifPP"
+        },
+        {
+          "text": "ezTravel｜薩朗柏羅傳承飯店",
+          "url": "https://hotel.eztravel.com.tw/detail-ipoh-1375-3396912/sarang-paloh-heritage-stay/"
+        },
+        {
+          "text": "klook｜薩朗柏羅傳承飯店",
+          "url": "https://linkgo.one/s/JwIWN"
+        },
+        {
+          "text": "kkday｜薩朗柏羅傳承飯店",
+          "url": "https://linkgo.one/s/rsP44"
+        }
       ]
     },
     {
@@ -123,14 +174,38 @@
       "address": "No. 5, Jalan Stesen Sentral, Kuala Lumpur Sentral, 50470 Kuala Lumpur",
       "estNightCost": 2500,
       "affiliateLinks": [
-        { "text": "官方網站｜吉隆坡雅樂軒飯店", "url": "https://www.marriott.com/en-us/hotels/kulal-aloft-kuala-lumpur-sentral/overview/" },
-        { "text": "agoda｜吉隆坡雅樂軒飯店", "url": "https://linkgo.one/s/ln3ic" },
-        { "text": "booking.com｜吉隆坡雅樂軒飯店", "url": "https://linkgo.one/s/4fbWb" },
-        { "text": "trip.com｜吉隆坡雅樂軒飯店", "url": "https://afflink.one/s/pjVqg" },
-        { "text": "Hotels.com｜吉隆坡雅樂軒飯店", "url": "https://onelink.one/s/Y812q" },
-        { "text": "Expedia｜吉隆坡雅樂軒飯店", "url": "https://onelink.one/s/rfoxi" },
-        { "text": "klook｜吉隆坡雅樂軒飯店", "url": "https://onelink.one/s/HlrIb" },
-        { "text": "kkday｜吉隆坡雅樂軒飯店", "url": "https://afflink.one/s/KT8Pk" }
+        {
+          "text": "官方網站｜吉隆坡雅樂軒飯店",
+          "url": "https://www.marriott.com/en-us/hotels/kulal-aloft-kuala-lumpur-sentral/overview/"
+        },
+        {
+          "text": "agoda｜吉隆坡雅樂軒飯店",
+          "url": "https://linkgo.one/s/ln3ic"
+        },
+        {
+          "text": "booking.com｜吉隆坡雅樂軒飯店",
+          "url": "https://linkgo.one/s/4fbWb"
+        },
+        {
+          "text": "trip.com｜吉隆坡雅樂軒飯店",
+          "url": "https://afflink.one/s/pjVqg"
+        },
+        {
+          "text": "Hotels.com｜吉隆坡雅樂軒飯店",
+          "url": "https://onelink.one/s/Y812q"
+        },
+        {
+          "text": "Expedia｜吉隆坡雅樂軒飯店",
+          "url": "https://onelink.one/s/rfoxi"
+        },
+        {
+          "text": "klook｜吉隆坡雅樂軒飯店",
+          "url": "https://onelink.one/s/HlrIb"
+        },
+        {
+          "text": "kkday｜吉隆坡雅樂軒飯店",
+          "url": "https://afflink.one/s/KT8Pk"
+        }
       ]
     },
     {
@@ -144,15 +219,42 @@
       "address": "Jalan Syed Abdul Aziz, 75000 Melaka, Malaysia",
       "estNightCost": 2200,
       "affiliateLinks": [
-        { "text": "官方網站｜麻六甲假日酒店", "url": "https://linkgo.one/s/rx0oC" },
-        { "text": "agoda｜麻六甲假日酒店", "url": "https://linkgo.one/s/GSAzq" },
-        { "text": "booking.com｜麻六甲假日酒店", "url": "https://linkgo.one/s/gQrrV" },
-        { "text": "trip.com｜麻六甲假日酒店", "url": "https://onelink.one/s/DPgXJ" },
-        { "text": "Hotels.com｜麻六甲假日酒店", "url": "https://linkgo.one/s/iqWEI" },
-        { "text": "Expedia｜麻六甲假日酒店", "url": "https://onelink.one/s/ptdyl" },
-        { "text": "ezTravel｜麻六甲假日酒店", "url": "https://hotel.eztravel.com.tw/detail-melaka-62-1744768/holiday-inn-melaka-by-ihg" },
-        { "text": "klook｜麻六甲假日酒店", "url": "https://linkgo.one/s/DC783" },
-        { "text": "kkday｜麻六甲假日酒店", "url": "https://linkgo.one/s/9qKGn" }
+        {
+          "text": "官方網站｜麻六甲假日酒店",
+          "url": "https://linkgo.one/s/rx0oC"
+        },
+        {
+          "text": "agoda｜麻六甲假日酒店",
+          "url": "https://linkgo.one/s/GSAzq"
+        },
+        {
+          "text": "booking.com｜麻六甲假日酒店",
+          "url": "https://linkgo.one/s/gQrrV"
+        },
+        {
+          "text": "trip.com｜麻六甲假日酒店",
+          "url": "https://onelink.one/s/DPgXJ"
+        },
+        {
+          "text": "Hotels.com｜麻六甲假日酒店",
+          "url": "https://linkgo.one/s/iqWEI"
+        },
+        {
+          "text": "Expedia｜麻六甲假日酒店",
+          "url": "https://onelink.one/s/ptdyl"
+        },
+        {
+          "text": "ezTravel｜麻六甲假日酒店",
+          "url": "https://hotel.eztravel.com.tw/detail-melaka-62-1744768/holiday-inn-melaka-by-ihg"
+        },
+        {
+          "text": "klook｜麻六甲假日酒店",
+          "url": "https://linkgo.one/s/DC783"
+        },
+        {
+          "text": "kkday｜麻六甲假日酒店",
+          "url": "https://linkgo.one/s/9qKGn"
+        }
       ]
     },
     {
@@ -166,76 +268,445 @@
       "address": "390 Victoria Street, Singapore 188061",
       "estNightCost": 2734,
       "affiliateLinks": [
-        { "text": "官方網站｜悅樂武吉士酒店", "url": "https://www.villagehotels.asia/zh-CN/hotels/village-hotel-bugis" },
-        { "text": "agoda｜悅樂武吉士酒店", "url": "https://linkgo.one/s/mryGE" },
-        { "text": "booking.com｜悅樂武吉士酒店", "url": "https://linkgo.one/s/fNll9" },
-        { "text": "trip.com｜悅樂武吉士酒店", "url": "https://onelink.one/s/y2l6j" },
-        { "text": "Hotels.com｜悅樂武吉士酒店", "url": "https://onelink.one/s/CZXut" },
-        { "text": "Expedia｜悅樂武吉士酒店", "url": "https://onelink.one/s/or9CN" },
-        { "text": "ezTravel｜悅樂武吉士酒店", "url": "https://hotel.eztravel.com.tw/detail-singapore-73-996333/village-hotel-bugis-by-far-east-hospitality" },
-        { "text": "klook｜悅樂武吉士酒店", "url": "https://linkgo.one/s/WtJ9E" },
-        { "text": "kkday｜悅樂武吉士酒店", "url": "https://afflink.one/s/K6wft" }
+        {
+          "text": "官方網站｜悅樂武吉士酒店",
+          "url": "https://www.villagehotels.asia/zh-CN/hotels/village-hotel-bugis"
+        },
+        {
+          "text": "agoda｜悅樂武吉士酒店",
+          "url": "https://linkgo.one/s/mryGE"
+        },
+        {
+          "text": "booking.com｜悅樂武吉士酒店",
+          "url": "https://linkgo.one/s/fNll9"
+        },
+        {
+          "text": "trip.com｜悅樂武吉士酒店",
+          "url": "https://onelink.one/s/y2l6j"
+        },
+        {
+          "text": "Hotels.com｜悅樂武吉士酒店",
+          "url": "https://onelink.one/s/CZXut"
+        },
+        {
+          "text": "Expedia｜悅樂武吉士酒店",
+          "url": "https://onelink.one/s/or9CN"
+        },
+        {
+          "text": "ezTravel｜悅樂武吉士酒店",
+          "url": "https://hotel.eztravel.com.tw/detail-singapore-73-996333/village-hotel-bugis-by-far-east-hospitality"
+        },
+        {
+          "text": "klook｜悅樂武吉士酒店",
+          "url": "https://linkgo.one/s/WtJ9E"
+        },
+        {
+          "text": "kkday｜悅樂武吉士酒店",
+          "url": "https://afflink.one/s/K6wft"
+        }
       ]
     }
   ],
   "expenseItems": [
-    { "_status": "已訂購・完成付款", "category": "其他", "day": "行前", "title": "新馬跨國 eSIM 吃到飽（11天）", "amount": 656 },
-    { "_status": "已訂購・完成付款", "category": "交通", "day": "Day 01", "title": "亞洲航空 AK171 高雄 (KHH) → 吉隆坡 (KUL)（含 20kg 行李）", "amount": 4138 },
-    { "_status": "已訂購・完成付款", "category": "住宿", "day": "Day 08–11", "title": "新加坡悅樂武吉士酒店（3晚・官網 + AGODA）", "amount": 8201 },
-    { "_status": "已訂購・完成付款", "category": "交通", "day": "Day 11", "title": "中華航空 CI758 新加坡樟宜 (SIN) → 高雄 (KHH)（含 23kg 行李）", "amount": 10764 },
-    { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 01–02", "title": "吉隆坡艾美酒店（1晚・AGODA）", "amount": 3841 },
-    { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 02–03", "title": "怡保薩朗柏羅傳承飯店（1晚・Booking）", "amount": 1500 },
-    { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 03–06", "title": "吉隆坡雅樂軒飯店（3晚・AGODA）", "amount": 7500 },
-    { "_status": "已訂購・待付款", "category": "住宿", "day": "Day 06–08", "title": "麻六甲假日酒店（2晚・AGODA + TRIP.COM）", "amount": 4400 },
-    { "_status": "尚未訂購", "category": "其他", "day": "行前", "title": "旅遊平安險 + 旅遊不便險", "amount": 1600 },
-    { "_status": "尚未訂購", "category": "交通", "day": "行前", "title": "馬來西亞 Touch 'n Go 交通卡空卡", "amount": 75 },
-    { "_status": "尚未訂購", "category": "門票", "day": "行前", "title": "新加坡景點預約憑證", "amount": 245 },
-    { "_status": "尚未訂購", "category": "交通", "day": "Day 01", "title": "住家 → 高雄小港機場專車接送", "amount": 210 },
-    { "_status": "尚未訂購", "category": "交通", "day": "Day 02", "title": "吉隆坡 → 怡保 KTMB ETS 電動列車（單程約 MYR65）", "amount": 522 },
-    { "_status": "尚未訂購", "category": "交通", "day": "Day 03", "title": "怡保 → 吉隆坡 KTMB ETS 電動列車（單程約 MYR65）", "amount": 522 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 04", "title": "皇家雪蘭莪錫鑞館（含錫碗敲擊工坊）", "amount": 1500 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 04", "title": "吉隆坡塔 (KL Tower) 觀景台門票", "amount": 750 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 04", "title": "吉隆坡敘宴沉浸式宮廷晚宴（約 MYR318）", "amount": 2703 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 05", "title": "D'Blue Wellness 按摩體驗（2小時）", "amount": 1100 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 06", "title": "馬六甲河遊船 (Melaka River Cruise)", "amount": 230 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "馬六甲皇宮＆海事博物館群門票（MYR 40）", "amount": 340 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "馬六甲旋轉塔日間門票（MYR26）", "amount": 221 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "《又見麻六甲》大型情境體驗劇", "amount": 1150 },
-    { "_status": "尚未訂購", "category": "交通", "day": "Day 08", "title": "馬六甲 → 新加坡跨國私人包車分攤", "amount": 2500 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 08", "title": "CityCrumb 牛車水戶外逃脫解謎", "amount": 650 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 09", "title": "新加坡水陸兩棲 DUCKtours 鴨子船", "amount": 1250 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 09", "title": "《吉卜力工作室物語》特展門票（外籍成人 SGD55）", "amount": 1408 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 09", "title": "濱海灣花園（花穹 + 雲霧林）", "amount": 1149 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 10", "title": "新加坡動物園門票（含遊園車）", "amount": 1224 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 10", "title": "新加坡河觀光遊船門票（成人 SGD28）", "amount": 717 },
-    { "_status": "現場消費", "category": "其他", "day": "行前", "title": "跨國明信片郵資預估（約 MYR7 + SGD4）", "amount": 250 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 01", "title": "家鄉海南咖啡晚餐（約 MYR40）", "amount": 340 },
-    { "_status": "現場消費", "category": "交通", "day": "Day 01", "title": "KUL 機場 → 吉隆坡市區（單程約 MYR65）", "amount": 522 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 02", "title": "南香茶餐室（白咖啡＆蛋撻）", "amount": 180 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 02", "title": "安記芽菜雞沙河粉", "amount": 250 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 02", "title": "怡保糖水街宵夜（約 MYR25）", "amount": 212 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "新源隆茶室（白咖啡＆咖椰吐司）", "amount": 150 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "舊街場回憶餐廳午餐（約 MYR 50）", "amount": 425 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "NU Sentral 晚餐", "amount": 350 },
-    { "_status": "現場消費", "category": "門票", "day": "Day 04", "title": "羅摩衍那洞門票（MYR15）", "amount": 128 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 04", "title": "Han's Kopitiam 黑風洞午餐", "amount": 220 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 05", "title": "茨廠街老字號美食午餐", "amount": 250 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 05", "title": "友誼肉骨茶晚餐（約 MYR45）", "amount": 382 },
-    { "_status": "現場消費", "category": "交通", "day": "Day 06", "title": "吉隆坡 TBS → 馬六甲長途巴士", "amount": 120 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 06", "title": "馬六甲中央車站午餐", "amount": 200 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 06", "title": "雞場街雞飯粒晚餐（約 MYR35）", "amount": 298 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 07", "title": "地理學家咖啡館午餐", "amount": 320 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 07", "title": "The Kam Cheng 感情現代娘惹晚餐（約 MYR70）", "amount": 595 },
-    { "_status": "現場消費", "category": "其他", "day": "Day 01–08", "title": "馬來西亞旅遊稅分攤（7晚・MYR35/人）", "amount": 298 },
-    { "_status": "現場消費", "category": "交通", "day": "Day 02–07", "title": "馬來西亞市區交通彙整（Grab／KTM 等・約 MYR157）", "amount": 1335 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 08", "title": "Tori San 雞湯桑新加坡午餐", "amount": 450 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 08", "title": "五隻小熊台灣美食小館晚餐（約 SGD20）", "amount": 512 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 09", "title": "亞坤咖椰吐司早午餐", "amount": 280 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 09", "title": "濱海灣花園 / 金沙周邊晚餐（約 SGD25）", "amount": 640 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 10", "title": "麥士威熟食中心（天天海南雞飯等）", "amount": 300 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 10", "title": "松發肉骨茶萬態分店晚餐（約 SGD28）", "amount": 717 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 11", "title": "星耀樟宜午餐＆輕食（約 SGD25）", "amount": 640 },
-    { "_status": "現場消費", "category": "交通", "day": "Day 08–11", "title": "新加坡市區交通彙整（地鐵／Grab 等・約 SGD98）", "amount": 2515 }
+    {
+      "_status": "已訂購・完成付款",
+      "category": "其他",
+      "day": "行前",
+      "title": "新馬跨國 eSIM 吃到飽（11天）",
+      "amount": 656
+    },
+    {
+      "_status": "已訂購・完成付款",
+      "category": "交通",
+      "day": "Day 01",
+      "title": "亞洲航空 AK171 高雄 (KHH) → 吉隆坡 (KUL)（含 20kg 行李）",
+      "amount": 4138
+    },
+    {
+      "_status": "已訂購・完成付款",
+      "category": "住宿",
+      "day": "Day 08–11",
+      "title": "新加坡悅樂武吉士酒店（3晚・官網 + AGODA）",
+      "amount": 8201
+    },
+    {
+      "_status": "已訂購・完成付款",
+      "category": "交通",
+      "day": "Day 11",
+      "title": "中華航空 CI758 新加坡樟宜 (SIN) → 高雄 (KHH)（含 23kg 行李）",
+      "amount": 10764
+    },
+    {
+      "_status": "已訂購・待付款",
+      "category": "住宿",
+      "day": "Day 01–02",
+      "title": "吉隆坡艾美酒店（1晚・AGODA）",
+      "amount": 3841
+    },
+    {
+      "_status": "已訂購・待付款",
+      "category": "住宿",
+      "day": "Day 02–03",
+      "title": "怡保薩朗柏羅傳承飯店（1晚・Booking）",
+      "amount": 1500
+    },
+    {
+      "_status": "已訂購・待付款",
+      "category": "住宿",
+      "day": "Day 03–06",
+      "title": "吉隆坡雅樂軒飯店（3晚・AGODA）",
+      "amount": 7500
+    },
+    {
+      "_status": "已訂購・待付款",
+      "category": "住宿",
+      "day": "Day 06–08",
+      "title": "麻六甲假日酒店（2晚・AGODA + TRIP.COM）",
+      "amount": 4400
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "其他",
+      "day": "行前",
+      "title": "旅遊平安險 + 旅遊不便險",
+      "amount": 1600
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "交通",
+      "day": "行前",
+      "title": "馬來西亞 Touch 'n Go 交通卡空卡",
+      "amount": 75
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "行前",
+      "title": "新加坡景點預約憑證",
+      "amount": 245
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "交通",
+      "day": "Day 01",
+      "title": "住家 → 高雄小港機場專車接送",
+      "amount": 210
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "交通",
+      "day": "Day 02",
+      "title": "吉隆坡 → 怡保 KTMB ETS 電動列車（單程約 MYR65）",
+      "amount": 522
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "交通",
+      "day": "Day 03",
+      "title": "怡保 → 吉隆坡 KTMB ETS 電動列車（單程約 MYR65）",
+      "amount": 522
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 04",
+      "title": "皇家雪蘭莪錫鑞館（含錫碗敲擊工坊）",
+      "amount": 1500
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 04",
+      "title": "吉隆坡塔 (KL Tower) 觀景台門票",
+      "amount": 750
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 04",
+      "title": "吉隆坡敘宴沉浸式宮廷晚宴（約 MYR318）",
+      "amount": 2703
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 05",
+      "title": "D'Blue Wellness 按摩體驗（2小時）",
+      "amount": 1100
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 06",
+      "title": "馬六甲河遊船 (Melaka River Cruise)",
+      "amount": 230
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 07",
+      "title": "馬六甲皇宮＆海事博物館群門票（MYR 40）",
+      "amount": 340
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 07",
+      "title": "馬六甲旋轉塔日間門票（MYR26）",
+      "amount": 221
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 07",
+      "title": "《又見麻六甲》大型情境體驗劇",
+      "amount": 1150
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "交通",
+      "day": "Day 08",
+      "title": "馬六甲 → 新加坡跨國私人包車分攤",
+      "amount": 2500
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 08",
+      "title": "CityCrumb 牛車水戶外逃脫解謎",
+      "amount": 650
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 09",
+      "title": "新加坡水陸兩棲 DUCKtours 鴨子船",
+      "amount": 1250
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 09",
+      "title": "《吉卜力工作室物語》特展門票（外籍成人 SGD55）",
+      "amount": 1408
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 09",
+      "title": "濱海灣花園（花穹 + 雲霧林）",
+      "amount": 1149
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 10",
+      "title": "新加坡動物園門票（含遊園車）",
+      "amount": 1224
+    },
+    {
+      "_status": "尚未訂購",
+      "category": "門票",
+      "day": "Day 10",
+      "title": "新加坡河觀光遊船門票（成人 SGD28）",
+      "amount": 717
+    },
+    {
+      "_status": "現場消費",
+      "category": "其他",
+      "day": "行前",
+      "title": "跨國明信片郵資預估（約 MYR7 + SGD4）",
+      "amount": 250
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 01",
+      "title": "家鄉海南咖啡晚餐（約 MYR40）",
+      "amount": 340
+    },
+    {
+      "_status": "現場消費",
+      "category": "交通",
+      "day": "Day 01",
+      "title": "KUL 機場 → 吉隆坡市區（單程約 MYR65）",
+      "amount": 522
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 02",
+      "title": "南香茶餐室（白咖啡＆蛋撻）",
+      "amount": 180
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 02",
+      "title": "安記芽菜雞沙河粉",
+      "amount": 250
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 02",
+      "title": "怡保糖水街宵夜（約 MYR25）",
+      "amount": 212
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 03",
+      "title": "新源隆茶室（白咖啡＆咖椰吐司）",
+      "amount": 150
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 03",
+      "title": "舊街場回憶餐廳午餐（約 MYR 50）",
+      "amount": 425
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 03",
+      "title": "NU Sentral 晚餐",
+      "amount": 350
+    },
+    {
+      "_status": "現場消費",
+      "category": "門票",
+      "day": "Day 04",
+      "title": "羅摩衍那洞門票（MYR15）",
+      "amount": 128
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 04",
+      "title": "Han's Kopitiam 黑風洞午餐",
+      "amount": 220
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 05",
+      "title": "茨廠街老字號美食午餐",
+      "amount": 250
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 05",
+      "title": "友誼肉骨茶晚餐（約 MYR45）",
+      "amount": 382
+    },
+    {
+      "_status": "現場消費",
+      "category": "交通",
+      "day": "Day 06",
+      "title": "吉隆坡 TBS → 馬六甲長途巴士",
+      "amount": 120
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 06",
+      "title": "馬六甲中央車站午餐",
+      "amount": 200
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 06",
+      "title": "雞場街雞飯粒晚餐（約 MYR35）",
+      "amount": 298
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 07",
+      "title": "地理學家咖啡館午餐",
+      "amount": 320
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 07",
+      "title": "The Kam Cheng 感情現代娘惹晚餐（約 MYR70）",
+      "amount": 595
+    },
+    {
+      "_status": "現場消費",
+      "category": "其他",
+      "day": "Day 01–08",
+      "title": "馬來西亞旅遊稅分攤（7晚・MYR35/人）",
+      "amount": 298
+    },
+    {
+      "_status": "現場消費",
+      "category": "交通",
+      "day": "Day 02–07",
+      "title": "馬來西亞市區交通彙整（Grab／KTM 等・約 MYR157）",
+      "amount": 1335
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 08",
+      "title": "Tori San 雞湯桑新加坡午餐",
+      "amount": 450
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 08",
+      "title": "五隻小熊台灣美食小館晚餐（約 SGD20）",
+      "amount": 512
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 09",
+      "title": "亞坤咖椰吐司早午餐",
+      "amount": 280
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 09",
+      "title": "濱海灣花園 / 金沙周邊晚餐（約 SGD25）",
+      "amount": 640
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 10",
+      "title": "麥士威熟食中心（天天海南雞飯等）",
+      "amount": 300
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 10",
+      "title": "松發肉骨茶萬態分店晚餐（約 SGD28）",
+      "amount": 717
+    },
+    {
+      "_status": "現場消費",
+      "category": "餐飲",
+      "day": "Day 11",
+      "title": "星耀樟宜午餐＆輕食（約 SGD25）",
+      "amount": 640
+    },
+    {
+      "_status": "現場消費",
+      "category": "交通",
+      "day": "Day 08–11",
+      "title": "新加坡市區交通彙整（地鐵／Grab 等・約 SGD98）",
+      "amount": 2515
+    }
   ],
   "urgentNews": [
     {
@@ -317,13 +788,28 @@
           "timetableUrl": "https://www.kia.gov.tw/InstantScheduleC001110.aspx",
           "timetableLabel": "小港機場即時航班",
           "intro": "南台灣最親切的國際門戶，離市區極近且動線單純，報到與通關效率高；硬體偏舊且管制區內餐飲選擇較少。",
-          "note": "• 確認護照效期滿 6 個月、MDAC 截圖、Touch 'n Go 卡與網卡隨身攜帶。\n• 尖峰時段報到與安檢易排隊，管制區內餐飲少，建議先吃飽再入關。",
+          "note": "• 確認護照效期滿 6 個月、MDAC 截圖、Touch 'n Go 卡隨身攜帶，並確認 eSIM 已安裝／備妥 QR Code。\n• 尖峰時段報到與安檢易排隊，管制區內餐飲少，建議先吃飽再入關。",
           "affiliateLinks": [
-            { "text": "agoda｜機場接送", "url": "https://onelink.one/s/GbnUX" },
-            { "text": "booking.com｜機場接送", "url": "https://linkgo.one/s/naGop" },
-            { "text": "trip.com｜機場接送", "url": "https://onelink.one/s/GawGr" },
-            { "text": "kkday｜機場接送", "url": "https://linkgo.one/s/4WEbd" },
-            { "text": "klook｜機場接送", "url": "https://linkgo.one/s/C7XUQ" }
+            {
+              "text": "agoda｜機場接送",
+              "url": "https://onelink.one/s/GbnUX"
+            },
+            {
+              "text": "booking.com｜機場接送",
+              "url": "https://linkgo.one/s/naGop"
+            },
+            {
+              "text": "trip.com｜機場接送",
+              "url": "https://onelink.one/s/GawGr"
+            },
+            {
+              "text": "kkday｜機場接送",
+              "url": "https://linkgo.one/s/4WEbd"
+            },
+            {
+              "text": "klook｜機場接送",
+              "url": "https://linkgo.one/s/C7XUQ"
+            }
           ]
         },
         {
@@ -344,11 +830,26 @@
           "intro": "馬來西亞主要國際門戶，第二航廈 (klia2) 為廉航大本營並與商場共構，台灣晶片護照可直接走自動通關，但航廈步行距離較長。",
           "note": "• 入境前 3 天內填妥免費 MDAC 數位入境卡，即可於 T1／T2 使用自動通關（Autogate）。\n• T2 內部步行距離極長，領行李與出關建議預留 15–20 分鐘腳程。\n• 進市區搭 KLIA Ekspres 約 28 分鐘直達吉隆坡中央車站，搭 Grab 則須留意尖峰車潮。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉隆坡機場快線 KLIA Ekspres", "url": "https://www.kliaekspres.com/" },
-            { "text": "agoda｜KLIA Ekspres", "url": "https://afflink.one/s/AnorF" },
-            { "text": "trip.com｜KLIA Ekspres", "url": "https://afflink.one/s/BbnY7" },
-            { "text": "kkday｜KLIA Ekspres", "url": "https://afflink.one/s/IeJFA" },
-            { "text": "klook｜KLIA Ekspres", "url": "https://onelink.one/s/0vaLA" }
+            {
+              "text": "官方網站｜吉隆坡機場快線 KLIA Ekspres",
+              "url": "https://www.kliaekspres.com/"
+            },
+            {
+              "text": "agoda｜KLIA Ekspres",
+              "url": "https://afflink.one/s/AnorF"
+            },
+            {
+              "text": "trip.com｜KLIA Ekspres",
+              "url": "https://afflink.one/s/BbnY7"
+            },
+            {
+              "text": "kkday｜KLIA Ekspres",
+              "url": "https://afflink.one/s/IeJFA"
+            },
+            {
+              "text": "klook｜KLIA Ekspres",
+              "url": "https://onelink.one/s/0vaLA"
+            }
           ]
         },
         {
@@ -372,8 +873,14 @@
           "foodReview": "【AI 美味預覽】必點「海南白咖啡／摻（偏濃偏甜，想喝原味選 Kopi O）」配酥脆咖椰牛油吐司、半熟蛋，主食推薦海南雞飯、椰漿飯或咖哩叻沙麵。",
           "foodPolicy": "• 提供中英文圖文菜單，支援現金與信用卡，帳單另計稅金與服務費。",
           "affiliateLinks": [
-            { "text": "instagram｜家鄉海南咖啡", "url": "https://www.instagram.com/hometownhainancoffee/" },
-            { "text": "facebook｜家鄉海南咖啡", "url": "https://www.facebook.com/hometownhainancoffee" }
+            {
+              "text": "instagram｜家鄉海南咖啡",
+              "url": "https://www.instagram.com/hometownhainancoffee/"
+            },
+            {
+              "text": "facebook｜家鄉海南咖啡",
+              "url": "https://www.facebook.com/hometownhainancoffee"
+            }
           ]
         },
         {
@@ -394,14 +901,38 @@
           "intro": "緊鄰吉隆坡中央車站的萬豪系五星級飯店，出站即達且隔早搭 ETS 列車極為省力；客房質感沉穩，8 樓與隔壁希爾頓共用大型渡假風滑水道泳池與健身房。",
           "note": "• 外國旅客現場須另付馬來西亞旅遊稅（每房每晚 MYR10），並刷卡預授權押金。\n• 周邊直結 NU Sentral 商場，惟離雙子星塔與武吉免登商圈須轉乘捷運或叫車。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉隆坡艾美酒店", "url": "https://www.marriott.com/en-us/hotels/kulmd-le-meridien-kuala-lumpur/overview/" },
-            { "text": "agoda｜吉隆坡艾美酒店", "url": "https://onelink.one/s/FFbKF" },
-            { "text": "booking.com｜吉隆坡艾美酒店", "url": "https://afflink.one/s/myKjg" },
-            { "text": "trip.com｜吉隆坡艾美酒店", "url": "https://linkgo.one/s/M6UHY" },
-            { "text": "Hotels.com｜吉隆坡艾美酒店", "url": "https://afflink.one/s/z9yKp" },
-            { "text": "Expedia｜吉隆坡艾美酒店", "url": "https://onelink.one/s/p6oFw" },
-            { "text": "ezTravel｜吉隆坡艾美酒店", "url": "https://hotel.eztravel.com.tw/detail-kualalumpur-315-994108/le-mridien-kuala-lumpur/" },
-            { "text": "kkday｜吉隆坡艾美酒店", "url": "https://linkgo.one/s/fRLxX" }
+            {
+              "text": "官方網站｜吉隆坡艾美酒店",
+              "url": "https://www.marriott.com/en-us/hotels/kulmd-le-meridien-kuala-lumpur/overview/"
+            },
+            {
+              "text": "agoda｜吉隆坡艾美酒店",
+              "url": "https://onelink.one/s/FFbKF"
+            },
+            {
+              "text": "booking.com｜吉隆坡艾美酒店",
+              "url": "https://afflink.one/s/myKjg"
+            },
+            {
+              "text": "trip.com｜吉隆坡艾美酒店",
+              "url": "https://linkgo.one/s/M6UHY"
+            },
+            {
+              "text": "Hotels.com｜吉隆坡艾美酒店",
+              "url": "https://afflink.one/s/z9yKp"
+            },
+            {
+              "text": "Expedia｜吉隆坡艾美酒店",
+              "url": "https://onelink.one/s/p6oFw"
+            },
+            {
+              "text": "ezTravel｜吉隆坡艾美酒店",
+              "url": "https://hotel.eztravel.com.tw/detail-kualalumpur-315-994108/le-mridien-kuala-lumpur/"
+            },
+            {
+              "text": "kkday｜吉隆坡艾美酒店",
+              "url": "https://linkgo.one/s/fRLxX"
+            }
           ]
         }
       ]
@@ -421,7 +952,7 @@
           "spotName": "KTMB ETS 電動列車（吉隆坡中央車站 → 怡保火車站）",
           "categoryLabel": "交通樞紐",
           "routeFromTo": "吉隆坡中央車站 (KL Sentral) → 怡保火車站",
-          "scheduleTime": "08:00 艾美酒店退房進站 → 搭 ETS 約 11:30 抵怡保火車站（車程約 2–2.5 hr，預留站前留影至 11:50）",
+          "scheduleTime": "08:00 艾美酒店退房進站 → 搭 ETS 約 11:30 抵怡保火車站（車程約 2–2.5 hr）",
           "seatType": "🚂 KTMB ETS 高速電動列車（全車對號）",
           "transitMins": 150,
           "transitCost": 522,
@@ -430,40 +961,98 @@
           "intro": "馬來西亞西海岸最實用的跨城電動列車，車程約 2 至 2.5 小時免塞車，車廂乾淨準點且出站即達怡保市中心。",
           "note": "• 務必提前線上訂票並截圖 QR Code；閘門於發車前 5 分鐘準時關閉，請提早 20–30 分鐘進站。\n• 車廂冷氣偏強請備薄外套；大型行李置物區空間有限，建議提早排隊上車。",
           "affiliateLinks": [
-            { "text": "官方網站｜馬來亞鐵道電動列車服務 Electric Train Service（ETS）", "url": "https://www.ktmb.com.my/ets.html" }
+            {
+              "text": "官方網站｜馬來亞鐵道電動列車服務 Electric Train Service（ETS）",
+              "url": "https://www.ktmb.com.my/ets.html"
+            }
           ]
         },
         {
           "id": "d2-ch2",
+          "lat": 4.5966,
+          "lng": 101.0736,
+          "transport": "walk",
+          "time": "11:40",
+          "spotName": "怡保總郵局 (Pejabat Pos Besar Ipoh) 先購國際郵票",
+          "categoryLabel": "文化體驗",
+          "routeFromTo": "怡保火車站 → 怡保總郵局 (Pejabat Pos Besar Ipoh)",
+          "scheduleTime": "11:40–11:55 一次買齊怡保、吉隆坡、馬六甲三地國際郵票（停留 15 min）",
+          "seatType": "🚶 出站步行約 3 分鐘",
+          "transitMins": 3,
+          "transitCost": 0,
+          "timetableUrl": "https://www.pos.com.my/",
+          "timetableLabel": "Pos Malaysia 官網",
+          "intro": "緊鄰怡保火車站的霹靂州總郵局，抵站後先順路一次購足馬來西亞三城寄明信片所需國際郵票，讓後續旅程輕鬆零壓力。",
+          "note": "• 【兩段式寄信攻略】馬來西亞境內郵票通用，趁週四中午櫃檯有開先一次買齊怡保、吉隆坡、馬六甲寄往台灣的郵票（標準明信片每張約 MYR0.90），Day 03 傍晚與 Day 05 週日即可直接投入 24 小時紅郵筒，免排隊也不怕趕打烊。\n• 週一至週五 08:30–17:30 營業，支援刷卡與現金；可順便詢問是否有 Pos Malaysia 免費州別紀念章。",
+          "affiliateLinks": [
+            {
+              "text": "instagram｜怡保總郵局",
+              "url": "https://www.instagram.com/pos4you/"
+            },
+            {
+              "text": "facebook｜怡保總郵局",
+              "url": "https://www.facebook.com/posmalaysia"
+            }
+          ]
+        },
+        {
+          "id": "d2-ch3",
           "lat": 4.5953,
           "lng": 101.0774,
           "transport": "walk",
-          "time": "12:00",
+          "time": "12:05",
           "spotName": "薩朗柏羅傳承飯店（快樂窩遺產住宿旅館）Check-in",
           "categoryLabel": "古蹟住宿",
-          "routeFromTo": "怡保火車站 → 薩朗柏羅傳承飯店 (Sarang Paloh Heritage Stay)",
-          "scheduleTime": "12:00 辦理入住或寄放行李（30 min）→ 12:40 輕裝出發",
-          "seatType": "🚕 Grab / 步行（距車站約 8 分鐘）",
-          "transitMins": 10,
+          "routeFromTo": "怡保總郵局 → 薩朗柏羅傳承飯店 (Sarang Paloh Heritage Stay)",
+          "scheduleTime": "12:05 辦理入住或寄放行李（35 min）→ 12:40 輕裝出發",
+          "seatType": "🚕 Grab / 步行（約 8 分鐘）",
+          "transitMins": 8,
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Sarang+Paloh+Heritage+Stay+Ipoh",
           "timetableLabel": "查看飯店位置",
           "intro": "由 1930 年代百年金舖與老銀行修復而成的精品古蹟旅宿，全館僅 11 間以鳥類命名的特色房型，步行 2–3 分鐘即達二奶巷與舊街場白咖啡老店。",
           "note": "• 訂房平台：Booking.com｜地址：16, Jalan Sultan Iskandar, 30000 Ipoh, Perak。\n• 老屋無電梯且臨街隔音偏弱（淺眠者備耳塞）；不附早餐但周邊茶室林立。\n• 櫃檯表定接待至 18:00，外國旅客須現場另付旅遊稅（每房每晚 MYR10）。",
           "affiliateLinks": [
-            { "text": "官方網站｜薩朗柏羅傳承飯店", "url": "https://sarangpaloh.com/" },
-            { "text": "agoda｜薩朗柏羅傳承飯店", "url": "https://afflink.one/s/A77Nb" },
-            { "text": "booking.com｜薩朗柏羅傳承飯店", "url": "https://onelink.one/s/notj5" },
-            { "text": "trip.com｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/o3LsU" },
-            { "text": "Hotels.com｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/ezvGZ" },
-            { "text": "Expedia｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/OifPP" },
-            { "text": "ezTravel｜薩朗柏羅傳承飯店", "url": "https://hotel.eztravel.com.tw/detail-ipoh-1375-3396912/sarang-paloh-heritage-stay/" },
-            { "text": "klook｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/JwIWN" },
-            { "text": "kkday｜薩朗柏羅傳承飯店", "url": "https://linkgo.one/s/rsP44" }
+            {
+              "text": "官方網站｜薩朗柏羅傳承飯店",
+              "url": "https://sarangpaloh.com/"
+            },
+            {
+              "text": "agoda｜薩朗柏羅傳承飯店",
+              "url": "https://afflink.one/s/A77Nb"
+            },
+            {
+              "text": "booking.com｜薩朗柏羅傳承飯店",
+              "url": "https://onelink.one/s/notj5"
+            },
+            {
+              "text": "trip.com｜薩朗柏羅傳承飯店",
+              "url": "https://linkgo.one/s/o3LsU"
+            },
+            {
+              "text": "Hotels.com｜薩朗柏羅傳承飯店",
+              "url": "https://linkgo.one/s/ezvGZ"
+            },
+            {
+              "text": "Expedia｜薩朗柏羅傳承飯店",
+              "url": "https://linkgo.one/s/OifPP"
+            },
+            {
+              "text": "ezTravel｜薩朗柏羅傳承飯店",
+              "url": "https://hotel.eztravel.com.tw/detail-ipoh-1375-3396912/sarang-paloh-heritage-stay/"
+            },
+            {
+              "text": "klook｜薩朗柏羅傳承飯店",
+              "url": "https://linkgo.one/s/JwIWN"
+            },
+            {
+              "text": "kkday｜薩朗柏羅傳承飯店",
+              "url": "https://linkgo.one/s/rsP44"
+            }
           ]
         },
         {
-          "id": "d2-ch3",
+          "id": "d2-ch4",
           "lat": 4.5934,
           "lng": 101.0772,
           "transport": "walk",
@@ -483,11 +1072,14 @@
           "foodReview": "【AI 美味預覽】招牌熱／冰白咖啡奶香滑順（怕甜可要求少甜），必搭現烤酥皮蛋撻、雞絲河粉、乾咖哩麵與豬腸粉。",
           "foodPolicy": "• 傳統茶室規則：先找桌記桌號，飲品找茶室店員點，熟食向各攤口點餐並於上桌時付現（備馬幣零錢）。",
           "affiliateLinks": [
-            { "text": "instagram｜南香茶餐室", "url": "https://www.instagram.com/namheongipoh/?locale=bz-hans&hl=am-et" }
+            {
+              "text": "instagram｜南香茶餐室",
+              "url": "https://www.instagram.com/namheongipoh/?locale=bz-hans&hl=am-et"
+            }
           ]
         },
         {
-          "id": "d2-ch4",
+          "id": "d2-ch5",
           "lat": 4.559,
           "lng": 101.1293,
           "transport": "drive",
@@ -504,11 +1096,14 @@
           "intro": "怡保近打谷最具代表性的天然石灰岩洞穴寺廟，穿過涼爽挑高的鐘乳石洞穴後豁然開朗，後方藏著被岩壁環抱的靜謐湖景花園，免費開放參觀。",
           "note": "• 實務開放時間約每日 08:00–16:30（遇強降雨或視當日管理可能提早於 15:45 左右閉園），出發前請留意天氣。\n• 洞內偶有滴水建議穿防滑鞋；後花園無遮蔭且偶有野生猴子，請做好防曬並收好塑膠袋與食物。",
           "affiliateLinks": [
-            { "text": "trip.com｜極樂洞", "url": "https://linkgo.one/s/JshbH" }
+            {
+              "text": "trip.com｜極樂洞",
+              "url": "https://linkgo.one/s/JshbH"
+            }
           ]
         },
         {
-          "id": "d2-ch5",
+          "id": "d2-ch6",
           "lat": 4.5941,
           "lng": 101.084,
           "transport": "drive",
@@ -530,7 +1125,7 @@
           "affiliateLinks": []
         },
         {
-          "id": "d2-ch6",
+          "id": "d2-ch7",
           "lat": 4.595,
           "lng": 101.0843,
           "transport": "walk",
@@ -549,7 +1144,7 @@
           "affiliateLinks": []
         },
         {
-          "id": "d2-ch7",
+          "id": "d2-ch8",
           "lat": 4.596,
           "lng": 101.0842,
           "transport": "walk",
@@ -568,7 +1163,7 @@
           "affiliateLinks": []
         },
         {
-          "id": "d2-ch8",
+          "id": "d2-ch9",
           "lat": 4.5952,
           "lng": 101.0872,
           "transport": "walk",
@@ -590,7 +1185,7 @@
           "affiliateLinks": []
         },
         {
-          "id": "d2-ch9",
+          "id": "d2-ch10",
           "lat": 4.5953,
           "lng": 101.0774,
           "transport": "walk",
@@ -673,7 +1268,7 @@
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Concubine+Lane+Ipoh",
           "timetableLabel": "查看二奶巷地圖",
           "intro": "怡保舊街場人氣最旺的百年老巷（Lorong Panglima），窄巷兩側為雙層南洋老屋與紅燈籠，聚集各式冰球、豆花小吃與文創伴手禮店。",
-          "note": "• 店家多於 09:30–17:00 營業，上午 10 點前後人潮最舒適；攤商以馬幣現金小鈔為主，巷內無公廁。",
+          "note": "• 店家多於 09:30–17:00 營業，上午 10 點前後人潮最舒適；攤商以馬幣現金小鈔為主，巷內無公廁。\n• 可順道於文創小店挑選怡保插畫明信片，中午在餐廳吹冷氣書寫、傍晚直接投入總郵局紅郵筒。",
           "affiliateLinks": []
         },
         {
@@ -683,7 +1278,7 @@
           "transport": "walk",
           "time": "11:00",
           "spotName": "閒真別墅 (Han Chin Pet Soo) 🈯",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "歷史古蹟",
           "routeFromTo": "二奶巷 → 閒真別墅",
           "scheduleTime": "10:55 抵達報到 → 11:00–12:00 指定預約場次導覽（停留 1 hr）",
           "seatType": "🚶 步行 1 分鐘",
@@ -694,8 +1289,14 @@
           "intro": "創立於 1893 年的客家錫礦家私人俱樂部，現為馬來西亞首座客家錫礦歷史博物館，以實景與專人導覽生動重現昔日錫礦山城的繁華與娛樂日常。",
           "note": "• 須提前一個月至 IpohWorld 官網預約（週一休，每日僅 11:00／14:00／15:30 三梯次）；散客免費參觀並可自由樂捐（建議約 MYR10）。\n• 導覽以英文為主（視志工偶有中文／粵語）；室內有冷氣但木梯陡峭無電梯。",
           "affiliateLinks": [
-            { "text": "官方網站｜閒真別墅線上預約", "url": "https://www.ipohworld.org/reservation/" },
-            { "text": "facebook｜閒真別墅", "url": "https://www.facebook.com/IwHCPS/" }
+            {
+              "text": "官方網站｜閒真別墅線上預約",
+              "url": "https://www.ipohworld.org/reservation/"
+            },
+            {
+              "text": "facebook｜閒真別墅",
+              "url": "https://www.facebook.com/IwHCPS/"
+            }
           ]
         },
         {
@@ -719,8 +1320,14 @@
           "foodReview": "【AI 美味預覽】必點柴火窯烤拿坡里披薩、鴨肉蛋奶麵、鮮蝦墨魚麵與義式燉飯，另推薦特色無酒精特調與榴槤冰淇淋。",
           "foodPolicy": "• 屬中高價位西餐（人均約 MYR40–50），支援信用卡與行動支付，親子與寵物友善。",
           "affiliateLinks": [
-            { "text": "instagram｜舊街場回憶餐廳", "url": "https://www.instagram.com/memoriesipoh/" },
-            { "text": "facebook｜舊街場回憶餐廳", "url": "https://www.facebook.com/p/Memories-Ipoh-by-Morel-Restaurant-100083185959683/" }
+            {
+              "text": "instagram｜舊街場回憶餐廳",
+              "url": "https://www.instagram.com/memoriesipoh/"
+            },
+            {
+              "text": "facebook｜舊街場回憶餐廳",
+              "url": "https://www.facebook.com/p/Memories-Ipoh-by-Morel-Restaurant-100083185959683/"
+            }
           ]
         },
         {
@@ -741,9 +1348,18 @@
           "intro": "緊鄰閒真別墅旁的復古老宅，為何人可涼茶創辦人何繼昌博士 1940 年代起家故居；館內展示炒茶廚房與創業史，冷氣舒適且導覽後免費試飲多款草本涼茶。",
           "note": "• 免費入場但控管人流，建議提前官網預約（週一休，週二至週日 10:00–16:00）；老宅須上下樓梯無電梯。",
           "affiliateLinks": [
-            { "text": "官方網站｜何人可博物館", "url": "https://hyhmuseum.com/" },
-            { "text": "instagram｜何人可博物館", "url": "https://www.instagram.com/hyhmuseum/" },
-            { "text": "facebook｜何人可博物館", "url": "https://www.facebook.com/HYHMuseum" }
+            {
+              "text": "官方網站｜何人可博物館",
+              "url": "https://hyhmuseum.com/"
+            },
+            {
+              "text": "instagram｜何人可博物館",
+              "url": "https://www.instagram.com/hyhmuseum/"
+            },
+            {
+              "text": "facebook｜何人可博物館",
+              "url": "https://www.facebook.com/HYHMuseum"
+            }
           ]
         },
         {
@@ -771,20 +1387,26 @@
           "lng": 101.0736,
           "transport": "walk",
           "time": "17:05",
-          "spotName": "怡保總郵局 (Pejabat Pos Besar Ipoh) 寄明信片",
+          "spotName": "怡保總郵局 (Pejabat Pos Besar Ipoh) 投遞明信片",
           "categoryLabel": "文化體驗",
           "routeFromTo": "畢治紀念鐘樓 → 薩朗柏羅傳承飯店領行李 → 怡保總郵局",
-          "scheduleTime": "16:50 回飯店領行李 → 17:05–17:20 買郵票並寄出明信片（停留 15 min）",
+          "scheduleTime": "16:50 回飯店領行李 → 17:05–17:15 貼上 Day 02 預購郵票投入門口 24 小時紅郵筒（停留 10 min）",
           "seatType": "🚶 步行約 5–7 分鐘 / 🚕 Grab",
           "transitMins": 10,
           "transitCost": 0,
           "timetableUrl": "https://www.pos.com.my/",
           "timetableLabel": "Pos Malaysia 官網",
-          "intro": "位於怡保火車站旁的現代機能型總郵局，方便於搭車前順路買郵票、蓋怡保郵戳寄明信片回家。",
-          "note": "• 週一至週五 08:30–17:30（週六至 13:00、週日休），務必於 17:10 前抽號辦理以免打烊。\n• 寄台灣標準明信片郵資約 MYR0.90（地址註明 TAIWAN 與 AIR MAIL，寄達約 2–4 週）。",
+          "intro": "位於怡保火車站旁的現代機能型總郵局，因 Day 02 已先買齊郵票，搭車前經過直接投入門口 24 小時紅郵筒，免抽號排隊也能輕鬆蓋上怡保郵戳。",
+          "note": "• 【兩段式免趕場】直接投遞門口 24 小時紅郵筒，不受 17:30 櫃檯打烊限制；地址請註明「TAIWAN」與「AIR MAIL」（標準明信片郵資 MYR0.90，寄達約 2–4 週）。\n• 若臨時需補買郵票或臨櫃辦理，請於 17:10 前抽號。",
           "affiliateLinks": [
-            { "text": "instagram｜怡保總郵局", "url": "https://www.instagram.com/pos4you/" },
-            { "text": "facebook｜怡保總郵局", "url": "https://www.facebook.com/posmalaysia" }
+            {
+              "text": "instagram｜怡保總郵局",
+              "url": "https://www.instagram.com/pos4you/"
+            },
+            {
+              "text": "facebook｜怡保總郵局",
+              "url": "https://www.facebook.com/posmalaysia"
+            }
           ]
         },
         {
@@ -805,7 +1427,10 @@
           "intro": "建於 1917 年的純白英式殖民風火車站，素有「怡保泰姬瑪哈陵」美稱；於此搭乘晚間 ETS 電動列車直返吉隆坡中央車站。",
           "note": "• 閘門發車前 5 分鐘關閉，請提早 20–30 分鐘進站並備妥電子車票 QR Code；站內餐飲較陽春，可於站旁咖啡店先買輕食飲料。",
           "affiliateLinks": [
-            { "text": "官方網站｜馬來亞鐵道電動列車服務 Electric Train Service（ETS）", "url": "https://www.ktmb.com.my/ets.html" }
+            {
+              "text": "官方網站｜馬來亞鐵道電動列車服務 Electric Train Service（ETS）",
+              "url": "https://www.ktmb.com.my/ets.html"
+            }
           ]
         },
         {
@@ -817,23 +1442,47 @@
           "spotName": "吉隆坡中央車站雅樂軒飯店 - 萬豪旗下 (Aloft Kuala Lumpur Sentral) Check-in",
           "categoryLabel": "飯店住宿",
           "routeFromTo": "吉隆坡中央車站 (KL Sentral) → 經空橋直結 → 雅樂軒飯店",
-          "scheduleTime": "抵達 KL Sentral 後經遮雨空橋步行約 5 分鐘辦理入住休息（連住 3 晚）",
+          "scheduleTime": "抵達 KL Sentral 後經遮雨空橋步行約 5 分鐘辦理入住，並於 NU Sentral 享用晚餐（連住 3 晚）",
           "seatType": "🚶 空橋直結步行約 5 分鐘",
           "transitMins": 5,
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Aloft+Kuala+Lumpur+Sentral",
           "timetableLabel": "查看飯店位置",
           "intro": "緊貼吉隆坡中央車站的萬豪旗下潮牌飯店，設遮雨天橋直通 NU Sentral 商場與車站，客房空間寬敞，30 樓頂樓高空泳池與 Mai Bar 夜景極具特色。",
-          "note": "• 訂房平台：AGODA｜地址：No. 5, Jalan Stesen Sentral, Kuala Lumpur Sentral, 50470 Kuala Lumpur。\n• 淋浴多為固定式頂噴花灑且走廊隔音一般（淺眠者備耳塞）；現場須另付馬來西亞旅遊稅（每房每晚 MYR10）與押金預授權。",
+          "note": "• 訂房平台：AGODA｜地址：No. 5, Jalan Stesen Sentral, Kuala Lumpur Sentral, 50470 Kuala Lumpur。\n• 抵達後可經遮雨空橋步行至 NU Sentral 商場享用晚餐（多數餐飲營業至 22:00）。\n• 淋浴多為固定式頂噴花灑且走廊隔音一般（淺眠者備耳塞）；現場須另付馬來西亞旅遊稅（每房每晚 MYR10）與押金預授權。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉隆坡雅樂軒飯店", "url": "https://www.marriott.com/en-us/hotels/kulal-aloft-kuala-lumpur-sentral/overview/" },
-            { "text": "agoda｜吉隆坡雅樂軒飯店", "url": "https://linkgo.one/s/ln3ic" },
-            { "text": "booking.com｜吉隆坡雅樂軒飯店", "url": "https://linkgo.one/s/4fbWb" },
-            { "text": "trip.com｜吉隆坡雅樂軒飯店", "url": "https://afflink.one/s/pjVqg" },
-            { "text": "Hotels.com｜吉隆坡雅樂軒飯店", "url": "https://onelink.one/s/Y812q" },
-            { "text": "Expedia｜吉隆坡雅樂軒飯店", "url": "https://onelink.one/s/rfoxi" },
-            { "text": "klook｜吉隆坡雅樂軒飯店", "url": "https://onelink.one/s/HlrIb" },
-            { "text": "kkday｜吉隆坡雅樂軒飯店", "url": "https://afflink.one/s/KT8Pk" }
+            {
+              "text": "官方網站｜吉隆坡雅樂軒飯店",
+              "url": "https://www.marriott.com/en-us/hotels/kulal-aloft-kuala-lumpur-sentral/overview/"
+            },
+            {
+              "text": "agoda｜吉隆坡雅樂軒飯店",
+              "url": "https://linkgo.one/s/ln3ic"
+            },
+            {
+              "text": "booking.com｜吉隆坡雅樂軒飯店",
+              "url": "https://linkgo.one/s/4fbWb"
+            },
+            {
+              "text": "trip.com｜吉隆坡雅樂軒飯店",
+              "url": "https://afflink.one/s/pjVqg"
+            },
+            {
+              "text": "Hotels.com｜吉隆坡雅樂軒飯店",
+              "url": "https://onelink.one/s/Y812q"
+            },
+            {
+              "text": "Expedia｜吉隆坡雅樂軒飯店",
+              "url": "https://onelink.one/s/rfoxi"
+            },
+            {
+              "text": "klook｜吉隆坡雅樂軒飯店",
+              "url": "https://onelink.one/s/HlrIb"
+            },
+            {
+              "text": "kkday｜吉隆坡雅樂軒飯店",
+              "url": "https://afflink.one/s/KT8Pk"
+            }
           ]
         }
       ]
@@ -862,10 +1511,22 @@
           "intro": "吉隆坡北郊著名的印度教聖地，天然石灰岩溶洞群以高達 42.7 公尺的金色室建陀（Lord Murugan）神像與 272 階彩虹階梯聞名全球。",
           "note": "• 【週六交通提醒】KL Sentral 往黑風洞的 KTM Komuter 班距偏長（約 30–45 分鐘一班），若候車過久可直接改搭 Grab（約 25–30 分鐘）。\n• 【防猴提醒】階梯沿途獼猴眾多，切勿手提塑膠袋、食物或水瓶。\n• 【服裝規定】嚴禁露膝短褲或短裙（現場租沙龍約 MYR 15）；上午攀登較涼爽。",
           "affiliateLinks": [
-            { "text": "booking.com｜黑風洞接送", "url": "https://onelink.one/s/jzdrX" },
-            { "text": "trip.com｜黑風洞", "url": "https://onelink.one/s/nMPkT" },
-            { "text": "kkday｜黑風洞半日遊（含接送）", "url": "https://linkgo.one/s/TC6jk" },
-            { "text": "klook｜黑風洞半日遊（含接送）", "url": "https://linkgo.one/s/YGLnp" }
+            {
+              "text": "booking.com｜黑風洞接送",
+              "url": "https://onelink.one/s/jzdrX"
+            },
+            {
+              "text": "trip.com｜黑風洞",
+              "url": "https://onelink.one/s/nMPkT"
+            },
+            {
+              "text": "kkday｜黑風洞半日遊（含接送）",
+              "url": "https://linkgo.one/s/TC6jk"
+            },
+            {
+              "text": "klook｜黑風洞半日遊（含接送）",
+              "url": "https://linkgo.one/s/YGLnp"
+            }
           ]
         },
         {
@@ -886,8 +1547,14 @@
           "intro": "位於黑風洞景區左側的彩繪石灰岩洞窟，洞口矗立醒目的綠色猴神哈奴曼（Hanuman）巨像，洞內以鮮豔燈光與雕像生動演繹印度史詩《羅摩衍那》，拾級而上可見天然鐘乳石形成的林迦神龕。",
           "note": "• 【門票與動線】此洞須另購門票（外籍成人約 MYR 15，以馬幣現金為主）。\n• 洞內階梯略陡且地面偶有潮濕，上下請留意腳步防滑。",
           "affiliateLinks": [
-            { "text": "trip.com｜羅摩衍那洞", "url": "https://afflink.one/s/8ljsB" },
-            { "text": "klook｜羅摩衍那洞半日遊（含接送）", "url": "https://linkgo.one/s/YGLnp" }
+            {
+              "text": "trip.com｜羅摩衍那洞",
+              "url": "https://afflink.one/s/8ljsB"
+            },
+            {
+              "text": "klook｜羅摩衍那洞半日遊（含接送）",
+              "url": "https://linkgo.one/s/YGLnp"
+            }
           ]
         },
         {
@@ -930,11 +1597,26 @@
           "intro": "創立於 1885 年的全球最大錫鑞工藝品牌總部，提供免費導覽並可參加「錫碗敲擊工作坊」親手敲製刻字錫碗。",
           "note": "• 🈯【導覽與工坊節奏】免費導覽約 30–40 分鐘，先完成導覽剛好銜接 14:30 預約場次的錫碗敲擊 DIY（約 30 分鐘）；成品連同圍裙與證書皆可帶回紀念。\n• 全年無休 09:00–17:00。",
           "affiliateLinks": [
-            { "text": "官方網站｜皇家雪蘭莪訪客中心", "url": "https://visitorcentre.royalselangor.com/" },
-            { "text": "trip.com｜皇家雪蘭莪訪客中心", "url": "https://onelink.one/s/mAqvl" },
-            { "text": "kkday｜皇家雪蘭莪錫鑞館-錫器敲打體驗", "url": "https://afflink.one/s/Vozdr" },
-            { "text": "klook｜皇家雪蘭莪錫鑞館-錫器敲打體驗", "url": "https://afflink.one/s/YE551" },
-            { "text": "klook｜皇家雪蘭莪錫鑞館-錫器製作體驗", "url": "https://afflink.one/s/CR3Jc" }
+            {
+              "text": "官方網站｜皇家雪蘭莪訪客中心",
+              "url": "https://visitorcentre.royalselangor.com/"
+            },
+            {
+              "text": "trip.com｜皇家雪蘭莪訪客中心",
+              "url": "https://onelink.one/s/mAqvl"
+            },
+            {
+              "text": "kkday｜皇家雪蘭莪錫鑞館-錫器敲打體驗",
+              "url": "https://afflink.one/s/Vozdr"
+            },
+            {
+              "text": "klook｜皇家雪蘭莪錫鑞館-錫器敲打體驗",
+              "url": "https://afflink.one/s/YE551"
+            },
+            {
+              "text": "klook｜皇家雪蘭莪錫鑞館-錫器製作體驗",
+              "url": "https://afflink.one/s/CR3Jc"
+            }
           ]
         },
         {
@@ -955,11 +1637,26 @@
           "intro": "高 421 公尺的東南亞最高電信塔，在 300 公尺露天 Sky Deck 可一次將雙峰塔與默迪卡 118 摩天樓同框收入鏡頭。",
           "note": "• 16:10–18:10 涵蓋午後晴空與柔和斜陽時段。\n• 若購買含 Sky Box 玻璃屋套票，上樓後請先抽號碼牌排隊拍照。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉隆坡塔 KL Tower", "url": "https://kltower.com.my/" },
-            { "text": "booking.com｜吉隆坡塔", "url": "https://linkgo.one/s/bwIE8" },
-            { "text": "trip.com｜吉隆坡塔", "url": "https://onelink.one/s/wFoSC" },
-            { "text": "kkday｜吉隆坡塔", "url": "https://linkgo.one/s/OIb4U" },
-            { "text": "klook｜吉隆坡塔", "url": "https://linkgo.one/s/dnfNb" }
+            {
+              "text": "官方網站｜吉隆坡塔 KL Tower",
+              "url": "https://kltower.com.my/"
+            },
+            {
+              "text": "booking.com｜吉隆坡塔",
+              "url": "https://linkgo.one/s/bwIE8"
+            },
+            {
+              "text": "trip.com｜吉隆坡塔",
+              "url": "https://onelink.one/s/wFoSC"
+            },
+            {
+              "text": "kkday｜吉隆坡塔",
+              "url": "https://linkgo.one/s/OIb4U"
+            },
+            {
+              "text": "klook｜吉隆坡塔",
+              "url": "https://linkgo.one/s/dnfNb"
+            }
           ]
         },
         {
@@ -983,10 +1680,22 @@
           "foodReview": "【AI 美味預覽】以中式宮廷御膳位上套餐呈現，搭配現場古風樂舞與互動橋段，儀式感十足。",
           "foodPolicy": "• 全預約制並依場次統一開席，如有飲食禁忌或素食需求請於預約時提前備註。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://reurl.cc/OzbgOR" },
-            { "text": "instagram｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://www.instagram.com/my.xuyan/" },
-            { "text": "trip.com｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://linkgo.one/s/5Cw1g" },
-            { "text": "klook｜吉隆坡敘宴沉浸式宮廷饗宴", "url": "https://onelink.one/s/IVG8M" }
+            {
+              "text": "官方網站｜吉隆坡敘宴沉浸式宮廷饗宴",
+              "url": "https://reurl.cc/OzbgOR"
+            },
+            {
+              "text": "instagram｜吉隆坡敘宴沉浸式宮廷饗宴",
+              "url": "https://www.instagram.com/my.xuyan/"
+            },
+            {
+              "text": "trip.com｜吉隆坡敘宴沉浸式宮廷饗宴",
+              "url": "https://linkgo.one/s/5Cw1g"
+            },
+            {
+              "text": "klook｜吉隆坡敘宴沉浸式宮廷饗宴",
+              "url": "https://onelink.one/s/IVG8M"
+            }
           ]
         },
         {
@@ -1023,7 +1732,7 @@
           "transport": "train",
           "time": "08:15",
           "spotName": "吉隆坡舊火車站 (Kuala Lumpur Railway Station)",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "歷史古蹟",
           "routeFromTo": "雅樂軒飯店 (KL Sentral) → 吉隆坡舊火車站",
           "scheduleTime": "08:15–09:00 摩爾式古蹟建築巡禮（停留 45 min）",
           "seatType": "🚆 KTM（1 站） / 🚕 Grab",
@@ -1034,7 +1743,10 @@
           "intro": "1910 年落成的純白摩爾式與維多利亞混搭鐵道古蹟，對面即為氣勢宏偉的馬來亞鐵道局總部大樓。",
           "note": "• 08:15 晨間車少，從對面行人天橋或鐵道局廣場取景最完整。\n• 【週日交通提醒】週日早晨 KTM Komuter 班距較長，若候車過久可直接叫 Grab（車程約 5–8 分鐘）。",
           "affiliateLinks": [
-            { "text": "trip.com｜吉隆坡舊火車站", "url": "https://linkgo.one/s/KBWh7" }
+            {
+              "text": "trip.com｜吉隆坡舊火車站",
+              "url": "https://linkgo.one/s/KBWh7"
+            }
           ]
         },
         {
@@ -1044,7 +1756,7 @@
           "transport": "walk",
           "time": "09:00",
           "spotName": "馬來西亞國家清真寺 (Masjid Negara)",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "吉隆坡舊火車站 → 國家清真寺",
           "scheduleTime": "09:00–10:45 建築與宗教文化參訪（停留 1 hr 45 min）",
           "seatType": "🚶 經地下道步行 5 分鐘",
@@ -1055,8 +1767,14 @@
           "intro": "1965 年落成的國家級清真寺，以象徵皇室雨傘的 18 角湛藍摺疊屋頂、73 公尺宣禮塔與水池幾何迴廊聞名。",
           "note": "• Day 05 為週日，非穆斯林開放時段為 09:00–12:00、15:00–16:00、17:30–18:30。\n• 免費入場並免費借穿紫色長袍頭巾，入迴廊須脫鞋。",
           "affiliateLinks": [
-            { "text": "instagram｜國家清真寺", "url": "https://www.instagram.com/masjidnegaramalaysia/" },
-            { "text": "trip.com｜國家清真寺", "url": "https://onelink.one/s/QrGRG" }
+            {
+              "text": "instagram｜國家清真寺",
+              "url": "https://www.instagram.com/masjidnegaramalaysia/"
+            },
+            {
+              "text": "trip.com｜國家清真寺",
+              "url": "https://onelink.one/s/QrGRG"
+            }
           ]
         },
         {
@@ -1107,7 +1825,7 @@
           "transport": "walk",
           "time": "13:45",
           "spotName": "吉隆坡關帝廟",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "茨廠街 → 吉隆坡關帝廟",
           "scheduleTime": "13:45–14:15 百年華人廟宇參拜（停留 30 min）",
           "seatType": "🚶 步行約 3 分鐘",
@@ -1118,7 +1836,10 @@
           "intro": "位於敦李孝式街的百年華人古廟，建於清光緒十四年前後並由雪隆廣肇會館管理，主祀關聖帝君，陪祀關平、周倉、財神與觀世音菩薩，是茨廠街極具代表性的歷史地標。",
           "note": "• 入內免費參觀，請勿踩踏門檻或打擾祈福信徒。",
           "affiliateLinks": [
-            { "text": "facebook｜吉隆坡關帝廟", "url": "https://www.facebook.com/GuanDiMiaoKL/" }
+            {
+              "text": "facebook｜吉隆坡關帝廟",
+              "url": "https://www.facebook.com/GuanDiMiaoKL/"
+            }
           ]
         },
         {
@@ -1128,43 +1849,68 @@
           "transport": "walk",
           "time": "14:20",
           "spotName": "馬里安曼興都廟 (Sri Mahamariamman Temple)",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "吉隆坡關帝廟 → 馬里安曼興都廟",
-          "scheduleTime": "14:20–14:35 拍攝彩繪神像高塔門，視時間彈性脫鞋入內（停留 15 min）",
+          "scheduleTime": "14:20–14:35 拍攝彩繪神像高塔門外觀（停留 15 min）",
           "seatType": "🚶 步行約 2 分鐘（相距約 100 公尺）",
           "transitMins": 2,
           "transitCost": 0,
           "timetableUrl": "https://maps.app.goo.gl/ExyaGqda1NUn6UcZ6",
           "timetableLabel": "查看馬里安曼興都廟地圖",
           "intro": "始建於 1873 年的吉隆坡最古老印度教廟宇，主祀瑪哈馬里安曼保護女神，入口處高達 22.9 公尺的南印度彩繪高塔門（Gopuram）精雕 228 尊五彩神像，華麗奪目。",
-          "note": "• 若入內參觀須於門口右側寄放鞋子（保管費約 MYR 0.50），請著過膝服裝並勿打擾信徒。",
+          "note": "• 【午休提醒】主殿實務上約 12:00/13:00–16:00 午休暫停入內，14:20 到訪以拍攝入口處彩繪高塔門外觀為主。\n• 若適逢開放欲入內參觀，須於門口右側寄放鞋子（保管費約 MYR 0.50），請著過膝服裝並勿打擾信徒。",
           "affiliateLinks": [
-            { "text": "trip.com｜馬里安曼興都廟", "url": "https://onelink.one/s/f4xa5" }
+            {
+              "text": "trip.com｜馬里安曼興都廟",
+              "url": "https://onelink.one/s/f4xa5"
+            }
           ]
         },
         {
           "id": "d5-ch7",
+          "lat": 3.145,
+          "lng": 101.6939,
+          "transport": "walk",
+          "time": "15:05",
+          "spotName": "吉隆坡總郵局 (Pejabat Pos Besar Kuala Lumpur) 投遞明信片",
+          "categoryLabel": "文化體驗",
+          "routeFromTo": "馬里安曼興都廟 → 中央藝術坊 → 吉隆坡總郵局 (Kompleks Dayabumi)",
+          "scheduleTime": "14:40–15:05 順逛中央藝術坊吹冷氣兼買吉隆坡明信片 → 15:05–15:15 投入總郵局門口 24 小時紅郵筒（停留 10 min）",
+          "seatType": "🚶 步行約 3 分鐘（自中央藝術坊跨河即達）",
+          "transitMins": 10,
+          "transitCost": 0,
+          "timetableUrl": "https://www.pos.com.my/",
+          "timetableLabel": "Pos Malaysia 官網",
+          "intro": "位於達雅布米大廈（Kompleks Dayabumi）的吉隆坡郵政總局，緊鄰中央藝術坊與生命之河；於中央藝術坊吹冷氣買完峇迪文創與吉隆坡插畫明信片後，步行 3 分鐘即可投筒寄出。",
+          "note": "• 【週日投筒提醒】Day 05 為週日郵局櫃檯公休，直接貼上 Day 02 在怡保預購的馬來西亞通用郵票（MYR0.90），投入門口 24 小時紅郵筒即可蓋上吉隆坡郵戳。\n• 備案：若需補買郵票，雅樂軒飯店直結的 NU Sentral 商場一樓設有 MBE 郵務中心（每日 10:00–21:30 營業）。",
+          "affiliateLinks": []
+        },
+        {
+          "id": "d5-ch8",
           "lat": 3.1493,
           "lng": 101.6936,
           "transport": "walk",
           "time": "15:20",
           "spotName": "獨立廣場 (Merdeka Square)",
           "categoryLabel": "名勝絕景",
-          "routeFromTo": "馬里安曼興都廟 → 中央藝術坊 → 獨立廣場",
-          "scheduleTime": "14:40–15:10 順逛中央藝術坊吹冷氣 → 15:20–15:55 獨立廣場與 95 公尺高旗桿巡禮（停留 35 min）",
-          "seatType": "🚶 歷史街區漫步",
-          "transitMins": 15,
+          "routeFromTo": "吉隆坡總郵局 → 生命之河 → 獨立廣場",
+          "scheduleTime": "15:20–15:55 沿生命之河步行至獨立廣場與 95 公尺高旗桿巡禮（停留 35 min）",
+          "seatType": "🚶 歷史街區漫步約 5 分鐘",
+          "transitMins": 5,
           "transitCost": 0,
           "timetableUrl": "https://maps.app.goo.gl/F1wboGemZQATUyf77",
           "timetableLabel": "查看獨立廣場地圖",
           "intro": "馬來西亞最具歷史意義的國家地標，1957 年 8 月 31 日午夜英國國旗在此降下、馬來西亞國旗首度升起，象徵國家正式獨立。",
-          "note": "• 途中先逛有冷氣的「中央藝術坊 (Central Market)」避暑並順買峇迪蠟染與文創伴手禮，接著沿「生命之河」步行至廣場。",
+          "note": "• 自吉隆坡總郵局沿「生命之河（River of Life）」步行約 5 分鐘即達獨立廣場，廣場露天無遮蔭建議備陽傘與飲水。",
           "affiliateLinks": [
-            { "text": "trip.com｜獨立廣場", "url": "https://onelink.one/s/7e8fO" }
+            {
+              "text": "trip.com｜獨立廣場",
+              "url": "https://onelink.one/s/7e8fO"
+            }
           ]
         },
         {
-          "id": "d5-ch8",
+          "id": "d5-ch9",
           "lat": 3.1488,
           "lng": 101.6945,
           "transport": "walk",
@@ -1181,13 +1927,22 @@
           "intro": "落成於 1897 年的英殖民時期經典紅磚建築，融合摩爾式拱門、銅製洋蔥圓頂與中央 41 公尺大鐘樓，曾為殖民政府秘書處與最高法院所在地。",
           "note": "• 建築位在獨立廣場正對面，站在廣場草坪一側能拍下最完整的紅磚立面與鐘樓全景；參觀以外觀拍照為主。",
           "affiliateLinks": [
-            { "text": "instagram｜蘇丹阿都沙末大廈", "url": "https://www.instagram.com/bsas.kl/" },
-            { "text": "facebook｜蘇丹阿都沙末大廈", "url": "https://www.facebook.com/bsas.kl/" },
-            { "text": "trip.com｜蘇丹阿都沙末大廈", "url": "https://afflink.one/s/WY7ff" }
+            {
+              "text": "instagram｜蘇丹阿都沙末大廈",
+              "url": "https://www.instagram.com/bsas.kl/"
+            },
+            {
+              "text": "facebook｜蘇丹阿都沙末大廈",
+              "url": "https://www.facebook.com/bsas.kl/"
+            },
+            {
+              "text": "trip.com｜蘇丹阿都沙末大廈",
+              "url": "https://afflink.one/s/WY7ff"
+            }
           ]
         },
         {
-          "id": "d5-ch9",
+          "id": "d5-ch10",
           "lat": 3.1424,
           "lng": 101.7106,
           "transport": "metro",
@@ -1204,12 +1959,18 @@
           "intro": "在武吉免登成功時代廣場內享受 2 小時芳香精油與穴位按摩，舒緩一整天老城步行的雙腿疲勞。",
           "note": "• 🈯【預約提醒】建議提早 10 分鐘抵達報到；按摩結束後步行約 10 分鐘前往友誼肉骨茶享用晚餐。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉隆坡按摩體驗", "url": "https://www.dblue.com.my/" },
-            { "text": "instagram｜吉隆坡按摩體驗", "url": "https://www.instagram.com/dblue.my/" }
+            {
+              "text": "官方網站｜吉隆坡按摩體驗",
+              "url": "https://www.dblue.com.my/"
+            },
+            {
+              "text": "instagram｜吉隆坡按摩體驗",
+              "url": "https://www.instagram.com/dblue.my/"
+            }
           ]
         },
         {
-          "id": "d5-ch10",
+          "id": "d5-ch11",
           "lat": 3.143,
           "lng": 101.7154,
           "transport": "walk",
@@ -1224,17 +1985,23 @@
           "timetableUrl": "https://maps.app.goo.gl/QiLpxYPFgrtJP6NC7",
           "timetableLabel": "查看餐廳地圖",
           "intro": "鄰近武吉免登商圈的在地人氣肉骨茶餐廳，按摩舒壓後步行即達，適合以溫潤濃郁的藥膳湯頭或焦香乾肉骨茶作為吉隆坡最後一晚的收尾晚餐。",
-          "note": "• 建議出發前再次確認週日晚間營業與最後點餐時間；餐後於店外叫 Grab 返回雅樂軒飯店（車程約 15–20 分鐘）。",
+          "note": "• 表定營業至 21:00，建議留意按摩時間勿超時，以免錯過最後點餐；餐後於店外叫 Grab 返回雅樂軒飯店（車程約 15–20 分鐘）。",
           "isFood": true,
           "foodReview": "【AI 美味預覽】推薦招牌湯肉骨茶與鹹香微辣的乾肉骨茶雙拼，搭配油條、腐竹、金針菇與蒜香油飯。",
           "foodPolicy": "• 依人數點選份量與配料共享，建議備妥馬幣現金。",
           "affiliateLinks": [
-            { "text": "instagram｜友誼肉骨茶", "url": "https://www.instagram.com/yuyibakkutteh/" },
-            { "text": "facebook｜友誼肉骨茶", "url": "https://www.facebook.com/yuyibakkutteh/" }
+            {
+              "text": "instagram｜友誼肉骨茶",
+              "url": "https://www.instagram.com/yuyibakkutteh/"
+            },
+            {
+              "text": "facebook｜友誼肉骨茶",
+              "url": "https://www.facebook.com/yuyibakkutteh/"
+            }
           ]
         },
         {
-          "id": "d5-ch11",
+          "id": "d5-ch12",
           "lat": 3.133,
           "lng": 101.6863,
           "transport": "drive",
@@ -1278,17 +2045,29 @@
           "intro": "由 KL Sentral 搭 KLIA Transit 或 KTM 至 TBS 總站，轉乘寬敞 2+1 三排座長途巴士南下古城馬六甲。",
           "note": "• 【出發提醒】建議約 07:35–07:45 自雅樂軒飯店退房出發前往 TBS，預留搭車、換票與步行至 2 樓候車閘門時間。\n• 【TBS 兌票提醒】持電子憑證須先至 3 樓取票機／櫃檯換領實體登車證（可能收 MYR 1–2 設施費），再下 2 樓候車；車上冷氣強請帶薄外套。",
           "affiliateLinks": [
-            { "text": "官方網站｜TBS 巴士總站", "url": "https://tbsbts.gohub.com.my/" },
-            { "text": "官方網站｜BusOnlineTicket", "url": "https://cn.busonlineticket.com/terminal/terminal-bersepadu-selatan-tbs/" },
-            { "text": "instagram｜TBS 巴士總站", "url": "https://www.instagram.com/terminalbersepaduselatan/?hl=en" },
-            { "text": "facebook｜TBS 巴士總站", "url": "https://www.facebook.com/terminalbersepaduselatan/?locale=ms_MY" }
+            {
+              "text": "官方網站｜TBS 巴士總站",
+              "url": "https://tbsbts.gohub.com.my/"
+            },
+            {
+              "text": "官方網站｜BusOnlineTicket",
+              "url": "https://cn.busonlineticket.com/terminal/terminal-bersepadu-selatan-tbs/"
+            },
+            {
+              "text": "instagram｜TBS 巴士總站",
+              "url": "https://www.instagram.com/terminalbersepaduselatan/?hl=en"
+            },
+            {
+              "text": "facebook｜TBS 巴士總站",
+              "url": "https://www.facebook.com/terminalbersepaduselatan/?locale=ms_MY"
+            }
           ]
         },
         {
           "id": "d6-ch2",
           "lat": 2.2214,
           "lng": 102.2501,
-          "transport": "bus",
+          "transport": "walk",
           "time": "12:00",
           "spotName": "馬六甲中央車站 (Melaka Sentral) 午餐",
           "categoryLabel": "交通樞紐",
@@ -1302,9 +2081,18 @@
           "intro": "於馬六甲中央車站複合商場先吹冷氣享用午餐，餐後再轉搭市區巴士或叫 Grab 前往海濱飯店。",
           "note": "• 車站洗手間須投幣約 MYR 0.30–0.50 零錢。",
           "affiliateLinks": [
-            { "text": "時刻表｜馬六甲中央車站", "url": "https://www.omio.cn/bus-stations/malaysia/malacca/malacca-melaka-sentral-p86mn" },
-            { "text": "instagram｜馬六甲中央車站", "url": "https://www.instagram.com/melaka_sentral/" },
-            { "text": "facebook｜馬六甲中央車站", "url": "https://www.facebook.com/melakasentral/" }
+            {
+              "text": "時刻表｜馬六甲中央車站",
+              "url": "https://www.omio.cn/bus-stations/malaysia/malacca/malacca-melaka-sentral-p86mn"
+            },
+            {
+              "text": "instagram｜馬六甲中央車站",
+              "url": "https://www.instagram.com/melaka_sentral/"
+            },
+            {
+              "text": "facebook｜馬六甲中央車站",
+              "url": "https://www.facebook.com/melakasentral/"
+            }
           ]
         },
         {
@@ -1325,15 +2113,42 @@
           "intro": "位於馬來西亞麻六甲海濱一帶，緊鄰馬六甲海峽與英雄廣場，是一家主打海景無邊際泳池、親子友善與便利交通的四星連鎖飯店。",
           "note": "• 訂房平台：AGODA、TRIP.COM｜地址：Jalan Syed Abdul Aziz, 75000 Melaka, Malaysia。\n• 【大眾運輸】可搭 BAS.MY M100 巴士至「Mahkota Parade（皇冠百利廣場）」下車步行約 5 分鐘；表定 15:00 入住，提早抵達可先寄放行李。",
           "affiliateLinks": [
-            { "text": "官方網站｜麻六甲假日酒店", "url": "https://linkgo.one/s/rx0oC" },
-            { "text": "agoda｜麻六甲假日酒店", "url": "https://linkgo.one/s/GSAzq" },
-            { "text": "booking.com｜麻六甲假日酒店", "url": "https://linkgo.one/s/gQrrV" },
-            { "text": "trip.com｜麻六甲假日酒店", "url": "https://onelink.one/s/DPgXJ" },
-            { "text": "Hotels.com｜麻六甲假日酒店", "url": "https://linkgo.one/s/iqWEI" },
-            { "text": "Expedia｜麻六甲假日酒店", "url": "https://onelink.one/s/ptdyl" },
-            { "text": "ezTravel｜麻六甲假日酒店", "url": "https://hotel.eztravel.com.tw/detail-melaka-62-1744768/holiday-inn-melaka-by-ihg" },
-            { "text": "klook｜麻六甲假日酒店", "url": "https://linkgo.one/s/DC783" },
-            { "text": "kkday｜麻六甲假日酒店", "url": "https://linkgo.one/s/9qKGn" }
+            {
+              "text": "官方網站｜麻六甲假日酒店",
+              "url": "https://linkgo.one/s/rx0oC"
+            },
+            {
+              "text": "agoda｜麻六甲假日酒店",
+              "url": "https://linkgo.one/s/GSAzq"
+            },
+            {
+              "text": "booking.com｜麻六甲假日酒店",
+              "url": "https://linkgo.one/s/gQrrV"
+            },
+            {
+              "text": "trip.com｜麻六甲假日酒店",
+              "url": "https://onelink.one/s/DPgXJ"
+            },
+            {
+              "text": "Hotels.com｜麻六甲假日酒店",
+              "url": "https://linkgo.one/s/iqWEI"
+            },
+            {
+              "text": "Expedia｜麻六甲假日酒店",
+              "url": "https://onelink.one/s/ptdyl"
+            },
+            {
+              "text": "ezTravel｜麻六甲假日酒店",
+              "url": "https://hotel.eztravel.com.tw/detail-melaka-62-1744768/holiday-inn-melaka-by-ihg"
+            },
+            {
+              "text": "klook｜麻六甲假日酒店",
+              "url": "https://linkgo.one/s/DC783"
+            },
+            {
+              "text": "kkday｜麻六甲假日酒店",
+              "url": "https://linkgo.one/s/9qKGn"
+            }
           ]
         },
         {
@@ -1348,17 +2163,32 @@
           "scheduleTime": "15:15 碼頭報到候船 → 15:30–16:20 預計搭乘場次遊船（航程約 45 min）",
           "seatType": "⛴️ 馬六甲河敞篷觀光船",
           "transitMins": 15,
-          "transitCost": 230,
+          "transitCost": 0,
           "timetableUrl": "https://www.melakarivercruise.my/",
           "timetableLabel": "馬六甲河遊船官網",
           "intro": "搭乘馬六甲河敞篷觀光船，穿梭荷蘭紅屋、古老跨河石橋、彩繪河岸壁畫與傳統馬來高腳屋聚落，從水面欣賞「東方威尼斯」風光。",
           "note": "• 🈯【15:30 搭船提醒】建議提早 15 分鐘（15:15）抵達 Muara Jetty（海事博物館旁）報到登船；一般散客多採現場排隊隨到隨開（約 20–30 分鐘一班）。\n• 外籍船票約 MYR 30，15:30 陽光漸趨柔和，選船尾或兩側座位最方便拍河岸壁畫。",
           "affiliateLinks": [
-            { "text": "官方網站｜馬六甲河遊船", "url": "https://www.melakarivercruise.my/" },
-            { "text": "facebook｜馬六甲河遊船", "url": "https://www.facebook.com/melakarivercruise" },
-            { "text": "agoda｜馬六甲河遊船", "url": "https://afflink.one/s/q9PFg" },
-            { "text": "trip.com｜馬六甲河遊船", "url": "https://linkgo.one/s/vPoBI" },
-            { "text": "kkday｜馬六甲河遊船船票", "url": "https://onelink.one/s/4xYEV" }
+            {
+              "text": "官方網站｜馬六甲河遊船",
+              "url": "https://www.melakarivercruise.my/"
+            },
+            {
+              "text": "facebook｜馬六甲河遊船",
+              "url": "https://www.facebook.com/melakarivercruise"
+            },
+            {
+              "text": "agoda｜馬六甲河遊船",
+              "url": "https://afflink.one/s/q9PFg"
+            },
+            {
+              "text": "trip.com｜馬六甲河遊船",
+              "url": "https://linkgo.one/s/vPoBI"
+            },
+            {
+              "text": "kkday｜馬六甲河遊船船票",
+              "url": "https://onelink.one/s/4xYEV"
+            }
           ]
         },
         {
@@ -1368,7 +2198,7 @@
           "transport": "walk",
           "time": "16:30",
           "spotName": "聖地牙哥古城門 (A Famosa)",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "歷史古蹟",
           "routeFromTo": "馬六甲河碼頭 → 聖地牙哥古城門",
           "scheduleTime": "16:30–16:55 參觀百年石造古城門與舊砲台遺址（停留 25 min）",
           "seatType": "🚶 古城步行約 10 分鐘",
@@ -1387,7 +2217,7 @@
           "transport": "walk",
           "time": "17:00",
           "spotName": "聖保羅教堂遺址 (St. Paul's Church)",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "聖地牙哥古城門 → 聖保羅山 → 聖保羅教堂遺址",
           "scheduleTime": "17:00–18:00 登頂探訪教堂石牆、百年荷蘭墓碑與馬六甲海峽夕照（停留 1 hr）",
           "seatType": "🚶 沿石階登坡約 5 分鐘",
@@ -1398,7 +2228,10 @@
           "intro": "矗立於聖保羅山頂的東南亞最古老天主教堂遺址（建於 1521 年），露天的紅土石牆內保存多塊巨型荷蘭古墓碑，門前立有聖方濟各雕像，是俯瞰馬六甲古城與海峽夕陽的絕佳制高點。",
           "note": "• 全天免費開放，山頂微風舒爽但石階略有坡度；參觀後由北側階梯下山步行約 5 分鐘即直達荷蘭紅屋廣場。",
           "affiliateLinks": [
-            { "text": "trip.com｜聖保羅堂", "url": "https://afflink.one/s/SjnY8" }
+            {
+              "text": "trip.com｜聖保羅堂",
+              "url": "https://afflink.one/s/SjnY8"
+            }
           ]
         },
         {
@@ -1419,7 +2252,10 @@
           "intro": "馬六甲最具代表性的世界遺產地標群，由 1650 年落成的東南亞最古老荷蘭建築「荷蘭紅屋 (Stadthuys)」、基督教堂、陳明水鐘樓與維多利亞女王噴泉環繞而成，磚紅外牆在傍晚黃金斜陽映照下尤為迷人。",
           "note": "• 廣場戶外全天免費開放（紅屋內部歷史博物館 17:00 打烊，此時段以廣場外觀、三輪花車與午後斜陽取景為主，點燈夜景可於晚餐後散步時回頭欣賞）。\n• 過一旁的陳金聲橋（馬六甲河橋）步行 3 分鐘即達雞場街口。",
           "affiliateLinks": [
-            { "text": "trip.com｜紅屋廣場", "url": "https://onelink.one/s/Drx8a" }
+            {
+              "text": "trip.com｜紅屋廣場",
+              "url": "https://onelink.one/s/Drx8a"
+            }
           ]
         },
         {
@@ -1443,7 +2279,10 @@
           "foodReview": "【AI 美味預覽】必點海南白斬雞套餐配手揉雞飯粒，推薦加點西刀魚丸湯、烏達（Otak-Otak）與炒空心菜；招牌蜜汁叉燒晚間較易售完。",
           "foodPolicy": "• 不接受事前訂位，採現場候位入座；支援現金與信用卡結帳。",
           "affiliateLinks": [
-            { "text": "官方網站｜雞場街雞飯粒", "url": "https://www.jonkerstreetchickenriceball.com/" }
+            {
+              "text": "官方網站｜雞場街雞飯粒",
+              "url": "https://www.jonkerstreetchickenriceball.com/"
+            }
           ]
         },
         {
@@ -1508,11 +2347,20 @@
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Melaka+Sultanate+Palace+Museum",
           "timetableLabel": "查看皇宮博物館地圖",
           "intro": "依《馬來紀年》記載復刻的 15 世紀馬六甲蘇丹王朝木造宮殿，採用傳統馬來木造建築工法，展示王朝文物、王室生活與歷史故事。",
-          "note": "• 安排開館首波參觀避開正午酷熱；開放時間為每日 09:00–17:00。\n• 外籍成人票價參考 MYR 20（以現場公告為準），入館木地板區須脫鞋，建議穿好穿脫的鞋襪。",
+          "note": "• 安排開館首波參觀避開正午酷熱；開放時間為週二至週日 09:00–17:30（16:30 最後入場）、週一休館（Day 07 週二正常開館）。\n• 外籍成人票價參考 MYR 20（以現場公告為準），入館木地板區須脫鞋，建議穿好穿脫的鞋襪。",
           "affiliateLinks": [
-            { "text": "instagram｜馬六甲王朝皇宮博物館", "url": "https://www.instagram.com/melakamuseum/" },
-            { "text": "facebook｜馬六甲王朝皇宮博物館", "url": "https://www.facebook.com/MelakaMuseum" },
-            { "text": "trip.com｜馬六甲王朝皇宮博物館", "url": "https://linkgo.one/s/hjMZp" }
+            {
+              "text": "instagram｜馬六甲王朝皇宮博物館",
+              "url": "https://www.instagram.com/melakamuseum/"
+            },
+            {
+              "text": "facebook｜馬六甲王朝皇宮博物館",
+              "url": "https://www.facebook.com/MelakaMuseum"
+            },
+            {
+              "text": "trip.com｜馬六甲王朝皇宮博物館",
+              "url": "https://linkgo.one/s/hjMZp"
+            }
           ]
         },
         {
@@ -1522,7 +2370,7 @@
           "transport": "walk",
           "time": "10:40",
           "spotName": "斯里波亞塔興都廟（Sri Poyatha Moorthi Temple）",
-          "categoryLabel": "宗教文化",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "馬六甲王朝皇宮博物館 → 斯里波亞塔興都廟",
           "scheduleTime": "10:40–10:55 參觀興都廟與象神信仰文化（停留 15 min）",
           "seatType": "🚶 步行約 10 分鐘",
@@ -1541,7 +2389,7 @@
           "transport": "walk",
           "time": "10:57",
           "spotName": "甘榜吉寧清真寺（Masjid Kampung Kling）",
-          "categoryLabel": "宗教文化",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "斯里波亞塔興都廟 → 甘榜吉寧清真寺",
           "scheduleTime": "10:57–11:10 沿和諧街欣賞清真寺外觀與寶塔風格宣禮塔（停留約 13 min）",
           "seatType": "🚶 步行約 2 分鐘",
@@ -1552,7 +2400,10 @@
           "intro": "建於 1748 年的歷史清真寺，融合馬來、蘇門答臘、印度、中國及歐洲建築元素，最具辨識度的是具有中國寶塔風格的宣禮塔。",
           "note": "• 以外觀參觀為主，不特別安排入內；若時間充裕欲入內參觀請避開禮拜時段、留意服裝規範並尊重信徒。",
           "affiliateLinks": [
-            { "text": "trip.com｜甘榜吉寧清真寺", "url": "https://onelink.one/s/nlu7t" }
+            {
+              "text": "trip.com｜甘榜吉寧清真寺",
+              "url": "https://onelink.one/s/nlu7t"
+            }
           ]
         },
         {
@@ -1562,7 +2413,7 @@
           "transport": "walk",
           "time": "11:12",
           "spotName": "青雲亭（Cheng Hoon Teng Temple）",
-          "categoryLabel": "歷史古剎",
+          "categoryLabel": "宗教古蹟",
           "routeFromTo": "甘榜吉寧清真寺 → 青雲亭",
           "scheduleTime": "11:12–11:42 參觀古廟建築、香火殿堂與傳統剪黏木雕（停留 30 min）",
           "seatType": "🚶 步行約 2 分鐘",
@@ -1573,8 +2424,14 @@
           "intro": "創建於 1645 年的馬來西亞最古老華人廟宇之一，融合佛教、道教及儒家文化，精緻木雕、屋脊剪黏與傳統格局展現早期華人移民的信仰傳承。",
           "note": "• 參觀時請保持安靜，留意廟內祭祀動線，避免打擾參拜民眾。",
           "affiliateLinks": [
-            { "text": "facebook｜青雲亭", "url": "https://www.facebook.com/chenghoonteng/" },
-            { "text": "trip.com｜青雲亭", "url": "https://afflink.one/s/Ru7wM" }
+            {
+              "text": "facebook｜青雲亭",
+              "url": "https://www.facebook.com/chenghoonteng/"
+            },
+            {
+              "text": "trip.com｜青雲亭",
+              "url": "https://afflink.one/s/Ru7wM"
+            }
           ]
         },
         {
@@ -1586,49 +2443,89 @@
           "spotName": "地理學家咖啡館（The Geographer Cafe）",
           "categoryLabel": "在地美饌",
           "routeFromTo": "青雲亭 → 地理學家咖啡館",
-          "scheduleTime": "11:50–13:05 老城區午餐，享用南洋特色餐點與咖啡（停留 1 hr 15 min，可順逛雞場街白天老店）",
+          "scheduleTime": "11:50–13:05 老城區午餐，享用南洋特色餐點與咖啡（停留 1 hr 15 min，可順逛雞場街白天老店並挑馬六甲明信片）",
           "seatType": "🚶 步行約 5–8 分鐘",
           "transitMins": 6,
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=The+Geographer+Cafe+Melaka",
           "timetableLabel": "查看地理學家咖啡館地圖",
-          "intro": "位於雞場街（Jonker Street）轉角的歷史街屋咖啡館，以旅行主題裝潢與復古南洋氛圍聞名，曾為電影《夏日麼麼茶》取景地，適合午餐小憩並順道採買雞場街白天老店伴手禮。",
+          "intro": "位於雞場街（Jonker Street）轉角的歷史街屋咖啡館，以旅行主題裝潢與復古南洋氛圍聞名，曾為電影《夏日麼麼茶》取景地，適合午餐小憩並順道採買雞場街白天老店伴手禮與明信片。",
           "note": "• 午間用餐尖峰時段建議提早入座，實際菜色以當日供應為準。",
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點招牌雞肉沙嗲（Geo-Signature Chicken Satay）、濃郁娘惹叻沙（Nyonya Laksa）、甘榜炒飯、馬來西亞炒麵與清爽麻六甲海峽沙拉。",
           "foodPolicy": "• 帳單多另加 10% 服務費與 SST 稅金；支援現金與多數信用卡／電子支付。",
           "affiliateLinks": [
-            { "text": "官方網站｜地理學家咖啡館", "url": "https://geographer.com.my/" },
-            { "text": "instagram｜地理學家咖啡館", "url": "https://www.instagram.com/geo.mlk/" },
-            { "text": "facebook｜地理學家咖啡館", "url": "https://www.facebook.com/GeographerCafe" }
+            {
+              "text": "官方網站｜地理學家咖啡館",
+              "url": "https://geographer.com.my/"
+            },
+            {
+              "text": "instagram｜地理學家咖啡館",
+              "url": "https://www.instagram.com/geo.mlk/"
+            },
+            {
+              "text": "facebook｜地理學家咖啡館",
+              "url": "https://www.facebook.com/GeographerCafe"
+            }
           ]
         },
         {
           "id": "d7-ch6",
+          "lat": 2.1948,
+          "lng": 102.2485,
+          "transport": "walk",
+          "time": "13:08",
+          "spotName": "馬六甲拉沙馬那路郵局 (Pejabat Pos Jalan Laksamana) 寄明信片",
+          "categoryLabel": "文化體驗",
+          "routeFromTo": "地理學家咖啡館 → 馬六甲拉沙馬那路郵局",
+          "scheduleTime": "13:08–13:20 投遞馬六甲明信片、順道詢問免費州別紀念章（停留 12 min）",
+          "seatType": "🚶 步行約 5 分鐘（往海事博物館正路途上）",
+          "transitMins": 5,
+          "transitCost": 0,
+          "timetableUrl": "https://www.pos.com.my/",
+          "timetableLabel": "Pos Malaysia 官網",
+          "intro": "位於荷蘭紅屋與馬六甲河畔旁的古城支局，就在雞場街步行前往海事博物館的正路途中，完全零繞路，方便寄出蓋有馬六甲郵戳的明信片。",
+          "note": "• 週一至週五 08:30–17:30 營業（Day 07 週二正常開門）；若已貼妥 Day 02 預購郵票（MYR0.90）可直接投筒，亦可入內補買郵票並詢問是否有 Pos Malaysia 免費州別紀念章。\n• 寄完後沿河岸步行約 5 分鐘即達馬六甲海事博物館。",
+          "affiliateLinks": []
+        },
+        {
+          "id": "d7-ch7",
           "lat": 2.19189,
           "lng": 102.246612,
           "transport": "walk",
-          "time": "13:20",
+          "time": "13:25",
           "spotName": "馬六甲海事博物館（Muzium Samudera）",
           "categoryLabel": "歷史博物館",
-          "routeFromTo": "地理學家咖啡館 → 馬六甲海事博物館",
-          "scheduleTime": "13:20–14:30 登上葡萄牙古船 Flor de la Mar 複製船，參觀航海文物與貿易史（停留 1 hr 10 min）",
-          "seatType": "🚶 步行約 12–15 分鐘",
-          "transitMins": 15,
+          "routeFromTo": "馬六甲拉沙馬那路郵局 → 馬六甲海事博物館",
+          "scheduleTime": "13:25–14:30 登上葡萄牙古船 Flor de la Mar 複製船，參觀航海文物與貿易史（停留 1 hr 5 min）",
+          "seatType": "🚶 步行約 5 分鐘",
+          "transitMins": 5,
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Muzium+Samudera+Melaka",
           "timetableLabel": "查看馬六甲海事博物館地圖",
           "intro": "以葡萄牙古船 Flor de la Mar 為原型建造的大型船型博物館，展示馬六甲作為歷史海上貿易樞紐的發展，以及葡萄牙、荷蘭與英國殖民時期的海事文化。",
           "note": "• 船艙內部階梯較陡且須脫鞋入內，請小心行走；購票時可向櫃檯確認套票是否涵蓋 Samudera Phase II 與馬來西亞皇家海軍博物館。",
           "affiliateLinks": [
-            { "text": "官方網站｜馬六甲海事博物館", "url": "https://perzim.gov.my/" },
-            { "text": "instagram｜馬六甲海事博物館", "url": "https://www.instagram.com/melakamuseum/" },
-            { "text": "facebook｜馬六甲海事博物館", "url": "https://www.facebook.com/muziumsamudera/" },
-            { "text": "trip.com｜馬六甲海事博物館", "url": "https://afflink.one/s/d5yxC" }
+            {
+              "text": "官方網站｜馬六甲海事博物館",
+              "url": "https://perzim.gov.my/"
+            },
+            {
+              "text": "instagram｜馬六甲海事博物館",
+              "url": "https://www.instagram.com/melakamuseum/"
+            },
+            {
+              "text": "facebook｜馬六甲海事博物館",
+              "url": "https://www.facebook.com/muziumsamudera/"
+            },
+            {
+              "text": "trip.com｜馬六甲海事博物館",
+              "url": "https://afflink.one/s/d5yxC"
+            }
           ]
         },
         {
-          "id": "d7-ch7",
+          "id": "d7-ch8",
           "lat": 2.19137,
           "lng": 102.24671,
           "transport": "walk",
@@ -1645,11 +2542,14 @@
           "intro": "專門介紹馬來西亞皇家海軍（TLDM）歷史的博物館，展出海軍制服、勳章、軍事通訊設備、航海器材與海軍發展相關文物。",
           "note": "• 與海事博物館緊鄰，可持同一張海事博物館套票參觀；建議控制停留約 30 分鐘，避免壓縮後續旋轉塔與劇場行程。",
           "affiliateLinks": [
-            { "text": "trip.com｜馬來西亞皇家海軍博物館", "url": "https://linkgo.one/s/ySfbM" }
+            {
+              "text": "trip.com｜馬來西亞皇家海軍博物館",
+              "url": "https://linkgo.one/s/ySfbM"
+            }
           ]
         },
         {
-          "id": "d7-ch8",
+          "id": "d7-ch9",
           "lat": 2.19098,
           "lng": 102.24726,
           "transport": "walk",
@@ -1666,14 +2566,26 @@
           "intro": "馬六甲代表性的觀景地標，搭乘旋轉式觀景艙升至約 80 公尺高空，可 360 度欣賞城市天際線、歷史建築、馬六甲河及馬六甲海峽。",
           "note": "• 平日營業時間 09:00–22:00；日間票適用時段 09:00–17:59，官方外籍成人參考票價 MYR 26。\n• 觀景塔旁即為 Mahkota Parade 與英雄廣場，結束後可先喝杯飲料休息，約 16:40 再叫 Grab 前往劇場。",
           "affiliateLinks": [
-            { "text": "agoda｜馬六甲旋轉塔", "url": "https://onelink.one/s/uUIDB" },
-            { "text": "trip.com｜馬六甲旋轉塔", "url": "https://afflink.one/s/1oxa6" },
-            { "text": "kkday｜馬六甲旋轉塔", "url": "https://linkgo.one/s/jzONT" },
-            { "text": "klook｜馬六甲旋轉塔", "url": "https://onelink.one/s/xxCO8" }
+            {
+              "text": "agoda｜馬六甲旋轉塔",
+              "url": "https://onelink.one/s/uUIDB"
+            },
+            {
+              "text": "trip.com｜馬六甲旋轉塔",
+              "url": "https://afflink.one/s/1oxa6"
+            },
+            {
+              "text": "kkday｜馬六甲旋轉塔",
+              "url": "https://linkgo.one/s/jzONT"
+            },
+            {
+              "text": "klook｜馬六甲旋轉塔",
+              "url": "https://onelink.one/s/xxCO8"
+            }
           ]
         },
         {
-          "id": "d7-ch9",
+          "id": "d7-ch10",
           "lat": 2.18736,
           "lng": 102.22094,
           "transport": "drive",
@@ -1690,17 +2602,38 @@
           "intro": "以馬六甲 600 年歷史為背景的大型沉浸式舞台劇，透過 360 度旋轉觀眾席、多層水霧舞台、燈光音效及 3D 投影，呈現馬六甲多元族群的文化記憶。",
           "note": "• 🈯【17:30 演出提醒】建議開演前至少 20–30 分鐘（17:00 左右）抵達領取實體票券，攜帶護照及訂票確認憑證。\n• 劇場內全程禁止拍照與錄影，空調偏冷請備薄外套；出發前請於官網再次確認當週場次時刻。",
           "affiliateLinks": [
-            { "text": "官方網站｜Encore Melaka", "url": "https://encore-melaka.com/" },
-            { "text": "instagram｜Encore Melaka", "url": "https://www.instagram.com/encore_melaka/" },
-            { "text": "facebook｜Encore Melaka", "url": "https://www.facebook.com/encore.melaka" },
-            { "text": "agoda｜Encore Melaka", "url": "https://onelink.one/s/FbuNF" },
-            { "text": "trip.com｜Encore Melaka", "url": "https://linkgo.one/s/9H3MJ" },
-            { "text": "kkday｜Encore Melaka", "url": "https://afflink.one/s/gJdul" },
-            { "text": "klook｜Encore Melaka", "url": "https://onelink.one/s/1aXfg" }
+            {
+              "text": "官方網站｜Encore Melaka",
+              "url": "https://encore-melaka.com/"
+            },
+            {
+              "text": "instagram｜Encore Melaka",
+              "url": "https://www.instagram.com/encore_melaka/"
+            },
+            {
+              "text": "facebook｜Encore Melaka",
+              "url": "https://www.facebook.com/encore.melaka"
+            },
+            {
+              "text": "agoda｜Encore Melaka",
+              "url": "https://onelink.one/s/FbuNF"
+            },
+            {
+              "text": "trip.com｜Encore Melaka",
+              "url": "https://linkgo.one/s/9H3MJ"
+            },
+            {
+              "text": "kkday｜Encore Melaka",
+              "url": "https://afflink.one/s/gJdul"
+            },
+            {
+              "text": "klook｜Encore Melaka",
+              "url": "https://onelink.one/s/1aXfg"
+            }
           ]
         },
         {
-          "id": "d7-ch10",
+          "id": "d7-ch11",
           "lat": 2.1938,
           "lng": 102.2371,
           "transport": "drive",
@@ -1715,17 +2648,23 @@
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=The+Kam+Cheng+Melaka",
           "timetableLabel": "查看 The Kam Cheng 餐廳地圖",
           "intro": "將傳統馬六甲娘惹風味結合現代擺盤與餐飲手法的口碑餐廳，菜色精緻且具南洋香料層次。",
-          "note": "• 餐點份量偏大且人氣高，建議事前訂位（可訂 19:00 或 19:15 留散場叫車緩衝）。",
+          "note": "• 餐點份量偏大且人氣高，晚間打烊約落在 20:30–21:30，建議事前優先預約 19:00 並於《又見麻六甲》18:40 散場後儘速叫車前往。",
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點娘惹小金杯（Kueh Pie Tee）、亞參炭烤五花肉、椰奶燒蕨菜、烤烏達、黑果辛香燉雞腿、感情招牌炒飯、感情叻沙義大利麵與椰糖西米露。",
           "foodPolicy": "• 建議事前預約座位；帳單多另加 10% 服務費與 SST 稅金，支援現金與信用卡結帳。",
           "affiliateLinks": [
-            { "text": "whatsapp｜The Kam Cheng", "url": "https://api.whatsapp.com/send/?phone=60103125278&text&type=phone_number&app_absent=0" },
-            { "text": "instagram｜The Kam Cheng", "url": "https://www.instagram.com/thekamcheng/" }
+            {
+              "text": "whatsapp｜The Kam Cheng",
+              "url": "https://api.whatsapp.com/send/?phone=60103125278&text&type=phone_number&app_absent=0"
+            },
+            {
+              "text": "instagram｜The Kam Cheng",
+              "url": "https://www.instagram.com/thekamcheng/"
+            }
           ]
         },
         {
-          "id": "d7-ch11",
+          "id": "d7-ch12",
           "lat": 2.1876,
           "lng": 102.2476,
           "transport": "drive",
@@ -1769,15 +2708,42 @@
           "intro": "搭乘點對點跨國包車直奔新加坡，最大優勢是「人與行李免下車直接於車道查驗通關」，直達連住 3 晚的悅樂武吉士酒店。",
           "note": "• 抵達前 3 天內須填妥 SG Arrival Card；過關時車內禁止拍照，嚴禁攜帶口香糖、電子菸與肉製品。\n• 訂房平台：官方網站 + AGODA（飯店表定入住時間多為 15:00，提早抵達可先寄放行李）。",
           "affiliateLinks": [
-            { "text": "官方網站｜悅樂武吉士酒店", "url": "https://www.villagehotels.asia/zh-CN/hotels/village-hotel-bugis" },
-            { "text": "agoda｜悅樂武吉士酒店", "url": "https://linkgo.one/s/mryGE" },
-            { "text": "booking.com｜悅樂武吉士酒店", "url": "https://linkgo.one/s/fNll9" },
-            { "text": "trip.com｜悅樂武吉士酒店", "url": "https://onelink.one/s/y2l6j" },
-            { "text": "Hotels.com｜悅樂武吉士酒店", "url": "https://onelink.one/s/CZXut" },
-            { "text": "Expedia｜悅樂武吉士酒店", "url": "https://onelink.one/s/or9CN" },
-            { "text": "ezTravel｜悅樂武吉士酒店", "url": "https://hotel.eztravel.com.tw/detail-singapore-73-996333/village-hotel-bugis-by-far-east-hospitality" },
-            { "text": "klook｜悅樂武吉士酒店", "url": "https://linkgo.one/s/WtJ9E" },
-            { "text": "kkday｜悅樂武吉士酒店", "url": "https://afflink.one/s/K6wft" }
+            {
+              "text": "官方網站｜悅樂武吉士酒店",
+              "url": "https://www.villagehotels.asia/zh-CN/hotels/village-hotel-bugis"
+            },
+            {
+              "text": "agoda｜悅樂武吉士酒店",
+              "url": "https://linkgo.one/s/mryGE"
+            },
+            {
+              "text": "booking.com｜悅樂武吉士酒店",
+              "url": "https://linkgo.one/s/fNll9"
+            },
+            {
+              "text": "trip.com｜悅樂武吉士酒店",
+              "url": "https://onelink.one/s/y2l6j"
+            },
+            {
+              "text": "Hotels.com｜悅樂武吉士酒店",
+              "url": "https://onelink.one/s/CZXut"
+            },
+            {
+              "text": "Expedia｜悅樂武吉士酒店",
+              "url": "https://onelink.one/s/or9CN"
+            },
+            {
+              "text": "ezTravel｜悅樂武吉士酒店",
+              "url": "https://hotel.eztravel.com.tw/detail-singapore-73-996333/village-hotel-bugis-by-far-east-hospitality"
+            },
+            {
+              "text": "klook｜悅樂武吉士酒店",
+              "url": "https://linkgo.one/s/WtJ9E"
+            },
+            {
+              "text": "kkday｜悅樂武吉士酒店",
+              "url": "https://afflink.one/s/K6wft"
+            }
           ]
         },
         {
@@ -1820,8 +2786,14 @@
           "intro": "將整座牛車水化為戶外密室逃脫，跟著手機線索走訪佛牙寺、興都廟、寶塔街與壁畫巷解謎破關。",
           "note": "• 全程需使用行動網路與 GPS，請備妥行動電源；無硬性時限，午後至傍晚邊破關邊逛牛車水最舒適。",
           "affiliateLinks": [
-            { "text": "kkday｜新加坡牛車水戶外逃脫體驗", "url": "https://onelink.one/s/Qov2W" },
-            { "text": "klook｜新加坡牛車水戶外逃脫體驗", "url": "https://linkgo.one/s/rUvEz" }
+            {
+              "text": "kkday｜新加坡牛車水戶外逃脫體驗",
+              "url": "https://onelink.one/s/Qov2W"
+            },
+            {
+              "text": "klook｜新加坡牛車水戶外逃脫體驗",
+              "url": "https://linkgo.one/s/rUvEz"
+            }
           ]
         },
         {
@@ -1891,11 +2863,26 @@
           "intro": "搭乘改裝自二戰水陸兩棲戰車的經典鴨子船，先從濱海灣下水遠眺魚尾獅、金沙酒店與摩天輪，再上岸繞行市政區、政府大廈草場與戰爭紀念公園，一次水陸雙視角認識新加坡。",
           "note": "• 🈯【10:30 報到提醒】須於開船前至少 30 分鐘（10:00 前）抵達 Suntec City Tower 1 & 2 間的 BIG BUS & DUCK Tourist Hub 完成報到換票。\n• 建議 09:30 自悅樂武吉士出發，遇雨或怕熱可直接叫 Grab（約 5 分鐘）；靠窗右側拍魚尾獅與金沙角度較佳。",
           "affiliateLinks": [
-            { "text": "官方網站｜DUCKtours 鴨子船", "url": "https://www.ducktours.com.sg/" },
-            { "text": "agoda｜新加坡水陸兩棲鴨子船", "url": "https://afflink.one/s/QY9bm" },
-            { "text": "trip.com｜新加坡水陸兩棲鴨子船", "url": "https://afflink.one/s/y83fy" },
-            { "text": "kkday｜新加坡水陸兩棲鴨子船", "url": "https://onelink.one/s/DvqiF" },
-            { "text": "klook｜新加坡水陸兩棲鴨子船", "url": "https://onelink.one/s/oKLkJ" }
+            {
+              "text": "官方網站｜DUCKtours 鴨子船",
+              "url": "https://www.ducktours.com.sg/"
+            },
+            {
+              "text": "agoda｜新加坡水陸兩棲鴨子船",
+              "url": "https://afflink.one/s/QY9bm"
+            },
+            {
+              "text": "trip.com｜新加坡水陸兩棲鴨子船",
+              "url": "https://afflink.one/s/y83fy"
+            },
+            {
+              "text": "kkday｜新加坡水陸兩棲鴨子船",
+              "url": "https://onelink.one/s/DvqiF"
+            },
+            {
+              "text": "klook｜新加坡水陸兩棲鴨子船",
+              "url": "https://onelink.one/s/oKLkJ"
+            }
           ]
         },
         {
@@ -1916,7 +2903,10 @@
           "intro": "座落於新達城五棟大樓中央的巨型青銅環形噴泉，依風水概念設計為向內匯聚之勢，象徵財富源源不絕，是新加坡知名的打卡與許願地標。",
           "note": "• 【開放觸水時段提醒】通常於 10:00–12:00、14:00–16:00、18:00–19:30 關閉主噴泉開放步入觸水（以現場公告為準）；傳統許願方式為右手觸水默念願望並順時針繞行 3 圈。",
           "affiliateLinks": [
-            { "text": "trip.com｜財富噴泉", "url": "https://afflink.one/s/yepi8" }
+            {
+              "text": "trip.com｜財富噴泉",
+              "url": "https://afflink.one/s/yepi8"
+            }
           ]
         },
         {
@@ -1940,16 +2930,28 @@
           "foodReview": "【AI 美味預覽】必點 Set A 招牌咖椰牛油吐司套餐，趁熱沾著淋上黑醬油與白胡椒粉的半熟蛋液入口，配拉茶（Teh）或南洋咖啡最道地。",
           "foodPolicy": "• 櫃檯點餐先結帳、叫號取餐，免收 10% 服務費；支援刷卡、感應支付與現金。",
           "affiliateLinks": [
-            { "text": "官方網站｜亞坤咖椰吐司", "url": "https://yakun.com/" },
-            { "text": "agoda｜亞坤咖椰吐司", "url": "https://onelink.one/s/Y7Cfh" },
-            { "text": "trip.com｜亞坤咖椰吐司", "url": "https://afflink.one/s/saHkD" },
-            { "text": "klook｜亞坤咖椰吐司", "url": "https://afflink.one/s/s8Mby" }
+            {
+              "text": "官方網站｜亞坤咖椰吐司",
+              "url": "https://yakun.com/"
+            },
+            {
+              "text": "agoda｜亞坤咖椰吐司",
+              "url": "https://onelink.one/s/Y7Cfh"
+            },
+            {
+              "text": "trip.com｜亞坤咖椰吐司",
+              "url": "https://afflink.one/s/saHkD"
+            },
+            {
+              "text": "klook｜亞坤咖椰吐司",
+              "url": "https://afflink.one/s/s8Mby"
+            }
           ]
         },
         {
           "id": "d9-ch4",
-          "lat": 1.2816,
-          "lng": 103.8636,
+          "lat": 1.2819,
+          "lng": 103.8608,
           "transport": "metro",
           "time": "13:30",
           "spotName": "《吉卜力工作室物語》沉浸式互動展 🈯",
@@ -1961,11 +2963,17 @@
           "transitCost": 40,
           "timetableUrl": "https://storyofstudioghibli.com/zh/",
           "timetableLabel": "《吉卜力工作室物語》沉浸式互動展官網",
-          "intro": "設於濱海灣花園西草坪的 3,000 平方公尺大型沉浸式特展，還原 12 座經典吉卜力名場面，包含 8 公尺高《神隱少女》湯屋與《龍貓》雨中車站、貓巴士等互動場景。",
+          "intro": "設於濱海灣花園西草坪近 3,500 平方公尺的大型沉浸式特展，還原 12 座經典吉卜力名場面，包含 8 公尺高《神隱少女》湯屋與《龍貓》雨中車站、貓巴士等互動場景。",
           "note": "• 🈯【特展提醒】採時段預約入場，請提前備妥電子票券 QR Code；展館位在室內空調區建議帶薄外套，並充飽手機電力方便合影留念。\n• 15:30 逛完展區與限定商店後，步行約 5–8 分鐘即可無縫銜接濱海灣花園冷室。",
           "affiliateLinks": [
-            { "text": "官方網站｜吉卜力工作室物語", "url": "https://storyofstudioghibli.com/zh/" },
-            { "text": "klook｜吉卜力工作室物語", "url": "https://onelink.one/s/4BDrd" }
+            {
+              "text": "官方網站｜吉卜力工作室物語",
+              "url": "https://storyofstudioghibli.com/zh/"
+            },
+            {
+              "text": "klook｜吉卜力工作室物語",
+              "url": "https://onelink.one/s/4BDrd"
+            }
           ]
         },
         {
@@ -1986,12 +2994,30 @@
           "intro": "新加坡最具未來感的地標級生態公園，涵蓋世界最大玻璃冷室「花穹 (Flower Dome)」、擁有室內巨型瀑布的「雲霧林 (Cloud Forest)」，以及入夜後綻放魔幻光影的擎天樹叢 (Supertree Grove)。",
           "note": "• 【動線建議】15:30 先逛室內冷室「雲霧林」與「花穹」（空調偏涼備薄外套），約 17:45 登 OCBC 空中步道賞黃昏，晚餐後留守擎天樹叢欣賞 19:45《花園狂想曲》免費燈光音樂秀。\n• 晚餐可於園區內美食區（Satay by the Bay、Shake Shack）或連通至金沙商場美食街解決；出發前請上官網確認兩大冷室當月例行維護休館日。",
           "affiliateLinks": [
-            { "text": "官方網站｜濱海灣花園", "url": "https://www.gardensbythebay.com.sg/" },
-            { "text": "agoda｜濱海灣花園", "url": "https://onelink.one/s/0qoRX" },
-            { "text": "booking.com｜濱海灣花園", "url": "https://linkgo.one/s/UFhMr" },
-            { "text": "trip.com｜濱海灣花園", "url": "https://linkgo.one/s/h60DE" },
-            { "text": "kkday｜濱海灣花園", "url": "https://onelink.one/s/0hOhb" },
-            { "text": "klook｜濱海灣花園", "url": "https://afflink.one/s/BL3Dw" }
+            {
+              "text": "官方網站｜濱海灣花園",
+              "url": "https://www.gardensbythebay.com.sg/"
+            },
+            {
+              "text": "agoda｜濱海灣花園",
+              "url": "https://onelink.one/s/0qoRX"
+            },
+            {
+              "text": "booking.com｜濱海灣花園",
+              "url": "https://linkgo.one/s/UFhMr"
+            },
+            {
+              "text": "trip.com｜濱海灣花園",
+              "url": "https://linkgo.one/s/h60DE"
+            },
+            {
+              "text": "kkday｜濱海灣花園",
+              "url": "https://onelink.one/s/0hOhb"
+            },
+            {
+              "text": "klook｜濱海灣花園",
+              "url": "https://afflink.one/s/BL3Dw"
+            }
           ]
         },
         {
@@ -2039,40 +3065,70 @@
           "intro": "新加坡最具代表性的國家地標，8.6 公尺高的魚尾獅朝濱海灣噴水，與對岸金沙酒店及藝術科學博物館隔水相望，清晨光線柔和且人潮較少。",
           "note": "• 公園 24 小時免費開放；早上 09:30 前光線較不刺眼，可避開午後逆光與團客尖峰。",
           "affiliateLinks": [
-            { "text": "trip.com｜魚尾獅公園", "url": "https://afflink.one/s/rW31e" }
+            {
+              "text": "trip.com｜魚尾獅公園",
+              "url": "https://afflink.one/s/rW31e"
+            }
           ]
         },
         {
           "id": "d10-ch2",
+          "lat": 1.2863,
+          "lng": 103.853,
+          "transport": "walk",
+          "time": "09:55",
+          "spotName": "浮爾頓酒店經典紅郵筒 (The Fullerton Hotel / Singlapa) 寄明信片",
+          "categoryLabel": "文化體驗",
+          "routeFromTo": "魚尾獅公園 → 浮爾頓酒店（前新加坡郵政總局）",
+          "scheduleTime": "09:55–10:15 參觀前郵政總局古蹟大廳，於 Singlapa 買明信片蓋娘惹火漆並投入經典紅郵筒（停留 20 min）",
+          "seatType": "🚶 步行約 3 分鐘（往安德遜橋必經）",
+          "transitMins": 3,
+          "transitCost": 0,
+          "timetableUrl": "https://www.fullertonhotels.com/fullerton-hotel-singapore/offers/fullerton-experiences/write-seal-and-send-at-singlapa",
+          "timetableLabel": "Singlapa 明信片體驗官網",
+          "intro": "前身為新加坡郵政總局（General Post Office）的國家古蹟酒店，館外保留了新加坡最具代表性的殖民時期經典紅郵筒，是獅城最有儀式感的寄明信片地標。",
+          "note": "• 館內「Singlapa」每日 10:00–19:00 營業，購買明信片即附傳統娘惹火漆封蠟，並免費代投門外經典紅郵筒。\n• 若自備明信片欲另購郵票，步行約 3 分鐘另有 SingPost 萊佛士坊郵局（Ocean Financial Centre #B1-11，週一至五 08:30–18:00）；寄台灣標準明信片郵資約 SGD 0.85–0.90（以現場公告為準）。",
+          "affiliateLinks": [
+            {
+              "text": "官方網站｜浮爾頓酒店 Singlapa 寄信體驗",
+              "url": "https://www.fullertonhotels.com/fullerton-hotel-singapore/offers/fullerton-experiences/write-seal-and-send-at-singlapa"
+            }
+          ]
+        },
+        {
+          "id": "d10-ch3",
           "lat": 1.2877,
           "lng": 103.8529,
           "transport": "walk",
-          "time": "09:55",
+          "time": "10:18",
           "spotName": "安德遜橋 (Anderson Bridge)",
           "categoryLabel": "歷史古蹟",
-          "routeFromTo": "魚尾獅公園 → 浮爾頓酒店旁 → 安德遜橋",
-          "scheduleTime": "09:55–10:15 散步殖民時期鑄鐵拱橋、欣賞新加坡河口與浮爾頓酒店建築（停留 20 min）",
-          "seatType": "🚶 沿河岸步行約 4 分鐘",
-          "transitMins": 4,
+          "routeFromTo": "浮爾頓酒店 → 安德遜橋",
+          "scheduleTime": "10:18–10:33 散步殖民時期鑄鐵拱橋、欣賞新加坡河口與浮爾頓酒店建築（停留 15 min）",
+          "seatType": "🚶 沿河岸步行約 2 分鐘",
+          "transitMins": 2,
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Anderson+Bridge+Singapore",
           "timetableLabel": "查看安德遜橋地圖",
           "intro": "落成於 1910 年的新古典主義風格鋼骨拱橋，橫跨新加坡河口並緊鄰浮爾頓酒店（The Fullerton Hotel），現已改為人行徒步橋，典雅的白色橋拱與紅磚橋柱極具歐風韻味。",
           "note": "• 過橋後可順道遠眺維多利亞劇院與亞洲文明博物館，接著往西南方步行或搭車前往牛車水史密斯街。",
           "affiliateLinks": [
-            { "text": "trip.com｜安德遜橋", "url": "https://linkgo.one/s/06KnK" }
+            {
+              "text": "trip.com｜安德遜橋",
+              "url": "https://linkgo.one/s/06KnK"
+            }
           ]
         },
         {
-          "id": "d10-ch3",
+          "id": "d10-ch4",
           "lat": 1.2825,
           "lng": 103.844,
           "transport": "walk",
-          "time": "10:30",
+          "time": "10:48",
           "spotName": "史密斯街 (Smith Street)",
           "categoryLabel": "下町散策",
           "routeFromTo": "安德遜橋 → 牛車水史密斯街",
-          "scheduleTime": "10:15 出發 → 10:30–10:50 漫步牛車水彩繪店屋、老戲院舊址與壁畫街區（停留 20 min）",
+          "scheduleTime": "10:33 出發 → 10:48–11:02 漫步牛車水彩繪店屋、老戲院舊址與壁畫街區（停留 15 min）",
           "seatType": "🚶 步行約 15 分鐘（或搭公車 80 / 145 號約 8 分鐘）",
           "transitMins": 15,
           "transitCost": 0,
@@ -2083,31 +3139,34 @@
           "affiliateLinks": []
         },
         {
-          "id": "d10-ch4",
+          "id": "d10-ch5",
           "lat": 1.2804,
           "lng": 103.8448,
           "transport": "walk",
-          "time": "10:55",
+          "time": "11:05",
           "spotName": "麥士威熟食中心：天天海南雞飯 (Maxwell Food Centre)",
           "categoryLabel": "在地美饌",
           "routeFromTo": "史密斯街 → 麥士威熟食中心",
-          "scheduleTime": "10:55–11:50 搶先品嚐米其林必比登推薦天天海南雞飯與熟食中心飲品（停留 55 min）",
+          "scheduleTime": "11:05–11:55 錯峰品嚐米其林必比登推薦天天海南雞飯與熟食中心飲品（停留 50 min）",
           "seatType": "🚶 步行約 3 分鐘",
           "transitMins": 3,
           "transitCost": 0,
           "timetableUrl": "https://www.google.com/maps/search/?api=1&query=Tian+Tian+Hainanese+Chicken+Rice+Maxwell",
           "timetableLabel": "查看麥士威熟食中心地圖",
           "intro": "新加坡人氣最高的小販中心之一，其中「天天海南雞飯」以滑嫩白斬雞、香氣撲鼻的雞油香飯與微辣蒜蓉辣椒醬屢獲米其林必比登推薦。",
-          "note": "• 營業時間：10:00–19:30（週一公休，Day 10 週五正常營業）；11:00 前抵達可避開 12:00 排隊潮。\n• 採自由找位（可用面紙佔位），餐後須將托盤與餐具歸還回收架（新加坡法規未歸還可能受罰）。",
+          "note": "• 營業時間：10:00–19:30（週一公休，Day 10 週五正常營業）；11:15 前抵達可避開 12:00 上班族排隊潮。\n• 採自由找位（可用面紙佔位），餐後須將托盤與餐具歸還回收架（新加坡法規未歸還可能受罰）。",
           "isFood": true,
           "foodReview": "【AI 美味預覽】必點滑嫩雞腿飯配特製薑蓉與酸辣辣椒醬，推薦搭老伴豆花或甘蔗汁加檸檬解暑；同場金華魚片米粉與真真粥品亦受歡迎。",
           "foodPolicy": "• 多數攤檔以新幣現金為主（部分支援 PayNow／刷卡），免收服務費與消費稅。",
           "affiliateLinks": [
-            { "text": "trip.com｜天天海南雞飯", "url": "https://linkgo.one/s/QuisR" }
+            {
+              "text": "trip.com｜天天海南雞飯",
+              "url": "https://linkgo.one/s/QuisR"
+            }
           ]
         },
         {
-          "id": "d10-ch5",
+          "id": "d10-ch6",
           "lat": 1.4043,
           "lng": 103.793,
           "transport": "drive",
@@ -2124,17 +3183,38 @@
           "intro": "世界知名的「開放式」熱帶雨林動物園，以天然溪流、樹叢取代傳統鐵籠，可近距離觀察紅毛猩猩、白老虎、長頸鹿、侏儒河馬與非洲象等超過 300 種野生動物。",
           "note": "• 【交通優化提醒】傍晚須返市區搭新加坡河遊船，建議自麥士威直接叫 Grab 前往（車資約 SGD 24–28），省下逾半小時。\n• 開放時間 08:30–18:00（最後入園 17:00）；下載 Mandai App 查下午表演時刻並預約免費座位，備妥防蚊液、遮陽傘／輕便雨衣與飲水。",
           "affiliateLinks": [
-            { "text": "官方網站｜新加坡動物園", "url": "https://www.mandai.com/en/singapore-zoo.html" },
-            { "text": "instagram｜新加坡動物園門票", "url": "https://www.instagram.com/mandaiwildlifereserve" },
-            { "text": "facebook｜新加坡動物園門票", "url": "https://www.facebook.com/MandaiWildlifeReserve/" },
-            { "text": "agoda｜新加坡動物園門票", "url": "https://linkgo.one/s/k5jGQ" },
-            { "text": "trip.com｜新加坡動物園門票", "url": "https://onelink.one/s/dfTU3" },
-            { "text": "kkday｜新加坡動物園門票", "url": "https://onelink.one/s/7pPr3" },
-            { "text": "klook｜新加坡動物園門票", "url": "https://linkgo.one/s/HtSfr" }
+            {
+              "text": "官方網站｜新加坡動物園",
+              "url": "https://www.mandai.com/en/singapore-zoo.html"
+            },
+            {
+              "text": "instagram｜新加坡動物園門票",
+              "url": "https://www.instagram.com/mandaiwildlifereserve"
+            },
+            {
+              "text": "facebook｜新加坡動物園門票",
+              "url": "https://www.facebook.com/MandaiWildlifeReserve/"
+            },
+            {
+              "text": "agoda｜新加坡動物園門票",
+              "url": "https://linkgo.one/s/k5jGQ"
+            },
+            {
+              "text": "trip.com｜新加坡動物園門票",
+              "url": "https://onelink.one/s/dfTU3"
+            },
+            {
+              "text": "kkday｜新加坡動物園門票",
+              "url": "https://onelink.one/s/7pPr3"
+            },
+            {
+              "text": "klook｜新加坡動物園門票",
+              "url": "https://linkgo.one/s/HtSfr"
+            }
           ]
         },
         {
-          "id": "d10-ch6",
+          "id": "d10-ch7",
           "lat": 1.4036,
           "lng": 103.7885,
           "transport": "walk",
@@ -2154,14 +3234,26 @@
           "foodReview": "【AI 美味預覽】必點招牌排骨肉骨茶搭配油條沾湯、滷扣肉／滷豬腳與蒜蓉青菜，白胡椒湯頭溫潤辛香且可免費無限續湯。",
           "foodPolicy": "• 帳單另加 10% 服務費與 9% GST 消費稅（++），支援刷卡與電子支付；尖峰期現場掃碼抽號候位。",
           "affiliateLinks": [
-            { "text": "官方網站｜松發肉骨茶", "url": "https://songfa.com.sg/" },
-            { "text": "instagram｜松發肉骨茶", "url": "https://www.instagram.com/songfabkt/" },
-            { "text": "facebook｜松發肉骨茶", "url": "https://www.facebook.com/songfabkt/?locale=zh_TW" },
-            { "text": "trip.com｜松發肉骨茶", "url": "https://linkgo.one/s/abS7Y" }
+            {
+              "text": "官方網站｜松發肉骨茶",
+              "url": "https://songfa.com.sg/"
+            },
+            {
+              "text": "instagram｜松發肉骨茶",
+              "url": "https://www.instagram.com/songfabkt/"
+            },
+            {
+              "text": "facebook｜松發肉骨茶",
+              "url": "https://www.facebook.com/songfabkt/?locale=zh_TW"
+            },
+            {
+              "text": "trip.com｜松發肉骨茶",
+              "url": "https://linkgo.one/s/abS7Y"
+            }
           ]
         },
         {
-          "id": "d10-ch7",
+          "id": "d10-ch8",
           "lat": 1.2896,
           "lng": 103.8465,
           "transport": "boat",
@@ -2178,16 +3270,34 @@
           "intro": "搭乘經典彩繪電動舯舡船，從璀璨熱鬧的克拉碼頭出發，一路巡航駁船碼頭、浮爾頓酒店、魚尾獅公園與濱海灣金沙水域，在涼爽夜風中欣賞獅城最迷人的倒影天際線。",
           "note": "• 【末班提醒】末班多為 21:00（換票約 20:30 截止），搭 20:00 班次有機會從水面遠眺金沙水舞光影秀（週五 20:00／21:00）；推薦搶坐船尾露天座位。\n• 【體力備案】若動物園結束後覺得拉車太累，也可彈性改至 Day 08 或 Day 09 晚間搭乘。",
           "affiliateLinks": [
-            { "text": "官方網站｜新加坡河觀光遊船", "url": "https://www.rivercruise.com.sg/" },
-            { "text": "agoda｜新加坡河觀光遊船", "url": "https://onelink.one/s/EJXD7" },
-            { "text": "booking.com｜新加坡河觀光遊船", "url": "https://linkgo.one/s/puNtv" },
-            { "text": "trip.com｜新加坡河觀光遊船", "url": "https://onelink.one/s/JkrEg" },
-            { "text": "kkday｜新加坡河觀光遊船", "url": "https://onelink.one/s/MFAjz" },
-            { "text": "klook｜新加坡河觀光遊船", "url": "https://linkgo.one/s/neaND" }
+            {
+              "text": "官方網站｜新加坡河觀光遊船",
+              "url": "https://www.rivercruise.com.sg/"
+            },
+            {
+              "text": "agoda｜新加坡河觀光遊船",
+              "url": "https://onelink.one/s/EJXD7"
+            },
+            {
+              "text": "booking.com｜新加坡河觀光遊船",
+              "url": "https://linkgo.one/s/puNtv"
+            },
+            {
+              "text": "trip.com｜新加坡河觀光遊船",
+              "url": "https://onelink.one/s/JkrEg"
+            },
+            {
+              "text": "kkday｜新加坡河觀光遊船",
+              "url": "https://onelink.one/s/MFAjz"
+            },
+            {
+              "text": "klook｜新加坡河觀光遊船",
+              "url": "https://linkgo.one/s/neaND"
+            }
           ]
         },
         {
-          "id": "d10-ch8",
+          "id": "d10-ch9",
           "lat": 1.3018,
           "lng": 103.8576,
           "transport": "drive",
@@ -2231,12 +3341,30 @@
           "intro": "結合自然景觀與購物美食的世界級機場地標，中央擁有高達 40 公尺的室內瀑布「HSBC 雨漩渦 (Rain Vortex)」與資生堂森林谷，匯聚多間新加坡人氣餐廳與伴手禮名店。",
           "note": "• 【行李寄放／提早報到】抵達後可先至 L1 確認中華航空當日是否支援提早報到；若未開放可寄放於 L1 行李寄存處（計件收費）。\n• 【伴手禮提醒】Bengawan Solo 斑蘭綠蛋糕、Bacha Coffee、TWG Tea、Irvins 鹹蛋魚皮皆可帶回；肉乾等任何肉類製品嚴禁攜帶入境台灣，僅限當地吃完！",
           "affiliateLinks": [
-            { "text": "官方網站｜星耀樟宜", "url": "https://www.jewelchangiairport.com/" },
-            { "text": "agoda｜星耀樟宜", "url": "https://onelink.one/s/mIVox" },
-            { "text": "booking.com｜星耀樟宜星空花園門票", "url": "https://linkgo.one/s/S0tqt" },
-            { "text": "trip.com｜星耀樟宜星空花園門票", "url": "https://afflink.one/s/M2f2r" },
-            { "text": "kkday｜星耀樟宜星空花園門票", "url": "https://onelink.one/s/fXxVX" },
-            { "text": "klook｜星耀樟宜星空花園門票", "url": "https://onelink.one/s/UZYWi" }
+            {
+              "text": "官方網站｜星耀樟宜",
+              "url": "https://www.jewelchangiairport.com/"
+            },
+            {
+              "text": "agoda｜星耀樟宜",
+              "url": "https://onelink.one/s/mIVox"
+            },
+            {
+              "text": "booking.com｜星耀樟宜星空花園門票",
+              "url": "https://linkgo.one/s/S0tqt"
+            },
+            {
+              "text": "trip.com｜星耀樟宜星空花園門票",
+              "url": "https://afflink.one/s/M2f2r"
+            },
+            {
+              "text": "kkday｜星耀樟宜星空花園門票",
+              "url": "https://onelink.one/s/fXxVX"
+            },
+            {
+              "text": "klook｜星耀樟宜星空花園門票",
+              "url": "https://onelink.one/s/UZYWi"
+            }
           ]
         },
         {
