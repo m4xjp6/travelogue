@@ -1,10 +1,14 @@
 /* =====================================================================
    °•* Flâneur *•° 雲端同步、站點隨手記、素材庫、景點集章與旅遊小冊引擎
    檔案：journal/cloud.js
-   相依：../assets/stamp-engine.js、./core.js（須在其之後載入）
+   相依：../assets/stamp-engine.js、./core.js（須於兩者之後載入）
    ===================================================================== */
 
-/* === 1. 本模組專屬狀態 === */
+/* =====================================================================
+   【⚙️ 區塊 A｜可自訂設定區（未來常修改的標籤、匯率基準與清單模板都在這裡）】
+   ===================================================================== */
+
+/* 1. 隨手記與寫作素材庫分類標籤（新增標籤直接在此補一筆即可） */
 const NOTE_TAGS = [
     { key: '心情碎片', icon: '✍️' },
     { key: '美食口感', icon: '🍽️' },
@@ -14,6 +18,77 @@ const NOTE_TAGS = [
 ];
 const normalizeNoteTag = t => (t === '戰利品' ? '戰利好物' : (t || '心情碎片'));
 
+/* 2. 記帳表單支援的幣別清單 */
+const EXPENSE_CURRENCIES = [
+    ['TWD', 'TWD 台幣 (NT$)'],
+    ['MYR', 'MYR 馬幣 (RM)'],
+    ['SGD', 'SGD 新幣 (S$)'],
+    ['JPY', 'JPY 日幣 (¥)'],
+    ['USD', 'USD 美金 ($)'],
+    ['EUR', 'EUR 歐元 (€)'],
+    ['KRW', 'KRW 韓元 (₩)'],
+    ['HKD', 'HKD 港幣 (HK$)']
+];
+
+/* 3. 各幣別每日現金消費基準、安全緩衝與換匯小提醒（供「建議換匯進度」計算） */
+const FX_CURRENCY_PROFILES = {
+    JPY: { name: '日圓', daily: 9000, buffer: 10000, step: 5000, tip: '交通卡儲值、神社御朱印與地方小店多需現鈔，建議逢低分批換匯。' },
+    MYR: { name: '馬幣', daily: 80, buffer: 150, step: 50, tip: '茶室、夜市與小販以現金為主；台灣先換首日零用，其餘帶台幣到當地換匯所通常更划算。' },
+    SGD: { name: '新幣', daily: 45, buffer: 80, step: 50, tip: '地鐵與商場可直接感應刷卡，現金主要留給熟食中心與老店。' },
+    KRW: { name: '韓元', daily: 35000, buffer: 50000, step: 10000, tip: '刷卡普及度高，現金主要供交通卡儲值、傳統市場與路邊攤使用。' },
+    USD: { name: '美元', daily: 40, buffer: 80, step: 20, tip: '刷卡為主，現金主要留作小費與小型攤販備用。' },
+    EUR: { name: '歐元', daily: 40, buffer: 80, step: 20, tip: '大多數商店可刷卡，現金主要供小店、市集與零星交通使用。' },
+    HKD: { name: '港幣', daily: 250, buffer: 300, step: 100, tip: '八達通儲值與茶餐廳、街邊小店多需現金。' }
+};
+
+/* 4. 換匯寬鬆度倍率 */
+const FX_STYLE_MULTIPLIERS = {
+    lean: { label: '精簡（多刷卡）', factor: 0.7 },
+    standard: { label: '標準', factor: 1.0 },
+    comfort: { label: '寬裕（多現鈔）', factor: 1.35 }
+};
+
+/* 5. 行前準備「一鍵匯入建議清單」模板（未來想增減預設打包項目直接改這裡） */
+const CHECKLIST_TEMPLATES = {
+    common: [
+        { group: '證件與入境', text: '護照正本（效期滿 6 個月以上）' },
+        { group: '證件與入境', text: '機票電子憑證、飯店確認單離線存檔' },
+        { group: '證件與入境', text: '旅遊平安險與旅遊不便險保單資訊' },
+        { group: '換匯與支付', text: '外幣現鈔分批兌換完成（依上方建議換匯進度）' },
+        { group: '換匯與支付', text: '海外高回饋 / 免手續費信用卡確認（開啟海外刷卡）' },
+        { group: '交通與票券', text: '核對各飯店免費取消截止日與房型備註' },
+        { group: '電子與網路', text: '海外 eSIM 或實體網卡開通確認' },
+        { group: '電子與網路', text: '行動電源（隨身手提上機）與充電線' },
+        { group: '個人藥品雜項', text: '常備藥品（腸胃藥、止痛藥、暈車藥、OK繃）' },
+        { group: '旅途記錄', text: '御朱印帳 / 旅遊印章本（確認空白頁數）' }
+    ],
+    malaysiaSingapore: [
+        { group: '證件與入境', text: '馬來西亞 MDAC 電子入境卡（出發前 3 天內免費填寫）' },
+        { group: '證件與入境', text: '新加坡 SG Arrival Card（入境前 3 天內免費填寫）' },
+        { group: '換匯與支付', text: 'Touch \'n Go eWallet / Grab 綁定信用卡與海外感應卡' },
+        { group: '交通與票券', text: '確認 ETS 車票 QR Code 與跨國包車司機聯絡資訊' },
+        { group: '電子與網路', text: '英規三腳（Type G）轉接頭' },
+        { group: '衣物與鞋履', text: '晴雨傘、防曬乳、太陽眼鏡' },
+        { group: '衣物與鞋履', text: '輕薄長袖外套（商場、冷室與車廂冷氣強）' },
+        { group: '旅途記錄', text: '明信片收件地址清單（怡保／吉隆坡／馬六甲／新加坡寄信）' }
+    ],
+    japan: [
+        { group: '證件與入境', text: 'Visit Japan Web 入境與海關 QR Code 截圖' },
+        { group: '換匯與支付', text: 'Suica / ICOCA 儲值（或綁定 Apple Pay）' },
+        { group: '衣物與鞋履', text: '保暖外套、發熱衣、手套、毛帽、簡易冰爪' },
+        { group: '個人藥品雜項', text: '暖暖包（防低溫手機掉電）' }
+    ]
+};
+
+/* 6. 向下相容舊版 Google 試算表的印章框型與圖樣鍵值 */
+const LEGACY_STAMP_SHAPE_MAP = { flower: 'badge', shrine: 'goshuin', shuin: 'goshuin', perforations: 'ticket' };
+const LEGACY_STAMP_MOTIF_MAP = {
+    torii: 'shrine', mountain: 'nature', snow_ice: 'nature', boat: 'nature',
+    tower: 'landmark', hotel: 'landmark', animal: 'wildlife',
+    shopping: 'heritage', flight: 'train'
+};
+
+/* === 內部執行狀態（一般不需手動修改） === */
 let currentNoteDayFilter = 'ALL';
 let currentNoteTagFilter = 'ALL';
 let currentNoteRatingFilter = 'ALL'; // ALL | 4+ | 3 | 2- | RATED
@@ -26,9 +101,14 @@ let activeInlineSpotIndex = null;
 let editingInlineNoteId = null;
 let inlineFormRating = 0;
 
-// 行前清單「建議換匯進度」內嵌表單狀態
+// 行前清單與換匯內嵌表單狀態
 let activeFxLotFormCur = null;
 let activeFxTargetFormCur = null;
+let lastChecklistGroup = '證件與入境';
+let isImportingChecklist = false;
+
+// 記帳表單匯率快取（避免篩選或勾選預估時重複呼叫 GAS API）
+const fxRateFormCache = {};
 
 // 景點印章收集彈窗狀態
 let stampModalChIndex = null;
@@ -36,31 +116,6 @@ let editingStampId = null;
 let stampControlsInited = false;
 let modalSpotSuggestNames = [];
 let modalSimilarStamps = [];
-
-// 向下相容舊版 Google 試算表的框型與圖樣鍵值
-const LEGACY_STAMP_SHAPE_MAP = { flower: 'badge', shrine: 'goshuin', shuin: 'goshuin', perforations: 'ticket' };
-const LEGACY_STAMP_MOTIF_MAP = {
-    torii: 'shrine', mountain: 'nature', snow_ice: 'nature', boat: 'nature',
-    tower: 'landmark', hotel: 'landmark', animal: 'wildlife',
-    shopping: 'heritage', flight: 'train'
-};
-
-// 各幣別每日現金消費基準與換匯小提醒
-const FX_CURRENCY_PROFILES = {
-    JPY: { name: '日圓', daily: 9000, buffer: 10000, step: 5000, tip: '交通卡儲值、神社御朱印與地方小店多需現鈔，建議逢低分批換匯。' },
-    MYR: { name: '馬幣', daily: 80, buffer: 150, step: 50, tip: '茶室、夜市與小販以現金為主；台灣先換首日零用，其餘帶台幣到當地換匯所通常更划算。' },
-    SGD: { name: '新幣', daily: 45, buffer: 80, step: 50, tip: '地鐵與商場可直接感應刷卡，現金主要留給熟食中心與老店。' },
-    KRW: { name: '韓元', daily: 35000, buffer: 50000, step: 10000, tip: '刷卡普及度高，現金主要供交通卡儲值、傳統市場與路邊攤使用。' },
-    USD: { name: '美元', daily: 40, buffer: 80, step: 20, tip: '刷卡為主，現金主要留作小費與小型攤販備用。' },
-    EUR: { name: '歐元', daily: 40, buffer: 80, step: 20, tip: '大多數商店可刷卡，現金主要供小店、市集與零星交通使用。' },
-    HKD: { name: '港幣', daily: 250, buffer: 300, step: 100, tip: '八達通儲值與茶餐廳、街邊小店多需現金。' }
-};
-
-const FX_STYLE_MULTIPLIERS = {
-    lean: { label: '精簡（多刷卡）', factor: 0.7 },
-    standard: { label: '標準', factor: 1.0 },
-    comfort: { label: '寬裕（多現鈔）', factor: 1.35 }
-};
 
 function normalizeStampShapeKey(raw) {
     const k = LEGACY_STAMP_SHAPE_MAP[raw] || raw;
@@ -77,7 +132,15 @@ function getLocalNowStr() {
     return `${todayISO()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
 }
 
-/* === 2. Google 試算表雲端同步核心 === */
+function getDefaultForeignCurrency() {
+    if (tripId.includes('malaysia')) return 'MYR';
+    if (tripId.includes('singapore')) return 'SGD';
+    return currentCurrencyCode !== 'TWD' ? currentCurrencyCode : 'JPY';
+}
+
+/* =====================================================================
+   【☁️ 區塊 B｜Google 試算表雲端同步核心】
+   ===================================================================== */
 async function callGasPost(payload, pwdOverride = null) {
     const res = await fetch(GAS_API_URL, {
         method: 'POST',
@@ -104,6 +167,12 @@ async function loadCloudData() {
         const cloudRes = await fetch(`${GAS_API_URL}?action=getAll&tripId=${encodeURIComponent(tripId)}${pwdQuery}`).then(r => r.json());
 
         if (cloudRes?.ok) {
+            // 若後端明確告知舊密碼失效，自動恢復唯讀鎖定
+            if (cloudEditPassword && cloudRes.authValid === false) {
+                cloudEditPassword = '';
+                try { localStorage.removeItem('flaneur_gas_pwd'); } catch {}
+            }
+
             cloudExpenses = Array.isArray(cloudRes.expenses) ? cloudRes.expenses : [];
             cloudChecklist = Array.isArray(cloudRes.checklist) ? cloudRes.checklist : [];
             cloudNotes = Array.isArray(cloudRes.notes)
@@ -192,7 +261,7 @@ function buildCloudAuthBarHTML() {
 }
 
 /* =====================================================================
-   3. 💰 台幣（NT$）互動記帳面板
+   【💰 區塊 C｜台幣（NT$）互動記帳面板】
    ===================================================================== */
 function renderBudgetPanel() {
     const bContainer = $('pack-budget');
@@ -220,7 +289,7 @@ function renderBudgetPanel() {
     ].filter(c => sum[c.key] > 0 || ['交通', '住宿', '餐飲', '門票'].includes(c.key));
 
     const dayOptions = ['行前', ...normalizedDays.map(d => d.day)];
-    const defaultForeignCur = tripId.includes('malaysia') ? 'MYR' : (currentCurrencyCode !== 'TWD' ? currentCurrencyCode : 'JPY');
+    const defaultForeignCur = getDefaultForeignCurrency();
     const editingItem = editingExpenseId ? cloudExpenses.find(e => e.id === editingExpenseId) : null;
 
     const fDate = editingItem?.date || todayISO();
@@ -230,7 +299,8 @@ function renderBudgetPanel() {
     const fPay = editingItem?.payMethod || '刷卡外幣';
     const fCur = editingItem?.currency || defaultForeignCur;
     const fOrig = editingItem ? editingItem.originalAmount : '';
-    const fRate = editingItem ? editingItem.exchangeRate : (FALLBACK_TWD_RATES[fCur] || 1);
+    const cachedInitRate = (!editingItem && fxRateFormCache[`${fCur}_${fDate}`]?.rate) || null;
+    const fRate = editingItem ? editingItem.exchangeRate : (cachedInitRate || FALLBACK_TWD_RATES[fCur] || 1);
     const fFee = editingItem ? editingItem.hasFee : (fPay === '刷卡外幣' && fCur !== 'TWD');
     const fTwd = editingItem ? editingItem.twdAmount : '';
     const fNote = editingItem?.note || '';
@@ -288,7 +358,7 @@ function renderBudgetPanel() {
                 <div class="exp-form-grid">
                     <div class="exp-field">
                         <label>消費日期</label>
-                        <input type="date" id="exp-date" class="exp-input" value="${escHtml(fDate)}" onchange="fetchRateForForm()">
+                        <input type="date" id="exp-date" class="exp-input" value="${escHtml(fDate)}" onchange="fetchRateForForm(false)">
                     </div>
                     <div class="exp-field">
                         <label>所屬天數</label>
@@ -315,27 +385,23 @@ function renderBudgetPanel() {
                     <div class="exp-field">
                         <label>消費幣別</label>
                         <select id="exp-cur" class="exp-select" onchange="onCurrencyChange()">
-                            ${[
-                                ['TWD', 'TWD 台幣 (NT$)'], ['MYR', 'MYR 馬幣 (RM)'], ['SGD', 'SGD 新幣 (S$)'],
-                                ['JPY', 'JPY 日幣 (¥)'], ['USD', 'USD 美金 ($)'], ['EUR', 'EUR 歐元 (€)'],
-                                ['KRW', 'KRW 韓元 (₩)'], ['HKD', 'HKD 港幣 (HK$)']
-                            ].map(([code, label]) => `<option value="${code}" ${code === fCur ? 'selected' : ''}>${label}</option>`).join('')}
+                            ${EXPENSE_CURRENCIES.map(([code, label]) => `<option value="${code}" ${code === fCur ? 'selected' : ''}>${label}</option>`).join('')}
                         </select>
                     </div>
                     <div class="exp-field">
                         <label>原幣金額</label>
-                        <input type="number" step="any" id="exp-orig" class="exp-input" placeholder="輸入原價" value="${fOrig}" oninput="recalcFormTWD()">
+                        <input type="number" step="any" min="0" id="exp-orig" class="exp-input" placeholder="輸入原價" value="${fOrig}" oninput="recalcFormTWD()">
                     </div>
                     <div class="exp-field">
                         <label>匯率（1 原幣 ≒ 台幣）</label>
                         <div class="exp-rate-row">
-                            <input type="number" step="0.0001" id="exp-rate" class="exp-input" value="${fRate}" oninput="recalcFormTWD()">
+                            <input type="number" step="0.0001" min="0" id="exp-rate" class="exp-input" value="${fRate}" oninput="recalcFormTWD()">
                             <button type="button" class="cloud-btn" id="btn-fetch-rate" onclick="fetchRateForForm(true)" style="white-space:nowrap;">🔄 查匯率</button>
                         </div>
                     </div>
                     <div class="exp-field">
                         <label>台幣結算 NT$（可手動覆蓋）</label>
-                        <input type="number" id="exp-twd" class="exp-input" placeholder="自動換算" value="${fTwd}" style="font-weight:700;color:#B84A39;">
+                        <input type="number" min="0" id="exp-twd" class="exp-input" placeholder="自動換算" value="${fTwd}" style="font-weight:700;color:#B84A39;">
                     </div>
                     <div class="exp-field full">
                         <label class="exp-check-row">
@@ -349,7 +415,7 @@ function renderBudgetPanel() {
                     </div>
                 </div>
                 <div class="exp-form-footer">
-                    <span class="exp-rate-hint" id="exp-rate-hint">💡 選外幣與日期會自動抓參考匯率</span>
+                    <span class="exp-rate-hint" id="exp-rate-hint">${cachedInitRate ? `✅ 已快取參考匯率：1 ${fCur} = ${cachedInitRate} TWD` : '💡 選外幣與日期會自動抓參考匯率'}</span>
                     <button type="button" class="cloud-btn primary" id="btn-save-exp" onclick="submitExpenseForm()">${editingItem ? '💾 更新紀錄' : '💾 儲存至雲端'}</button>
                 </div>
             </div>
@@ -393,7 +459,8 @@ function renderBudgetPanel() {
             </div>
         </div>`;
 
-    if (cloudEditPassword && !editingItem && fCur !== 'TWD') {
+    // 僅在尚未快取此幣別與日期時才自動查詢匯率，避免篩選明細時反覆打 API
+    if (cloudEditPassword && !editingItem && fCur !== 'TWD' && !cachedInitRate) {
         fetchRateForForm(false);
     }
 }
@@ -403,10 +470,15 @@ function onPayMethodChange() {
     const curEl = $('exp-cur'), feeEl = $('exp-fee');
     if (pay === '刷卡台幣' || pay === '台幣現金') {
         curEl.value = 'TWD'; $('exp-rate').value = 1; feeEl.checked = false;
+        if ($('exp-rate-hint')) $('exp-rate-hint').textContent = '台幣消費直接計入 NT$';
         recalcFormTWD();
     } else if (pay === '刷卡外幣') {
-        if (curEl.value === 'TWD') curEl.value = tripId.includes('malaysia') ? 'MYR' : 'JPY';
+        if (curEl.value === 'TWD') curEl.value = getDefaultForeignCurrency();
         feeEl.checked = true;
+        fetchRateForForm(false);
+    } else if (pay === '外幣現金') {
+        if (curEl.value === 'TWD') curEl.value = getDefaultForeignCurrency();
+        feeEl.checked = false;
         fetchRateForForm(false);
     } else {
         feeEl.checked = false;
@@ -418,7 +490,7 @@ function onCurrencyChange() {
     const cur = $('exp-cur').value;
     if (cur === 'TWD') {
         $('exp-rate').value = 1; $('exp-fee').checked = false;
-        $('exp-rate-hint').textContent = '台幣消費直接計入 NT$';
+        if ($('exp-rate-hint')) $('exp-rate-hint').textContent = '台幣消費直接計入 NT$';
         recalcFormTWD();
     } else {
         $('exp-fee').checked = $('exp-pay').value === '刷卡外幣';
@@ -434,10 +506,12 @@ function recalcFormTWD() {
     const orig = parseFloat(rawOrig);
     const rate = parseFloat($('exp-rate')?.value) || 1;
     const hasFee = Boolean($('exp-fee')?.checked);
-    if (!isNaN(orig)) twdEl.value = Math.round(orig * rate * (hasFee ? 1.015 : 1));
+    if (!isNaN(orig) && orig >= 0 && rate > 0) {
+        twdEl.value = Math.round(orig * rate * (hasFee ? 1.015 : 1));
+    }
 }
 
-async function fetchRateForForm(showFeedback = false) {
+async function fetchRateForForm(forceRefresh = false) {
     const cur = $('exp-cur')?.value;
     const date = $('exp-date')?.value || todayISO();
     const hint = $('exp-rate-hint');
@@ -446,22 +520,36 @@ async function fetchRateForForm(showFeedback = false) {
         recalcFormTWD();
         return;
     }
+
+    const cacheKey = `${cur}_${date}`;
+    if (!forceRefresh && fxRateFormCache[cacheKey]) {
+        const c = fxRateFormCache[cacheKey];
+        if ($('exp-rate')) $('exp-rate').value = c.rate;
+        recalcFormTWD();
+        if (hint) hint.textContent = c.label;
+        return;
+    }
+
     if (hint) hint.textContent = `⏳ 查詢 ${date} ${cur} ➔ TWD 匯率中…`;
     try {
         const res = await fetch(`${GAS_API_URL}?action=rate&from=${encodeURIComponent(cur)}&date=${encodeURIComponent(date)}`).then(r => r.json());
         if (res?.ok && res.rate) {
-            if ($('exp-rate')) $('exp-rate').value = res.rate;
-            recalcFormTWD();
-            if (hint) hint.textContent = res.isFallback
+            const label = res.isFallback
                 ? `✅ 套用最新匯率 1 ${cur} = ${res.rate} TWD`
                 : `✅ 套用 ${res.dateUsed} 匯率：1 ${cur} = ${res.rate} TWD`;
+            fxRateFormCache[cacheKey] = { rate: res.rate, label };
+            if ($('exp-cur')?.value === cur && $('exp-rate')) {
+                $('exp-rate').value = res.rate;
+                recalcFormTWD();
+                if (hint) hint.textContent = label;
+            }
             return;
         }
     } catch {}
     const fb = FALLBACK_TWD_RATES[cur] || 1;
     if ($('exp-rate')) $('exp-rate').value = fb;
     recalcFormTWD();
-    if (hint && showFeedback) hint.textContent = `⚠️ 暫用參考匯率 ${fb}，可手動修改`;
+    if (hint && forceRefresh) hint.textContent = `⚠️ 暫用參考匯率 ${fb}，可手動修改`;
 }
 
 function startEditExpense(id) {
@@ -480,7 +568,7 @@ async function submitExpenseForm() {
     const twdAmount = Math.round(Number($('exp-twd').value) || 0);
     const origAmount = Number($('exp-orig').value) || twdAmount;
     if (!title) return alert('請輸入花費項目名稱');
-    if (!twdAmount) return alert('請輸入金額');
+    if (twdAmount <= 0) return alert('請輸入大於 0 的有效金額');
 
     const btn = $('btn-save-exp');
     const origText = btn.textContent;
@@ -535,7 +623,7 @@ async function deleteCloudExpense(id) {
 }
 
 /* =====================================================================
-   4. ✅ 行前準備互動式 Check List 與 💱 建議換匯進度面板
+   【💱 區塊 D｜建議換匯進度與換匯帳本面板（嵌入於行前清單）】
    ===================================================================== */
 function detectTripCurrencyBreakdown() {
     const counts = {};
@@ -731,15 +819,15 @@ function buildFxExchangePlanCardHTML() {
                                 </div>
                                 <div class="exp-field">
                                     <label>外幣金額 (${code})</label>
-                                    <input type="number" id="fx-lot-amt-${code}" class="exp-input" step="any" placeholder="如 ${remain || suggestedAmt}" oninput="recalcInlineFxLotTwd('${code}')">
+                                    <input type="number" id="fx-lot-amt-${code}" class="exp-input" min="0" step="any" placeholder="如 ${remain || suggestedAmt}" oninput="recalcInlineFxLotTwd('${code}')">
                                 </div>
                                 <div class="exp-field">
                                     <label>成交匯率</label>
-                                    <input type="number" id="fx-lot-rate-${code}" class="exp-input" step="0.0001" value="${advice.curRate || ''}" oninput="recalcInlineFxLotTwd('${code}')">
+                                    <input type="number" id="fx-lot-rate-${code}" class="exp-input" min="0" step="0.0001" value="${advice.curRate || ''}" oninput="recalcInlineFxLotTwd('${code}')">
                                 </div>
                                 <div class="exp-field">
                                     <label>台幣成本 (NT$)</label>
-                                    <input type="number" id="fx-lot-twd-${code}" class="exp-input" step="1" placeholder="自動換算">
+                                    <input type="number" id="fx-lot-twd-${code}" class="exp-input" min="0" step="1" placeholder="自動換算">
                                 </div>
                                 <div class="exp-field full">
                                     <label>換匯管道 / 備註（選填）</label>
@@ -873,41 +961,17 @@ async function submitTripFxLot(code) {
     }
 }
 
+/* =====================================================================
+   【✅ 區塊 E｜行前準備互動式 Check List】
+   ===================================================================== */
 function getSuggestedChecklistForTrip() {
-    const common = [
-        { group: '證件與入境', text: '護照正本（效期滿 6 個月以上）' },
-        { group: '證件與入境', text: '機票電子憑證、飯店確認單離線存檔' },
-        { group: '證件與入境', text: '旅遊平安險與旅遊不便險保單資訊' },
-        { group: '換匯與支付', text: '外幣現鈔分批兌換完成（依上方建議換匯進度）' },
-        { group: '換匯與支付', text: '海外高回饋 / 免手續費信用卡確認（開啟海外刷卡）' },
-        { group: '交通與票券', text: '核對各飯店免費取消截止日與房型備註' },
-        { group: '電子與網路', text: '海外 eSIM 或實體網卡開通確認' },
-        { group: '電子與網路', text: '行動電源（隨身手提上機）與充電線' },
-        { group: '個人藥品雜項', text: '常備藥品（腸胃藥、止痛藥、暈車藥、OK繃）' },
-        { group: '旅途記錄', text: '御朱印帳 / 旅遊印章本（確認空白頁數）' }
-    ];
-    if (tripId.includes('malaysia')) {
-        return [
-            { group: '證件與入境', text: '馬來西亞 MDAC 電子入境卡（出發前 3 天內填寫）' },
-            { group: '證件與入境', text: '新加坡 SG Arrival Card（入境前 3 天內填寫）' },
-            ...common,
-            { group: '換匯與支付', text: 'Touch \'n Go eWallet / Grab 綁定信用卡與海外感應卡' },
-            { group: '交通與票券', text: '確認 ETS 車票與跨國包車司機聯絡資訊' },
-            { group: '電子與網路', text: '英規三腳（Type G）轉接頭' },
-            { group: '衣物與鞋履', text: '晴雨傘、防曬乳、太陽眼鏡' },
-            { group: '衣物與鞋履', text: '輕薄長袖外套（商場與車廂冷氣強）' }
-        ];
+    if (tripId.includes('malaysia') || tripId.includes('singapore')) {
+        return [...CHECKLIST_TEMPLATES.malaysiaSingapore.slice(0, 2), ...CHECKLIST_TEMPLATES.common, ...CHECKLIST_TEMPLATES.malaysiaSingapore.slice(2)];
     }
-    if (tripId.includes('tohoku') || currentTripTimezone === 'Asia/Tokyo') {
-        return [
-            { group: '證件與入境', text: 'Visit Japan Web 入境與海關 QR Code 截圖' },
-            ...common,
-            { group: '換匯與支付', text: 'Suica / ICOCA 儲值（或綁定 Apple Pay）' },
-            { group: '衣物與鞋履', text: '保暖外套、發熱衣、手套、毛帽、簡易冰爪' },
-            { group: '個人藥品雜項', text: '暖暖包（防低溫手機掉電）' }
-        ];
+    if (tripId.includes('tohoku') || tripId.includes('japan') || currentTripTimezone === 'Asia/Tokyo') {
+        return [CHECKLIST_TEMPLATES.japan[0], ...CHECKLIST_TEMPLATES.common, ...CHECKLIST_TEMPLATES.japan.slice(1)];
     }
-    return common;
+    return [...CHECKLIST_TEMPLATES.common];
 }
 
 function renderChecklistPanel() {
@@ -920,6 +984,16 @@ function renderChecklistPanel() {
 
     const groups = {};
     cloudChecklist.forEach(item => { (groups[item.group || '必備物品'] ||= []).push(item); });
+
+    const groupOpts = [
+        ['證件與入境', '🛂 證件與入境'],
+        ['換匯與支付', '💱 換匯與支付'],
+        ['交通與票券', '🚄 交通與票券'],
+        ['衣物與鞋履', '👕 衣物與鞋履'],
+        ['電子與網路', '📱 電子與網路'],
+        ['個人藥品雜項', '💊 藥品雜項'],
+        ['旅途記錄', '📔 旅途記錄']
+    ];
 
     box.innerHTML = `
         ${buildCloudAuthBarHTML()}
@@ -940,14 +1014,8 @@ function renderChecklistPanel() {
         <div class="checklist-card">
             ${cloudEditPassword ? `
                 <div class="chk-add-row">
-                    <select id="chk-group" class="exp-select">
-                        <option value="證件與入境">🛂 證件與入境</option>
-                        <option value="換匯與支付">💱 換匯與支付</option>
-                        <option value="交通與票券">🚄 交通與票券</option>
-                        <option value="衣物與鞋履">👕 衣物與鞋履</option>
-                        <option value="電子與網路">📱 電子與網路</option>
-                        <option value="個人藥品雜項">💊 藥品雜項</option>
-                        <option value="旅途記錄">📔 旅途記錄</option>
+                    <select id="chk-group" class="exp-select" onchange="lastChecklistGroup=this.value">
+                        ${groupOpts.map(([val, label]) => `<option value="${val}" ${val === lastChecklistGroup ? 'selected' : ''}>${label}</option>`).join('')}
                     </select>
                     <input type="text" id="chk-text" class="exp-input" placeholder="新增準備項目（如：轉接頭、泳衣…）" onkeydown="if(event.key==='Enter')addChecklistItem()">
                     <button type="button" class="cloud-btn sage" onclick="addChecklistItem()">＋ 新增</button>
@@ -958,7 +1026,7 @@ function renderChecklistPanel() {
                 <div class="draft-empty-box" style="margin:8px 0;padding:28px 16px;">
                     <div style="font-size:1.8rem;margin-bottom:6px;">🧳</div>
                     <div style="margin-bottom:12px;">尚無行前準備清單</div>
-                    <button type="button" class="cloud-btn sage" onclick="importSuggestedChecklist()">✨ 一鍵匯入建議清單</button>
+                    <button type="button" class="cloud-btn sage" id="btn-import-chk" onclick="importSuggestedChecklist()">✨ 一鍵匯入建議清單</button>
                 </div>
             ` : Object.entries(groups).map(([gName, items]) => {
                 const gDone = items.filter(i => i.checked).length;
@@ -980,7 +1048,12 @@ function renderChecklistPanel() {
 }
 
 async function importSuggestedChecklist() {
+    if (isImportingChecklist) return;
     if (!cloudEditPassword && !(await unlockCloudEdit())) return;
+    isImportingChecklist = true;
+    const btn = $('btn-import-chk');
+    if (btn) { btn.disabled = true; btn.textContent = '⏳ 匯入中…'; }
+
     const nowTs = Date.now();
     const items = getSuggestedChecklistForTrip().map((it, idx) => ({
         id: `chk_${nowTs}_${idx}`, tripId, group: it.group, text: it.text, checked: false
@@ -992,16 +1065,27 @@ async function importSuggestedChecklist() {
             renderChecklistPanel();
         } else {
             alert(res?.error || '匯入失敗');
+            if (btn) { btn.disabled = false; btn.textContent = '✨ 一鍵匯入建議清單'; }
         }
-    } catch { alert('雲端連線失敗'); }
+    } catch {
+        alert('雲端連線失敗');
+        if (btn) { btn.disabled = false; btn.textContent = '✨ 一鍵匯入建議清單'; }
+    } finally {
+        isImportingChecklist = false;
+    }
 }
 
 async function addChecklistItem() {
     const text = ($('chk-text')?.value || '').trim();
     if (!text) return;
-    const item = { id: `chk_${Date.now()}`, tripId, group: $('chk-group').value || '必備物品', text, checked: false };
+    const groupVal = $('chk-group')?.value || lastChecklistGroup || '必備物品';
+    lastChecklistGroup = groupVal;
+
+    const item = { id: `chk_${Date.now()}`, tripId, group: groupVal, text, checked: false };
     cloudChecklist.push(item);
     renderChecklistPanel();
+    $('chk-text')?.focus();
+
     try {
         const res = await callGasPost({ action: 'saveChecklistItem', data: item });
         if (!res?.ok) {
@@ -1059,7 +1143,7 @@ async function deleteChecklistItem(id) {
 }
 
 /* =====================================================================
-   5. ⭐ 星級評價與行程站點內建隨手記
+   【⭐ 區塊 F｜星級評價與行程站點內建隨手記】
    ===================================================================== */
 function formatStarsText(rating) {
     const r = Math.max(0, Math.min(5, Math.round(Number(rating) || 0)));
@@ -1212,6 +1296,7 @@ async function openSpotNoteEditorByIndex(chIndex, editNoteId = null) {
     if (!ch) return;
 
     $(`itin-card-${ch.id}`)?.classList.add('open');
+    if (typeof lockScrollObserverBriefly === 'function') lockScrollObserverBriefly(950);
 
     activeInlineSpotIndex = chIndex;
     editingInlineNoteId = editNoteId;
@@ -1284,7 +1369,7 @@ async function submitInlineSpotNote(chIndex) {
 }
 
 /* =====================================================================
-   6. 📋 寫作素材庫（三維度篩選與雙格式匯出）
+   【📋 區塊 G｜寫作素材庫（三維度篩選與雙格式匯出）】
    ===================================================================== */
 function getSpotOptionsForDay(dayKey) {
     const targetDays = (!dayKey || dayKey === '行前' || dayKey === 'ALL')
@@ -1558,7 +1643,8 @@ async function copyNotesMaterial(mode = 'draft') {
         const dayLines = [`## ${dayKey}`];
         spotMap.forEach((notes, spotName) => {
             const rated = notes.filter(n => n.rating > 0);
-            const starBadge = rated.length ? `（${formatStarsText(rated[0].rating)} ${rated[0].rating}.0）` : '';
+            const avgRating = rated.length ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length) : 0;
+            const starBadge = rated.length ? `（${formatStarsText(avgRating)} ${avgRating.toFixed(1)}）` : '';
             dayLines.push(`### ${spotName}${starBadge}`);
             notes.forEach(n => {
                 dayLines.push(`- [${normalizeNoteTag(n.tag)}${n.createdAt ? '・' + n.createdAt : ''}] ${n.content}`);
@@ -1599,7 +1685,7 @@ async function copyNotesMaterial(mode = 'draft') {
 }
 
 /* =====================================================================
-   7. 📖 旅遊小冊產生器（@media print PDF 排版）
+   【📖 區塊 H｜旅遊小冊產生器（@media print PDF 排版）】
    ===================================================================== */
 function openBookletModal() {
     const overlay = $('booklet-modal-overlay');
@@ -1688,7 +1774,7 @@ function generateAndPrintBooklet() {
                     </div>
                     ${coverPhotos.length ? `
                         <div class="pb-cover-collage">
-                            ${coverPhotos.map(src => `<img src="${escHtml(src)}" alt="旅程封面">`).join('')}
+                            ${coverPhotos.map(src => `<img src="${escHtml(src)}" alt="旅程封面" onerror="this.remove()">`).join('')}
                         </div>` : ''}
                 </div>
                 <div>
@@ -1743,12 +1829,16 @@ function generateAndPrintBooklet() {
 
     if (incItinerary) {
         normalizedDays.forEach(dayObj => {
+            if (!isPreviewMode && dayObj._itinDraft) return;
             let dayMins = 0, dayCost = 0;
             const spotCards = [];
+            let prevVisibleCh = null;
+            let visibleIdx = 0;
 
             (dayObj.chapters || []).forEach((ch, idxInDay) => {
-                const meta = classifyChapterMeta(ch, idxInDay, idxInDay > 0 ? dayObj.chapters[idxInDay - 1] : null);
-                if (meta.transitInfo && idxInDay > 0 && meta.transitInfo.mode !== 'flight') {
+                if (!isPreviewMode && ch._itinDraft) return;
+                const meta = classifyChapterMeta(ch, idxInDay, prevVisibleCh);
+                if (meta.transitInfo && visibleIdx > 0 && meta.transitInfo.mode !== 'flight') {
                     const segTwd = toTwd(meta.transitInfo.cost, ch.transitCurrency);
                     dayMins += meta.transitInfo.mins;
                     dayCost += segTwd;
@@ -1774,11 +1864,14 @@ function generateAndPrintBooklet() {
                             <span class="pb-spot-name">${escHtml(meta.pureName)}</span>
                         </div>
                         <div class="pb-spot-intro">${escHtml(meta.introText)}</div>
-                        ${meta.noteText ? `<div class="pb-spot-note">⚠️ ${escHtml(meta.noteText)}</div>` : ''}
+                        ${meta.noteText ? `<div class="pb-spot-note" style="white-space:pre-line;">⚠️ ${escHtml(meta.noteText)}</div>` : ''}
                         ${personalBlock}
                     </div>`);
+                prevVisibleCh = ch;
+                visibleIdx++;
             });
 
+            if (!spotCards.length) return;
             const hrs = Math.floor(dayMins / 60), mins = dayMins % 60;
             const moveSummary = hrs > 0 ? `${hrs} 時 ${mins} 分` : `${mins} 分`;
 
@@ -1817,7 +1910,7 @@ function generateAndPrintBooklet() {
 }
 
 /* =====================================================================
-   8. 💮 行程站點主動收集景點印章（11 分類 × 15 外框 × 13 圖樣 × 11 色）
+   【💮 區塊 I｜行程站點主動收集景點印章（連動 stamp-engine.js）】
    ===================================================================== */
 function getStampsForSpot(ch) {
     if (!ch || !Array.isArray(cloudStamps) || !cloudStamps.length) return [];
@@ -1860,7 +1953,7 @@ function initStampModalControls() {
 function selectStampColor(colorKey) {
     if ($('stp-color')) $('stp-color').value = colorKey;
     document.querySelectorAll('#stp-color-swatches .stamp-color-swatch').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.color.toUpperCase() === String(colorKey || '').toUpperCase());
+        btn.classList.toggle('active', (btn.dataset.color || '').toUpperCase() === String(colorKey || '').toUpperCase());
     });
     updateStampModalPreview();
 }
