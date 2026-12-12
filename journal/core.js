@@ -1,27 +1,56 @@
 /* =====================================================================
    °•* Flâneur *•° 電子旅行手帳核心引擎（journal/core.js）
    功能：資料縫合、互動地圖與滾動連動、行程＆遊記渲染、燈箱、情報站、靜態票券
+   相依：Leaflet.js（須先載入）、./cloud.js（須於本檔之後載入）
    ===================================================================== */
 
-/* 【⚙️ 功能設定】Google 試算表雲端同步網址 */
+/* =====================================================================
+   【⚙️ 區塊 A｜核心設定區（未來常調整的開關與匯率都在這裡）】
+   ===================================================================== */
+
+/* Google 試算表雲端同步網址（部署新版 GAS 後貼上替換） */
 const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyRbstjJeBCcJaO4hfQxovl46GEmA_l0YrY9UkhglvVA1zRG7RVazHrbHcIau8gl2c4/exec';
 
-/* 【⚙️ 功能設定】Cloudflare R2 媒體公開網址（結尾不加斜線） */
+/* Cloudflare R2 媒體公開網址（結尾不加斜線） */
 const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
 
-/* === 1. 全域狀態與共用工具 === */
+/* 手帳介面行為開關（隨時可改 true / false） */
+const JOURNAL_CONFIG = {
+    defaultTripId: '2026-jp-tohoku',   // 網址未帶 ?trip= 時的預設旅程
+    defaultExpandFirstSpot: false,     // 行程安排：每日第一張卡片是否預設展開（false = 全部預設收合）
+    defaultExpandFoodCount: 0,         // 美食紀錄：預設展開前幾筆（0 = 全部預設收合）
+    showItineraryToggleAllBar: true,   // 行程安排頂部是否顯示「全部展開／全部收合」快捷列
+    fitMapBoundsOnInit: true,          // 卡片預設收合時，載入地圖先自動縮放全覽所有圖釘（點卡片後再飛向該點）
+    scrollLockMs: 750                  // 點擊或切換天數後暫停滾動自動偵測的毫秒數
+};
+
+/* 預設外幣對台幣參考匯率（預估換算與離線備援；cloud.js 亦共用此表） */
+const FALLBACK_TWD_RATES = {
+    TWD: 1,
+    JPY: 0.215,
+    MYR: 8.5,    // 近一季銀行賣出均價參考
+    SGD: 25.6,   // 近一季銀行賣出均價參考
+    USD: 32.5,
+    EUR: 35.0,
+    KRW: 0.0235,
+    HKD: 4.18
+};
+
+/* 地圖弧線曲率設定（不在表內之陸上交通會優先向 OSRM 查詢真實路網） */
+const CURVE_MODES = { flight: 0.22, hsr: 0.12, boat: 0.12, train: 0.08, metro: 0.05, ropeway: 0.04 };
+
+/* =====================================================================
+   【🧩 區塊 B｜全域狀態與共用工具（供 core.js 與 cloud.js 共用）】
+   ===================================================================== */
 const $ = id => document.getElementById(id);
 const urlParams = new URLSearchParams(location.search);
-const tripId = urlParams.get('trip') || '2026-jp-tohoku';
+const tripId = urlParams.get('trip') || JOURNAL_CONFIG.defaultTripId;
 const isPreviewMode = ['1', 'true'].includes(urlParams.get('preview'));
 
 let rawJournalData = {}, rawItineraryData = {};
 let isWholeJournalDraft = false, isWholeItineraryDraft = false;
 let currentTripAvatar = '🦊', currentTripStartDate = null, currentTripEndDate = null, currentTripTimezone = 'Asia/Tokyo';
 let currentCurrencyCode = 'JPY';
-
-// 預設外幣對台幣參考匯率（預估換算與離線備援）
-const FALLBACK_TWD_RATES = { TWD: 1, JPY: 0.215, MYR: 7.35, SGD: 24.3, USD: 32.5, EUR: 35.0, KRW: 0.0235, HKD: 4.18 };
 let baselineToTwdRate = 1;
 let currentDayKey = 'ALL';
 
@@ -38,13 +67,13 @@ function toTwd(amount, currencyCode) {
 let map, baseRouteLayer, activeRouteLayer, markersLayer, exploreStampsLayer;
 let foxMarker = null, foxAnimFrame = null;
 let observer = null, itinObserver = null, videoObserver = null;
-let normalizedDays = [], currentChaptersList = [], currentActiveIndex = 0;
+let normalizedDays = [], currentChaptersList = [], currentActiveIndex = -1;
 let prevDayOriginChapter = null;
 
 // 燈箱與快取
 let lightboxItems = [], lightboxIndex = 0, touchStartX = 0, touchStartY = 0, justSwiped = false;
 const segmentCoordsCache = {};
-const chapterIndexMarkers = new Map(); // chIndex -> marker
+const chapterIndexMarkers = new Map(); // chIndex -> Leaflet marker
 let isClickScrolling = false, scrollUnlockTimer = null;
 
 // 情報站狀態
@@ -72,7 +101,6 @@ let cloudSyncState = 'loading'; // loading | ready | error
 let cloudEditPassword = '';
 try { cloudEditPassword = localStorage.getItem('flaneur_gas_pwd') || ''; } catch {}
 
-const CURVE_MODES = { flight: 0.22, hsr: 0.12, boat: 0.12, train: 0.08, metro: 0.05, ropeway: 0.04 };
 const isItemDraft = obj => Boolean(obj && (obj.isDraft === true || obj.isDraft === 'true' || obj.hidden === true || obj.status === 'draft'));
 const escHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 const extractPureSpotName = ch => (ch?.spotName?.trim() || (ch?.title || '').replace(/^\d+\.\s*/, '').replace(/^[^｜|]+[｜|]\s*/, '').trim());
@@ -87,6 +115,12 @@ function hashId(str) {
     return (h >>> 0).toString(36);
 }
 
+function lockScrollObserverBriefly(ms = JOURNAL_CONFIG.scrollLockMs) {
+    isClickScrolling = true;
+    clearTimeout(scrollUnlockTimer);
+    scrollUnlockTimer = setTimeout(() => { isClickScrolling = false; }, ms);
+}
+
 function safeFetchJson(url) {
     return fetch(url, { cache: 'no-store' })
         .then(async r => {
@@ -97,7 +131,9 @@ function safeFetchJson(url) {
         .catch(() => null);
 }
 
-/* === 2. 啟動流程：同步讀取 ../data/*.json 與 ../itinerary/*.json === */
+/* =====================================================================
+   【🚀 區塊 C｜啟動流程：同步讀取 ../data/*.json 與 ../itinerary/*.json】
+   ===================================================================== */
 function bootJournalApp() {
     initCoreEventListeners();
 
@@ -132,7 +168,7 @@ function bootJournalApp() {
         const isMY = tripId.includes('malaysia');
         const mainTitle = rawItineraryData.tripTitle || rawJournalData.tripTitle || '電子旅行手帳';
         document.title = mainTitle;
-        $('trip-title').textContent = mainTitle;
+        if ($('trip-title')) $('trip-title').textContent = mainTitle;
 
         currentTripAvatar = rawItineraryData.avatar || rawJournalData.avatar || (isMY ? '🦁' : '🦊');
         currentTripStartDate = rawItineraryData.startDate || rawJournalData.startDate || null;
@@ -258,10 +294,17 @@ function bootJournalApp() {
         if (resolvedViewId === 'view-itinerary' && isWholeItineraryDraft && !isWholeJournalDraft) resolvedViewId = 'view-journal';
         if (resolvedViewId === 'view-journal' && isWholeJournalDraft && !isWholeItineraryDraft) resolvedViewId = 'view-itinerary';
 
+        // 先切換視角，再繪製地圖與天數，確保初始地圖模式判斷正確
+        if ($(resolvedViewId)) switchRightView(resolvedViewId, false);
+
         initMap(normalizedDays, fallbackCoord);
         buildDayTabs();
         if (initialDayKey !== 'ALL') {
-            document.querySelectorAll('.day-tab').forEach(b => b.classList.toggle('active', b.dataset.dayKey === initialDayKey));
+            document.querySelectorAll('.day-tab').forEach(b => {
+                const isActive = b.dataset.dayKey === initialDayKey;
+                b.classList.toggle('active', isActive);
+                b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+            });
         }
         renderDay(initialDayKey, Boolean(reqSpot));
         renderPackStaticViews();
@@ -269,19 +312,21 @@ function bootJournalApp() {
         refreshInfoStation(false);
 
         if (reqSpot) focusSpotById(reqSpot, resolvedViewId);
-        else if ($(resolvedViewId)) switchRightView(resolvedViewId, false);
     }).catch(err => {
-        $('itinerary-content').innerHTML = `<h2>讀取失敗</h2><p>${escHtml(err.message)}</p>`;
+        if ($('itinerary-content')) $('itinerary-content').innerHTML = `<h2>讀取失敗</h2><p>${escHtml(err.message)}</p>`;
     });
 }
 
 document.addEventListener('DOMContentLoaded', bootJournalApp);
 
-/* === 3. 視角切換與地圖顯示模式 === */
+/* =====================================================================
+   【🔀 區塊 D｜視角切換與地圖顯示模式】
+   ===================================================================== */
 function switchRightView(viewId, shouldScrollTop = true) {
     document.querySelectorAll('.view-mode-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewId));
     document.querySelectorAll('.view-section').forEach(s => s.classList.toggle('active', s.id === viewId));
-    $('day-tabs').style.display = ((viewId === 'view-itinerary' && !isWholeItineraryDraft) || (viewId === 'view-journal' && !isWholeJournalDraft)) ? 'flex' : 'none';
+    const showTabs = (viewId === 'view-itinerary' && !isWholeItineraryDraft) || (viewId === 'view-journal' && !isWholeJournalDraft);
+    if ($('day-tabs')) $('day-tabs').style.display = showTabs ? 'flex' : 'none';
     if (shouldScrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -293,8 +338,9 @@ function switchPackSubTab(panelId, btnEl) {
 }
 
 function switchMapDisplayMode(mode) {
-    $('btn-map-route').classList.toggle('active', mode === 'route');
-    $('btn-map-explore').classList.toggle('active', mode === 'explore');
+    if (!map) return;
+    $('btn-map-route')?.classList.toggle('active', mode === 'route');
+    $('btn-map-explore')?.classList.toggle('active', mode === 'explore');
     if (mode === 'explore') {
         map.removeLayer(baseRouteLayer); map.removeLayer(activeRouteLayer); map.removeLayer(markersLayer);
         if (foxMarker) foxMarker.setOpacity(0);
@@ -306,7 +352,9 @@ function switchMapDisplayMode(mode) {
     }
 }
 
-/* === 4. 地圖初始化、交通判別與頭貼動畫 === */
+/* =====================================================================
+   【🗺️ 區塊 E｜地圖初始化、交通判別與頭貼動畫】
+   ===================================================================== */
 function initMap(daysData, fallbackCoord) {
     const first = (daysData || []).flatMap(d => d.chapters || []).find(c => c.lat && c.lng);
     map = L.map('map', { zoomControl: false }).setView([first?.lat || fallbackCoord.lat, first?.lng || fallbackCoord.lng], first?.zoom || 7);
@@ -320,6 +368,23 @@ function initMap(daysData, fallbackCoord) {
 }
 
 const buildAvatarInnerHTML = val => isMediaFile(val) ? `<img src="${escHtml(normalizeMediaSrc(val))}" alt="旅人頭貼">` : (val || '🦊');
+
+function ensureFoxMarkerAt(latLng) {
+    if (!map || !latLng) return;
+    if (!foxMarker) {
+        foxMarker = L.marker(latLng, {
+            icon: L.divIcon({
+                className: 'fox-traveler-icon',
+                html: `<div class="fox-wrapper" id="fox-avatar">${buildAvatarInnerHTML(currentTripAvatar)}</div>`,
+                iconSize: [36, 36],
+                iconAnchor: [18, 18]
+            }),
+            zIndexOffset: 2000
+        }).addTo(map);
+    } else {
+        foxMarker.setLatLng(latLng);
+    }
+}
 
 function getDistanceKm(lat1, lng1, lat2, lng2) {
     const R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLng = (lng2 - lng1) * Math.PI / 180;
@@ -343,7 +408,7 @@ function resolveTransportMode(ch, distKm) {
     for (const [k, list] of Object.entries(aliases)) if (list.includes(raw)) return k;
 
     const text = `${ch.title || ''} ${ch.spotName || ''} ${ch.routeFromTo || ''}`;
-    if (distKm > 250 || /直飛|航班|班機|起飛|降落|AirAsia|亞航/i.test(text)) return 'flight';
+    if (distKm > 250 || /直飛|航班|班機|起飛|降落|AirAsia|亞航|中華航空|華航|長榮|星宇|虎航/i.test(text)) return 'flight';
     if (/遊船|觀光船|渡輪|乘船/.test(text)) return 'boat';
     if (/纜車|山頂站/.test(text)) return 'ropeway';
     if (/新幹線|高鐵|ETS/i.test(text)) return 'hsr';
@@ -372,8 +437,11 @@ async function getDetailedPath(prevCh, currCh) {
 
     const start = [prevCh.lat, prevCh.lng], end = [currCh.lat, currCh.lng];
     const distKm = getDistanceKm(prevCh.lat, prevCh.lng, currCh.lat, currCh.lng);
-    const mode = resolveTransportMode(currCh, distKm);
 
+    // 兩點幾乎重疊（< 5 公尺）時直接回傳，免打 OSRM 外部 API
+    if (distKm < 0.005) return (segmentCoordsCache[cacheKey] = [start, end]);
+
+    const mode = resolveTransportMode(currCh, distKm);
     if (CURVE_MODES[mode] !== undefined || distKm > 250) {
         return (segmentCoordsCache[cacheKey] = generateCurve(start, end, CURVE_MODES[mode] ?? 0.22, 36));
     }
@@ -419,14 +487,7 @@ function animateFoxAlongPath(coords, targetZoom = 14) {
     if (foxAnimFrame) cancelAnimationFrame(foxAnimFrame);
     if (!coords?.length) return;
 
-    if (!foxMarker) {
-        foxMarker = L.marker(coords[0], {
-            icon: L.divIcon({ className: 'fox-traveler-icon', html: `<div class="fox-wrapper" id="fox-avatar">${buildAvatarInnerHTML(currentTripAvatar)}</div>`, iconSize: [36, 36], iconAnchor: [18, 18] }),
-            zIndexOffset: 2000
-        }).addTo(map);
-    } else {
-        foxMarker.setLatLng(coords[0]);
-    }
+    ensureFoxMarkerAt(coords[0]);
 
     if (coords.length === 1) { map.flyTo(coords[0], targetZoom, { animate: true, duration: 1.2 }); return; }
 
@@ -472,7 +533,7 @@ async function transitionToChapter(newIndex, animateFromPrevOrigin = false) {
         const path = await getDetailedPath(prevDayOriginChapter, target);
         drawActiveArrowRoute(path);
         animateFoxAlongPath(path, target.zoom || 14);
-    } else if (newIndex !== currentActiveIndex && Math.abs(newIndex - currentActiveIndex) === 1) {
+    } else if (currentActiveIndex >= 0 && newIndex !== currentActiveIndex && Math.abs(newIndex - currentActiveIndex) === 1) {
         const from = currentChaptersList[currentActiveIndex], fwd = newIndex > currentActiveIndex;
         const raw = await getDetailedPath(fwd ? from : target, fwd ? target : from);
         const path = fwd ? raw : [...raw].reverse();
@@ -501,15 +562,22 @@ function buildDayTabs() {
         })
     ];
     const box = $('day-tabs');
+    if (!box) return;
     box.innerHTML = '';
     tabs.forEach((tab, idx) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = `day-tab ${idx === 0 ? 'active' : ''}`;
         btn.dataset.dayKey = tab.key;
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
         btn.textContent = tab.label;
         btn.onclick = () => {
-            document.querySelectorAll('.day-tab').forEach(b => b.classList.remove('active'));
-            btn.classList.add('active');
+            document.querySelectorAll('.day-tab').forEach(b => {
+                const isSel = b === btn;
+                b.classList.toggle('active', isSel);
+                b.setAttribute('aria-selected', isSel ? 'true' : 'false');
+            });
             renderDay(tab.key);
             window.scrollTo({ top: 0, behavior: 'smooth' });
         };
@@ -517,7 +585,9 @@ function buildDayTabs() {
     });
 }
 
-/* === 5. 多媒體畫廊、預訂按鈕與燈箱（串接 Cloudflare R2） === */
+/* =====================================================================
+   【🖼️ 區塊 F｜多媒體畫廊、分潤按鈕與放大燈箱（串接 Cloudflare R2）】
+   ===================================================================== */
 const isMediaFile = s => typeof s === 'string' && /\.(jpeg|jpg|gif|png|webp|avif|svg|heic|mp4|mov|m4v|webm)(\?.*)?$/i.test(s.trim());
 const isVideoFile = s => /\.(mp4|mov|m4v|webm)(\?.*)?$/i.test((s || '').trim());
 function normalizeMediaSrc(raw) {
@@ -637,7 +707,9 @@ function initCoreEventListeners() {
     }));
 }
 
-/* === 6. 章節與交通分類解析器 === */
+/* =====================================================================
+   【🏷️ 區塊 G｜章節與交通分類解析器】
+   ===================================================================== */
 function alignClock(raw, fb = '09:30') {
     const m = (raw || '').match(/(\d{1,2}):(\d{2})/);
     return m ? `${String(+m[1]).padStart(2, '0')}:${m[2]}` : (raw || fb);
@@ -649,12 +721,17 @@ function classifyChapterMeta(ch, idxInDay, prevCh) {
     const timeStr = ch.time || defaultHours[Math.min(idxInDay, defaultHours.length - 1)];
     const categoryLabel = ch.categoryLabel || '經典必訪';
 
+    // 排除名稱含有「酒店／飯店」但實際為郵筒、博物館、交通接送或餐廳等非住宿景點
+    const isNonHotelPlace = /郵筒|郵局|明信片|遊船|博物館|美術館|包車|專車|巴士|火車|列車|機場|五十番|能登屋/i.test(pureName);
+
     let stampChar = '景', stampClass = 'spot';
-    if (categoryLabel.includes('住宿') || /飯店|酒店|旅館|住宿|御宿野乃|Hotel|Stay|Méridien|Aloft|Holiday Inn|Village|APA/i.test(pureName)) {
+    if (categoryLabel.includes('交通')) {
+        stampChar = '驛'; stampClass = 'transit';
+    } else if (categoryLabel.includes('住宿') || (!ch.isFood && !isNonHotelPlace && /飯店|酒店|旅館|住宿|御宿野乃|Hotel|Stay|Méridien|Aloft|Holiday Inn|Village|APA/i.test(pureName))) {
         stampChar = '住'; stampClass = 'hotel';
     } else if (ch.isFood || categoryLabel.includes('美饌') || /餐廳|料理|茶室|茶餐室|白咖啡|肉骨茶|雞飯|娘惹|牛たん|牛舌|燒肉|真都|平田牧場|五十番|伊豆の華|音茶屋|山頭火|民福|謝朋殿|肉の|カフェ|咖啡|Cafe|Coffee/i.test(pureName)) {
         stampChar = '食'; stampClass = 'food';
-    } else if (categoryLabel.includes('交通') || /機場|新幹線|車站|轉乘|Skyliner|ETS|KTM|KLIA|包車|專車/i.test(pureName)) {
+    } else if (/機場|新幹線|車站|轉乘|Skyliner|ETS|KTM|KLIA|包車|專車/i.test(pureName)) {
         stampChar = '驛'; stampClass = 'transit';
     }
 
@@ -701,7 +778,9 @@ function classifyChapterMeta(ch, idxInDay, prevCh) {
     };
 }
 
-/* === 7. 渲染行程安排與圖文遊記（含滾動連動地圖） === */
+/* =====================================================================
+   【📅 區塊 H｜行程安排與圖文遊記渲染（含預設收合與滾動連動地圖）】
+   ===================================================================== */
 function setActiveSpotFocus(chIndex, activeMarker) {
     document.querySelectorAll('.chapter').forEach(c => c.classList.toggle('active', Number(c.dataset.index) === chIndex));
     document.querySelectorAll('.spot-intro-card').forEach(c => c.classList.toggle('map-focused', Number(c.dataset.index) === chIndex));
@@ -709,10 +788,21 @@ function setActiveSpotFocus(chIndex, activeMarker) {
     (activeMarker || chapterIndexMarkers.get(chIndex))?.getElement()?.classList.add('active');
 }
 
+/* 點擊行程卡片標頭：展開時才觸發地圖定位飛行，收合時安靜關閉不干擾視角 */
 function handleSpotCardHeaderClick(headerEl, chIndex) {
-    headerEl.parentElement.classList.toggle('open');
-    setActiveSpotFocus(chIndex);
-    focusSpotOnMap(chIndex);
+    const card = headerEl.parentElement;
+    const willOpen = !card.classList.contains('open');
+    card.classList.toggle('open', willOpen);
+    if (willOpen) {
+        lockScrollObserverBriefly(900);
+        setActiveSpotFocus(chIndex);
+        focusSpotOnMap(chIndex);
+    }
+}
+
+/* 行程安排「全部展開／全部收合」一鍵切換 */
+function toggleAllItineraryCards(expand) {
+    document.querySelectorAll('#itinerary-content .spot-intro-card').forEach(c => c.classList.toggle('open', expand));
 }
 
 function jumpToJournalChapter(chIndex, sectionId) {
@@ -720,12 +810,11 @@ function jumpToJournalChapter(chIndex, sectionId) {
     setTimeout(() => {
         const sec = $(sectionId);
         if (!sec) return;
-        isClickScrolling = true; clearTimeout(scrollUnlockTimer);
+        lockScrollObserverBriefly(1000);
         setActiveSpotFocus(chIndex);
         transitionToChapter(chIndex);
         const navBottom = document.querySelector('.top-nav')?.getBoundingClientRect().bottom || 0;
         window.scrollTo({ top: Math.max(0, window.pageYOffset + sec.getBoundingClientRect().top - navBottom - 20), behavior: 'smooth' });
-        scrollUnlockTimer = setTimeout(() => { isClickScrolling = false; }, 1000);
     }, 80);
 }
 const focusSpotOnMap = chIndex => transitionToChapter(chIndex);
@@ -734,7 +823,11 @@ function focusSpotById(spotId, preferViewId = 'view-itinerary') {
     if (!spotId) return;
     let chIndex = currentChaptersList.findIndex(c => c.id === spotId);
     if (chIndex < 0 && currentDayKey !== 'ALL') {
-        document.querySelectorAll('.day-tab').forEach(b => b.classList.toggle('active', b.dataset.dayKey === 'ALL'));
+        document.querySelectorAll('.day-tab').forEach(b => {
+            const isAll = b.dataset.dayKey === 'ALL';
+            b.classList.toggle('active', isAll);
+            b.setAttribute('aria-selected', isAll ? 'true' : 'false');
+        });
         renderDay('ALL', true);
         chIndex = currentChaptersList.findIndex(c => c.id === spotId);
     }
@@ -750,7 +843,7 @@ function focusSpotById(spotId, preferViewId = 'view-itinerary') {
     switchRightView(useJournal ? 'view-journal' : 'view-itinerary', false);
 
     setTimeout(() => {
-        isClickScrolling = true; clearTimeout(scrollUnlockTimer);
+        lockScrollObserverBriefly(1100);
         setActiveSpotFocus(chIndex);
         transitionToChapter(chIndex);
 
@@ -766,7 +859,6 @@ function focusSpotById(spotId, preferViewId = 'view-itinerary') {
                 window.scrollTo({ top: Math.max(0, window.pageYOffset + card.getBoundingClientRect().top - navBottom - 16), behavior: 'smooth' });
             }
         }
-        scrollUnlockTimer = setTimeout(() => { isClickScrolling = false; }, 1100);
     }, 120);
 }
 
@@ -780,7 +872,7 @@ function renderDay(dayKey, skipInitialFocus = false) {
     chapterIndexMarkers.clear();
 
     const dotIcon = L.divIcon({ className: 'custom-marker', html: '<div class="marker-dot"></div>', iconSize: [16, 16], iconAnchor: [8, 8] });
-    currentChaptersList = []; currentActiveIndex = 0; prevDayOriginChapter = null;
+    currentChaptersList = []; currentActiveIndex = -1; prevDayOriginChapter = null;
     const simpleLatLngs = [];
     let spotCount = 0;
     const uniqueHotels = new Set();
@@ -799,11 +891,24 @@ function renderDay(dayKey, skipInitialFocus = false) {
         return;
     }
 
-    // 行程頂部預留解鎖狀態條（由 cloud.js 填入）
+    // 行程頂部預留解鎖狀態條（由 cloud.js 填入）＋ 全部展開／收合快捷列
     if (!isWholeItineraryDraft) {
         const unlockSlot = document.createElement('div');
         unlockSlot.id = 'itin-unlock-bar';
         itinDiv.appendChild(unlockSlot);
+
+        if (JOURNAL_CONFIG.showItineraryToggleAllBar) {
+            const toolbar = document.createElement('div');
+            toolbar.className = 'pack-toolbar';
+            toolbar.style.marginTop = '8px';
+            toolbar.innerHTML = `
+                <span>💡 點擊卡片展開詳細攻略與地圖定位：</span>
+                <div>
+                    <button type="button" class="pack-toggle-all-btn" onclick="toggleAllItineraryCards(true)">全部展開</button>
+                    <button type="button" class="pack-toggle-all-btn" onclick="toggleAllItineraryCards(false)">全部收合</button>
+                </div>`;
+            itinDiv.appendChild(toolbar);
+        }
     }
 
     // 單日視角自動抓取前日末站作為出發起點（相距 < 20 公尺則略過）
@@ -908,8 +1013,11 @@ function renderDay(dayKey, skipInitialFocus = false) {
                 }
 
                 const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.pureName)}`;
+                const openClass = (JOURNAL_CONFIG.defaultExpandFirstSpot && itinIdxInDay === 0) ? 'open' : '';
+                const focusClass = (!JOURNAL_CONFIG.fitMapBoundsOnInit && chIndex === 0) ? 'map-focused' : '';
+
                 dayCardsHTML.push(`
-                    <div class="spot-intro-card ${itinIdxInDay === 0 ? 'open' : ''} ${chIndex === 0 ? 'map-focused' : ''}"
+                    <div class="spot-intro-card ${openClass} ${focusClass}"
                          id="itin-card-${escHtml(ch.id)}"
                          data-index="${chIndex}"
                          data-lat="${ch.lat ?? ''}"
@@ -950,7 +1058,7 @@ function renderDay(dayKey, skipInitialFocus = false) {
                 marker.bindTooltip(`${dayObj.day}｜${meta.pureName}`, { direction: 'top', offset: [0, -10], className: 'marker-tooltip' });
 
                 marker.on('click', () => {
-                    isClickScrolling = true; clearTimeout(scrollUnlockTimer);
+                    lockScrollObserverBriefly(950);
                     setActiveSpotFocus(chIndex, marker);
                     transitionToChapter(chIndex);
                     if ($('view-journal').classList.contains('active') && section) {
@@ -960,7 +1068,6 @@ function renderDay(dayKey, skipInitialFocus = false) {
                         const card = $(`itin-card-${ch.id}`);
                         if (card) { card.classList.add('open'); card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
                     }
-                    scrollUnlockTimer = setTimeout(() => { isClickScrolling = false; }, 950);
                 });
 
                 chapterIndexMarkers.set(chIndex, marker);
@@ -1005,9 +1112,22 @@ function renderDay(dayKey, skipInitialFocus = false) {
     const visibleDayCount = Math.max(renderedItinDayCount, renderedJournalDayCount);
     $('map-stats-pill').textContent = `${visibleDayCount} 日行跡・${spotCount} 處尋訪・${uniqueHotels.size} 處住宿點`;
     if (simpleLatLngs.length > 1) L.polyline(simpleLatLngs, { color: '#C4A99E', weight: 2, opacity: 0.45, dashArray: '5, 10' }).addTo(baseRouteLayer);
+
+    // 初始地圖視角：若啟用全覽且在行程模式，先縮放至當日／全趟範圍；避免進頁就被觀察器強制飛向第 1 站
     if (currentChaptersList.length) {
-        setActiveSpotFocus(0);
-        if (!skipInitialFocus) transitionToChapter(0, Boolean(prevDayOriginChapter));
+        const firstCoord = currentChaptersList.find(c => c.lat && c.lng);
+        if (firstCoord) ensureFoxMarkerAt([firstCoord.lat, firstCoord.lng]);
+
+        if (!skipInitialFocus) {
+            const isInItinView = !$('view-journal')?.classList.contains('active');
+            if (JOURNAL_CONFIG.fitMapBoundsOnInit && isInItinView && simpleLatLngs.length > 1) {
+                lockScrollObserverBriefly(700);
+                map.fitBounds(L.latLngBounds(simpleLatLngs), { padding: [55, 55], maxZoom: 14, animate: true });
+            } else {
+                setActiveSpotFocus(0);
+                transitionToChapter(0, Boolean(prevDayOriginChapter));
+            }
+        }
     }
 
     // 行程安排滾動連動地圖
@@ -1049,7 +1169,9 @@ function renderDay(dayKey, skipInitialFocus = false) {
     if (typeof refreshItinerarySpotStamps === 'function') refreshItinerarySpotStamps();
 }
 
-/* === 8. 📡 資訊情報引擎（出發前 3 天～旅程結束日啟動即時抓取） === */
+/* =====================================================================
+   【📡 區塊 I｜資訊情報引擎（出發前 3 天～旅程結束日啟動即時抓取）】
+   ===================================================================== */
 function getInfoWindowState() {
     const now = new Date();
     if (currentTripEndDate) {
@@ -1172,8 +1294,12 @@ async function refreshInfoStation(isManualClick = false) {
 
     liveDot.classList.remove('ended'); liveDot.style.background = '';
     $('info-conn-label').textContent = isPreviewMode ? '預覽連線' : '即時連線';
-    refreshBtn.disabled = false;
-    if (isManualClick) refreshBtn.textContent = '↻ 更新中…';
+    if (isManualClick) {
+        refreshBtn.disabled = true;
+        refreshBtn.textContent = '↻ 更新中…';
+    } else {
+        refreshBtn.disabled = false;
+    }
 
     let timeStr = '';
     try { timeStr = new Intl.DateTimeFormat('zh-TW', { timeZone: currentTripTimezone, month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date()); }
@@ -1181,47 +1307,54 @@ async function refreshInfoStation(isManualClick = false) {
     $('info-update-time').textContent = `更新：當地時間 ${timeStr}`;
     $('clip-archive-badge').textContent = '🟢 即時累積中';
 
-    const [, liveNews] = await Promise.all([
-        Promise.all(dayCoords.map(async item => {
-            try {
-                const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${item.lat}&longitude=${item.lng}&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`);
-                const w = await res.json();
-                if (w?.current) {
-                    liveWeatherByDay[item.dayCode] = {
-                        ...item,
-                        maxT: Math.round(w.daily?.temperature_2m_max?.[0] ?? w.current.temperature_2m),
-                        minT: Math.round(w.daily?.temperature_2m_min?.[0] ?? w.current.temperature_2m - 4),
-                        rainProb: w.daily?.precipitation_probability_max?.[0] ?? 10,
-                        wind: Math.round(w.current.wind_speed_10m || 8)
-                    };
-                    return;
-                }
-            } catch {}
-            liveWeatherByDay[item.dayCode] = { ...item, maxT: 26, minT: 20, rainProb: 20, wind: 10 };
-        })),
-        fetchLiveTravelNews(dayCoords, winState)
-    ]);
+    try {
+        const [, liveNews] = await Promise.all([
+            Promise.all(dayCoords.map(async item => {
+                try {
+                    const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${item.lat}&longitude=${item.lng}&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=1`);
+                    const w = await res.json();
+                    if (w?.current) {
+                        liveWeatherByDay[item.dayCode] = {
+                            ...item,
+                            maxT: Math.round(w.daily?.temperature_2m_max?.[0] ?? w.current.temperature_2m),
+                            minT: Math.round(w.daily?.temperature_2m_min?.[0] ?? w.current.temperature_2m - 4),
+                            rainProb: w.daily?.precipitation_probability_max?.[0] ?? 10,
+                            wind: Math.round(w.current.wind_speed_10m || 8)
+                        };
+                        return;
+                    }
+                } catch {}
+                liveWeatherByDay[item.dayCode] = { ...item, maxT: 26, minT: 20, rainProb: 20, wind: 10 };
+            })),
+            fetchLiveTravelNews(dayCoords, winState)
+        ]);
 
-    const d1W = liveWeatherByDay['D01'] || { locName: '首站', maxT: 26, minT: 20, rainProb: 20, wind: 10 };
-    const d2W = liveWeatherByDay['D02'] || d1W;
-    const quickList = [
-        `<li><span>☀️</span><div><strong>【${escHtml(d1W.locName)} D01 氣象】</strong>${d1W.maxT}~${d1W.minT}°C，降雨 ${d1W.rainProb}%，風速 ${d1W.wind} km/h。</div></li>`,
-        `<li><span>🌬️</span><div><strong>【${escHtml(d2W.locName)} D02 氣象】</strong>${d2W.maxT}~${d2W.minT}°C，風速 ${d2W.wind} km/h。</div></li>`
-    ];
-    [...staticNews, ...liveNews].slice(0, 3).forEach(n => {
-        const tHtml = n.link ? `<a href="${escHtml(n.link)}" target="_blank" rel="noopener noreferrer" style="color:inherit;">${escHtml(n.title)} ↗</a>` : escHtml(n.title);
-        quickList.push(`<li><span>🚨</span><div><strong>${tHtml}：</strong>${escHtml(n.desc)}</div></li>`);
-    });
-    $('info-quick-five').innerHTML = quickList.join('');
+        const d1W = liveWeatherByDay['D01'] || { locName: '首站', maxT: 26, minT: 20, rainProb: 20, wind: 10 };
+        const d2W = liveWeatherByDay['D02'] || d1W;
+        const quickList = [
+            `<li><span>☀️</span><div><strong>【${escHtml(d1W.locName)} D01 氣象】</strong>${d1W.maxT}~${d1W.minT}°C，降雨 ${d1W.rainProb}%，風速 ${d1W.wind} km/h。</div></li>`,
+            `<li><span>🌬️</span><div><strong>【${escHtml(d2W.locName)} D02 氣象】</strong>${d2W.maxT}~${d2W.minT}°C，風速 ${d2W.wind} km/h。</div></li>`
+        ];
+        [...staticNews, ...liveNews].slice(0, 3).forEach(n => {
+            const tHtml = n.link ? `<a href="${escHtml(n.link)}" target="_blank" rel="noopener noreferrer" style="color:inherit;">${escHtml(n.title)} ↗</a>` : escHtml(n.title);
+            quickList.push(`<li><span>🚨</span><div><strong>${tHtml}：</strong>${escHtml(n.desc)}</div></li>`);
+        });
+        $('info-quick-five').innerHTML = quickList.join('');
 
-    $('info-radar-grid').innerHTML = buildRadarGridHTML(dayCoords, item => {
-        const w = liveWeatherByDay[item.dayCode] || { maxT: 26, minT: 20, rainProb: 20, wind: 10 };
-        const warn = w.wind >= 20 || w.rainProb >= 60 || w.minT <= 0;
-        return { text: `${warn ? '⚠️' : '☀️'} ${w.maxT}~${w.minT}°C｜風速 ${w.wind}km/h`, warn };
-    });
+        $('info-radar-grid').innerHTML = buildRadarGridHTML(dayCoords, item => {
+            const w = liveWeatherByDay[item.dayCode] || { maxT: 26, minT: 20, rainProb: 20, wind: 10 };
+            const warn = w.wind >= 20 || w.rainProb >= 60 || w.minT <= 0;
+            return { text: `${warn ? '⚠️' : '☀️'} ${w.maxT}~${w.minT}°C｜風速 ${w.wind}km/h`, warn };
+        });
 
-    updateAndRenderCumulativeClippings(dayCoords, liveNews, winState);
-    if (isManualClick) { refreshBtn.textContent = '✔ 已更新'; setTimeout(() => { refreshBtn.textContent = '↻ 重新整理'; }, 1800); }
+        updateAndRenderCumulativeClippings(dayCoords, liveNews, winState);
+        if (isManualClick) {
+            refreshBtn.textContent = '✔ 已更新';
+            setTimeout(() => { refreshBtn.textContent = '↻ 重新整理'; }, 1800);
+        }
+    } finally {
+        refreshBtn.disabled = false;
+    }
 }
 
 function updateAndRenderCumulativeClippings(dayCoords, liveNews, winState) {
@@ -1281,7 +1414,9 @@ function filterInfoClippings() {
         : '<div style="text-align:center;padding:24px;color:#718096;font-size:0.88rem;">尚無符合條件的快訊剪報</div>';
 }
 
-/* === 9. 🎫 票券蒐集：住宿憑證、交通時刻、美食紀錄（靜態渲染） === */
+/* =====================================================================
+   【🎫 區塊 J｜票券蒐集：住宿憑證、交通時刻、美食紀錄（靜態渲染）】
+   ===================================================================== */
 const toggleAllTicketsInPanel = (panelId, expand) => $(panelId)?.querySelectorAll('.collapsible-ticket-card').forEach(c => c.classList.toggle('open', expand));
 
 function renderPackStaticViews() {
@@ -1303,14 +1438,18 @@ function renderPackStaticViews() {
         totalTripSpotCount++;
         const meta = classifyChapterMeta(ch, cIdx, cIdx > 0 ? dayObj.chapters[cIdx - 1] : null);
 
-        if (meta.stampChar === '驛' || /機場|Skyliner|新幹線|ETS|纜車|遊船|劇場|敘宴|狐狸村|動物園|鐵塔/i.test(meta.pureName)) {
-            const isFlight = /機場/i.test(meta.pureName) && /航班|起飛|KHH|KUL|SIN|NRT|AirAsia/i.test(`${meta.pureName} ${meta.transitInfo?.seatType || ''}`);
+        if (meta.stampChar === '驛' || /機場|Skyliner|新幹線|ETS|纜車|遊船|劇場|敘宴|狐狸村|動物園|鐵塔|旋轉塔|特展|鴨子船/i.test(meta.pureName)) {
+            // 優先以交通模式判定航班，避免機場接送專車被誤標為「飛」
+            const isFlight = meta.transitInfo?.mode === 'flight'
+                || /航班|班機|航空|AirAsia|亞航|中華航空|長榮|星宇|CI\d+|AK\d+/i.test(`${meta.pureName} ${meta.transitInfo?.seatType || ''}`);
             transportTickets.push({
-                day: dayObj.day, type: isFlight ? 'flight' : (meta.stampChar === '驛' ? 'transit' : 'spot'),
+                day: dayObj.day,
+                type: isFlight ? 'flight' : (meta.stampChar === '驛' ? 'transit' : 'spot'),
                 leftLabel: isFlight ? '飛' : (meta.stampChar === '驛' ? '座' : '券'),
                 title: meta.transitInfo ? meta.transitInfo.routeText : meta.pureName,
                 seatType: meta.transitInfo ? meta.transitInfo.seatType : meta.categoryLabel,
-                alignedClock: meta.timeStr, timeRange: meta.transitInfo ? meta.transitInfo.timeRange : meta.timeStr,
+                alignedClock: meta.timeStr,
+                timeRange: meta.transitInfo ? meta.transitInfo.timeRange : meta.timeStr,
                 timetableUrl: meta.transitInfo?.timetableUrl || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.pureName)}`,
                 timetableLabel: meta.transitInfo?.timetableLabel || '時刻表與官網',
                 note: meta.noteText,
@@ -1461,14 +1600,14 @@ function renderPackStaticViews() {
                 </div>
             </div>`).join('')}`;
 
-    // 3. 美食紀錄
+    // 3. 美食紀錄（依 JOURNAL_CONFIG.defaultExpandFoodCount 控制預設展開筆數）
     $('pack-food').innerHTML = `
         <div class="pack-toolbar">
             <span>旅途美食清單（${foods.length} 家）：</span>
             <div><button type="button" class="pack-toggle-all-btn" onclick="toggleAllTicketsInPanel('pack-food',true)">全部展開</button> <button type="button" class="pack-toggle-all-btn" onclick="toggleAllTicketsInPanel('pack-food',false)">全部收合</button></div>
         </div>
         ${foods.map((f, i) => `
-            <div class="collapsible-ticket-card ${i < 2 ? 'open' : ''}">
+            <div class="collapsible-ticket-card ${i < JOURNAL_CONFIG.defaultExpandFoodCount ? 'open' : ''}">
                 <div class="ticket-summary-head" onclick="this.parentElement.classList.toggle('open')">
                     <div class="ticket-left-strip spot"><span style="font-size:0.7rem;">${escHtml(f.day)}</span><strong style="font-size:0.95rem;">#${i + 1}</strong></div>
                     <div class="ticket-head-main">
