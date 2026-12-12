@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- 【✏️ 文字修改】瀏覽器分頁標題（載入後由旅程標題覆蓋） -->
+    <!-- 【✏️ 文字修改】瀏覽器分頁標題（載入行程 JSON 後會自動由旅程標題覆蓋） -->
     <title>讀取中… ｜ 電子旅行手帳</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>">
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
@@ -14,26 +14,104 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <!-- 【🎨 樣式設定】修改 journal.css 後可把 ?v= 日期改新，強制瀏覽器抓新版 -->
     <link rel="stylesheet" href="./journal.css?v=20261205">
+
+    <style>
+        /* =====================================================================
+           【🎨 區塊 A｜手帳頁局部補強樣式（不影響 journal.css 原有桌機排版）】
+           1. 燈箱右上角關閉鈕（方便手機與滑鼠一眼關閉全螢幕預覽）。
+           2. 手機版（≤ 768px）讓天數分頁、票券子分頁與情報分類維持「單列橫向滑動」。
+           3. 刻意不強制覆寫 #day-tabs 的 display，保留 core.js 切換視角時隱藏天數列的功能。
+           ===================================================================== */
+        .lightbox-close-btn {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 10002;
+            width: 38px;
+            height: 38px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.55);
+            color: #fff;
+            font-size: 1.05rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .lightbox-close-btn:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .info-panel-subhint {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: #647F94;
+        }
+        .info-radar-note {
+            font-size: 0.76rem;
+            color: #718096;
+            line-height: 1.5;
+        }
+        .clip-archive-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #4A7696;
+        }
+
+        @media (max-width: 768px) {
+            #day-tabs,
+            .pack-sub-tabs,
+            #clip-cat-pills {
+                flex-wrap: nowrap !important;
+                justify-content: flex-start !important;
+                overflow-x: auto !important;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                -ms-overflow-style: none;
+            }
+            #day-tabs::-webkit-scrollbar,
+            .pack-sub-tabs::-webkit-scrollbar,
+            #clip-cat-pills::-webkit-scrollbar {
+                display: none;
+            }
+            #day-tabs .day-tab,
+            .pack-sub-tabs .pack-sub-btn,
+            #clip-cat-pills .clip-pill {
+                flex: 0 0 auto;
+                white-space: nowrap;
+            }
+        }
+    </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- === 1. 左側常駐互動地圖 === -->
-        <div id="map-container">
+        <!-- ===================================================================
+             【🗺️ 區塊 B｜左側常駐互動地圖】
+             按鈕呼叫 core.js 的 switchMapDisplayMode('route' | 'explore')
+             =================================================================== -->
+        <aside id="map-container" aria-label="旅程互動地圖">
             <div class="map-top-bar">
                 <div class="map-stats-pill" id="map-stats-pill">讀取行跡中…</div>
-                <div class="map-mode-overlay">
+                <div class="map-mode-overlay" role="group" aria-label="地圖顯示模式">
                     <button type="button" class="map-mode-btn active" id="btn-map-route" onclick="switchMapDisplayMode('route')">🗺️ 路線</button>
                     <button type="button" class="map-mode-btn" id="btn-map-explore" onclick="switchMapDisplayMode('explore')">🧭 尋訪</button>
                 </div>
             </div>
             <div id="map"></div>
-        </div>
+        </aside>
 
-        <!-- === 2. 右側導覽列與四大視角 === -->
-        <div id="right-panel">
-            <div class="top-nav">
+        <!-- ===================================================================
+             【🧭 區塊 C｜右側導覽列與四大視角】
+             四大視角 ID：view-itinerary / view-info / view-pack / view-journal
+             =================================================================== -->
+        <main id="right-panel">
+            <header class="top-nav">
                 <div class="nav-header">
                     <a href="../trips/" class="back-link">✈ 書櫃</a>
                     <div class="nav-right-group">
@@ -42,23 +120,28 @@
                     </div>
                 </div>
 
-                <div class="view-mode-bar">
+                <nav class="view-mode-bar" aria-label="手帳視角切換">
                     <button type="button" class="view-mode-btn active" data-view="view-itinerary" onclick="switchRightView('view-itinerary')">📅 行程安排</button>
                     <button type="button" class="view-mode-btn" data-view="view-info" onclick="switchRightView('view-info')">📡 資訊情報</button>
                     <button type="button" class="view-mode-btn" data-view="view-pack" onclick="switchRightView('view-pack')">🎫 票券蒐集</button>
                     <button type="button" class="view-mode-btn" data-view="view-journal" onclick="switchRightView('view-journal')">📖 圖文遊記</button>
-                </div>
+                </nav>
 
-                <div class="day-tabs" id="day-tabs"></div>
-            </div>
+                <!-- 每日分頁膠囊（由 core.js 的 buildDayTabs() 動態生成） -->
+                <div class="day-tabs" id="day-tabs" role="tablist" aria-label="切換天數"></div>
+            </header>
 
-            <!-- 視角 1：行程安排 -->
-            <div id="view-itinerary" class="view-section active">
+            <!-- 視角 1：行程安排（內容由 core.js 渲染、隨手記與集章由 cloud.js 掛載） -->
+            <section id="view-itinerary" class="view-section active" aria-label="行程安排">
                 <div id="itinerary-content"></div>
-            </div>
+            </section>
 
-            <!-- 視角 2：資訊情報（出發前 3 天～結束日啟用即時抓取） -->
-            <div id="view-info" class="view-section">
+            <!-- ===============================================================
+                 【📡 區塊 D｜視角 2：資訊情報（出發前 3 天～結束日啟用即時抓取）】
+                 ★ 未來若在 itinerary/*.json 的 urgentNews 新增 category 分類，
+                   只要在下方 #clip-cat-pills 補一顆對應 data-cat 的按鈕即可篩選！
+                 =============================================================== -->
+            <section id="view-info" class="view-section" aria-label="資訊情報">
                 <div class="info-station-header">
                     <span class="info-tag-pill" id="info-trip-code">TRIP LIVE ・ 旅の速報</span>
                     <h2 class="info-station-title" id="info-station-title">旅途即時情報手帳</h2>
@@ -77,10 +160,10 @@
                 <div class="info-card-panel">
                     <h3 class="info-panel-title">
                         <span>🧭 每日天氣與風速雷達</span>
-                        <span style="font-size:0.75rem;font-weight:500;color:#647F94;">點擊開啟預報</span>
+                        <span class="info-panel-subhint">點擊開啟預報</span>
                     </h3>
                     <div class="radar-grid" id="info-radar-grid"></div>
-                    <div style="font-size:0.76rem;color:#718096;line-height:1.5;">
+                    <div class="info-radar-note">
                         ＊點擊天數格可開啟 <strong>Weather</strong> 或 <strong>Windy</strong> 查看即時預報。
                     </div>
                 </div>
@@ -88,13 +171,15 @@
                 <div class="info-card-panel">
                     <h3 class="info-panel-title">
                         <span>📰 緊急快訊與情報剪報</span>
-                        <span id="clip-archive-badge" style="font-size:0.75rem;font-weight:600;color:#4A7696;"></span>
+                        <span id="clip-archive-badge" class="clip-archive-badge"></span>
                     </h3>
-                    <div class="clip-filter-pills" id="clip-cat-pills">
+                    <!-- 【✏️ 分類篩選】已補上「提醒」，對應 urgentNews 的 category:"提醒" -->
+                    <div class="clip-filter-pills" id="clip-cat-pills" role="group" aria-label="依情報分類篩選">
                         <button type="button" class="clip-pill active" data-cat="ALL">全部</button>
                         <button type="button" class="clip-pill" data-cat="快訊">新聞快訊</button>
                         <button type="button" class="clip-pill" data-cat="交通">交通運行</button>
                         <button type="button" class="clip-pill" data-cat="天氣">氣象警報</button>
+                        <button type="button" class="clip-pill" data-cat="提醒">行前提醒</button>
                         <button type="button" class="clip-pill" data-cat="防災">防災安全</button>
                     </div>
                     <div class="clip-search-row">
@@ -105,11 +190,14 @@
                     </div>
                     <div id="info-clippings-list"></div>
                 </div>
-            </div>
+            </section>
 
-            <!-- 視角 3：票券蒐集（行前、憑證、時刻、記帳、美食、素材庫） -->
-            <div id="view-pack" class="view-section">
-                <div class="pack-sub-tabs">
+            <!-- ===============================================================
+                 【🎫 區塊 E｜視角 3：票券蒐集（六大子分頁）】
+                 預設顯示 pack-vouchers；若要改預設子分頁，把 active 移到對應按鈕與 panel 即可
+                 =============================================================== -->
+            <section id="view-pack" class="view-section" aria-label="票券蒐集">
+                <div class="pack-sub-tabs" role="tablist" aria-label="票券蒐集子分頁">
                     <button type="button" class="pack-sub-btn" data-panel="pack-checklist" onclick="switchPackSubTab('pack-checklist', this)">✅ 行前清單</button>
                     <button type="button" class="pack-sub-btn active" data-panel="pack-vouchers" onclick="switchPackSubTab('pack-vouchers', this)">🎫 票券住宿</button>
                     <button type="button" class="pack-sub-btn" data-panel="pack-transit" onclick="switchPackSubTab('pack-transit', this)">🚄 交通時刻</button>
@@ -123,17 +211,20 @@
                 <div id="pack-budget" class="pack-panel"></div>
                 <div id="pack-food" class="pack-panel"></div>
                 <div id="pack-notes" class="pack-panel"></div>
-            </div>
+            </section>
 
-            <!-- 視角 4：圖文遊記 -->
-            <div id="view-journal" class="view-section">
+            <!-- 視角 4：圖文遊記（由 core.js 讀取 ../data/*.json 渲染） -->
+            <section id="view-journal" class="view-section" aria-label="圖文遊記">
                 <div id="content"></div>
-            </div>
-        </div>
+            </section>
+        </main>
     </div>
 
-    <!-- === 3. 媒體放大燈箱 === -->
+    <!-- =======================================================================
+         【🖼️ 區塊 F｜媒體放大燈箱（支援鍵盤左右鍵、ESC 與手機左右滑動）】
+         ======================================================================= -->
     <div id="lightbox-overlay" role="dialog" aria-modal="true" aria-label="媒體放大檢視" onclick="handleOverlayClick()">
+        <button type="button" class="lightbox-close-btn" aria-label="關閉預覽" onclick="event.stopPropagation(); closeLightbox()">✕</button>
         <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="上一張" onclick="event.stopPropagation(); stepLightbox(-1)">❮</button>
         <img id="lightbox-img" alt="放大預覽" onclick="event.stopPropagation()">
         <video id="lightbox-video" controls loop playsinline onclick="event.stopPropagation()" style="display:none;"></video>
@@ -141,7 +232,9 @@
         <div id="lightbox-info" class="lightbox-info"></div>
     </div>
 
-    <!-- === 4. 旅遊小冊匯出彈窗 === -->
+    <!-- =======================================================================
+         【📖 區塊 G｜旅遊小冊匯出彈窗（對應 cloud.js 第 7 節）】
+         ======================================================================= -->
     <div id="booklet-modal-overlay" onclick="if(event.target===this)closeBookletModal()">
         <div class="booklet-modal" role="dialog" aria-modal="true" aria-labelledby="booklet-modal-title">
             <div class="booklet-modal-head">
@@ -186,7 +279,9 @@
         </div>
     </div>
 
-    <!-- === 5. 收集景點印章彈窗 === -->
+    <!-- =======================================================================
+         【💮 區塊 H｜收集景點印章彈窗（對應 cloud.js 第 8 節與 stamp-engine.js）】
+         ======================================================================= -->
     <div id="stamp-modal-overlay" onclick="if(event.target===this)closeStampModal()">
         <div class="stamp-modal" role="dialog" aria-modal="true" aria-labelledby="stamp-modal-title">
             <div class="booklet-modal-head">
@@ -214,7 +309,7 @@
                 <div class="exp-form-grid">
                     <div class="exp-field full">
                         <label for="stp-name">印章名稱</label>
-                        <input type="text" id="stp-name" class="exp-input" placeholder="如：藏王樹冰、仙台站、瑞鳳殿" oninput="onStampFormInput()">
+                        <input type="text" id="stp-name" class="exp-input" placeholder="如：藏王樹冰、黑風洞、魚尾獅公園" oninput="onStampFormInput()">
                     </div>
                     <div class="exp-field full">
                         <label for="stp-category">景點分類（自動套用預設樣式）</label>
@@ -222,11 +317,11 @@
                     </div>
                     <div class="exp-field">
                         <label for="stp-country">國家</label>
-                        <input type="text" id="stp-country" class="exp-input" placeholder="如：日本、台灣、馬來西亞" oninput="updateStampModalPreview()">
+                        <input type="text" id="stp-country" class="exp-input" placeholder="如：日本、馬來西亞、新加坡" oninput="updateStampModalPreview()">
                     </div>
                     <div class="exp-field">
                         <label for="stp-region">地區（外圈字）</label>
-                        <input type="text" id="stp-region" class="exp-input" placeholder="如：宮城、山形、東京" oninput="updateStampModalPreview()">
+                        <input type="text" id="stp-region" class="exp-input" placeholder="如：宮城、吉隆坡、馬六甲" oninput="updateStampModalPreview()">
                     </div>
                     <div class="exp-field">
                         <label for="stp-date">收集日期</label>
@@ -241,9 +336,9 @@
                         <select id="stp-motif" class="exp-select" onchange="updateStampModalPreview()"></select>
                     </div>
                     <div class="exp-field">
-                        <label>標準印章色</label>
+                        <label id="stp-color-label">標準印章色</label>
                         <input type="hidden" id="stp-color" value="#1B5AA6">
-                        <div id="stp-color-swatches" class="stamp-color-swatches"></div>
+                        <div id="stp-color-swatches" class="stamp-color-swatches" role="group" aria-labelledby="stp-color-label"></div>
                     </div>
                     <div class="exp-field full">
                         <label for="stp-custom-img">自訂圖片（留空自動繪製 SVG）</label>
@@ -263,13 +358,31 @@
         </div>
     </div>
 
-    <!-- === 6. 專屬列印容器（平時隱藏） === -->
+    <!-- === 專屬列印容器（平時隱藏，由 cloud.js 產生小冊 HTML） === -->
     <div id="print-booklet" aria-hidden="true"></div>
 
-    <!-- 【⚙️ 功能設定】載入地圖、印章與手帳核心腳本 -->
+    <!-- =======================================================================
+         【⚙️ 區塊 I｜核心腳本載入區（務必維持此載入順序）】
+         Leaflet 地圖 ➔ 印章引擎 ➔ 手帳核心 core.js ➔ 雲端同步 cloud.js
+         ※ 更新 core.js / cloud.js 後記得同步更新 ?v= 版本號清快取
+         ======================================================================= -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../assets/stamp-engine.js?v=20261205"></script>
     <script src="./core.js?v=20261205"></script>
     <script src="./cloud.js?v=20261205"></script>
+
+    <!-- 手機版橫向分頁列點擊自動置中（與 core.js 互不衝突） -->
+    <script>
+        (function () {
+            document.querySelectorAll('#day-tabs, .pack-sub-tabs, #clip-cat-pills').forEach(function (row) {
+                row.addEventListener('click', function (e) {
+                    var btn = e.target.closest('button');
+                    if (btn && window.innerWidth <= 768) {
+                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+                    }
+                });
+            });
+        })();
+    </script>
 </body>
 </html>
