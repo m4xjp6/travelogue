@@ -1,26 +1,4 @@
 {
-  "_doc": {
-    "檔案說明": "2027 新馬雙國 11 天 10 夜純 JSON 行程資料檔（可直接供前端 JSON.parse 讀取，嚴禁加入 // 註解或尾隨逗號）。",
-    "區塊指南": {
-      "基本資訊": "tripId 至 memoHtml 控制頁面標題、日期、時區、幣別、總預算與頂部備忘錄。",
-      "borderCrossings": "航班與跨國陸路出入境關卡紀錄。",
-      "hotelVouchers": "5 間飯店完整訂房資訊與全部比價連結（行程卡片僅於『入住首日』保留連結，其餘續住／返回卡片已清空為 [] 以簡化檔案）。",
-      "expenseItems": "每人預算明細（共 56 項，合計 NT$73,300，對照 budgetTotal NT$75,000 保留 NT$1,700 彈性）。",
-      "urgentNews": "行前與當地即時提醒公告（category 含：快訊、交通、提醒）。",
-      "days": "Day 01–Day 11 每日行程卡片陣列；標註「🈯」代表須提前預約或控管場次之場館／體驗。"
-    },
-    "匯率與換匯參考": {
-      "基準": "依臺灣銀行 2026 年近一季歷史牌告賣出均價估算（1 MYR ≈ NT$8.5；1 SGD ≈ NT$25.6）。",
-      "馬幣建議現金_每人": "精簡刷卡派 MYR 500–600（約 NT$4,250–5,100）／寬裕現金派 MYR 800–1,000（約 NT$6,800–8,500）。",
-      "新幣建議現金_每人": "精簡刷卡派 SGD 100–150（約 NT$2,560–3,840）／寬裕現金派 SGD 250–300（約 NT$6,400–7,680）。"
-    },
-    "2026/12/11更新重點": [
-      "修正 d10-ch6 尾隨逗號與 trip.com 拼字錯誤，補齊 d9-ch4 分類與 d6-ch1 官網名稱區分。",
-      "統一 intro 段落格式、精簡 Day 01–03 冗長文案並去除 note 與美食欄重複敘述；續住飯店卡片清空重複訂房連結。",
-      "勘誤極樂洞時段、舊街場回憶餐廳菜色、ETS 返程時程、羅摩衍那洞票價 (MYR 15)、Day 05/06 拆點文案、Tori San 雞湯桑門市座標 (Telok Ayer)、Day 09 吉卜力展與濱海灣花園銜接動線及 CI758 回程資訊。",
-      "更新悅樂武吉士酒店 ($8,201/人/3晚、均價 $2,734) 與華航回程 ($10,764/人)，依近一季銀行賣出均價補齊漏列門票、餐飲、旅遊稅與市區交通，budgetTotal 設為 NT$75,000。"
-    ]
-  },
   "tripId": "2027-malaysia-singapore",
   "tripTitle": "°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•°｜南洋雙星春季漫旅",
   "isDraft": false,
@@ -213,12 +191,14 @@
     { "_status": "尚未訂購", "category": "交通", "day": "行前", "title": "馬來西亞 Touch 'n Go 交通卡空卡", "amount": 75 },
     { "_status": "尚未訂購", "category": "門票", "day": "行前", "title": "新加坡景點預約憑證", "amount": 245 },
     { "_status": "尚未訂購", "category": "交通", "day": "Day 01", "title": "住家 → 高雄小港機場專車接送", "amount": 210 },
+    { "_status": "尚未訂購", "category": "交通", "day": "Day 02", "title": "吉隆坡 → 怡保 KTMB ETS 電動列車（單程約 MYR65）", "amount": 522 },
+    { "_status": "尚未訂購", "category": "交通", "day": "Day 03", "title": "怡保 → 吉隆坡 KTMB ETS 電動列車（單程約 MYR65）", "amount": 522 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 04", "title": "皇家雪蘭莪錫鑞館（含錫碗敲擊工坊）", "amount": 1500 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 04", "title": "吉隆坡塔 (KL Tower) 觀景台門票", "amount": 750 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 04", "title": "吉隆坡敘宴沉浸式宮廷晚宴（約 MYR318）", "amount": 2703 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 05", "title": "D'Blue Wellness 按摩體驗（2小時）", "amount": 1100 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 06", "title": "馬六甲河遊船 (Melaka River Cruise)", "amount": 230 },
-    { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "馬六甲皇宮＆海事博物館群門票", "amount": 230 },
+    { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "馬六甲皇宮＆海事博物館群門票（MYR 40）", "amount": 340 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "馬六甲旋轉塔日間門票（MYR26）", "amount": 221 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 07", "title": "《又見麻六甲》大型情境體驗劇", "amount": 1150 },
     { "_status": "尚未訂購", "category": "交通", "day": "Day 08", "title": "馬六甲 → 新加坡跨國私人包車分攤", "amount": 2500 },
@@ -228,17 +208,15 @@
     { "_status": "尚未訂購", "category": "門票", "day": "Day 09", "title": "濱海灣花園（花穹 + 雲霧林）", "amount": 1149 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 10", "title": "新加坡動物園門票（含遊園車）", "amount": 1224 },
     { "_status": "尚未訂購", "category": "門票", "day": "Day 10", "title": "新加坡河觀光遊船門票（成人 SGD28）", "amount": 717 },
-    { "_status": "尚未訂購", "category": "餐飲", "day": "Day 11", "title": "星耀樟宜午餐＆輕食（約 SGD25）", "amount": 640 },
-    { "_status": "現場消費", "category": "其他", "day": "行前", "title": "跨國明信片郵資預估（MYR7 + SGD4）", "amount": 250 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 01", "title": "家鄉海南咖啡晚餐（約 MYR40）", "amount": 300 },
+    { "_status": "現場消費", "category": "其他", "day": "行前", "title": "跨國明信片郵資預估（約 MYR7 + SGD4）", "amount": 250 },
+    { "_status": "現場消費", "category": "餐飲", "day": "Day 01", "title": "家鄉海南咖啡晚餐（約 MYR40）", "amount": 340 },
     { "_status": "現場消費", "category": "交通", "day": "Day 01", "title": "KUL 機場 → 吉隆坡市區（單程約 MYR65）", "amount": 522 },
-    { "_status": "現場消費", "category": "交通", "day": "Day 02", "title": "吉隆坡 → 怡保 KTMB ETS 電動列車（單程約 MYR65）", "amount": 522 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 02", "title": "南香茶餐室（白咖啡＆蛋撻）", "amount": 180 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 02", "title": "安記芽菜雞沙河粉", "amount": 250 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 02", "title": "怡保糖水街宵夜（約 MYR25）", "amount": 212 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "新源隆茶室（白咖啡＆咖椰吐司）", "amount": 150 },
-    { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "舊街場回憶餐廳午餐", "amount": 280 },
-    { "_status": "現場消費", "category": "交通", "day": "Day 03", "title": "怡保 → 吉隆坡 KTMB ETS 電動列車（單程約 MYR65）", "amount": 522 },
+    { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "舊街場回憶餐廳午餐（約 MYR 50）", "amount": 425 },
+    { "_status": "現場消費", "category": "餐飲", "day": "Day 03", "title": "NU Sentral 晚餐", "amount": 350 },
     { "_status": "現場消費", "category": "門票", "day": "Day 04", "title": "羅摩衍那洞門票（MYR15）", "amount": 128 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 04", "title": "Han's Kopitiam 黑風洞午餐", "amount": 220 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 05", "title": "茨廠街老字號美食午餐", "amount": 250 },
@@ -256,6 +234,7 @@
     { "_status": "現場消費", "category": "餐飲", "day": "Day 09", "title": "濱海灣花園 / 金沙周邊晚餐（約 SGD25）", "amount": 640 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 10", "title": "麥士威熟食中心（天天海南雞飯等）", "amount": 300 },
     { "_status": "現場消費", "category": "餐飲", "day": "Day 10", "title": "松發肉骨茶萬態分店晚餐（約 SGD28）", "amount": 717 },
+    { "_status": "現場消費", "category": "餐飲", "day": "Day 11", "title": "星耀樟宜午餐＆輕食（約 SGD25）", "amount": 640 },
     { "_status": "現場消費", "category": "交通", "day": "Day 08–11", "title": "新加坡市區交通彙整（地鐵／Grab 等・約 SGD98）", "amount": 2515 }
   ],
   "urgentNews": [
