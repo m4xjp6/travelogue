@@ -1,0 +1,1560 @@
+{
+  "tripId": "2027-malaysia-singapore",
+  "avatar": "🦁",
+  "startDate": "2027-04-07",
+  "endDate": "2027-04-17",
+  "tripTitle": "°•* 𝐅𝐥â𝐧𝐞𝐮𝐫 *•° ｜ 南洋雙星春季漫旅",
+  "isDraft": true,
+  "days": [
+    {
+      "day": "Day 01",
+      "dayTitle": "高雄晚班機直飛吉隆坡！南洋雙星 11 天漫旅序曲",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d1-ch1",
+          "lat": 22.5751,
+          "lng": 120.3472,
+          "zoom": 13,
+          "transport": "drive",
+          "title": "01. 啟程｜專車直達高雄小港機場",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放專車接送或高雄小港機場報到登機照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day01/d1-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：上午悠閒整理行囊並享用午餐，13:30 搭專車前往小港機場報到與啟程心情）<div class='callout-box callout-tip'><div class='callout-icon'>💳</div><div class='callout-content'><div class='callout-title'>省錢妙招｜信用卡機場接送</div>預訂專車前先確認刷機票的信用卡權益，不少銀行提供<strong>免費或優惠價接送</strong>（需提前預約），可先與平台比價。</div></div><div class='callout-box callout-tip'><div class='callout-icon'>🧳</div><div class='callout-content'><div class='callout-title'>行前確認｜證件與機場小提醒</div><ul><li><strong>必備清單：</strong>護照效期滿 6 個月、MDAC 電子入境卡截圖、Touch 'n Go 卡隨身攜帶，並確認 eSIM 已安裝。</li><li><strong>管制區餐飲：</strong>小港機場管制區內餐飲選擇較少，建議吃飽午餐再出門，亦可自備空水壺過安檢後裝水。</li></ul></div></div>"
+        },
+        {
+          "id": "d1-ch2",
+          "lat": 2.7448,
+          "lng": 101.6852,
+          "zoom": 12,
+          "transport": "flight",
+          "title": "02. 飛行｜亞洲航空 AK171 晚班機直飛吉隆坡 klia2",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放亞航 AK171 登機門、機上晚餐或吉隆坡機場 klia2 照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day01/d1-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:00 亞航 AK171 起飛、機上享用晚餐與 21:25 落地 klia2 自動通關領行李實錄）<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>入境與夜間進市區提醒｜吉隆坡 klia2</div><ul><li><strong>MDAC 自動通關：</strong>抵達前 3 天內免費申報 MDAC，台灣晶片護照可直接於 T1／T2 使用 Autogate 通關。</li><li><strong>深夜交通：</strong>KLIA Ekspres 由 T2 直達吉隆坡中央車站約 33 分鐘（23:00 後改各站皆停約 39 分鐘、末班 01:00）；夜間車流少，搭 Grab 亦很順暢。</li></ul></div></div>"
+        },
+        {
+          "id": "d1-ch3",
+          "lat": 3.1359,
+          "lng": 101.6866,
+          "zoom": 15,
+          "transport": "train",
+          "title": "03. 住宿｜吉隆坡艾美酒店深夜 Check-in",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 KLIA Ekspres 或吉隆坡艾美酒店客房照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day01/d1-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：22:20 自 klia2 進市區，23:10 深夜入住 KL Sentral 直結的吉隆坡艾美酒店初印象）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜吉隆坡艾美酒店 (Le Méridien Kuala Lumpur)</div><ul><li><strong>位置：</strong>2, Jalan Stesen Sentral（KL Sentral 車站直結，隔早下樓即達 ETS 列車月台）。</li><li><strong>深夜提醒：</strong>出發前務必提前通知 Late Check-in；直結的 NU Sentral 商場 22:00 打烊，夜間買水可至車站周邊 24 小時超商；現場須另付旅遊稅（每房每晚 MYR10）。</li></ul></div></div>"
+        }
+      ]
+    },
+    {
+      "day": "Day 02",
+      "dayTitle": "北上白咖啡故鄉怡保！先買三城郵票、鐘乳石極樂洞與芽菜雞糖水夜",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d2-ch1",
+          "lat": 4.5978,
+          "lng": 101.073,
+          "zoom": 13,
+          "transport": "train",
+          "title": "01. 移動｜搭 KTMB ETS 電動列車前進怡保",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 ETS 列車車廂或摩爾式怡保火車站外觀照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：08:00 退房搭 ETS 北上沿途山城風光，約 11:30 抵達素有「怡保泰姬瑪哈陵」美稱的怡保火車站）<div class='callout-box callout-sci'><div class='callout-icon'>🚂</div><div class='callout-content'><div class='callout-title'>鐵道小知識｜ETS 電動列車搭乘守則</div>ETS 為馬來西亞西海岸最實用的跨城對號電動列車（車程約 2–2.5 小時）。<strong>閘門於發車前 5 分鐘準時關閉</strong>，建議提早 20–30 分鐘進站並截圖 QR Code；車廂冷氣偏強請備薄外套。</div></div>"
+        },
+        {
+          "id": "d2-ch2",
+          "lat": 4.5966,
+          "lng": 101.0736,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "02. 寄信準備｜怡保總郵局先買齊三城國際郵票",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放怡保總郵局外觀、馬來西亞郵票或州別紀念章照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:40 抵站先順路走進怡保總郵局，一次買齊怡保、吉隆坡、馬六甲三城寄明信片所需國際郵票的聰明攻略）<div class='callout-box callout-tip'><div class='callout-icon'>📮</div><div class='callout-content'><div class='callout-title'>兩段式寄信攻略｜免排隊又不怕週日公休</div>馬來西亞境內郵票通用（寄台灣標準明信片每張約 MYR0.90）。趁週四中午先一次買齊三城郵票，Day 03 傍晚與 Day 05 週日即可直接投入 24 小時紅郵筒；亦可順便詢問 Pos Malaysia 免費州別紀念章。</div></div>"
+        },
+        {
+          "id": "d2-ch3",
+          "lat": 4.5953,
+          "lng": 101.0774,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "03. 住宿｜薩朗柏羅傳承飯店（百年古蹟旅宿）",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放百年古蹟旅宿外觀、中庭水景或特色主題房照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：12:05 抵達由 1930 年代百年金舖與老銀行改建的古蹟旅宿，辦理寄放行李與欣賞復古南洋格局）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜薩朗柏羅傳承飯店 (Sarang Paloh Heritage Stay)</div><ul><li><strong>位置：</strong>16, Jalan Sultan Iskandar, 30000 Ipoh（距二奶巷與舊街場白咖啡名店步行 2–3 分鐘）。</li><li><strong>住宿備註：</strong>老屋無電梯且臨街隔音偏弱（淺眠者備耳塞），櫃檯表定接待至 18:00；Day 03 退房可寄放行李至 18:00，現場須另付旅遊稅 MYR10。</li></ul></div></div>"
+        },
+        {
+          "id": "d2-ch4",
+          "lat": 4.5934,
+          "lng": 101.0772,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "04. 午餐｜南香茶餐室品嚐白咖啡始祖",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放冰白咖啡、現烤酥皮蛋撻或雞絲河粉照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:00 朝聖怡保白咖啡發源老店，冰白咖啡配現烤酥皮蛋撻、雞絲河粉與豬腸粉的實吃心得）<div class='callout-box callout-tip'><div class='callout-icon'>☕</div><div class='callout-content'><div class='callout-title'>傳統茶室點餐潛規則</div>先找空桌記桌號，<strong>飲品向茶室店員點、熟食直接向各檔口點</strong>，上桌時個別付馬幣現金小鈔；午後部分熟食攤與蛋撻易售罄，想一次吃齊可隔早再訪。</div></div>"
+        },
+        {
+          "id": "d2-ch5",
+          "lat": 4.559,
+          "lng": 101.1293,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "05. 秘境｜極樂洞鐘乳石溶洞與後山湖景花園",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放挑高鐘乳石溶洞大廳或後山群山湖景花園照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：14:00 搭 Grab 探訪近打谷天然石灰岩洞穴寺廟，穿過涼爽洞窟後豁然開朗的後山湖景花園震撼感）<div class='callout-box callout-info'><div class='callout-icon'>⛰️</div><div class='callout-content'><div class='callout-title'>景點資訊｜極樂洞 (Kek Lok Tong Cave Temple)</div><ul><li><strong>開放時間：</strong>約每日 08:00–16:30（遇大雨可能提早於 15:45 左右閉園），免費入場。</li><li><strong>注意事項：</strong>洞內偶有滴水建議穿防滑鞋；後花園無遮蔭且偶有野生猴子，請做好防曬並收好食物塑膠袋。</li></ul></div></div>"
+        },
+        {
+          "id": "d2-ch6",
+          "lat": 4.5941,
+          "lng": 101.084,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "06. 晚餐｜安記芽菜雞沙河粉與姚德勝街伴手禮",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放肥美脆芽菜、白斬滑雞、沙河粉或香餅伴手禮照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:00 錯峰入座安記大啖短胖爽脆的山泉芽菜、白斬滑雞與清湯沙河粉，飯後順逛姚德勝街買香餅）<div class='callout-box callout-info'><div class='callout-icon'>🍗</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜安記芽菜雞沙河粉 (Restoran Onn Kee)</div><ul><li><strong>亮點：</strong>店內有冷氣較舒適，建議 17:00 錯峰避開晚餐人潮。</li><li><strong>推薦必點：</strong>白灼怡保芽菜、白斬滑雞、清湯沙河粉、手工魚丸／豬肉丸湯（以馬幣現金結帳為主）。</li></ul></div></div>"
+        },
+        {
+          "id": "d2-ch7",
+          "lat": 4.595,
+          "lng": 101.0843,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "07. 夜市｜新街場夜市 (Gerbang Malam Ipoh)",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放新街場夜市燈火與在地生活市集攤位照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：18:35 晚餐後散步逛怡保每晚營業的露天夜市，感受新街場熱鬧的在地夜生活與生活雜貨攤位）<div class='callout-box callout-tip'><div class='callout-icon'>🌙</div><div class='callout-content'><div class='callout-title'>逛街提醒｜新街場夜市</div>每日約 18:00–00:00 營業（遇大雨提早收攤），以平價服飾雜貨為主、熟食攤位較少；多採現金交易，可禮貌議價並留意隨身包包。</div></div>"
+        },
+        {
+          "id": "d2-ch8",
+          "lat": 4.596,
+          "lng": 101.0842,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "08. 散策｜時光塔公園夜間順遊打卡",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放時光塔公園鐘樓地標或夜間散步街景照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch8-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：19:35 漫步經過在地人稱 TKK 的時光塔公園，拍下舊式鐘樓地標並悠閒散步前往糖水街）"
+        },
+        {
+          "id": "d2-ch9",
+          "lat": 4.5952,
+          "lng": 101.0872,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "09. 宵夜｜怡保糖水街品嚐雜果冰與古早味糖水",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放雜果冰（雜雪）、廣式燉煮糖水或大排檔宵夜照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch9-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：20:15 走進燈火通明的露天宵夜一條街，大啖冰涼雜果冰、燉蛋糖水與燒魚豬雜粥的滿足感）<div class='callout-box callout-tip'><div class='callout-icon'>🍨</div><div class='callout-content'><div class='callout-title'>糖水街點餐攻略</div>約每日 17:00–23:30 營業（晚上 8 點後最熱鬧）。先找空桌坐下，再向各編號攤口報桌號點餐並於上桌時付馬幣現金；現場無附設公廁且略悶熱，建議自備濕紙巾。</div></div>"
+        },
+        {
+          "id": "d2-ch10",
+          "lat": 4.5953,
+          "lng": 101.0774,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "10. 晚安｜返回薩朗柏羅傳承飯店休息",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放夜晚古蹟旅宿中庭或南洋客房休息照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day02/d2-ch10-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：21:30 跨過近打河返回舊街場的百年古蹟旅宿梳洗休息，準備隔早 08:00 退房寄行李展開壁畫巡禮）"
+        }
+      ]
+    },
+    {
+      "day": "Day 03",
+      "dayTitle": "怡保舊街場時光漫步！百年茶室、閒真別墅、窯烤披薩與七大壁畫全收集",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d3-ch1",
+          "lat": 4.5934,
+          "lng": 101.0769,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "01. 早餐｜1937 年老字號新源隆茶室",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放大理石圓桌、焦香白咖啡、焦糖燉蛋與咖椰吐司照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：08:00 退房寄行李後報到 1937 年老字號新源隆茶室，體驗與南香對決的白咖啡、焦糖燉蛋與蛋治）<div class='callout-box callout-warning'><div class='callout-icon'>☕</div><div class='callout-content'><div class='callout-title'>用餐與備案提醒｜新源隆茶室</div>營業約 06:30–14:30，無冷氣、晨間常須併桌且僅收現金。老茶室公休日偶有調整，若遇週五公休或客滿，正對面每日營業的「南香茶餐室」即為最順路備案。</div></div>"
+        },
+        {
+          "id": "d3-ch2",
+          "lat": 4.5967,
+          "lng": 101.0776,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "02. 散策｜三奶巷彩色雨傘與童趣壁畫",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放三奶巷彩色雨傘陣、燈籠與彩繪老牆照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:20 趁上午人少光線柔和，先拍下三奶巷上空彩色雨傘與充滿童趣的在地壁畫空景）"
+        },
+        {
+          "id": "d3-ch3",
+          "lat": 4.5963,
+          "lng": 101.0783,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "03. 巡禮｜二奶巷百年排屋、冰球與文創小店",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放二奶巷紅燈籠雙層排屋、豆腐花或明信片小店照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:50 漫步人氣最旺的百年二奶巷，邊逛文創店挑選怡保插畫明信片，邊品嚐古早味豆花與冰球）<div class='callout-box callout-tip'><div class='callout-icon'>🏮</div><div class='callout-content'><div class='callout-title'>二奶巷小撇步</div>店家多於 09:30–17:00 營業，上午 10 點前後人潮最舒適；攤商多收馬幣現金且巷內無公廁。買好的明信片可趁中午吹冷氣寫完，傍晚直接投入總郵局紅郵筒！</div></div>"
+        },
+        {
+          "id": "d3-ch4",
+          "lat": 4.5964,
+          "lng": 101.079,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "04. 走讀｜閒真別墅揭開百年客家錫礦豪門秘辛",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放閒真別墅藍白老宅外觀或館內立體模型展區照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:00 參加預約場次專人導覽，走進 1893 年客家錫礦俱樂部，聽昔日山城風華與採錫歷史故事）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>預約與參觀提醒｜閒真別墅 (Han Chin Pet Soo)</div>須提前一個月至 IpohWorld 官網預約（週一休，每日僅 11:00／14:00／15:30 三梯次）。散客免費參觀（建議樂捐約 MYR10），室內有冷氣但木梯陡峭無電梯。</div></div>"
+        },
+        {
+          "id": "d3-ch5",
+          "lat": 4.5952,
+          "lng": 101.079,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "05. 午餐｜舊街場回憶餐廳窯烤披薩正午避暑",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放老屋紅磚內裝、柴火窯烤披薩或手工義麵照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：12:05 躲進藏身百年老屋後段的質感義式餐廳避暑，大啖柴火窯烤拿坡里披薩與手工義麵，順便吹冷氣寫明信片）<div class='callout-box callout-info'><div class='callout-icon'>🍕</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜舊街場回憶餐廳 (Memories Ipoh by Morel)</div><ul><li><strong>位置與時間：</strong>Lorong Bijih Timah 1 &amp; 3 號老屋後段；週二至日 12:00–15:00、18:00–22:30（週一公休）。</li><li><strong>推薦餐點：</strong>柴火窯烤拿坡里披薩、鴨肉蛋奶麵、鮮蝦墨魚麵、榴槤冰淇淋（人均約 MYR40–50，可刷卡）。</li></ul></div></div>"
+        },
+        {
+          "id": "d3-ch6",
+          "lat": 4.5965,
+          "lng": 101.0791,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "06. 文化｜錫米巷壁畫與何人可涼茶博物館",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放錫米巷壁畫、《老虎與樹》或何人可復古老宅試飲涼茶照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:45 先拍錫米巷與《老虎與樹》壁畫，14:30 進駐何人可創辦人故居聽創業故事並免費試飲草本涼茶）<div class='callout-box callout-info'><div class='callout-icon'>🍵</div><div class='callout-content'><div class='callout-title'>景點資訊｜何人可博物館 (Ho Yan Hor Museum)</div>免費入場但控管人流，建議提前官網預約（週一休，週二至日 10:00–16:00）；老宅須上下樓梯無電梯，導覽結束可免費試飲多款招牌草本涼茶。</div></div>"
+        },
+        {
+          "id": "d3-ch7",
+          "lat": 4.5969,
+          "lng": 101.0761,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "07. 集點｜舊街場七大壁畫巡禮與畢治紀念鐘樓",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放《老人喝白咖啡》《紙飛機》壁畫或 1909 年畢治紀念鐘樓照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:25 一口氣收集舊街場七大壁畫與細奶巷，傍晚順光拍下 1909 年英式白色畢治紀念鐘樓）<div class='callout-box callout-tip'><div class='callout-icon'>📸</div><div class='callout-content'><div class='callout-title'>拍攝小撇步｜畢治紀念鐘樓</div>全天免費參觀外觀（不可入內），塔身四面繪有 44 位歷史與宗教人物「文明演進」壁畫，傍晚光線柔和，建議用手機長焦拉近特寫細節。</div></div>"
+        },
+        {
+          "id": "d3-ch8",
+          "lat": 4.5966,
+          "lng": 101.0736,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "08. 寄信｜怡保總郵局投遞明信片",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放貼妥郵票的怡保明信片與 24 小時紅郵筒投遞照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch8-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：16:50 回飯店領行李，17:05 經過怡保總郵局將貼妥 Day 02 預購郵票的明信片投入門口紅郵筒，零壓力蓋上怡保郵戳！）<div class='callout-box callout-tip'><div class='callout-icon'>✉️</div><div class='callout-content'><div class='callout-title'>投遞小提醒</div>因已於 Day 02 預購郵票，直接投入 24 小時紅郵筒完全不受 17:30 櫃檯打烊影響；寄往台灣請註明 <strong>TAIWAN</strong> 與 <strong>AIR MAIL</strong>（寄達約 2–4 週）。</div></div>"
+        },
+        {
+          "id": "d3-ch9",
+          "lat": 4.5978,
+          "lng": 101.073,
+          "zoom": 15,
+          "transport": "train",
+          "title": "09. 返程｜怡保火車站搭晚間 ETS 列車返回吉隆坡",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放傍晚純白「怡保泰姬瑪哈陵」火車站與 ETS 列車照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch9-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:30 抵站補拍 1917 年純白殖民風「怡保泰姬瑪哈陵」火車站，搭乘晚間 ETS 電動列車直返吉隆坡中央車站）"
+        },
+        {
+          "id": "d3-ch10",
+          "lat": 3.133,
+          "lng": 101.6863,
+          "zoom": 15,
+          "transport": "walk",
+          "title": "10. 住宿｜吉隆坡中央車站雅樂軒飯店 Check-in",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放雅樂軒飯店設計客房、30 樓頂樓泳池或 NU Sentral 晚餐照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day03/d3-ch10-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：20:30 抵 KL Sentral 經遮雨空橋入住連住 3 晚的萬豪潮牌雅樂軒，並順路於 NU Sentral 商場享用晚餐）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜吉隆坡中央車站雅樂軒飯店 (Aloft KL Sentral)</div><ul><li><strong>位置：</strong>No. 5, Jalan Stesen Sentral（遮雨空橋直通 KL Sentral 與 NU Sentral 商場，多數餐飲營業至 22:00）。</li><li><strong>入住房晚：</strong>Day 03–06 連續 3 晚；30 樓無邊際高空泳池與 Mai Bar 夜景為招牌亮點，現場須另付旅遊稅 MYR10／晚。</li></ul></div></div>"
+        }
+      ]
+    },
+    {
+      "day": "Day 04",
+      "dayTitle": "挑戰黑風洞 272 級彩虹階梯！羅摩衍那洞、手作錫碗、吉隆坡塔與敘宴",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d4-ch1",
+          "lat": 3.2381,
+          "lng": 101.684,
+          "zoom": 15,
+          "transport": "train",
+          "title": "01. 朝聖｜黑風洞金色戰神像與 272 級彩虹階梯",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放黑風洞 42.7 公尺金色神像、彩虹階梯或天坑溶洞照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：08:00 出發攀登 272 級彩虹階梯的腳力挑戰、壯闊石灰岩天坑光影與沿途獼猴實況）<div class='callout-box callout-warning'><div class='callout-icon'>⚠️</div><div class='callout-content'><div class='callout-title'>黑風洞交通、服裝與防猴三大提醒</div><ul><li><strong>週六交通：</strong>KTM Komuter 班距約 30–45 分鐘，候車過久可直接叫 Grab（約 25–30 分鐘）。</li><li><strong>服裝規定：</strong>男女皆禁露膝短褲短裙（現場租沙龍約 MYR15）。</li><li><strong>防猴守則：</strong>切勿手提塑膠袋、食物或水瓶，以免獼猴搶食。</li></ul></div></div>"
+        },
+        {
+          "id": "d4-ch2",
+          "lat": 3.2389,
+          "lng": 101.6816,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "02. 探秘｜羅摩衍那洞史詩彩繪溶洞",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放綠色哈奴曼巨像或洞內彩繪史詩雕像照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：10:55 走進黑風洞左側的羅摩衍那洞，仰望洞口綠色猴神哈奴曼巨像與七彩燈光演繹的印度史詩《羅摩衍那》）<div class='callout-box callout-info'><div class='callout-icon'>🪔</div><div class='callout-content'><div class='callout-title'>參觀資訊｜羅摩衍那洞 (Ramayana Cave)</div>此洞須另購門票（外籍成人約 MYR15，以馬幣現金為主）；洞內階梯略陡且偶有潮濕，上下請留意腳步防滑。</div></div>"
+        },
+        {
+          "id": "d4-ch3",
+          "lat": 3.2339,
+          "lng": 101.6829,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "03. 午餐｜Han's Kopitiam 冷氣茶室補水回血",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放冰鎮美祿恐龍、咖椰吐司、滑蛋河粉或炒粿條照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:55 爬完 272 階與溶洞後躲進黑風洞旁冷氣南洋茶室，喝冰鎮美祿恐龍、吃炒粿條吹冷氣回血）"
+        },
+        {
+          "id": "d4-ch4",
+          "lat": 3.1969,
+          "lng": 101.7244,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "04. 手作｜皇家雪蘭莪當代錫鑞館敲錫碗 DIY",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放錫鑞館導覽、敲擊錫碗過程與刻字成品圍裙照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:45 先參加免費專人導覽認識百年錫藝，接著 14:30 親手敲出專屬刻字錫碗的趣味手作體驗）<div class='callout-box callout-info'><div class='callout-icon'>🔨</div><div class='callout-content'><div class='callout-title'>體驗資訊｜皇家雪蘭莪遊客中心 (Royal Selangor)</div><ul><li><strong>開放時間：</strong>全年無休 09:00–17:00，專人導覽免費（約 30–40 分鐘）。</li><li><strong>DIY 工坊：</strong>14:30 預約場次敲擊錫碗（約 30 分鐘），親手敲製的錫碗、圍裙與證書皆可帶回留念。</li></ul></div></div>"
+        },
+        {
+          "id": "d4-ch5",
+          "lat": 3.1531,
+          "lng": 101.7038,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "05. 絕景｜吉隆坡塔飽覽雙峰塔與默迪卡 118 斜陽",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放吉隆坡塔露天 Sky Deck 與雙峰塔、默迪卡 118 同框照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：16:10–18:10 登上 300 公尺露天 Sky Deck，從午後晴空一路看到柔和斜陽映照雙峰塔與默迪卡 118 天際線）<div class='callout-box callout-tip'><div class='callout-icon'>📸</div><div class='callout-content'><div class='callout-title'>登塔小撇步｜吉隆坡塔 (KL Tower)</div>若購買含 Sky Box 透明玻璃屋套票，上樓後記得先抽號碼牌排隊拍照，抓準斜陽時段拍剪影最迷人。</div></div>"
+        },
+        {
+          "id": "d4-ch6",
+          "lat": 3.1482,
+          "lng": 101.7139,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "06. 晚宴｜吉隆坡敘宴沉浸式宮廷饗宴",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放古風宮廷樂舞演出與位上御膳料理照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：19:00 入席吉隆坡敘宴，體驗一道菜配一段古風歌舞的沉浸式宮廷位上晚宴，視聽與味覺雙重盛宴實錄）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>預約與週六車潮提醒｜吉隆坡敘宴</div>本次為純用餐預約場次（不含古裝妝造），建議開席前 15–20 分鐘報到入場；週六 18:00–19:00 為市區尖峰車潮，叫車建議多留 10 分鐘緩衝。</div></div>"
+        },
+        {
+          "id": "d4-ch7",
+          "lat": 3.133,
+          "lng": 101.6863,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "07. 晚安｜返回吉隆坡中央車站雅樂軒飯店休息",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放吉隆坡夜色或雅樂軒飯店休息照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day04/d4-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：21:00 返抵雅樂軒飯店續住第 2 晚，梳洗充電準備迎接隔日的吉隆坡老城文化走讀）"
+        }
+      ]
+    },
+    {
+      "day": "Day 05",
+      "dayTitle": "吉隆坡老城多元文化走讀！四大信仰地標、總郵局投信、按摩與肉骨茶",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d5-ch1",
+          "lat": 3.1399,
+          "lng": 101.6937,
+          "zoom": 16,
+          "transport": "train",
+          "title": "01. 古蹟｜吉隆坡舊火車站晨間摩爾式建築",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1910 年純白摩爾式舊火車站與鐵道局總部大樓照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：08:15 趁週日晨間車少，從對面行人天橋與廣場完整拍下 1910 年純白摩爾式舊火車站與鐵道局建築）<div class='callout-box callout-tip'><div class='callout-icon'>🚆</div><div class='callout-content'><div class='callout-title'>週日交通提醒</div>週日早晨 KTM Komuter 班距偏長，若候車過久直接從雅樂軒叫 Grab 僅約 5–8 分鐘車程。</div></div>"
+        },
+        {
+          "id": "d5-ch2",
+          "lat": 3.142,
+          "lng": 101.6918,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "02. 建築｜馬來西亞國家清真寺湛藍傘狀穹頂",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 18 角藍色摺疊屋頂、紫色長袍或幾何水池迴廊照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:00 造訪 1965 年落成的國家清真寺，換穿免費紫色長袍走進水池與幾何光影迴廊的靜謐體驗）<div class='callout-box callout-warning'><div class='callout-icon'>🕌</div><div class='callout-content'><div class='callout-title'>參訪規定｜國家清真寺 (Masjid Negara)</div>Day 05 為週日，非穆斯林開放時段為 <strong>09:00–12:00</strong>、15:00–16:00、17:30–18:30；免費入場與借穿長袍頭巾，入迴廊須脫鞋。</div></div>"
+        },
+        {
+          "id": "d5-ch3",
+          "lat": 3.1417,
+          "lng": 101.6976,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "03. 打卡｜鬼仔巷 1960 年代華人街坊壁畫",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放鬼仔巷紅橋、翻修戰前老屋與復古互動壁畫照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:00 走進茨廠街旁百年老巷，在 10 棟翻修戰前老屋間掃 QR Code 聽粵語配音配復古壁畫拍照）"
+        },
+        {
+          "id": "d5-ch4",
+          "lat": 3.1446,
+          "lng": 101.6976,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "04. 午餐｜茨廠街百年老字號小吃巡禮",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放羅漢果龍眼冬瓜茶、炭炒福建麵、四眼仔鹹鴨或生魚片粥照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：12:10 在吉隆坡百年唐人街展開小吃攻防戰，實評羅漢果龍眼水、金蓮記炭炒福建麵、四眼仔鹹鴨與麻芝婆婆）<div class='callout-box callout-tip'><div class='callout-icon'>🍜</div><div class='callout-content'><div class='callout-title'>茨廠街覓食攻略</div>主街服飾攤多屬觀光性質（購買須殺價），主力放在周邊百年美食老店；街邊攤檔以馬幣現金為主，適合多人分食多試幾樣。</div></div>"
+        },
+        {
+          "id": "d5-ch5",
+          "lat": 3.1443,
+          "lng": 101.6967,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "05. 信仰｜吉隆坡關帝廟百年香火古剎",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放敦李孝式街百年關帝廟雕花牌匾與正殿香火照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:45 參訪建於清光緒年間、由雪隆廣肇會館管理的百年關帝廟，感受早期吉隆坡華人社群的信仰傳承）"
+        },
+        {
+          "id": "d5-ch6",
+          "lat": 3.1437,
+          "lng": 101.6965,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "06. 信仰｜馬里安曼興都廟五彩神像高塔門",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 22.9 公尺南印度彩繪神像高塔門（Gopuram）外觀照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：14:20 步行數十步即達 1873 年吉隆坡最古老印度教廟宇，細賞入口高塔門精雕的 228 尊五彩神像）<div class='callout-box callout-warning'><div class='callout-icon'>🛕</div><div class='callout-content'><div class='callout-title'>午休提醒｜馬里安曼興都廟</div>主殿約 12:00/13:00–16:00 午休暫停入內，14:20 到訪以外觀拍攝高塔門為主；若適逢開放欲入內須脫鞋寄放（約 MYR0.50）並著過膝服裝。</div></div>"
+        },
+        {
+          "id": "d5-ch7",
+          "lat": 3.145,
+          "lng": 101.6939,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "07. 寄信｜順逛中央藝術坊＆吉隆坡總郵局投遞明信片",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放中央藝術坊峇迪文創、吉隆坡明信片或總郵局紅郵筒照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：14:40 先到中央藝術坊吹冷氣挑峇迪文創與吉隆坡明信片，15:05 貼妥 Day 02 預購郵票投入總郵局門口 24 小時紅郵筒）<div class='callout-box callout-tip'><div class='callout-icon'>📮</div><div class='callout-content'><div class='callout-title'>週日投筒提醒｜吉隆坡總郵局</div>週日郵局櫃檯公休，直接貼上 Day 02 在怡保買好的馬來西亞通用郵票（MYR0.90）投入紅郵筒即可；若臨時缺郵票，NU Sentral 一樓 MBE 郵務中心每日營業至 21:30。</div></div>"
+        },
+        {
+          "id": "d5-ch8",
+          "lat": 3.1493,
+          "lng": 101.6936,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "08. 地標｜沿生命之河漫步至獨立廣場",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放生命之河水岸與獨立廣場 95 公尺高旗桿照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch8-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:20 沿生命之河步行至 1957 年大馬宣布獨立的歷史廣場，仰望 95 公尺巨型旗桿與草坪風光）"
+        },
+        {
+          "id": "d5-ch9",
+          "lat": 3.1488,
+          "lng": 101.6945,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "09. 建築｜蘇丹阿都沙末大廈紅磚鐘樓",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1897 年摩爾式紅磚立面、銅製洋蔥圓頂與 41 公尺大鐘樓照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch9-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:55 在獨立廣場草坪對望 1897 年落成的經典摩爾式紅磚建築，捕捉銅頂圓拱與中央大鐘樓的壯麗全貌）"
+        },
+        {
+          "id": "d5-ch10",
+          "lat": 3.1424,
+          "lng": 101.7106,
+          "zoom": 16,
+          "transport": "metro",
+          "title": "10. 舒壓｜成功時代廣場 D'Blue 兩小時按摩",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放武吉免登 D'Blue 按摩環境或舒壓體驗照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch10-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:00–19:00 在成功時代廣場 D'Blue 享受 2 小時芳香精油與穴位按摩，徹底釋放連日步行的雙腿疲勞）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>預約與動線提醒</div>建議提早 10 分鐘報到，並留意結束時間勿超時，按摩完步行約 10 分鐘即可準時銜接營業至 21:00 的友誼肉骨茶。</div></div>"
+        },
+        {
+          "id": "d5-ch11",
+          "lat": 3.143,
+          "lng": 101.7154,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "11. 晚餐｜友誼肉骨茶溫潤藥膳收尾",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放藥膳湯肉骨茶、焦香乾肉骨茶與蒜香油飯照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch11-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：19:15 按摩後散步品嚐招牌湯肉骨茶與鹹香微辣乾肉骨茶雙拼，配油條與腐竹為吉隆坡最終夜暖胃收尾）"
+        },
+        {
+          "id": "d5-ch12",
+          "lat": 3.133,
+          "lng": 101.6863,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "12. 晚安｜返回雅樂軒飯店整理行李",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放吉隆坡夜色或打包行李準備南下馬六甲照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day05/d5-ch12-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：21:00 返回雅樂軒續住最後一晚，打包整理行囊準備明早 07:35–07:45 退房前往 TBS 南下馬六甲）"
+        }
+      ]
+    },
+    {
+      "day": "Day 06",
+      "dayTitle": "南下世界遺產古城馬六甲！河岸遊船、古城門、聖保羅夕照與雞飯粒",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d6-ch1",
+          "lat": 3.0779,
+          "lng": 101.7111,
+          "zoom": 14,
+          "transport": "bus",
+          "title": "01. 移動｜TBS 南湖鎮總站搭三排座巴士赴馬六甲",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 TBS 總站大廳、登車證或 VIP 三排座長途巴士照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：07:40 退房前往 TBS 換領實體登車證，搭 08:45 寬敞 2+1 三排座長途巴士一路南下古城馬六甲）<div class='callout-box callout-warning'><div class='callout-icon'>🚌</div><div class='callout-content'><div class='callout-title'>TBS 總站搭車提醒</div>持電子憑證須先至 3F 取票機或櫃檯換領實體登車證（可能收 MYR1–2 設施費），再下 2F 閘門候車；車上冷氣偏強請備薄外套。</div></div>"
+        },
+        {
+          "id": "d6-ch2",
+          "lat": 2.2214,
+          "lng": 102.2501,
+          "zoom": 15,
+          "transport": "walk",
+          "title": "02. 午餐｜馬六甲中央車站商場吹冷氣用餐",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放馬六甲中央車站午餐照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：12:00 抵達馬六甲中央車站複合商場，先吹冷氣吃飽午餐再轉車前往海濱飯店）<div class='callout-box callout-tip'><div class='callout-icon'>🪙</div><div class='callout-content'><div class='callout-title'>車站小提醒</div>馬六甲中央車站洗手間須投幣約 MYR0.30–0.50 零錢，餐後可搭 BAS.MY M100 或直接叫 Grab 前往飯店。</div></div>"
+        },
+        {
+          "id": "d6-ch3",
+          "lat": 2.1876,
+          "lng": 102.2476,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "03. 住宿｜麻六甲假日酒店 Check-in",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放麻六甲假日酒店外觀、無邊際泳池或海峽景觀房照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：14:20 抵達緊鄰馬六甲海峽的麻六甲假日酒店寄放行李與辦理入住，開啟連住 2 晚的古城海濱假期）<div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜麻六甲假日酒店 (Holiday Inn Melaka by IHG)</div><ul><li><strong>位置：</strong>Jalan Syed Abdul Aziz（緊鄰馬六甲海峽與英雄廣場，步行可達古城核心區）。</li><li><strong>入住房晚：</strong>Day 06–08 連續 2 晚；表定 15:00 入住，提早抵達可先寄放行李。</li></ul></div></div>"
+        },
+        {
+          "id": "d6-ch4",
+          "lat": 2.1916,
+          "lng": 102.2481,
+          "zoom": 16,
+          "transport": "boat",
+          "title": "04. 遊船｜馬六甲河彩繪壁畫敞篷遊船",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放馬六甲河彩繪壁畫、跨河石橋與遊船水上視角照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:30 搭馬六甲河敞篷觀光船巡航 45 分鐘，從水面飽覽荷蘭紅屋、彩繪河岸壁畫與傳統馬來高腳屋）<div class='callout-box callout-tip'><div class='callout-icon'>⛴️</div><div class='callout-content'><div class='callout-title'>遊船取景小撇步｜馬六甲河遊船</div>建議 15:15 提早至海事博物館旁 Muara Jetty 報到候船（外籍票約 MYR30）；15:30 陽光漸趨柔和，選船尾或兩側座位最方便拍攝兩岸壁畫。</div></div>"
+        },
+        {
+          "id": "d6-ch5",
+          "lat": 2.192,
+          "lng": 102.2504,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "05. 古蹟｜聖地牙哥古城門五百年紅土殘垣",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1511 年 A Famosa 聖地牙哥古城門與荷蘭東印度公司徽章照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：16:30 走訪 1511 年葡萄牙法摩沙堡唯一倖存的聖地牙哥古城門，細看斑駁紅土石牆與百年舊砲台遺址）"
+        },
+        {
+          "id": "d6-ch6",
+          "lat": 2.1928,
+          "lng": 102.2495,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "06. 夕照｜登聖保羅教堂遺址賞馬六甲海峽落日",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放聖保羅山頂教堂紅土石牆、荷蘭古墓碑或海峽夕陽照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:00 沿右側石階登上聖保羅山，探訪 1521 年東南亞最古老教堂遺址與荷蘭巨型墓碑，迎著海風眺望海峽夕照）"
+        },
+        {
+          "id": "d6-ch7",
+          "lat": 2.1941,
+          "lng": 102.2491,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "07. 地標｜荷蘭紅屋廣場黃金斜陽拍照",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放荷蘭紅屋建築群、基督教堂、鐘樓與維多利亞噴泉照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：18:05 由聖保羅山北側走下紅屋廣場，捕捉 1650 年磚紅荷蘭建築群與三輪花車在黃金斜陽下的經典畫面）"
+        },
+        {
+          "id": "d6-ch8",
+          "lat": 2.1949,
+          "lng": 102.248,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "08. 晚餐｜雞場街雞飯粒品嚐古城招牌味",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放手揉雞飯粒、海南白斬雞、烏達與西刀魚丸湯照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch8-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：18:40 跨過陳金聲橋走進雞場街口巷弄，品嚐馬六甲招牌手揉雞飯粒配白斬滑雞、烏達與西刀魚丸湯）<div class='callout-box callout-info'><div class='callout-icon'>🍚</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜雞場街雞飯粒 (Jonker Chicken Rice Ball)</div><ul><li><strong>地址與時間：</strong>15 &amp; 17, Lorong Hang Jebat；11:00–21:30（週五公休，Day 06 週一正常營業）。</li><li><strong>用餐方式：</strong>不接受訂位採現場候位，支援現金與信用卡；招牌蜜汁叉燒晚間較易售罄。</li></ul></div></div>"
+        },
+        {
+          "id": "d6-ch9",
+          "lat": 2.1962,
+          "lng": 102.2471,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "09. 夜散步｜雞場街文化街與馬六甲河畔夜景",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放平日夜晚雞場街牌樓、百年會館與馬六甲河畔倒影照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch9-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：19:45 漫步平日夜晚靜謐的雞場街彩繪騎樓，再轉進馬六甲河畔步道欣賞燈火倒映水面的浪漫夜景）<div class='callout-box callout-warning'><div class='callout-icon'>🌙</div><div class='callout-content'><div class='callout-title'>週一無夜市提醒</div>雞場街封街夜市僅週五至週日舉行；週一多數店家 18:00–19:00 打烊，今晚以河畔點燈散步為主，伴手禮採買留待隔日白天進行。</div></div>"
+        },
+        {
+          "id": "d6-ch10",
+          "lat": 2.1876,
+          "lng": 102.2476,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "10. 晚安｜返回麻六甲假日酒店休息",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放馬六甲海濱夜景或假日酒店休息照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day06/d6-ch10-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：21:00 散步或叫 Grab 返回面海的麻六甲假日酒店梳洗休息，養足體力迎接隔日的世遺博物館群與《又見麻六甲》大秀）"
+        }
+      ]
+    },
+    {
+      "day": "Day 07",
+      "dayTitle": "馬六甲百年世遺巡禮！蘇丹皇宮、和諧街、古帆船、旋轉塔與《又見麻六甲》",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d7-ch1",
+          "lat": 2.1927,
+          "lng": 102.2512,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "01. 宮殿｜馬六甲王朝皇宮博物館全木造建築",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放復刻 15 世紀全木造蘇丹皇宮與馬來庭園照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:00 開館首波避開酷熱參觀復刻 15 世紀蘇丹王朝全木造宮殿，細讀《馬來紀年》歷史與王室文物）<div class='callout-box callout-info'><div class='callout-icon'>🏛️</div><div class='callout-content'><div class='callout-title'>景點資訊｜馬六甲王朝皇宮博物館</div>週二至日 09:00–17:30（16:30 最後入場，週一休館）；外籍成人票參考 MYR20，入館木地板區須脫鞋，建議穿好穿脫的鞋襪。</div></div>"
+        },
+        {
+          "id": "d7-ch2",
+          "lat": 2.19649,
+          "lng": 102.24771,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "02. 信仰｜和諧街起點：斯里波亞塔興都廟",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1781 年斯里波亞塔興都廟華麗入口與象神雕飾照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：10:40 踏上馬六甲和諧街，率先造訪建於 1781 年供奉象神 Ganesha 的 Chitty 印裔社群古老興都廟）"
+        },
+        {
+          "id": "d7-ch3",
+          "lat": 2.19673,
+          "lng": 102.24741,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "03. 建築｜甘榜吉寧清真寺寶塔風宣禮塔",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1748 年甘榜吉寧清真寺外觀與中式寶塔風宣禮塔照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：10:57 沿和諧街步行 2 分鐘即見 1748 年歷史清真寺，欣賞揉合馬來、蘇門答臘與中式寶塔元素的獨特宣禮塔外觀）"
+        },
+        {
+          "id": "d7-ch4",
+          "lat": 2.19747,
+          "lng": 102.24686,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "04. 古廟｜青雲亭馬來西亞最古老華人廟宇",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1645 年青雲亭精緻木雕、屋脊剪黏與香火殿堂照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:12 走進創建於 1645 年的百年古廟青雲亭，細賞屋脊剪黏、木雕工藝與儒釋道融合的早期華人信仰傳承）"
+        },
+        {
+          "id": "d7-ch5",
+          "lat": 2.19664,
+          "lng": 102.24633,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "05. 午餐｜地理學家咖啡館＆雞場街白天採買",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放黃牆藍窗轉角百年老宅、雞肉沙嗲、娘惹叻沙或戰利品照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:50 走進《夏日麼麼茶》取景的雞場街黃色轉角百年老宅吃沙嗲與娘惹叻沙，順便逛白天老店挑馬六甲明信片）<div class='callout-box callout-info'><div class='callout-icon'>🍛</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜地理學家咖啡館 (The Geographer Cafe)</div><ul><li><strong>推薦必點：</strong>招牌雞肉沙嗲、濃郁娘惹叻沙、甘榜炒飯、麻六甲海峽沙拉。</li><li><strong>備註：</strong>帳單多另加 10% 服務費與 SST 稅金，支援現金與多數刷卡／電子支付。</li></ul></div></div>"
+        },
+        {
+          "id": "d7-ch6",
+          "lat": 2.1948,
+          "lng": 102.2485,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "06. 寄信｜拉沙馬那路郵局零繞路投遞馬六甲明信片",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放古城紅屋旁郵局支局、馬六甲明信片或免費州別紀念章照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:08 在往海事博物館正路途中的古城郵局支局投遞馬六甲明信片，順道詢問 Pos Malaysia 免費州別紀念章！）<div class='callout-box callout-tip'><div class='callout-icon'>📮</div><div class='callout-content'><div class='callout-title'>順路零繞路｜馬六甲拉沙馬那路郵局</div>週一至五 08:30–17:30 營業（Day 07 週二正常開門），貼上 Day 02 預購郵票（MYR0.90）可直接投筒，亦可入內補票與蓋紀念章，寄完步行 5 分鐘即達海事博物館。</div></div>"
+        },
+        {
+          "id": "d7-ch7",
+          "lat": 2.19189,
+          "lng": 102.246612,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "07. 航海｜馬六甲海事博物館佛羅德號巨型古帆船",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放葡萄牙古船 Flor de la Mar 巨型複製船外觀與船艙展區照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:25 登上以葡萄牙古船 Flor de la Mar 打造的巨型船型博物館，走入大航海時代的馬六甲海上貿易史）<div class='callout-box callout-tip'><div class='callout-icon'>⛵</div><div class='callout-content'><div class='callout-title'>參觀提醒｜馬六甲海事博物館</div>船艙木梯較陡且須脫鞋入內（建議穿襪子防腳燙）；購票時可確認套票是否一次涵蓋海事二館與皇家海軍博物館。</div></div>"
+        },
+        {
+          "id": "d7-ch8",
+          "lat": 2.19137,
+          "lng": 102.24671,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "08. 展館｜馬來西亞皇家海軍博物館",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放海軍博物館戶外艦艇、航海儀器或制服勳章展區照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch8-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：14:35 持同張海事聯票順訪隔壁的皇家海軍博物館，一覽海軍制服勳章、航海器材與戶外退役艦艇展示）"
+        },
+        {
+          "id": "d7-ch9",
+          "lat": 2.19098,
+          "lng": 102.24726,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "09. 登高｜馬六甲旋轉塔 80 公尺 360 度全景",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放馬六甲旋轉塔外觀與 80 公尺高空俯瞰古城海峽照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch9-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:10 搭 360 度旋轉觀景艙升至 80 公尺高空飽覽古城紅屋與海峽全貌，結束後於旁邊商場喝飲料吹冷氣小憩至 16:40）<div class='callout-box callout-info'><div class='callout-icon'>🗼</div><div class='callout-content'><div class='callout-title'>景點資訊｜馬六甲旋轉塔 (Menara Taming Sari)</div>平日 09:00–22:00 營業（日間票 09:00–17:59，官方外籍成人參考票價 MYR26）；旁即為 Mahkota Parade 與英雄廣場，休息完 16:40 叫 Grab 赴劇場最從容。</div></div>"
+        },
+        {
+          "id": "d7-ch10",
+          "lat": 2.18736,
+          "lng": 102.22094,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "10. 大秀｜《又見麻六甲》360 度旋轉水舞台震撼饗宴",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放純白海濱劇院建築外觀與海峽傍晚夕照（場內依規定禁拍）",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch10-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:00 抵純白海濱劇院換票拍照，17:30 觀賞 70 分鐘 360 度旋轉觀眾席與水霧舞台演繹馬六甲 600 年歷史的感動餘韻）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>觀劇提醒｜《又見麻六甲》(Encore Melaka)</div><ul><li><strong>提早換票：</strong>建議開演前 20–30 分鐘（17:00 左右）帶護照及訂票確認憑證領取實體票。</li><li><strong>場內規定：</strong>演出全程禁止拍照錄影，劇院冷氣偏冷請備薄外套。</li></ul></div></div>"
+        },
+        {
+          "id": "d7-ch11",
+          "lat": 2.1938,
+          "lng": 102.2371,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "11. 晚餐｜The Kam Cheng 感情現代娘惹餐",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放娘惹小金杯、亞參炭烤五花肉、黑果燉雞與椰糖西米露照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch11-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：18:40 散場後直奔預約好的 19:00 現代娘惹名店，大啖小金杯、亞參五花肉、黑果辛香燉雞腿與感情叻沙義大利麵）<div class='callout-box callout-info'><div class='callout-icon'>🍽️</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜The Kam Cheng 感情現代娘惹餐</div><ul><li><strong>預約提醒：</strong>晚間約 20:30–21:30 打烊且人氣高，建議事前預約 19:00 並於散場後儘速叫車前往。</li><li><strong>必點推薦：</strong>娘惹小金杯、亞參炭烤五花肉、黑果辛香燉雞腿、椰奶燒蕨菜、椰糖西米露（加收 10%＋SST，可刷卡）。</li></ul></div></div>"
+        },
+        {
+          "id": "d7-ch12",
+          "lat": 2.1876,
+          "lng": 102.2476,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "12. 晚安｜返回麻六甲假日酒店打包跨國行李",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放整理隔日跨國包車行李與 SGAC 截圖準備照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day07/d7-ch12-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：20:35 返回麻六甲假日酒店續住第 2 晚，整理伴手禮並確認新加坡 SG Arrival Card，準備明早 09:30 跨國包車進獅城）"
+        }
+      ]
+    },
+    {
+      "day": "Day 08",
+      "dayTitle": "跨國包車免下車進軍獅城！雞湯桑、牛車水實境逃脫與台灣味晚餐",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d8-ch1",
+          "lat": 1.3018,
+          "lng": 103.8576,
+          "zoom": 14,
+          "transport": "drive",
+          "title": "01. 跨國｜馬六甲包車免下車陸路通關直達武吉士",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放包車出發照或新加坡悅樂武吉士酒店大廳客房照（關口嚴禁拍照）",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day08/d8-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:30 包車出發，體驗人與行李免下車直接於車道通關新馬邊境的便利，13:10 抵連住 3 晚的悅樂武吉士酒店寄行李）<div class='callout-box callout-warning'><div class='callout-icon'>🛂</div><div class='callout-content'><div class='callout-title'>新加坡陸路通關提醒</div>抵達前 3 天內須免費填報 <strong>SG Arrival Card (SGAC)</strong>；關口嚴禁拍照，嚴禁攜帶口香糖、電子菸與任何肉製品。</div></div><div class='callout-box callout-info'><div class='callout-icon'>🏨</div><div class='callout-content'><div class='callout-title'>飯店資訊｜悅樂武吉士酒店 (Village Hotel Bugis)</div><ul><li><strong>位置：</strong>390 Victoria Street（距武吉士地鐵雙線轉乘站步行約 5 分鐘，緊鄰甘榜格南）。</li><li><strong>入住房晚：</strong>Day 08–11 連續 3 晚；表定 15:00 入住，13:10 抵達可先寄放行李。</li></ul></div></div>"
+        },
+        {
+          "id": "d8-ch2",
+          "lat": 1.2816,
+          "lng": 103.8482,
+          "zoom": 16,
+          "transport": "metro",
+          "title": "02. 午餐｜Tori San 雞湯桑（直落亞逸店）獅城首餐",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放乳白濃郁雞白湯拉麵、炙燒雞腿肉或店門街景照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day08/d8-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:35 搭地鐵藍線直奔直落亞逸街，14:00 享用濃醇雞白湯拉麵與炙燒雞肉開啟新加坡第一餐）<div class='callout-box callout-tip'><div class='callout-icon'>🚇</div><div class='callout-content'><div class='callout-title'>新加坡交通＆餐廳小常識</div><ul><li><strong>感應搭車：</strong>新加坡地鐵與公車可直接刷感應信用卡或 Apple Pay／Google Pay，免買交通卡。</li><li><strong>午休與稅費：</strong>留意 15:00 午休時段；新加坡餐廳帳單多另加 10% 服務費與 9% GST 消費稅（++）。</li></ul></div></div>"
+        },
+        {
+          "id": "d8-ch3",
+          "lat": 1.2815,
+          "lng": 103.8448,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "03. 解謎｜《唐人街戶外逃脫遊戲冒險》實境破關",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放牛車水佛牙寺、興都廟、寶塔街壁畫巷與解謎實況照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day08/d8-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:10–17:30 跟著手機線索穿梭牛車水古蹟、寺廟與壁畫巷弄，體驗把整座街區變密室的趣味解謎破關）<div class='callout-box callout-tip'><div class='callout-icon'>🧩</div><div class='callout-content'><div class='callout-title'>戶外解謎提醒</div>全程須開啟行動網路與 GPS 定位，務必備妥行動電源；無硬性時限，午後至傍晚邊解謎邊逛牛車水最涼爽舒適。</div></div>"
+        },
+        {
+          "id": "d8-ch4",
+          "lat": 1.285185,
+          "lng": 103.844943,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "04. 晚餐｜唐城坊五隻小熊台灣美食小館",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放滷肉飯、鹽酥雞、牛肉麵或手搖飲等台式料理照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day08/d8-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：18:00 走進牛車水唐城坊商場，在旅程第八天用熟悉的滷肉飯、鹽酥雞、牛肉麵與手搖飲療癒想念的台灣味）"
+        },
+        {
+          "id": "d8-ch5",
+          "lat": 1.3018,
+          "lng": 103.8576,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "05. 晚安｜返回新加坡悅樂武吉士酒店取房休息",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放武吉士街景或悅樂武吉士酒店客房照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day08/d8-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：19:15 自唐城坊地下樓搭藍線僅 5 站直返武吉士（或叫 Grab），19:30 取房整理行李並休息）"
+        }
+      ]
+    },
+    {
+      "day": "Day 09",
+      "dayTitle": "水陸鴨子船衝進濱海灣！財富之泉、亞坤、吉卜力特展與超級樹燈光秀",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d9-ch1",
+          "lat": 1.2952,
+          "lng": 103.8588,
+          "zoom": 15,
+          "transport": "walk",
+          "title": "01. 體驗｜水陸兩棲 DUCKtours 鴨子船衝進濱海灣",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放二戰改裝兩棲鴨子船下水瞬間與水上金沙魚尾獅視角照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day09/d9-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:50 抵新達城換票，10:30 搭兩棲鴨子船從陸地直接「衝入」濱海灣的新奇瞬間，一次飽覽水陸雙視角地標）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>報到與選位提醒｜DUCKtours 鴨子船</div>須於開船前至少 <strong>30 分鐘（10:00 前）</strong>抵 Suntec City Tower 1 &amp; 2 間的 BIG BUS &amp; DUCK Tourist Hub 報到換票；靠窗右側拍魚尾獅與金沙角度較佳。</div></div>"
+        },
+        {
+          "id": "d9-ch2",
+          "lat": 1.2948,
+          "lng": 103.8588,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "02. 祈願｜新達城財富之泉順時針觸水繞三圈",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放巨型青銅環形財富之泉與池心觸水許願照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day09/d9-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:35 趁 12:00 前開放觸水時段步入新達城池心，右手輕觸泉水默念願望、順時針繞行三圈沾沾財氣）<div class='callout-box callout-tip'><div class='callout-icon'>⛲</div><div class='callout-content'><div class='callout-title'>財富之泉開放觸水時段</div>通常於 10:00–12:00、14:00–16:00、18:00–19:30 關閉主噴泉開放步入觸水（以現場公告為準）。</div></div>"
+        },
+        {
+          "id": "d9-ch3",
+          "lat": 1.2944,
+          "lng": 103.8594,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "03. 午餐｜亞坤咖椰吐司（新達城東翼 B1）",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放薄脆香蘭咖椰牛油吐司、養生半熟蛋與南洋拉茶照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day09/d9-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：12:00 在新達城東翼地下一樓大啖亞坤 Set A 國民早餐，炭烤脆吐司沾醬油胡椒半熟蛋配南洋咖啡超對味）<div class='callout-box callout-sci'><div class='callout-icon'>☕</div><div class='callout-content'><div class='callout-title'>新加坡點咖啡術語速查</div><strong>Kopi</strong>（煉乳甜咖啡）、<strong>Kopi-O</strong>（黑咖啡加糖）、<strong>Kopi-C</strong>（淡奶加糖）、<strong>Siu Dai</strong>（少甜）；亞坤採櫃檯點餐免收 10% 服務費，食量較大可於同層 B1 美食街加點主食。</div></div>"
+        },
+        {
+          "id": "d9-ch4",
+          "lat": 1.2819,
+          "lng": 103.8608,
+          "zoom": 16,
+          "transport": "metro",
+          "title": "04. 特展｜《吉卜力工作室物語》沉浸式互動展",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 8 公尺《神隱少女》湯屋、《龍貓》雨中車站與貓巴士合影照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day09/d9-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：13:30–15:30 走進濱海灣花園西草坪 3,500 平方公尺大型特展，在 12 座經典吉卜力名場面與湯屋、貓巴士拍到停不下來）<div class='callout-box callout-warning'><div class='callout-icon'>🈯</div><div class='callout-content'><div class='callout-title'>看展提醒｜《吉卜力工作室物語》</div>採時段預約入場請備妥電子票 QR Code；展館位在室內冷氣區建議帶薄外套並充飽手機電力，15:30 逛完步行 5–8 分鐘即無縫銜接冷室。</div></div>"
+        },
+        {
+          "id": "d9-ch5",
+          "lat": 1.2816,
+          "lng": 103.8636,
+          "zoom": 15,
+          "transport": "walk",
+          "title": "05. 奇觀｜濱海灣花園雙冷室、空中步道與超級樹燈光秀",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放雲霧林室內巨瀑、花穹花海、OCBC 空中步道黃昏與 19:45 超級樹燈光秀照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day09/d9-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:30–20:10 連逛雲霧林與花穹雙冷室、17:45 登 OCBC 空中步道賞夕陽，夜晚躺看 19:45 魔幻《花園狂想曲》超級樹聲光秀）<div class='callout-box callout-tip'><div class='callout-icon'>🌿</div><div class='callout-content'><div class='callout-title'>遊園動線小撇步｜濱海灣花園</div><ul><li><strong>冷室保暖：</strong>雲霧林與花穹恆溫偏涼，記得隨身帶薄外套；出發前確認當月冷室例行維護日。</li><li><strong>免費燈光秀：</strong>《花園狂想曲》每晚 19:45、20:45 各一場（15 分鐘）；晚餐可於園區美食區或連通至金沙商場解決。</li></ul></div></div>"
+        },
+        {
+          "id": "d9-ch6",
+          "lat": 1.3018,
+          "lng": 103.8576,
+          "zoom": 15,
+          "transport": "metro",
+          "title": "06. 晚安｜搭藍線僅 2 站返悅樂武吉士酒店",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放海灣舫夜色或飯店旁蘇丹回教堂夜景照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day09/d9-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：20:10 看完燈光秀自海灣舫站搭藍線僅 2 站返武吉士，輕鬆走回飯店休息，有餘力再順看飯店旁甘榜格南夜景）"
+        }
+      ]
+    },
+    {
+      "day": "Day 10",
+      "dayTitle": "魚尾獅、浮爾頓紅郵筒、天天海南雞飯！新加坡動物園與克拉碼頭夜航",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d10-ch1",
+          "lat": 1.2868,
+          "lng": 103.8545,
+          "zoom": 16,
+          "transport": "metro",
+          "title": "01. 地標｜魚尾獅公園晨間順光打卡接財水",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 8.6 公尺魚尾獅接財水借位照與對岸金沙全景照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:20 趁晨間柔和順光拍下噴水魚尾獅與對岸濱海灣金沙酒店、藝術科學博物館同框，必玩借位接財水！）"
+        },
+        {
+          "id": "d10-ch2",
+          "lat": 1.2863,
+          "lng": 103.853,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "02. 寄信｜浮爾頓酒店經典紅郵筒＆娘惹火漆明信片",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放浮爾頓古蹟酒店大廳、娘惹火漆封蠟明信片與殖民紅郵筒照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：09:55 走進前身為新加坡郵政總局的浮爾頓酒店，在 Singlapa 挑張明信片蓋上娘惹火漆封蠟並投入館外經典紅郵筒）<div class='callout-box callout-info'><div class='callout-icon'>📮</div><div class='callout-content'><div class='callout-title'>寄信資訊｜浮爾頓酒店 Singlapa ＆ 經典紅郵筒</div>館內 Singlapa 每日 10:00–19:00 營業，購明信片即附火漆封蠟並免費代投門外紅郵筒；若自備明信片，步行 3 分鐘有萊佛士坊郵局可購郵票（寄台灣約 SGD0.85–0.90）。</div></div>"
+        },
+        {
+          "id": "d10-ch3",
+          "lat": 1.2877,
+          "lng": 103.8529,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "03. 古蹟｜安德遜橋散步賞新加坡河口歐風拱橋",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放 1910 年白色鋼骨鑄鐵拱橋與新加坡河口維多利亞劇院遠景照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch3-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：10:18 漫步落成於 1910 年的新古典主義人行拱橋，欣賞典雅白色橋拱、紅磚橋柱與河岸歐風建築群）"
+        },
+        {
+          "id": "d10-ch4",
+          "lat": 1.2825,
+          "lng": 103.844,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "04. 散策｜牛車水史密斯街彩色店屋與懷舊壁畫",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放史密斯街南洋彩繪店屋、葉耀宗壁畫與佛牙寺外觀照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch4-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：10:48 散步昔日「戲院街」史密斯街，細賞繽紛南洋店屋與葉耀宗懷舊壁畫，順路經過佛牙寺龍華院前往午餐）"
+        },
+        {
+          "id": "d10-ch5",
+          "lat": 1.2804,
+          "lng": 103.8448,
+          "zoom": 17,
+          "transport": "walk",
+          "title": "05. 午餐｜麥士威熟食中心錯峰大啖天天海南雞飯",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放天天海南雞飯、雞油香飯、老伴豆花與甘蔗檸檬汁照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch5-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:05 搶在上班族午休潮前卡位，品嚐米其林必比登推薦天天海南雞飯、滑嫩雞腿配薑蓉辣醬與冰涼甘蔗檸檬汁）<div class='callout-box callout-warning'><div class='callout-icon'>🍽️</div><div class='callout-content'><div class='callout-title'>新加坡小販中心兩大鐵則</div><ul><li><strong>面紙佔位（Chope）：</strong>桌上放面紙包代表已佔位，也可自備面紙先卡位。</li><li><strong>餐盤必歸還：</strong>餐後依法須自行歸還托盤至回收架（未歸還可能受罰）；多數老攤以新幣現金為主，週一天天海南雞飯公休（Day 10 週五正常營業）。</li></ul></div></div>"
+        },
+        {
+          "id": "d10-ch6",
+          "lat": 1.4043,
+          "lng": 103.793,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "06. 生態｜新加坡動物園沉浸開放式熱帶雨林",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放紅毛猩猩樹冠漫步、白老虎、長頸鹿或雨林遊園車照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch6-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:55 自麥士威搭 Grab 直達萬態，12:30–17:20 探索無鐵籠開放式雨林動物園，近距離看紅毛猩猩、白老虎與下午動物表演）<div class='callout-box callout-tip'><div class='callout-icon'>🦧</div><div class='callout-content'><div class='callout-title'>遊園與交通小撇步｜新加坡動物園</div>傍晚須返市區搭遊船，從麥士威直接叫 Grab（約 SGD24–28）最省時；先下載 Mandai App 查下午表演並預約免費座位，備妥防蚊液、遮陽傘／輕便雨衣與飲水。</div></div>"
+        },
+        {
+          "id": "d10-ch7",
+          "lat": 1.4036,
+          "lng": 103.7885,
+          "zoom": 16,
+          "transport": "walk",
+          "title": "07. 晚餐｜松發肉骨茶（萬態分店）胡椒清香暖胃",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放松發排骨肉骨茶、油條沾湯與滷扣肉照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch7-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：17:20 離園搭免費 Mandai Shuttle 至飛禽公園旁萬態西區，17:35 喝上一碗免費無限續湯的白胡椒排骨肉骨茶配油條）<div class='callout-box callout-info'><div class='callout-icon'>🍲</div><div class='callout-content'><div class='callout-title'>餐廳資訊｜松發肉骨茶 萬態分店 (Mandai Wildlife West)</div>逛完動物園無須遠行即可品嚐米其林必比登老牌潮州肉骨茶；建議 18:45 前餐畢於萬態西區叫 Grab 返回克拉碼頭銜接 20:00 遊船。</div></div>"
+        },
+        {
+          "id": "d10-ch8",
+          "lat": 1.2896,
+          "lng": 103.8465,
+          "zoom": 16,
+          "transport": "boat",
+          "title": "08. 夜航｜克拉碼頭新加坡河觀光遊船賞夜景",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放彩繪電動舯舡船、克拉碼頭燈火與濱海灣金沙河岸倒影照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch8-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：19:30 抵克拉碼頭換票，搭 20:00 夜間電動舯舡船巡航 40 分鐘，吹著夜風從水面飽覽駁船碼頭、魚尾獅與金沙天際線）<div class='callout-box callout-tip'><div class='callout-icon'>🚤</div><div class='callout-content'><div class='callout-title'>夜航小撇步｜新加坡河遊船</div>末班多為 21:00（20:30 截止換票），搭 20:00 班次有機會從水面遠眺週五金沙水舞光影秀，推薦搶坐船尾露天席；若當日體力不足也可彈性改至 Day 08／09 晚間搭乘。</div></div>"
+        },
+        {
+          "id": "d10-ch9",
+          "lat": 1.3018,
+          "lng": 103.8576,
+          "zoom": 15,
+          "transport": "drive",
+          "title": "09. 晚安｜返回悅樂武吉士酒店整理回程行李",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放最後一晚獅城夜色與伴手禮打包裝箱照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day10/d10-ch9-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：21:00 返回悅樂武吉士續住第 3 晚，將咖椰醬等膏狀液體伴手禮妥善收進託運行李並整理退稅單據，迎接明日壓軸星耀樟宜）"
+        }
+      ]
+    },
+    {
+      "day": "Day 11",
+      "dayTitle": "星耀樟宜 40 公尺雨漩渦收官！搭華航 CI758 滿載南洋回憶返抵高雄",
+      "isDraft": true,
+      "isFieldTest": false,
+      "chapters": [
+        {
+          "id": "d11-ch1",
+          "lat": 1.3602,
+          "lng": 103.9898,
+          "zoom": 16,
+          "transport": "drive",
+          "title": "01. 絕景＆採買｜星耀樟宜 40 公尺雨漩渦與伴手禮衝刺",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放星耀樟宜 HSBC 40 公尺室內瀑布、森林谷與斑蘭綠蛋糕照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day11/d11-ch1-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：11:00 退房前往星耀樟宜，11:30–15:40 狂拍 40 公尺室內雨漩渦與森林谷、享用午餐並掃貨 Bengawan Solo 斑蘭綠蛋糕與鹹蛋魚皮）<div class='callout-box callout-warning'><div class='callout-icon'>🛍️</div><div class='callout-content'><div class='callout-title'>行李與伴手禮攜帶提醒｜星耀樟宜</div><ul><li><strong>行李寄放／提早報到：</strong>抵達先至 L1 確認華航是否支援提早報到，或寄放於 L1 行李寄存處。</li><li><strong>入境台灣禁帶肉品：</strong>斑蘭蛋糕、Bacha Coffee、TWG、鹹蛋魚皮皆可帶回；<strong>肉乾等任何肉類製品嚴禁攜帶入境台灣</strong>，請務必於當地吃完！</li></ul></div></div>"
+        },
+        {
+          "id": "d11-ch2",
+          "lat": 22.5751,
+          "lng": 120.3472,
+          "zoom": 13,
+          "transport": "flight",
+          "title": "02. 歸途｜中華航空 CI758 自樟宜機場飛返高雄小港",
+          "mediaLayout": "auto",
+          "mediaPlaceholder": "此處可放樟宜機場 T3 登機門、免稅區或返程機窗雲海照",
+          "mediaList": [
+            {
+              "src": "2027-malaysia-singapore/day11/d11-ch2-1.png",
+              "caption": ""
+            }
+          ],
+          "content": "（出發後補寫：15:45 走 L2 連通道抵第 3 航廈辦理 eTRS 退稅與報到通關，搭 18:15 華航 CI758 於 22:45 平安降落高雄，圓滿收官 11 天南洋雙星漫旅）<div class='callout-box callout-warning'><div class='callout-icon'>✈️</div><div class='callout-content'><div class='callout-title'>樟宜機場退稅與登機門安檢提醒</div><ul><li><strong>航廈與 eTRS 退稅：</strong>中華航空多於第 3 航廈（T3）起降；需檢驗商品之 GST 退稅請於<strong>託運行李前</strong>先至出境大廳 eTRS 機台掃護照核對。</li><li><strong>登機門獨立安檢：</strong>樟宜機場隨身行李 X 光安檢設於各登機門入口，起飛前 45–60 分鐘須抵登機門，安檢前請先倒空水壺。</li></ul></div></div>"
+        }
+      ]
+    }
+  ]
+}
