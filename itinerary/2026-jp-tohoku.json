@@ -1326,7 +1326,10 @@
           "timetableLabel": "仙台大觀音官網",
           "intro": "為紀念仙台市制 100 週年而興建的純白巨型立像，高達 100 公尺、名列日本第二高立式觀音像，因矗立於一般住宅區旁而以強烈視覺壓迫感風靡全球社群。神像右手握象徵實現願望的如意寶珠、左手持智慧之水水瓶；入口為寓意開運升龍的「龍口」雕像，內部共 12 層樓，迎門設有祈求健康的「布袋大師」，可搭電梯直達頂樓遠眺仙台市景與太平洋，再沿螺旋階梯逐層參拜象徵人類 108 種煩惱的 108 尊胎內佛像。",
           "note": "• 地址：仙台市泉區實澤字中山南 31-36（市營巴士「仙台大観音前」即達）；平日 10:00–15:30（最終入場 15:00）／假日 10:00–16:00（最終入場 15:30），Day 06 週三請於 15:00 前入館。\n• 胎內參拜 ¥500（附守護札，現金），先搭電梯直上 12F 遠眺市景再順螺旋迴廊步行下樓（內部無廁所，入館前先至入口旁使用）。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "官方網站｜仙台大觀音", "url": "https://daikannon.com/" },
+            { "text": "trip.com｜仙台大觀音", "url": "https://onelink.one/s/HWOAX" }
+          ]
         },
         {
           "id": "d6-ch3",
@@ -1390,7 +1393,8 @@
           "intro": "關原之戰後由獨眼龍伊達政宗於青葉山懸崖高地親手營造的居城遺址，亦為仙台城市發展的起點。為向德川家康表達無謀反之意並憑藉天然險要地形，此城罕見未建天守閣而改築奢華大廣間，展現高超政治智慧。本丸高台矗立地標「伊達政宗騎馬像」與遺構標示區，可俯瞰仙台全景；廣場中央設有複合遊客服務與 3D CG 黃金城動畫的「青葉城本丸會館（青葉城資料展示館）」，旁側則為明治時代建成的「宮城縣護國神社」，形成城跡內矗立灰色大鳥居的特殊景觀。",
           "note": "• 須留意地址為宮城縣仙台市青葉區川内 1（Loople Sendai「仙台城跡」站下車即達），戶外區域 24 小時免費開放；青葉城資料展示館開放時間為 4–10 月 09:00–17:00 / 11–3 月 09:00–16:00，門票為大人 ¥700 / 中小學生 ¥500，建議停留約 45–60 分鐘。\n• 應留意 Loople 仙台觀光巴士末班發車時間較早（約 16:00–16:30），參觀完畢欲搭車轉往大崎八幡宮須特別留意班次時刻。",
           "affiliateLinks": [
-            { "text": "官方網站｜仙台城跡", "url": "https://www.city.sendai.jp/shisekichosa/kurashi/manabu/kyoiku/inkai/bunkazai/bunkazai/joseki/index.html" }
+            { "text": "官方網站｜仙台城跡", "url": "https://www.city.sendai.jp/shisekichosa/kurashi/manabu/kyoiku/inkai/bunkazai/bunkazai/joseki/index.html" },
+            { "text": "tirp.com｜仙台城跡", "url": "https://afflink.one/s/nvbQV" }
           ]
         },
         {
@@ -1413,7 +1417,8 @@
           "affiliateLinks": [
             { "text": "官方網站｜大崎八幡宮", "url": "https://www.oosaki-hachiman.or.jp/index.html" },
             { "text": "instagram｜大崎八幡宮", "url": "https://www.instagram.com/osakihachimangu_shrine/" },
-            { "text": "facebook｜大崎八幡宮", "url": "https://www.facebook.com/profile.php?id=100068690528180" }
+            { "text": "facebook｜大崎八幡宮", "url": "https://www.facebook.com/profile.php?id=100068690528180" },
+            { "text": "trip.com｜大崎八幡宮", "url": "https://linkgo.one/s/AOWhF" }
           ]
         },
         {
