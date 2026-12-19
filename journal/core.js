@@ -14,6 +14,10 @@ const GAS_API_URL = 'https://script.google.com/macros/s/AKfycbyRbstjJeBCcJaO4hfQ
 /* Cloudflare R2 媒體公開網址（結尾不加斜線） */
 const R2_MEDIA_BASE = 'https://pub-180de6e9b96341e68b7fc31ef30c4a2f.r2.dev';
 
+/* 社群膠囊按鈕圖示（內建高解析 SVG，免額外上傳圖檔；亦可直接改填 R2 圖片網址） */
+const SOCIAL_ICON_IG = 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cdefs%3E%3CradialGradient%20id=%22ig%22%20cx=%2224%25%22%20cy=%22105%25%22%20r=%22142%25%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%23FFD600%22/%3E%3Cstop%20offset=%2228%25%22%20stop-color=%22%23FF7A00%22/%3E%3Cstop%20offset=%2256%25%22%20stop-color=%22%23FF0069%22/%3E%3Cstop%20offset=%2278%25%22%20stop-color=%22%23D300C5%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%237638FA%22/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect%20x=%222.2%22%20y=%222.2%22%20width=%2219.6%22%20height=%2219.6%22%20rx=%225.6%22%20fill=%22none%22%20stroke=%22url%28%23ig%29%22%20stroke-width=%222.2%22/%3E%3Ccircle%20cx=%2212%22%20cy=%2212%22%20r=%224.5%22%20fill=%22none%22%20stroke=%22url%28%23ig%29%22%20stroke-width=%222.2%22/%3E%3Ccircle%20cx=%2217.3%22%20cy=%226.7%22%20r=%221.35%22%20fill=%22url%28%23ig%29%22/%3E%3C/svg%3E';
+const SOCIAL_ICON_FB = 'data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2024%2024%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22fb%22%20x1=%220%25%22%20y1=%220%25%22%20x2=%220%25%22%20y2=%22100%25%22%3E%3Cstop%20offset=%220%25%22%20stop-color=%22%2318ACFE%22/%3E%3Cstop%20offset=%22100%25%22%20stop-color=%22%230165E1%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%2224%22%20height=%2224%22%20rx=%224%22%20fill=%22url%28%23fb%29%22/%3E%3Cpath%20fill=%22%23FFFFFF%22%20d=%22M16.1%2024v-9.2h3.1l.48-3.6h-3.58V8.9c0-1.04.29-1.75%201.79-1.75h1.9V3.93c-.33-.04-1.46-.14-2.77-.14-2.74%200-4.62%201.67-4.62%204.74v2.67H9.3v3.6h3.1V24h3.7z%22/%3E%3C/svg%3E';
+
 /* 手帳介面行為開關（隨時可改 true / false） */
 const JOURNAL_CONFIG = {
     defaultTripId: '2026-jp-tohoku',   // 網址未帶 ?trip= 時的預設旅程
@@ -103,6 +107,10 @@ try { cloudEditPassword = localStorage.getItem('flaneur_gas_pwd') || ''; } catch
 
 const isItemDraft = obj => Boolean(obj && (obj.isDraft === true || obj.isDraft === 'true' || obj.hidden === true || obj.status === 'draft'));
 const escHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+const safeHttpUrl = raw => {
+    const s = String(raw || '').trim();
+    return /^https?:\/\//i.test(s) ? s : '';
+};
 const extractPureSpotName = ch => (ch?.spotName?.trim() || (ch?.title || '').replace(/^\d+\.\s*/, '').replace(/^[^｜|]+[｜|]\s*/, '').trim());
 const normalizeSpotKey = (day, spotName) => `${String(day || '').trim()}::${String(spotName || '').trim().toLowerCase()}`;
 const todayISO = () => {
@@ -233,7 +241,7 @@ function bootJournalApp() {
             const dayRegion = (itinDay?.region || jDay?.region || iDayTitle || jDayTitle || '主要旅遊地區').trim();
 
             const chapters = entries.map(({ sp, jCh }, cIdx) => {
-                // 分潤連結優先取自行程規劃，未填時退回讀取遊記備援
+                // 分潤連結優先取自行程規劃，未填時退回讀取遊記備援（方案 B：與上方官網／社群獨立分家）
                 const itinAff = extractAffiliateList(sp);
                 const resolvedAffLinks = itinAff.length ? itinAff : extractAffiliateList(jCh);
 
@@ -254,6 +262,7 @@ function bootJournalApp() {
                     affiliateUrl: '',
                     affiliateLinks: resolvedAffLinks,
                     country: sp?.country || jCh?.country || itinDay?.country || jDay?.country || rawItineraryData.country || '',
+                    _spotCountry: sp?.country || jCh?.country || '',
                     dayRegion,
                     _itinDraft: chItinDraft,
                     _journalDraft: chJournalDraft,
@@ -586,7 +595,7 @@ function buildDayTabs() {
 }
 
 /* =====================================================================
-   【🖼️ 區塊 F｜多媒體畫廊、分潤按鈕與放大燈箱（串接 Cloudflare R2）】
+   【🖼️ 區塊 F｜多媒體畫廊、情報按鈕、分潤按鈕與放大燈箱（串接 R2）】
    ===================================================================== */
 const isMediaFile = s => typeof s === 'string' && /\.(jpeg|jpg|gif|png|webp|avif|svg|heic|mp4|mov|m4v|webm)(\?.*)?$/i.test(s.trim());
 const isVideoFile = s => /\.(mp4|mov|m4v|webm)(\?.*)?$/i.test((s || '').trim());
@@ -636,6 +645,96 @@ function buildAffiliateHTML(ch) {
     const links = extractAffiliateList(ch);
     if (!links.length) return '';
     return `<div class="affiliate-container">${links.map(l => `<a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer sponsored" class="affiliate-btn"><span>${escHtml(l.text)}</span><span>↗</span></a>`).join('')}</div>`;
+}
+
+/* 判斷是否為真實時刻表／預約連結（自動排除 Google Maps 連結，避免與「🗺️ 地圖導航」重複） */
+function getValidTimetableInfo(ch) {
+    const url = safeHttpUrl(ch?.timetableUrl);
+    if (!url) return null;
+    const label = String(ch?.timetableLabel || '').trim();
+    const isMapUrl = /google\.[^/]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps/i.test(url);
+    const isMapLabel = /查看.*地圖|餐廳地圖|飯店地圖|景點地圖/.test(label);
+    if (isMapUrl || isMapLabel) return null;
+    return { url, label: label || '時刻表查詢' };
+}
+
+/* 判斷站點是否位於日本（供日本美食自動產生 Tabelog / Hot Pepper 搜尋連結使用） */
+function isJapanSpot(ch, pureName = '') {
+    const lat = Number(ch?.lat), lng = Number(ch?.lng);
+    // 排除台灣座標範圍（避免日本行程的台灣出發機場被誤判為日本站點）
+    if (!isNaN(lat) && !isNaN(lng) && lat > 21.5 && lat < 25.5 && lng > 119.3 && lng < 122.2) return false;
+
+    const spotCountry = String(ch?._spotCountry || '').trim();
+    const nonJapanRe = /台灣|臺灣|馬來西亞|新加坡|韓國|香港|澳門|泰國|越南|印尼|菲律賓|中國|英國|法國|德國|義大利|西班牙|美國|澳洲|^(TW|MY|SG|KR|HK|MO|TH|VN|ID|PH|CN|GB|FR|DE|IT|ES|US|AU)$/i;
+    if (spotCountry) {
+        if (nonJapanRe.test(spotCountry)) return false;
+        if (/日本|japan|^jp$/i.test(spotCountry)) return true;
+    }
+
+    const nameText = `${pureName || ''} ${ch?.spotName || ''} ${ch?.dayRegion || ''}`;
+    if (/小港機場|桃園機場|松山機場|高雄|台北|臺北|台中|臺中|\b(KHH|TPE|TSA|RMQ)\b/i.test(nameText)) return false;
+
+    const resolvedCountry = String(ch?.country || ch?._country || rawItineraryData?.country || '').trim();
+    if (resolvedCountry) {
+        if (nonJapanRe.test(resolvedCountry)) return false;
+        if (/日本|japan|^jp$/i.test(resolvedCountry)) return true;
+    }
+
+    if (currentTripTimezone === 'Asia/Tokyo') return true;
+    return !isNaN(lat) && !isNaN(lng) && lat >= 24.0 && lat <= 45.6 && lng >= 122.9 && lng <= 146.0;
+}
+
+/* 組合站點情報按鈕（時刻表、官方網站、Instagram、Facebook、限 isFood=true 的 Tabelog / Hot Pepper） */
+function buildSpotInfoLinksHTML(ch, meta, options = {}) {
+    const { includeTimetable = true } = options;
+    const pills = [];
+
+    if (includeTimetable) {
+        const tt = getValidTimetableInfo(ch);
+        if (tt) {
+            pills.push(`<a href="${escHtml(tt.url)}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn timetable-btn">🕒 ${escHtml(tt.label)}</a>`);
+        }
+    }
+
+    const officialUrl = safeHttpUrl(ch?.officialUrl);
+    if (officialUrl) {
+        pills.push(`<a href="${escHtml(officialUrl)}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn official-btn">🌐 官方網站</a>`);
+    }
+
+    const instagramUrl = safeHttpUrl(ch?.instagramUrl);
+    if (instagramUrl) {
+        pills.push(`<a href="${escHtml(instagramUrl)}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn ig-btn"><img src="${SOCIAL_ICON_IG}" class="spot-pill-icon" width="15" height="15" alt="" aria-hidden="true">Instagram</a>`);
+    }
+
+    const facebookUrl = safeHttpUrl(ch?.facebookUrl);
+    if (facebookUrl) {
+        pills.push(`<a href="${escHtml(facebookUrl)}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn fb-btn"><img src="${SOCIAL_ICON_FB}" class="spot-pill-icon" width="15" height="15" alt="" aria-hidden="true">Facebook</a>`);
+    }
+
+    // Tabelog 與 Hot Pepper 嚴格限制僅於 isFood === true 時顯示；日本美食未填專屬網址則自動產生搜尋連結
+    const isStrictFood = ch?.isFood === true || ch?.isFood === 'true';
+    if (isStrictFood) {
+        const pureName = (meta?.pureName || extractPureSpotName(ch) || '').replace(/[🈯⭐★☆📍]/g, '').trim();
+        const jpSpot = isJapanSpot(ch, pureName);
+
+        let tabelogUrl = safeHttpUrl(ch?.tabelogUrl);
+        if (!tabelogUrl && jpSpot && pureName) {
+            tabelogUrl = `https://tabelog.com/rstLst/?sw=${encodeURIComponent(pureName)}`;
+        }
+        if (tabelogUrl) {
+            pills.push(`<a href="${escHtml(tabelogUrl)}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn tabelog-btn">🍽️ Tabelog</a>`);
+        }
+
+        let hotpepperUrl = safeHttpUrl(ch?.hotpepperUrl);
+        if (!hotpepperUrl && jpSpot && pureName) {
+            hotpepperUrl = `https://www.google.com/search?q=${encodeURIComponent(`site:hotpepper.jp ${pureName}`)}`;
+        }
+        if (hotpepperUrl) {
+            pills.push(`<a href="${escHtml(hotpepperUrl)}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn hotpepper-btn">🌶️ Hot Pepper</a>`);
+        }
+    }
+
+    return pills.join('');
 }
 
 function replayVideo(btn) { const v = btn.parentElement.querySelector('video'); if (v) { v.currentTime = 0; v.play(); } }
@@ -1013,6 +1112,7 @@ function renderDay(dayKey, skipInitialFocus = false) {
                 }
 
                 const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(meta.pureName)}`;
+                const infoLinksHTML = buildSpotInfoLinksHTML(ch, meta, { includeTimetable: true });
                 const openClass = (JOURNAL_CONFIG.defaultExpandFirstSpot && itinIdxInDay === 0) ? 'open' : '';
                 const focusClass = (!JOURNAL_CONFIG.fitMapBoundsOnInit && chIndex === 0) ? 'map-focused' : '';
 
@@ -1039,7 +1139,7 @@ function renderDay(dayKey, skipInitialFocus = false) {
                             <div class="spot-sub-block note-block"><div class="spot-sub-title">⚠️ 注意事項＆攻略</div><p class="spot-sub-text">${escHtml(meta.noteText)}</p></div>
                             <div class="spot-action-pills">
                                 <a href="${gmapUrl}" target="_blank" rel="noopener noreferrer" class="spot-pill-btn">🗺️ 地圖導航</a>
-                                <button type="button" class="spot-pill-btn loc" onclick="setActiveSpotFocus(${chIndex});focusSpotOnMap(${chIndex});">📍 定位</button>
+                                ${infoLinksHTML}
                                 <button type="button" class="spot-pill-btn note-btn" onclick="openSpotNoteEditorByIndex(${chIndex})">📝 隨手記 / ⭐ 評分</button>
                                 <button type="button" class="spot-pill-btn stamp-btn" id="spot-stamp-btn-${chIndex}" onclick="openSpotStampModal(${chIndex})">💮 收集景點章</button>
                                 ${showChInJournal ? `<button type="button" class="spot-pill-btn loc" onclick="jumpToJournalChapter(${chIndex},'section-${escHtml(ch.id)}')">📖 實拍遊記</button>` : ''}
@@ -1467,6 +1567,7 @@ function renderPackStaticViews() {
                 day: dayObj.day, time: meta.timeStr, name: meta.pureName,
                 review: meta.foodReview, isCustom: Boolean(ch.foodReview && !ch.foodReview.includes('【AI 美味預覽')),
                 policy: meta.foodPolicy,
+                infoPillsHtml: buildSpotInfoLinksHTML(ch, meta, { includeTimetable: false }),
                 affHtml: buildAffiliateHTML(ch)
             });
         }
@@ -1600,7 +1701,7 @@ function renderPackStaticViews() {
                 </div>
             </div>`).join('')}`;
 
-    // 3. 美食紀錄（依 JOURNAL_CONFIG.defaultExpandFoodCount 控制預設展開筆數）
+    // 3. 美食紀錄（依 JOURNAL_CONFIG.defaultExpandFoodCount 控制預設展開筆數，並同步情報按鈕）
     $('pack-food').innerHTML = `
         <div class="pack-toolbar">
             <span>旅途美食清單（${foods.length} 家）：</span>
@@ -1618,6 +1719,7 @@ function renderPackStaticViews() {
                 <div class="ticket-detail-body">
                     <div class="food-review-box"><div style="font-weight:700;margin-bottom:4px;color:#1E40AF;">📘 美味紀錄</div><div style="white-space:pre-line;">${escHtml(f.review)}</div></div>
                     <div class="food-policy-box"><div style="font-weight:700;margin-bottom:4px;color:#22543D;">⚠️ 用餐 / 預約注意</div><div style="white-space:pre-line;">${escHtml(f.policy)}</div></div>
+                    ${f.infoPillsHtml ? `<div class="spot-action-pills food-info-pills">${f.infoPillsHtml}</div>` : ''}
                     ${f.affHtml || ''}
                 </div>
             </div>`).join('')}`;
