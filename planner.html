@@ -248,7 +248,7 @@
             excludedNamePattern: /(小港|成田|吉隆坡|樟宜).*機場|新幹線|ETS\s*電動列車|TBS.*巴士總站|跨國私人包車|大石田站|Skyliner|仙石線|市營巴士|先購國際郵票/i,
 
             // 飯店判定：符合這些分類標籤，或名稱含住宿關鍵字且不在排除名單內
-            hotelCategoryLabels: ['溫泉住宿', '飯店住宿', '古蹟住宿'],
+            hotelCategoryLabels: ['溫泉住宿', '飯店住宿', '古蹟住宿', '精選住宿'],
             hotelNamePattern: /御宿野乃|飯店|酒店|旅館|Hotel|Heritage Stay/i,
             // 排除「名字裡有飯店/酒店但不是住宿」的景點（例如浮爾頓酒店紅郵筒）
             notHotelPattern: /五十番|能登屋|遊船|郵筒|郵局|明信片|美術館|博物館/i,
@@ -264,10 +264,10 @@
            【🌍 區塊 C｜各國 1～12 月氣候、防踩雷與節慶資料庫】
            ---------------------------------------------------------------------
            ★ 未來新增國家步驟：
-             1. 在下方 COUNTRY_CLIMATE_DB 裡複製任一國家區塊（例如「馬來西亞」）。
-             2. 修改國家名稱、trips（填入 itinerary/*.json 的檔名，不含 .json）。
-             3. 若該國不分地區（像新加坡），加上 singleRegionName: '國家名'。
-             4. 填入 defaultCoord（找不到座標時的預設經緯度）、months、precautions、festivals。
+           1. 在下方 COUNTRY_CLIMATE_DB 裡複製任一國家區塊（例如「馬來西亞」）。
+           2. 修改國家名稱、trips（填入 itinerary/*.json 的檔名，不含 .json）。
+           3. 若該國不分地區（像新加坡），加上 singleRegionName: '國家名'。
+           4. 填入 defaultCoord（找不到座標時的預設經緯度）、months、precautions、festivals。
            ===================================================================== */
         const $ = id => document.getElementById(id);
         const escHtml = s => String(s || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
@@ -500,6 +500,12 @@
         const loadedItineraryCache = {};
         const normalizeCountryName = name => String(name || '').trim().replace(/^臺灣$/, '台灣');
 
+        function hasValidCoord(latVal, lngVal) {
+            return latVal !== null && latVal !== '' && latVal !== undefined
+                && lngVal !== null && lngVal !== '' && lngVal !== undefined
+                && Number.isFinite(Number(latVal)) && Number.isFinite(Number(lngVal));
+        }
+
         function formatRegionLabel(country, region) {
             if (COUNTRY_CLIMATE_DB[country]?.singleRegionName) return COUNTRY_CLIMATE_DB[country].singleRegionName;
             const clean = String(region || '').replace(/地區$/, '').trim();
@@ -539,7 +545,7 @@
             if (orderKeys.includes(prevVal)) monthSelect.value = prevVal;
         }
 
-        /* 讀取 itinerary/*.json 與 data/*.json（含快取與異常狀態標記） */
+        /* 讀取 itinerary/*.json 與 data/*.json（優先採行程檔自身座標，避免同編號站點位移） */
         async function loadStructuredSpotsPool(country) {
             const countryCfg = COUNTRY_CLIMATE_DB[country] || {};
             const tripIds = countryCfg.trips || [];
@@ -562,7 +568,9 @@
                 if (itin.isDraft === true) continue;
 
                 const coordMap = new Map();
-                (data?.days || []).forEach(d => (d.chapters || []).forEach(c => coordMap.set(c.id, { lat: c.lat, lng: c.lng })));
+                (data?.days || []).forEach(d => (d.chapters || []).forEach(c => {
+                    if (hasValidCoord(c.lat, c.lng)) coordMap.set(c.id, { lat: c.lat, lng: c.lng });
+                }));
 
                 const tripDefaultCountry = normalizeCountryName(itin.country || '');
 
@@ -585,9 +593,12 @@
                         if (!name || SPOT_RULES.excludedCategoryLabels.includes(sp.categoryLabel)) return;
                         if (SPOT_RULES.excludedNamePattern.test(name)) return;
 
-                        const rawCoord = coordMap.get(sp.id) || { lat: sp.lat, lng: sp.lng };
-                        const lat = Number.isFinite(Number(rawCoord.lat)) ? Number(rawCoord.lat) : fallbackCoord.lat;
-                        const lng = Number.isFinite(Number(rawCoord.lng)) ? Number(rawCoord.lng) : fallbackCoord.lng;
+                        // 優先採用行程檔自身座標；缺漏時才退回 data/*.json 的 coordMap 或國家預設座標
+                        const rawCoord = hasValidCoord(sp.lat, sp.lng)
+                            ? { lat: sp.lat, lng: sp.lng }
+                            : (coordMap.get(sp.id) || fallbackCoord);
+                        const lat = hasValidCoord(rawCoord.lat, rawCoord.lng) ? Number(rawCoord.lat) : fallbackCoord.lat;
+                        const lng = hasValidCoord(rawCoord.lat, rawCoord.lng) ? Number(rawCoord.lng) : fallbackCoord.lng;
 
                         const origHour = parseHour(sp.time, 12);
                         let slotType = 'DAY_SIGHT';
@@ -659,9 +670,8 @@
         /* =====================================================================
            【🗓️ 區塊 E｜單日順路與合理餐期排程引擎】
            ---------------------------------------------------------------------
-           修正重點：
            1. 濾除純抵境／無景點日（例如僅含機場餐廳＋飯店入住日）。
-           2. 時間推進嚴格遞增，修正原本 maxW 導致前後站時間倒退或重疊的問題。
+           2. 時間推進嚴格遞增，避免前後站時間倒退或重疊。
            3. 午餐優先挑選原時段 11～14 點的正餐，避免早餐茶室被拿去排成晚餐。
            4. 若當日飯店距離景點超過 crossCityHotelMaxKm（跨城移動夜宿），自動省略。
            ===================================================================== */
