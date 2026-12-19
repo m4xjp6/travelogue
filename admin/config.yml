@@ -184,11 +184,17 @@ collections:
               - {label: "座位 / 票種", name: "seatType", widget: "string", required: false}
               - {label: "移動分鐘數", name: "transitMins", widget: "number", value_type: "int", required: false}
               - {label: "單程車資", name: "transitCost", widget: "number", value_type: "int", required: false}
-              - {label: "時刻表 / 地圖網址", name: "timetableUrl", widget: "string", required: false}
-              - {label: "按鈕文字", name: "timetableLabel", widget: "string", required: false, default: "查看時刻表"}
+              - {label: "時刻表 / 預約網址", name: "timetableUrl", widget: "string", required: false, hint: "填入交通時刻表或預約網址（Google 地圖連結於行程按鈕列將自動略過）"}
+              - {label: "時刻表按鈕文字", name: "timetableLabel", widget: "string", required: false, default: "時刻表查詢"}
+              # --- 官方與社群情報連結（獨立於下方分潤區） ---
+              - {label: "🌐 官方網站網址", name: "officialUrl", widget: "string", required: false, hint: "獨立顯示於行程與美食卡片情報按鈕列，與下方分潤區分離"}
+              - {label: "📷 Instagram 網址", name: "instagramUrl", widget: "string", required: false, hint: "完整網址，如 https://www.instagram.com/..."}
+              - {label: "📘 Facebook 網址", name: "facebookUrl", widget: "string", required: false, hint: "完整網址，如 https://www.facebook.com/..."}
               - {label: "📘 景點介紹", name: "intro", widget: "text", required: false}
               - {label: "⚠️ 注意事項＆攻略", name: "note", widget: "text", required: false}
               - {label: "🍱 列入在地美食", name: "isFood", widget: "boolean", default: false, required: false}
+              - {label: "🍽️ Tabelog 網址", name: "tabelogUrl", widget: "string", required: false, hint: "僅勾選「列入在地美食」時顯示；日本餐廳留空將自動產生搜尋連結"}
+              - {label: "🌶️ Hot Pepper 網址", name: "hotpepperUrl", widget: "string", required: false, hint: "僅勾選「列入在地美食」時顯示；日本餐廳留空將自動產生搜尋連結"}
               - {label: "📘 美味紀錄", name: "foodReview", widget: "text", required: false}
               - {label: "⚠️ 用餐 / 預約注意", name: "foodPolicy", widget: "text", required: false}
               # --- 聯盟行銷按鈕（遊記、票券與美食分頁自動同步） ---
@@ -220,7 +226,6 @@ collections:
       - {label: "結束日期", name: "endDate", widget: "string", required: false, hint: "YYYY-MM-DD"}
       - {label: "旅程總標題", name: "tripTitle", widget: "string"}
       - {label: "整本設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
-
       - label: "天數日記列表"
         name: "days"
         widget: "list"
@@ -230,7 +235,6 @@ collections:
           - {label: "當日標題", name: "dayTitle", widget: "string"}
           - {label: "單日設為草稿", name: "isDraft", widget: "boolean", default: false, required: false}
           - {label: "標記【行程實測】", name: "isFieldTest", widget: "boolean", default: false, required: false}
-
           - label: "章節內容"
             name: "chapters"
             widget: "list"
