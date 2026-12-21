@@ -157,6 +157,7 @@
           "seatType": "🚐 KKday 機場接送專車",
           "transitMins": 25,
           "transitCost": 1044,
+          "googlemapUrl": "https://maps.app.goo.gl/AAMWuW9y4yQvyjGV6",
           "timetableUrl": "https://www.kia.gov.tw/InstantScheduleC001110.aspx",
           "timetableLabel": "高雄小港國際機場即時航班",
           "intro": "南台灣主要國際航空門戶，國際線出境大廳位於 3 樓，動線單純且設有自助報到機台、免稅商店街與 e-Gate 自動通關設施。",
@@ -204,6 +205,7 @@
           "timetableUrl": "https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/traffic/skyliner.php",
           "timetableLabel": "Skyliner 官方時刻表",
           "officialUrl": "https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/",
+          "instagramUrl": "https://www.instagram.com/keiseiskyliner_en/",
           "intro": "連接成田國際機場與日暮里、京成上野的高速特急列車，最高時速達 160 公里，最快 41 分鐘直達東京市區，全車採對號指定席並設有大型行李置放區。",
           "note": "• 網購電子票 QR Code 無法直接進站，須先至成田機場 B1 藍色售票機或服務櫃檯兌換實體車票並劃位（單程現場票價 ¥2,580）。\n• 抵達京成上野站後須步行約 5 分鐘至 JR 上野站轉乘新幹線，沿途預留搬運行李與購票時間。",
           "affiliateLinks": [
@@ -231,6 +233,8 @@
           "intro": "JR 東日本旗下人氣連鎖蕎麥麵專門店，位於 JR 上野站 1 樓中央改札外（淺草口方向左側），主打現煮生蕎麥麵、關東風鰹魚高湯與現炸天婦羅，轉車空檔出餐快速暖胃。",
           "note": "• 營業時間：平日 06:30–22:30 / 週六至 22:00 / 週日及假日 07:00–21:30；轉乘新幹線前在此解決午餐最為順路省時。\n• 店內走道較窄，攜帶大型行李請留意擺放空間；入口採食券機自助點餐，支援現金與交通系 IC 卡（Suica / PASMO）。",
           "isFood": true,
+          "tabelogUrl": "https://tabelog.com/tokyo/A1311/A131101/13178799/",
+          "hotpepperUrl": "https://www.hotpepper.jp/strJ000127481/",
           "foodReview": "【AI 美味預覽】必點「什錦天婦羅蕎麥麵（かき揚げそば）」或溫烏龍麵，酥脆炸蔬菜餅浸潤甘甜鰹魚醬油高湯，搭滑順蕎麥麵快速補滿能量。",
           "foodPolicy": "• 免預約直接入店，先於入口食券機購票交予櫃檯，用餐完畢須自行回收餐盤；人均約 ¥450–¥850。",
           "affiliateLinks": []
@@ -251,6 +255,8 @@
           "timetableUrl": "https://www.jreast-timetable.jp/",
           "timetableLabel": "JR 東日本時刻表",
           "officialUrl": "https://www.jreast.co.jp/zh-CHT/multi/pass/eastpass.html",
+          "instagramUrl": "https://www.instagram.com/jreast_official/",
+          "facebookUrl": "https://www.facebook.com/jreast.jp?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
           "intro": "行駛於東京與山形縣之間的迷你新幹線特急列車，沿東北新幹線北上至福島站與山彥號解聯後切入奧羽本線（山形線），沿途穿越板谷峠銀白山谷直達山形市中心。",
           "note": "• 🈯【全車指定席提醒】山形新幹線已全面改為全車指定席（無自由席），須提前完成劃位（KLOOK 預購票券記得出發前換領實體票）。\n• 列車於 JR 福島站進行解聯作業，上車前務必確認搭乘 11–17 號往山形方向車廂；JR 上野站新幹線月台位於地下深層，建議提早 20 分鐘進站。",
           "affiliateLinks": [
@@ -1290,6 +1296,7 @@
           "intro": "源自北海道旭川的人氣連鎖拉麵名店，座落於仙台大觀音後方的永旺 AEON 商圈周邊。以長時間細火慢熬的醇厚豚骨白湯聞名，供應鹽味、味噌、辣味噌等經典拉麵品項與炙燒叉燒，是泉區一帶頗受歡迎的暖胃拉麵去處。",
           "note": "• 須留意地址為宮城縣仙台市泉區南中山 1-1-12，營業時間為 11:00–20:30（最後點餐），平均消費約 ¥900–¥1,300，建議停留約 45–60 分鐘。\n• 應留意自仙台大觀音步行至店家約須 20–30 分鐘，冬季路面易結冰濕滑，行走應留意防滑與保暖。",
           "isFood": true,
+          "hotpepperUrl": "https://www.hotpepper.jp/strJ000283271/",
           "foodReview": "【AI 美味預覽】必點招牌「辣味噌拉麵（辛味噌らーめん）」，Q 彈帶勁的麵體吸附濃郁鹹辣豚骨味噌湯底，搭配火候恰到好處的炙燒叉燒，冬日喝下熱辣湯頭格外滿足。",
           "foodPolicy": "• 拉麵店慣例每人低消一碗麵，尖峰時段餐畢應留意避免久坐；店內以現金支付為主。",
           "affiliateLinks": []
@@ -1489,6 +1496,7 @@
           "note": "• 須留意地址為東京都台東區上野 6-4-15（JR 上野站御徒町口步行 2 分鐘），營業時間為 10:00–22:30（湯頭售完將提早打烊），平均消費約 ¥1,000–¥1,300，建議停留約 45–60 分鐘（含排隊）。\n• 應留意店門口常年大排長龍，行程時間有限者須留意現場人潮並備妥鄰近替代餐廳；排隊時應留意須先入列候位，待店員指示後方可前往購買食券。",
           "isFood": true,
           "tabelogUrl": "https://tabelog.com/tw/tokyo/A1311/A131101/13210392/",
+          "hotpepperUrl": "",
           "foodReview": "【AI 美味預覽】招牌鴨肉拉麵湯頭呈現純粹清甜的鴨脂鮮香，搭配軟嫩舒肥鴨胸與自選兩種季節蔥配料，清爽不膩卻餘韻十足。",
           "foodPolicy": "• 無開放預約採現場排隊制，須待店員引導後再操作食券機購票；慣例每人低消一碗拉麵。",
           "affiliateLinks": []
