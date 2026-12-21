@@ -14,8 +14,8 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-    <!-- 【🎨 樣式設定】修改 journal.css 後可把 ?v= 日期改新，強制瀏覽器抓新版 -->
-    <link rel="stylesheet" href="./journal.css?v=20261219">
+    <!-- 【🎨 樣式設定】修改 journal.css 後更新 ?v= 版本號強制清除快取 -->
+    <link rel="stylesheet" href="./journal.css?v=20261221">
 
     <style>
         /* =====================================================================
@@ -24,67 +24,16 @@
            2. 手機版（≤ 768px）讓天數分頁、票券子分頁與情報分類維持「單列橫向滑動」。
            3. 刻意不強制覆寫 #day-tabs 的 display，保留 core.js 切換視角時隱藏天數列的功能。
            ===================================================================== */
-        .lightbox-close-btn {
-            position: fixed;
-            top: 16px;
-            right: 16px;
-            z-index: 10002;
-            width: 38px;
-            height: 38px;
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            border-radius: 50%;
-            background: rgba(0, 0, 0, 0.55);
-            color: #fff;
-            font-size: 1.05rem;
-            line-height: 1;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: background 0.2s;
-        }
-        .lightbox-close-btn:hover {
-            background: rgba(0, 0, 0, 0.8);
-        }
-
-        .info-panel-subhint {
-            font-size: 0.75rem;
-            font-weight: 500;
-            color: #647F94;
-        }
-        .info-radar-note {
-            font-size: 0.76rem;
-            color: #718096;
-            line-height: 1.5;
-        }
-        .clip-archive-badge {
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #4A7696;
-        }
+        .lightbox-close-btn { position: fixed; top: 16px; right: 16px; z-index: 10002; width: 38px; height: 38px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(0, 0, 0, 0.55); color: #fff; font-size: 1.05rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; }
+        .lightbox-close-btn:hover { background: rgba(0, 0, 0, 0.8); }
+        .info-panel-subhint { font-size: 0.75rem; font-weight: 500; color: #647F94; }
+        .info-radar-note { font-size: 0.76rem; color: #718096; line-height: 1.5; }
+        .clip-archive-badge { font-size: 0.75rem; font-weight: 600; color: #4A7696; }
 
         @media (max-width: 768px) {
-            #day-tabs,
-            .pack-sub-tabs,
-            #clip-cat-pills {
-                flex-wrap: nowrap !important;
-                justify-content: flex-start !important;
-                overflow-x: auto !important;
-                -webkit-overflow-scrolling: touch;
-                scrollbar-width: none;
-                -ms-overflow-style: none;
-            }
-            #day-tabs::-webkit-scrollbar,
-            .pack-sub-tabs::-webkit-scrollbar,
-            #clip-cat-pills::-webkit-scrollbar {
-                display: none;
-            }
-            #day-tabs .day-tab,
-            .pack-sub-tabs .pack-sub-btn,
-            #clip-cat-pills .clip-pill {
-                flex: 0 0 auto;
-                white-space: nowrap;
-            }
+            #day-tabs, .pack-sub-tabs, #clip-cat-pills { flex-wrap: nowrap !important; justify-content: flex-start !important; overflow-x: auto !important; -webkit-overflow-scrolling: touch; scrollbar-width: none; -ms-overflow-style: none; }
+            #day-tabs::-webkit-scrollbar, .pack-sub-tabs::-webkit-scrollbar, #clip-cat-pills::-webkit-scrollbar { display: none; }
+            #day-tabs .day-tab, .pack-sub-tabs .pack-sub-btn, #clip-cat-pills .clip-pill { flex: 0 0 auto; white-space: nowrap; }
         }
     </style>
 </head>
@@ -132,9 +81,7 @@
             </header>
 
             <!-- 視角 1：行程安排（內容由 core.js 渲染、隨手記與集章由 cloud.js 掛載） -->
-            <section id="view-itinerary" class="view-section active" aria-label="行程安排">
-                <div id="itinerary-content"></div>
-            </section>
+            <section id="view-itinerary" class="view-section active" aria-label="行程安排"><div id="itinerary-content"></div></section>
 
             <!-- ===============================================================
                  【📡 區塊 D｜視角 2：資訊情報（出發前 3 天～結束日啟用即時抓取）】
@@ -158,22 +105,14 @@
                 </div>
 
                 <div class="info-card-panel">
-                    <h3 class="info-panel-title">
-                        <span>🧭 每日天氣與風速雷達</span>
-                        <span class="info-panel-subhint">點擊開啟預報</span>
-                    </h3>
+                    <h3 class="info-panel-title"><span>🧭 每日天氣與風速雷達</span><span class="info-panel-subhint">點擊開啟預報</span></h3>
                     <div class="radar-grid" id="info-radar-grid"></div>
-                    <div class="info-radar-note">
-                        ＊點擊天數格可開啟 <strong>Weather</strong> 或 <strong>Windy</strong> 查看即時預報。
-                    </div>
+                    <div class="info-radar-note">＊點擊天數格可開啟 <strong>Weather</strong> 或 <strong>Windy</strong> 查看即時預報。</div>
                 </div>
 
                 <div class="info-card-panel">
-                    <h3 class="info-panel-title">
-                        <span>📰 緊急快訊與情報剪報</span>
-                        <span id="clip-archive-badge" class="clip-archive-badge"></span>
-                    </h3>
-                    <!-- 【✏️ 分類篩選】已補上「提醒」，對應 urgentNews 的 category:"提醒" -->
+                    <h3 class="info-panel-title"><span>📰 緊急快訊與情報剪報</span><span id="clip-archive-badge" class="clip-archive-badge"></span></h3>
+                    <!-- 【✏️ 分類篩選】對應 urgentNews 的 category 分類 -->
                     <div class="clip-filter-pills" id="clip-cat-pills" role="group" aria-label="依情報分類篩選">
                         <button type="button" class="clip-pill active" data-cat="ALL">全部</button>
                         <button type="button" class="clip-pill" data-cat="快訊">新聞快訊</button>
@@ -183,9 +122,7 @@
                         <button type="button" class="clip-pill" data-cat="防災">防災安全</button>
                     </div>
                     <div class="clip-search-row">
-                        <select id="clip-region-select" class="clip-select" aria-label="篩選地區" onchange="filterInfoClippings()">
-                            <option value="ALL">全部地區</option>
-                        </select>
+                        <select id="clip-region-select" class="clip-select" aria-label="篩選地區" onchange="filterInfoClippings()"><option value="ALL">全部地區</option></select>
                         <input type="text" id="clip-search-input" class="clip-input" autocomplete="off" placeholder="🔍 搜尋關鍵字（交通、天氣、入境…）" oninput="filterInfoClippings()">
                     </div>
                     <div id="info-clippings-list"></div>
@@ -214,9 +151,7 @@
             </section>
 
             <!-- 視角 4：圖文遊記（由 core.js 讀取 ../data/*.json 渲染） -->
-            <section id="view-journal" class="view-section" aria-label="圖文遊記">
-                <div id="content"></div>
-            </section>
+            <section id="view-journal" class="view-section" aria-label="圖文遊記"><div id="content"></div></section>
         </main>
     </div>
 
@@ -244,14 +179,8 @@
             <div class="booklet-modal-body">
                 <div class="booklet-group-label">1. 紙張尺寸</div>
                 <div class="booklet-size-grid">
-                    <label class="booklet-size-opt">
-                        <input type="radio" name="pb-size" value="a4" checked>
-                        <div><strong>A4 標準版</strong><small>適合平板離線或直接列印</small></div>
-                    </label>
-                    <label class="booklet-size-opt">
-                        <input type="radio" name="pb-size" value="a5">
-                        <div><strong>A5 隨身版</strong><small>輕巧尺寸，適合對折裝訂</small></div>
-                    </label>
+                    <label class="booklet-size-opt"><input type="radio" name="pb-size" value="a4" checked><div><strong>A4 標準版</strong><small>適合平板離線或直接列印</small></div></label>
+                    <label class="booklet-size-opt"><input type="radio" name="pb-size" value="a5"><div><strong>A5 隨身版</strong><small>輕巧尺寸，適合對折裝訂</small></div></label>
                 </div>
 
                 <div class="booklet-group-label">2. 收錄單元</div>
@@ -262,15 +191,10 @@
                     <label class="booklet-check-item"><input type="checkbox" id="pb-inc-itinerary" checked><span>📅 每日行程攻略（一天一頁）</span></label>
                     <label class="booklet-check-item"><input type="checkbox" id="pb-inc-memo" checked><span>✍️ 頁尾附隨筆 / 蓋章留白格</span></label>
                     <label class="booklet-check-item"><input type="checkbox" id="pb-inc-checklist" checked><span>✅ 末頁附行前準備清單</span></label>
-                    <label class="booklet-check-item private-opt" id="pb-inc-notes-wrap" style="display:none;">
-                        <input type="checkbox" id="pb-inc-notes">
-                        <span>⭐ <strong>併入隨手記 / 星級評價</strong>（回國紀念版）</span>
-                    </label>
+                    <label class="booklet-check-item private-opt" id="pb-inc-notes-wrap" style="display:none;"><input type="checkbox" id="pb-inc-notes"><span>⭐ <strong>併入隨手記 / 星級評價</strong>（回國紀念版）</span></label>
                 </div>
 
-                <div class="booklet-tip-box">
-                    💡 列印視窗請選「<strong>另存為 PDF</strong>」並勾選「<strong>背景圖形</strong>」以保留色塊。
-                </div>
+                <div class="booklet-tip-box">💡 列印視窗請選「<strong>另存為 PDF</strong>」並勾選「<strong>背景圖形</strong>」以保留色塊。</div>
             </div>
             <div class="booklet-modal-foot">
                 <button type="button" class="cloud-btn" onclick="closeBookletModal()">取消</button>
@@ -307,47 +231,16 @@
 
                 <!-- 印章外觀設定表單 -->
                 <div class="exp-form-grid">
-                    <div class="exp-field full">
-                        <label for="stp-name">印章名稱</label>
-                        <input type="text" id="stp-name" class="exp-input" placeholder="如：藏王樹冰、黑風洞、魚尾獅公園" oninput="onStampFormInput()">
-                    </div>
-                    <div class="exp-field full">
-                        <label for="stp-category">景點分類（自動套用預設樣式）</label>
-                        <select id="stp-category" class="exp-select" onchange="onStampCategoryChange()"></select>
-                    </div>
-                    <div class="exp-field">
-                        <label for="stp-country">國家</label>
-                        <input type="text" id="stp-country" class="exp-input" placeholder="如：日本、馬來西亞、新加坡" oninput="updateStampModalPreview()">
-                    </div>
-                    <div class="exp-field">
-                        <label for="stp-region">地區（外圈字）</label>
-                        <input type="text" id="stp-region" class="exp-input" placeholder="如：宮城、吉隆坡、馬六甲" oninput="updateStampModalPreview()">
-                    </div>
-                    <div class="exp-field">
-                        <label for="stp-date">收集日期</label>
-                        <input type="date" id="stp-date" class="exp-input" onchange="onStampFormInput()">
-                    </div>
-                    <div class="exp-field">
-                        <label for="stp-shape">外框類型</label>
-                        <select id="stp-shape" class="exp-select" onchange="updateStampModalPreview()"></select>
-                    </div>
-                    <div class="exp-field">
-                        <label for="stp-motif">圖樣分類</label>
-                        <select id="stp-motif" class="exp-select" onchange="updateStampModalPreview()"></select>
-                    </div>
-                    <div class="exp-field">
-                        <label id="stp-color-label">標準印章色</label>
-                        <input type="hidden" id="stp-color" value="#1B5AA6">
-                        <div id="stp-color-swatches" class="stamp-color-swatches" role="group" aria-labelledby="stp-color-label"></div>
-                    </div>
-                    <div class="exp-field full">
-                        <label for="stp-custom-img">自訂圖片（留空自動繪製 SVG）</label>
-                        <input type="text" id="stp-custom-img" class="exp-input" placeholder="檔名如 zao_stamp.png（R2 _stamps/）或完整網址" oninput="updateStampModalPreview()">
-                    </div>
-                    <div class="exp-field full">
-                        <label for="stp-note">集章備註</label>
-                        <input type="text" id="stp-note" class="exp-input" placeholder="如：郵局限定風景印、車站改札口旁">
-                    </div>
+                    <div class="exp-field full"><label for="stp-name">印章名稱</label><input type="text" id="stp-name" class="exp-input" placeholder="如：藏王樹冰、黑風洞、魚尾獅公園" oninput="onStampFormInput()"></div>
+                    <div class="exp-field full"><label for="stp-category">景點分類（自動套用預設樣式）</label><select id="stp-category" class="exp-select" onchange="onStampCategoryChange()"></select></div>
+                    <div class="exp-field"><label for="stp-country">國家</label><input type="text" id="stp-country" class="exp-input" placeholder="如：日本、馬來西亞、新加坡" oninput="updateStampModalPreview()"></div>
+                    <div class="exp-field"><label for="stp-region">地區（外圈字）</label><input type="text" id="stp-region" class="exp-input" placeholder="如：宮城、吉隆坡、馬六甲" oninput="updateStampModalPreview()"></div>
+                    <div class="exp-field"><label for="stp-date">收集日期</label><input type="date" id="stp-date" class="exp-input" onchange="onStampFormInput()"></div>
+                    <div class="exp-field"><label for="stp-shape">外框類型</label><select id="stp-shape" class="exp-select" onchange="updateStampModalPreview()"></select></div>
+                    <div class="exp-field"><label for="stp-motif">圖樣分類</label><select id="stp-motif" class="exp-select" onchange="updateStampModalPreview()"></select></div>
+                    <div class="exp-field"><label id="stp-color-label">標準印章色</label><input type="hidden" id="stp-color" value="#1B5AA6"><div id="stp-color-swatches" class="stamp-color-swatches" role="group" aria-labelledby="stp-color-label"></div></div>
+                    <div class="exp-field full"><label for="stp-custom-img">自訂圖片（留空自動繪製 SVG）</label><input type="text" id="stp-custom-img" class="exp-input" placeholder="檔名如 zao_stamp.png（R2 _stamps/）或完整網址" oninput="updateStampModalPreview()"></div>
+                    <div class="exp-field full"><label for="stp-note">集章備註</label><input type="text" id="stp-note" class="exp-input" placeholder="如：郵局限定風景印、車站改札口旁"></div>
                 </div>
             </div>
             <div class="booklet-modal-foot stamp-modal-foot">
@@ -368,19 +261,14 @@
          ======================================================================= -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="../assets/stamp-engine.js?v=20261205"></script>
-    <script src="./core.js?v=20261219"></script>
+    <script src="./core.js?v=20261221"></script>
     <script src="./cloud.js?v=20261205"></script>
 
     <!-- 手機版橫向分頁列點擊自動置中（與 core.js 互不衝突） -->
     <script>
         (function () {
             document.querySelectorAll('#day-tabs, .pack-sub-tabs, #clip-cat-pills').forEach(function (row) {
-                row.addEventListener('click', function (e) {
-                    var btn = e.target.closest('button');
-                    if (btn && window.innerWidth <= 768) {
-                        btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-                    }
-                });
+                row.addEventListener('click', function (e) { var btn = e.target.closest('button'); if (btn && window.innerWidth <= 768) btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
             });
         })();
     </script>
