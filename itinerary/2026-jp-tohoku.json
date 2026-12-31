@@ -2085,8 +2085,8 @@
       "spots": [
         {
           "id": "d9-ch1",
-          "lat": 35.7112,
-          "lng": 139.7737,
+          "lat": 35.7113108,
+          "lng": 139.7715852,
           "transport": "train",
           "time": "09:40",
           "spotName": "京成 Skyliner（京成上野站 → 成田國際機場第二航廈）",
@@ -2096,24 +2096,25 @@
           "seatType": "💺 全車對號指定席 (Keisei Skyliner)",
           "transitMins": 41,
           "transitCost": 529,
-          "googlemapUrl": "https://www.google.com/maps/search/?api=1&query=京成上野駅",
+          "googlemapUrl": "https://maps.app.goo.gl/byc7TsA6LZb3scvb9",
           "timetableUrl": "https://www.keisei.co.jp/keisei/tetudou/skyliner/tc/traffic/skyliner.php",
           "timetableLabel": "Skyliner 回程時刻表",
-          "officialUrl": "https://www.keisei.co.jp/keisei/tetudou/skyliner/e-ticket/zht/",
-          "instagramUrl": "",
-          "facebookUrl": "",
+          "officialUrl": "https://www.keisei.co.jp/keisei/tetudou/skyliner/jp/index.php",
+          "instagramUrl": "https://www.instagram.com/keiseiskyliner_en/",
+          "facebookUrl": "https://www.facebook.com/keisei.skyliner/?locale=zh_TW",
           "intro": "連接東京市區京成上野站、日暮里站與成田國際機場的高速特急列車，最快 41 分鐘即可直達第二航廈地下車站。全車採寬敞對號指定席配置並設有大型行李置放區，沿途窗景由密集的都會建築逐漸過渡為開闊田野，是往返機場最從容舒適的軌道交通。",
           "note": "• 須留意事先購買之 Skyliner 套票或電子票券無法直接進站，應先於京成上野站售票機 / 櫃檯排隊兌換實體指定席車票並完成劃位（建議預留至少 10–15 分鐘排隊換票）。\n• 應留意若於 Trip.com 預訂車票，須於搭乘日前 30 天方開放購買；多人同行領取車票後應留意彼此確認班次、車廂與座位資訊，避免上洗手間或轉乘移動時走散。",
           "affiliateLinks": [
-            { "text": "trip.com｜京成電鐵 Skyliner 特急車票", "url": "https://www.trip.com/t/9H8O3xjr9X2" },
-            { "text": "kkday｜京成電鐵 Skyliner 特急車票", "url": "https://kkday.tpk.lu/I8DI56to" },
-            { "text": "klook｜京成電鐵 Skyliner 特急車票", "url": "https://klook.tpk.lu/u1yyYcRx" }
+            { "text": "agoda｜京成電鐵 Skyliner 特急車票", "url": "https://onelink.one/s/zKmLj" },
+            { "text": "trip.com｜京成電鐵 Skyliner 特急車票", "url": "https://afflink.one/s/ni7Ce" },
+            { "text": "kkday｜京成電鐵 Skyliner 特急車票", "url": "https://afflink.one/s/v8g8J" },
+            { "text": "klook｜京成電鐵 Skyliner 特急車票", "url": "https://onelink.one/s/YwH0z" }
           ]
         },
         {
           "id": "d9-ch2",
-          "lat": 35.7736,
-          "lng": 140.3889,
+          "lat": 35.7734241,
+          "lng": 140.3863722,
           "transport": "walk",
           "time": "11:15",
           "spotName": "謝朋殿 成田國際機場店 (Shahoden Narita Airport)",
@@ -2123,7 +2124,7 @@
           "seatType": "🚶 航廈電扶梯步行 5 分鐘",
           "transitMins": 5,
           "transitCost": 0,
-          "googlemapUrl": "https://www.google.com/maps/search/?api=1&query=謝朋殿+成田空港店",
+          "googlemapUrl": "https://maps.app.goo.gl/PCx8dQqpGf84cD5B8",
           "timetableUrl": "",
           "timetableLabel": "",
           "officialUrl": "https://www.shahoden.com/",
@@ -2134,15 +2135,15 @@
           "isFood": true,
           "tabelogUrl": "https://tabelog.com/tw/chiba/A1204/A120401/12001111/",
           "hotpepperUrl": "",
-          "foodReview": "【AI 美味預覽】炒飯香氣濃郁且口味出色，牛肉與雞肉料理口感極為軟嫩；惟炒麵採勾芡做法，偏好乾炒口感者建議優先點選炒飯與快炒類料理。",
+          "foodReview": "炒飯香氣濃郁且口味出色，牛肉與雞肉料理口感極為軟嫩；惟炒麵採勾芡做法，偏好乾炒口感者建議優先點選炒飯與快炒類料理。",
           "foodPolicy": "• 免預約直接入座，位於安檢區外公共大廳，大型行李推車可停放於店口指定位置。",
           "affiliateLinks": []
         },
         {
           "id": "d9-ch3",
           "country": "日本",
-          "lat": 35.773,
-          "lng": 140.3863,
+          "lat": 35.7697685,
+          "lng": 140.3772449,
           "transport": "flight",
           "time": "13:30",
           "spotName": "亞洲航空 FD235｜成田國際機場 (NRT) → 高雄 (KHH)",
@@ -2152,12 +2153,12 @@
           "seatType": "✈️ 國際航班出境登機（推薦右側靠窗賞富士山 / 東京灣）",
           "transitMins": 10,
           "transitCost": 0,
-          "googlemapUrl": "https://www.google.com/maps/search/?api=1&query=成田国際空港+第2ターミナル",
+          "googlemapUrl": "https://maps.app.goo.gl/aH1j5zQ2QRtgSato8",
           "timetableUrl": "https://www.narita-airport.jp/ch2/flight/flight-search/",
           "timetableLabel": "成田國際機場即時航班",
-          "officialUrl": "",
-          "instagramUrl": "",
-          "facebookUrl": "",
+          "officialUrl": "https://www.narita-airport.jp/zh-tc/",
+          "instagramUrl": "https://www.instagram.com/narita.airport_official/",
+          "facebookUrl": "https://www.facebook.com/NaritaAirport.jp",
           "intro": "日本首都圈首要國際航空門戶，第二航廈管制區內設有豐富免稅商店街，販售日本各大名產零食、美妝精品與免稅菸酒。冬季自東京成田起飛返回台灣之航線，於起飛後約 20–30 分鐘有機會自高空近距離飽覽東京灣、雲海耶穌光與覆雪富士山壯闊美景。",
           "note": "• 須留意【賞富士山選位】東京飛往台灣之返程航線，富士山與東京灣位於飛機「右側」，辦理報到劃位時應留意優先選擇右側靠窗座位（並避開機翼遮擋排數）。\n• 應留意於管制區免稅店採購菸酒與各式伴手禮時，須留意台灣海關入境免稅額度與菸酒限量規定，並應留意登機時間避免延誤登機。",
           "affiliateLinks": []
@@ -2165,8 +2166,8 @@
         {
           "id": "d9-ch4",
           "country": "台灣",
-          "lat": 22.5751,
-          "lng": 120.3472,
+          "lat": 22.5749333,
+          "lng": 120.3445741,
           "transport": "flight",
           "time": "17:10",
           "spotName": "高雄小港國際機場 (KHH)",
@@ -2176,15 +2177,21 @@
           "seatType": "✈️ AirAsia FD235 國際航班（實際飛行約 4 小時 40 分）",
           "transitMins": 280,
           "transitCost": 0,
-          "googlemapUrl": "https://maps.app.goo.gl/AAMWuW9y4yQvyjGV6",
+          "googlemapUrl": "https://maps.app.goo.gl/9kPQXcz4P4x7M1w7A",
           "timetableUrl": "https://www.kia.gov.tw/InstantScheduleC001120.aspx",
           "timetableLabel": "高雄小港國際機場入境即時航班",
-          "officialUrl": "",
+          "officialUrl": "https://www.kia.gov.tw/",
           "instagramUrl": "",
-          "facebookUrl": "",
+          "facebookUrl": "https://www.facebook.com/khhairport",
           "intro": "南台灣國際航空門戶，下機後依指標辦理入境通關、提領託運行李並通過海關檢查，圓滿結束 9 天 8 夜的日本東北與東京冬季漫旅。",
           "note": "• 須留意台灣與日本相差 1 小時（台灣較慢），實際飛行時間約 280 分鐘；入境台灣禁止攜帶任何肉類製品、生鮮蔬果與未申報之動植物產品。\n• 應留意出關後可搭乘高雄捷運紅線（R4 高雄國際機場站）或預約機場接送專車返家。",
-          "affiliateLinks": []
+          "affiliateLinks": [
+            { "text": "agoda｜機場專車接送", "url": "https://linkgo.one/s/QdEjL" },
+            { "text": "booking.com｜機場專車接送", "url": "https://afflink.one/s/7LYku" },
+            { "text": "trip.com｜機場專車接送", "url": "https://afflink.one/s/3xBwH" },
+            { "text": "kkday｜高雄小港機場專車接送", "url": "https://afflink.one/s/dkmpX" },
+            { "text": "klook｜高雄小港機場專車接送", "url": "https://afflink.one/s/NFLXA" }
+          ]
         }
       ]
     }
